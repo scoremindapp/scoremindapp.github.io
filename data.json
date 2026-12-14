@@ -1,8 +1,8 @@
 {
  "date": "2026-12-14",
  "label": "Lunes 14 de diciembre",
- "updated": "16:59",
- "source": "Datos de ESPN y análisis de IA (gemini-2.5-flash-lite), actualizados hoy a las 16:59. Horario de Chile.",
+ "updated": "18:55",
+ "source": "Datos de ESPN y análisis de IA (gemini-flash-lite-latest), actualizados hoy a las 18:55. Horario de Chile.",
  "record": {
   "dias": 0,
   "ganador": [
@@ -890,10 +890,10 @@
     "a": "2"
    },
    "rec": {
-    "h": "22-9-4",
-    "a": "14-13-5"
+    "h": "22-9-5",
+    "a": "15-13-5"
    },
-   "estado": "End of Period",
+   "estado": "Final",
    "p": null,
    "cuotas": null,
    "form": {},
@@ -908,12 +908,12 @@
     "a": "Lindy Ruff"
    },
    "res": {
-    "h": 2,
-    "a": 0,
-    "estado": "in",
-    "detalle": "End of 1st",
-    "reloj": "0:00",
-    "periodo": 1,
+    "h": 3,
+    "a": 4,
+    "estado": "post",
+    "detalle": "Final/OT",
+    "reloj": "",
+    "periodo": null,
     "wp": null,
     "corners": null,
     "tarjetas": null
@@ -937,12 +937,12 @@
     "a": "4007"
    },
    "rec": {
-    "h": "7-3-4",
-    "a": "4-1-9"
+    "h": "7-3-5",
+    "a": "5-1-9"
    },
-   "estado": "First Half",
+   "estado": "Full Time",
    "p": null,
-   "cuotas": "Hándicap: JUV -265 · Total: 2.5 (DraftKings)",
+   "cuotas": null,
    "form": {
     "Juventus": "GPGGG",
     "Monza": "PPGPG"
@@ -962,22 +962,24 @@
        "entra": false
       },
       {
-       "n": "Zeki Çelik",
-       "corto": "Z. Çelik",
-       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/271873.png",
-       "num": "2",
-       "pos": "RM",
+       "n": "Jeff Ekhator",
+       "corto": "J. Ekhator",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/388606.png",
+       "num": "18",
+       "pos": "SUB",
        "sale": false,
-       "entra": false
+       "entra": true,
+       "por": "Zeki Çelik"
       },
       {
-       "n": "Andrea Cambiaso",
-       "corto": "A. Cambiaso",
-       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/308029.png",
-       "num": "20",
-       "pos": "LM",
+       "n": "Kenan Yildiz",
+       "corto": "K. Yildiz",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/366509.png",
+       "num": "10",
+       "pos": "SUB",
        "sale": false,
-       "entra": false
+       "entra": true,
+       "por": "Andrea Cambiaso"
       },
       {
        "n": "Jhon Lucumí",
@@ -998,13 +1000,14 @@
        "entra": false
       },
       {
-       "n": "Pierre Kalulu",
-       "corto": "P. Kalulu",
-       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/290129.png",
-       "num": "15",
-       "pos": "CD-R",
+       "n": "Federico Gatti",
+       "corto": "F. Gatti",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/323147.png",
+       "num": "4",
+       "pos": "SUB",
        "sale": false,
-       "entra": false
+       "entra": true,
+       "por": "Pierre Kalulu"
       },
       {
        "n": "Weston McKennie",
@@ -1034,22 +1037,24 @@
        "entra": false
       },
       {
-       "n": "Francisco Conceição",
-       "corto": "F. Conceição",
-       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/312659.png",
-       "num": "7",
-       "pos": "CF-R",
+       "n": "Nico González",
+       "corto": "N. González",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/76017.png",
+       "num": "31",
+       "pos": "SUB",
        "sale": false,
-       "entra": false
+       "entra": true,
+       "por": "Francisco Conceição"
       },
       {
-       "n": "Kerim Alajbegovic",
-       "corto": "K. Alajbegovic",
-       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/391034.png",
-       "num": "17",
-       "pos": "CF-L",
+       "n": "Jérémie Boga",
+       "corto": "J. Boga",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/206153.png",
+       "num": "13",
+       "pos": "SUB",
        "sale": false,
-       "entra": false
+       "entra": true,
+       "por": "Kerim Alajbegovic"
       }
      ],
      "inicial": [
@@ -1068,7 +1073,7 @@
        "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/271873.png",
        "num": "2",
        "pos": "RM",
-       "sale": false,
+       "sale": true,
        "entra": false
       },
       {
@@ -1077,7 +1082,7 @@
        "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/308029.png",
        "num": "20",
        "pos": "LM",
-       "sale": false,
+       "sale": true,
        "entra": false
       },
       {
@@ -1104,7 +1109,7 @@
        "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/290129.png",
        "num": "15",
        "pos": "CD-R",
-       "sale": false,
+       "sale": true,
        "entra": false
       },
       {
@@ -1140,7 +1145,7 @@
        "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/312659.png",
        "num": "7",
        "pos": "CF-R",
-       "sale": false,
+       "sale": true,
        "entra": false
       },
       {
@@ -1149,7 +1154,7 @@
        "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/391034.png",
        "num": "17",
        "pos": "CF-L",
-       "sale": false,
+       "sale": true,
        "entra": false
       }
      ],
@@ -1161,8 +1166,8 @@
        "num": "13",
        "pos": "SUB",
        "sale": false,
-       "entra": false,
-       "en_cancha": false
+       "entra": true,
+       "en_cancha": true
       },
       {
        "n": "Pape Matar Sarr",
@@ -1201,8 +1206,8 @@
        "num": "18",
        "pos": "SUB",
        "sale": false,
-       "entra": false,
-       "en_cancha": false
+       "entra": true,
+       "en_cancha": true
       },
       {
        "n": "Edon Zhegrova",
@@ -1251,8 +1256,8 @@
        "num": "31",
        "pos": "SUB",
        "sale": false,
-       "entra": false,
-       "en_cancha": false
+       "entra": true,
+       "en_cancha": true
       },
       {
        "n": "Kenan Yildiz",
@@ -1261,8 +1266,8 @@
        "num": "10",
        "pos": "SUB",
        "sale": false,
-       "entra": false,
-       "en_cancha": false
+       "entra": true,
+       "en_cancha": true
       },
       {
        "n": "Federico Gatti",
@@ -1271,8 +1276,8 @@
        "num": "4",
        "pos": "SUB",
        "sale": false,
-       "entra": false,
-       "en_cancha": false
+       "entra": true,
+       "en_cancha": true
       }
      ]
     },
@@ -1325,22 +1330,24 @@
        "entra": false
       },
       {
-       "n": "Eddy Kouadio",
-       "corto": "E. Kouadio",
-       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/390673.png",
-       "num": "60",
-       "pos": "CD-R",
+       "n": "Saba Goglichidze",
+       "corto": "S. Goglichidze",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/363886.png",
+       "num": "2",
+       "pos": "SUB",
        "sale": false,
-       "entra": false
+       "entra": true,
+       "por": "Eddy Kouadio"
       },
       {
-       "n": "Leonardo Colombo",
-       "corto": "L. Colombo",
-       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/353013.png",
-       "num": "21",
-       "pos": "CM-R",
+       "n": "Ebenezer Akinsanmiro",
+       "corto": "E. Akinsanmiro",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/362776.png",
+       "num": "14",
+       "pos": "SUB",
        "sale": false,
-       "entra": false
+       "entra": true,
+       "por": "Leonardo Colombo"
       },
       {
        "n": "Matteo Pessina",
@@ -1352,31 +1359,34 @@
        "entra": false
       },
       {
-       "n": "Gustavo Varela",
-       "corto": "G. Varela",
-       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/384482.png",
-       "num": "9",
-       "pos": "F",
+       "n": "Manga Foe Ondoa",
+       "corto": "M. Foe Ondoa",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/376261.png",
+       "num": "8",
+       "pos": "SUB",
        "sale": false,
-       "entra": false
+       "entra": true,
+       "por": "Gustavo Varela"
       },
       {
-       "n": "Dany Mota",
-       "corto": "D. Mota",
-       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/235453.png",
-       "num": "47",
-       "pos": "CF-R",
+       "n": "Exequiel Zeballos",
+       "corto": "E. Zeballos",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/297051.png",
+       "num": "22",
+       "pos": "SUB",
        "sale": false,
-       "entra": false
+       "entra": true,
+       "por": "Dany Mota"
       },
       {
-       "n": "Jay Robinson",
-       "corto": "J. Robinson",
-       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/355359.png",
-       "num": "46",
-       "pos": "CF-L",
+       "n": "Patrick Cutrone",
+       "corto": "P. Cutrone",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/238885.png",
+       "num": "10",
+       "pos": "SUB",
        "sale": false,
-       "entra": false
+       "entra": true,
+       "por": "Jay Robinson"
       }
      ],
      "inicial": [
@@ -1431,7 +1441,7 @@
        "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/390673.png",
        "num": "60",
        "pos": "CD-R",
-       "sale": false,
+       "sale": true,
        "entra": false
       },
       {
@@ -1440,7 +1450,7 @@
        "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/353013.png",
        "num": "21",
        "pos": "CM-R",
-       "sale": false,
+       "sale": true,
        "entra": false
       },
       {
@@ -1458,7 +1468,7 @@
        "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/384482.png",
        "num": "9",
        "pos": "F",
-       "sale": false,
+       "sale": true,
        "entra": false
       },
       {
@@ -1467,7 +1477,7 @@
        "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/235453.png",
        "num": "47",
        "pos": "CF-R",
-       "sale": false,
+       "sale": true,
        "entra": false
       },
       {
@@ -1476,7 +1486,7 @@
        "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/355359.png",
        "num": "46",
        "pos": "CF-L",
-       "sale": false,
+       "sale": true,
        "entra": false
       }
      ],
@@ -1488,8 +1498,8 @@
        "num": "10",
        "pos": "SUB",
        "sale": false,
-       "entra": false,
-       "en_cancha": false
+       "entra": true,
+       "en_cancha": true
       },
       {
        "n": "Adam Bakoune",
@@ -1528,8 +1538,8 @@
        "num": "8",
        "pos": "SUB",
        "sale": false,
-       "entra": false,
-       "en_cancha": false
+       "entra": true,
+       "en_cancha": true
       },
       {
        "n": "Saba Goglichidze",
@@ -1538,8 +1548,8 @@
        "num": "2",
        "pos": "SUB",
        "sale": false,
-       "entra": false,
-       "en_cancha": false
+       "entra": true,
+       "en_cancha": true
       },
       {
        "n": "Andrea Colpani",
@@ -1568,8 +1578,8 @@
        "num": "22",
        "pos": "SUB",
        "sale": false,
-       "entra": false,
-       "en_cancha": false
+       "entra": true,
+       "en_cancha": true
       },
       {
        "n": "Michael Folorunsho",
@@ -1588,8 +1598,8 @@
        "num": "14",
        "pos": "SUB",
        "sale": false,
-       "entra": false,
-       "en_cancha": false
+       "entra": true,
+       "en_cancha": true
       },
       {
        "n": "Mathis Mout",
@@ -1632,18 +1642,130 @@
      "eq": "a",
      "j": "Jan Ziólkowski",
      "j2": null
+    },
+    {
+     "min": "35'",
+     "tipo": "gol",
+     "eq": "h",
+     "j": "Nick Woltemade",
+     "j2": "Weston McKennie"
+    },
+    {
+     "min": "40'",
+     "tipo": "amarilla",
+     "eq": "a",
+     "j": "Jay Robinson",
+     "j2": null
+    },
+    {
+     "min": "45'",
+     "tipo": "entretiempo",
+     "eq": "",
+     "j": null,
+     "j2": null
+    },
+    {
+     "min": "63'",
+     "tipo": "cambio",
+     "eq": "a",
+     "j": "Patrick Cutrone",
+     "j2": "Jay Robinson"
+    },
+    {
+     "min": "64'",
+     "tipo": "cambio",
+     "eq": "a",
+     "j": "Exequiel Zeballos",
+     "j2": "Dany Mota"
+    },
+    {
+     "min": "65'",
+     "tipo": "cambio",
+     "eq": "h",
+     "j": "Nico González",
+     "j2": "Francisco Conceição"
+    },
+    {
+     "min": "65'",
+     "tipo": "cambio",
+     "eq": "h",
+     "j": "Federico Gatti",
+     "j2": "Pierre Kalulu"
+    },
+    {
+     "min": "75'",
+     "tipo": "cambio",
+     "eq": "h",
+     "j": "Jérémie Boga",
+     "j2": "Kerim Alajbegovic"
+    },
+    {
+     "min": "77'",
+     "tipo": "gol",
+     "eq": "a",
+     "j": "Idrissa Touré",
+     "j2": "Andrea Carboni"
+    },
+    {
+     "min": "84'",
+     "tipo": "cambio",
+     "eq": "a",
+     "j": "Ebenezer Akinsanmiro",
+     "j2": "Leonardo Colombo"
+    },
+    {
+     "min": "84'",
+     "tipo": "cambio",
+     "eq": "a",
+     "j": "Saba Goglichidze",
+     "j2": "Eddy Kouadio"
+    },
+    {
+     "min": "86'",
+     "tipo": "cambio",
+     "eq": "h",
+     "j": "Jeff Ekhator",
+     "j2": "Zeki Çelik"
+    },
+    {
+     "min": "86'",
+     "tipo": "cambio",
+     "eq": "h",
+     "j": "Kenan Yildiz",
+     "j2": "Andrea Cambiaso"
+    },
+    {
+     "min": "87'",
+     "tipo": "autogol",
+     "eq": "a",
+     "j": "Federico Gatti",
+     "j2": null
+    },
+    {
+     "min": "89'",
+     "tipo": "cambio",
+     "eq": "a",
+     "j": "Manga Foe Ondoa",
+     "j2": "Gustavo Varela"
+    },
+    {
+     "min": "90'+5'",
+     "tipo": "final",
+     "eq": "",
+     "j": null,
+     "j2": null
     }
    ],
    "res": {
-    "h": 0,
-    "a": 0,
-    "estado": "in",
-    "detalle": "17'",
-    "reloj": "17'",
-    "periodo": 1,
+    "h": 1,
+    "a": 2,
+    "estado": "post",
+    "detalle": "FT",
+    "reloj": "",
+    "periodo": null,
     "wp": null,
-    "corners": 0,
-    "tarjetas": 2
+    "corners": 5,
+    "tarjetas": 3
    }
   },
   {
@@ -1667,7 +1789,7 @@
     "h": "5-6-3",
     "a": "5-5-4"
    },
-   "estado": "Scheduled",
+   "estado": "Second Half",
    "p": null,
    "cuotas": "Hándicap: TOT -130 · Total: 2.5 (DraftKings)",
    "form": {
@@ -1689,22 +1811,24 @@
        "entra": false
       },
       {
-       "n": "Lewie Coyle",
-       "corto": "L. Coyle",
-       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/231826.png",
-       "num": "2",
-       "pos": "RB",
+       "n": "Lucas Herrington",
+       "corto": "L. Herrington",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/392320.png",
+       "num": "22",
+       "pos": "SUB",
        "sale": false,
-       "entra": false
+       "entra": true,
+       "por": "Lewie Coyle"
       },
       {
-       "n": "Ryan Giles",
-       "corto": "R. Giles",
-       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/243576.png",
-       "num": "3",
-       "pos": "LB",
+       "n": "Mohamed Belloumi",
+       "corto": "M. Belloumi",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/320417.png",
+       "num": "10",
+       "pos": "SUB",
        "sale": false,
-       "entra": false
+       "entra": true,
+       "por": "Ryan Giles"
       },
       {
        "n": "Nobel Mendy",
@@ -1734,13 +1858,14 @@
        "entra": false
       },
       {
-       "n": "Matt Crooks",
-       "corto": "M. Crooks",
-       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/153613.png",
-       "num": "25",
-       "pos": "CM-R",
+       "n": "Jens Hjerto Dahl",
+       "corto": "J. Hjerto Dahl",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/354149.png",
+       "num": "14",
+       "pos": "SUB",
        "sale": false,
-       "entra": false
+       "entra": true,
+       "por": "Matt Crooks"
       },
       {
        "n": "Lucas Gourna-Douath",
@@ -1752,22 +1877,24 @@
        "entra": false
       },
       {
-       "n": "Sorba Thomas",
-       "corto": "S. Thomas",
-       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/250478.png",
-       "num": "7",
-       "pos": "CF-L",
+       "n": "Brooke Norton-Cuffy",
+       "corto": "B. Norton-Cuffy",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/311173.png",
+       "num": "18",
+       "pos": "SUB",
        "sale": false,
-       "entra": false
+       "entra": true,
+       "por": "Sorba Thomas"
       },
       {
-       "n": "Oliver McBurnie",
-       "corto": "O. McBurnie",
-       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/193010.png",
-       "num": "9",
-       "pos": "CF-R",
+       "n": "Ilyas Ansah",
+       "corto": "I. Ansah",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/366363.png",
+       "num": "28",
+       "pos": "SUB",
        "sale": false,
-       "entra": false
+       "entra": true,
+       "por": "Oliver McBurnie"
       },
       {
        "n": "Regan Slater",
@@ -1795,7 +1922,7 @@
        "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/231826.png",
        "num": "2",
        "pos": "RB",
-       "sale": false,
+       "sale": true,
        "entra": false
       },
       {
@@ -1804,7 +1931,7 @@
        "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/243576.png",
        "num": "3",
        "pos": "LB",
-       "sale": false,
+       "sale": true,
        "entra": false
       },
       {
@@ -1840,7 +1967,7 @@
        "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/153613.png",
        "num": "25",
        "pos": "CM-R",
-       "sale": false,
+       "sale": true,
        "entra": false
       },
       {
@@ -1858,7 +1985,7 @@
        "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/250478.png",
        "num": "7",
        "pos": "CF-L",
-       "sale": false,
+       "sale": true,
        "entra": false
       },
       {
@@ -1867,7 +1994,7 @@
        "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/193010.png",
        "num": "9",
        "pos": "CF-R",
-       "sale": false,
+       "sale": true,
        "entra": false
       },
       {
@@ -1888,8 +2015,8 @@
        "num": "18",
        "pos": "SUB",
        "sale": false,
-       "entra": false,
-       "en_cancha": false
+       "entra": true,
+       "en_cancha": true
       },
       {
        "n": "Jens Hjerto Dahl",
@@ -1898,8 +2025,8 @@
        "num": "14",
        "pos": "SUB",
        "sale": false,
-       "entra": false,
-       "en_cancha": false
+       "entra": true,
+       "en_cancha": true
       },
       {
        "n": "Joe Gelhardt",
@@ -1918,8 +2045,8 @@
        "num": "28",
        "pos": "SUB",
        "sale": false,
-       "entra": false,
-       "en_cancha": false
+       "entra": true,
+       "en_cancha": true
       },
       {
        "n": "Mohamed-Ali Cho",
@@ -1938,8 +2065,8 @@
        "num": "22",
        "pos": "SUB",
        "sale": false,
-       "entra": false,
-       "en_cancha": false
+       "entra": true,
+       "en_cancha": true
       },
       {
        "n": "Charlie Hughes",
@@ -1958,8 +2085,8 @@
        "num": "10",
        "pos": "SUB",
        "sale": false,
-       "entra": false,
-       "en_cancha": false
+       "entra": true,
+       "en_cancha": true
       },
       {
        "n": "Jack Butland",
@@ -1995,13 +2122,14 @@
        "entra": false
       },
       {
-       "n": "Andy Robertson",
-       "corto": "A. Robertson",
-       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/104943.png",
-       "num": "3",
-       "pos": "LB",
+       "n": "Destiny Udogie",
+       "corto": "D. Udogie",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/290076.png",
+       "num": "13",
+       "pos": "SUB",
        "sale": false,
-       "entra": false
+       "entra": true,
+       "por": "Andy Robertson"
       },
       {
        "n": "Rodrigo Bentancur",
@@ -2013,13 +2141,14 @@
        "entra": false
       },
       {
-       "n": "Tosin Adarabioyo",
-       "corto": "T. Adarabioyo",
-       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/231198.png",
-       "num": "4",
-       "pos": "CD-R",
+       "n": "Marcos Senesi",
+       "corto": "M. Senesi",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/233945.png",
+       "num": "5",
+       "pos": "SUB",
        "sale": false,
-       "entra": false
+       "entra": true,
+       "por": "Tosin Adarabioyo"
       },
       {
        "n": "Micky van de Ven",
@@ -2040,13 +2169,14 @@
        "entra": false
       },
       {
-       "n": "Archie Gray",
-       "corto": "A. Gray",
-       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/328050.png",
-       "num": "14",
-       "pos": "RM",
+       "n": "Dejan Kulusevski",
+       "corto": "D. Kulusevski",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/272695.png",
+       "num": "21",
+       "pos": "SUB",
        "sale": false,
-       "entra": false
+       "entra": true,
+       "por": "Archie Gray"
       },
       {
        "n": "Dominic Solanke",
@@ -2058,22 +2188,24 @@
        "entra": false
       },
       {
-       "n": "James Maddison",
-       "corto": "J. Maddison",
-       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/194450.png",
-       "num": "10",
-       "pos": "AM",
+       "n": "Omar Marmoush",
+       "corto": "O. Marmoush",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/303745.png",
+       "num": "22",
+       "pos": "SUB",
        "sale": false,
-       "entra": false
+       "entra": true,
+       "por": "James Maddison"
       },
       {
-       "n": "Luca Williams-Barnett",
-       "corto": "L. Williams-Barnett",
-       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/395939.png",
-       "num": "68",
-       "pos": "AM-L",
+       "n": "Mathys Tel",
+       "corto": "M. Tel",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/325042.png",
+       "num": "11",
+       "pos": "SUB",
        "sale": false,
-       "entra": false
+       "entra": true,
+       "por": "Luca Williams-Barnett"
       }
      ],
      "inicial": [
@@ -2101,7 +2233,7 @@
        "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/104943.png",
        "num": "3",
        "pos": "LB",
-       "sale": false,
+       "sale": true,
        "entra": false
       },
       {
@@ -2119,7 +2251,7 @@
        "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/231198.png",
        "num": "4",
        "pos": "CD-R",
-       "sale": false,
+       "sale": true,
        "entra": false
       },
       {
@@ -2146,7 +2278,7 @@
        "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/328050.png",
        "num": "14",
        "pos": "RM",
-       "sale": false,
+       "sale": true,
        "entra": false
       },
       {
@@ -2164,7 +2296,7 @@
        "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/194450.png",
        "num": "10",
        "pos": "AM",
-       "sale": false,
+       "sale": true,
        "entra": false
       },
       {
@@ -2173,7 +2305,7 @@
        "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/395939.png",
        "num": "68",
        "pos": "AM-L",
-       "sale": false,
+       "sale": true,
        "entra": false
       }
      ],
@@ -2205,8 +2337,8 @@
        "num": "13",
        "pos": "SUB",
        "sale": false,
-       "entra": false,
-       "en_cancha": false
+       "entra": true,
+       "en_cancha": true
       },
       {
        "n": "Mathys Tel",
@@ -2215,8 +2347,8 @@
        "num": "11",
        "pos": "SUB",
        "sale": false,
-       "entra": false,
-       "en_cancha": false
+       "entra": true,
+       "en_cancha": true
       },
       {
        "n": "Dejan Kulusevski",
@@ -2225,8 +2357,8 @@
        "num": "21",
        "pos": "SUB",
        "sale": false,
-       "entra": false,
-       "en_cancha": false
+       "entra": true,
+       "en_cancha": true
       },
       {
        "n": "Mateus Fernandes",
@@ -2245,8 +2377,8 @@
        "num": "22",
        "pos": "SUB",
        "sale": false,
-       "entra": false,
-       "en_cancha": false
+       "entra": true,
+       "en_cancha": true
       },
       {
        "n": "Conor Gallagher",
@@ -2265,8 +2397,8 @@
        "num": "5",
        "pos": "SUB",
        "sale": false,
-       "entra": false,
-       "en_cancha": false
+       "entra": true,
+       "en_cancha": true
       }
      ]
     }
@@ -2275,16 +2407,165 @@
     "h": "Steve Bruce",
     "a": "Harry Redknapp"
    },
+   "eventos": [
+    {
+     "min": "10'",
+     "tipo": "autogol",
+     "eq": "h",
+     "j": "Antonín Kinsky",
+     "j2": null
+    },
+    {
+     "min": "12'",
+     "tipo": "amarilla",
+     "eq": "h",
+     "j": "Matt Crooks",
+     "j2": null
+    },
+    {
+     "min": "21'",
+     "tipo": "gol de penal",
+     "eq": "h",
+     "j": "Oliver McBurnie",
+     "j2": null
+    },
+    {
+     "min": "21'",
+     "tipo": "amarilla",
+     "eq": "h",
+     "j": "Oliver McBurnie",
+     "j2": null
+    },
+    {
+     "min": "31'",
+     "tipo": "amarilla",
+     "eq": "h",
+     "j": "John Egan",
+     "j2": null
+    },
+    {
+     "min": "45'+4'",
+     "tipo": "entretiempo",
+     "eq": "",
+     "j": null,
+     "j2": null
+    },
+    {
+     "min": "45'",
+     "tipo": "cambio",
+     "eq": "a",
+     "j": "Marcos Senesi",
+     "j2": "Tosin Adarabioyo because of an injury"
+    },
+    {
+     "min": "51'",
+     "tipo": "amarilla",
+     "eq": "h",
+     "j": "Ryan Giles",
+     "j2": null
+    },
+    {
+     "min": "54'",
+     "tipo": "amarilla",
+     "eq": "a",
+     "j": "Marcos Senesi",
+     "j2": null
+    },
+    {
+     "min": "56'",
+     "tipo": "cambio",
+     "eq": "h",
+     "j": "Ilyas Ansah",
+     "j2": "Oliver McBurnie because of an injury"
+    },
+    {
+     "min": "68'",
+     "tipo": "cambio",
+     "eq": "h",
+     "j": "Mohamed Belloumi",
+     "j2": "Ryan Giles"
+    },
+    {
+     "min": "69'",
+     "tipo": "cambio",
+     "eq": "h",
+     "j": "Brooke Norton-Cuffy",
+     "j2": "Sorba Thomas"
+    },
+    {
+     "min": "71'",
+     "tipo": "cambio",
+     "eq": "a",
+     "j": "Destiny Udogie",
+     "j2": "Andy Robertson"
+    },
+    {
+     "min": "72'",
+     "tipo": "cambio",
+     "eq": "a",
+     "j": "Mathys Tel",
+     "j2": "Luca Williams-Barnett"
+    },
+    {
+     "min": "78'",
+     "tipo": "cambio",
+     "eq": "h",
+     "j": "Lucas Herrington",
+     "j2": "Lewie Coyle"
+    },
+    {
+     "min": "78'",
+     "tipo": "cambio",
+     "eq": "h",
+     "j": "Jens Hjertø-Dahl",
+     "j2": "Matt Crooks"
+    },
+    {
+     "min": "80'",
+     "tipo": "cambio",
+     "eq": "a",
+     "j": "Dejan Kulusevski",
+     "j2": "Archie Gray"
+    },
+    {
+     "min": "80'",
+     "tipo": "cambio",
+     "eq": "a",
+     "j": "Omar Marmoush",
+     "j2": "James Maddison"
+    },
+    {
+     "min": "90'+1'",
+     "tipo": "amarilla",
+     "eq": "a",
+     "j": "Rodrigo Bentancur",
+     "j2": null
+    },
+    {
+     "min": "90'+7'",
+     "tipo": "amarilla",
+     "eq": "a",
+     "j": "Pedro Porro",
+     "j2": null
+    },
+    {
+     "min": "90'+7'",
+     "tipo": "final",
+     "eq": "",
+     "j": null,
+     "j2": null
+    }
+   ],
    "res": {
-    "h": 0,
+    "h": 2,
     "a": 0,
-    "estado": "in",
-    "detalle": "1'",
-    "reloj": "1'",
-    "periodo": 1,
+    "estado": "post",
+    "detalle": "FT",
+    "reloj": "",
+    "periodo": null,
     "wp": null,
-    "corners": 0,
-    "tarjetas": 0
+    "corners": 17,
+    "tarjetas": 7
    }
   },
   {
@@ -2308,7 +2589,7 @@
     "h": "4-5-6",
     "a": "2-7-6"
    },
-   "estado": "Scheduled",
+   "estado": "Second Half",
    "p": null,
    "cuotas": "Hándicap: CEL +155 · Total: 2.5 (DraftKings)",
    "form": {
@@ -2318,7 +2599,7 @@
    "injuries": [],
    "alin": {
     "h": {
-     "formacion": "3-5-2",
+     "formacion": "3-4-2-1",
      "titulares": [
       {
        "n": "Ángel Fortuño",
@@ -2326,80 +2607,74 @@
        "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/307419.png",
        "num": "1",
        "pos": "G",
-       "sale": true,
-       "entra": true
+       "sale": false,
+       "entra": false
       },
       {
-       "n": "Alejandro Santiago",
-       "corto": "A. Santiago",
-       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/3111255.png",
-       "num": "36",
-       "pos": "M",
-       "sale": true,
-       "entra": true
+       "n": "Pol Lozano",
+       "corto": "P. Lozano",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/260242.png",
+       "num": "10",
+       "pos": "SUB",
+       "sale": false,
+       "entra": true,
+       "por": "Alejandro Santiago"
       },
       {
-       "n": "Roger Hinojo",
-       "corto": "R. Hinojo",
-       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/401377.png",
-       "num": "21",
-       "pos": "M",
-       "sale": true,
-       "entra": true
+       "n": "Javier Puado",
+       "corto": "J. Puado",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/260243.png",
+       "num": "7",
+       "pos": "SUB",
+       "sale": false,
+       "entra": true,
+       "por": "Roger Hinojo"
       },
       {
        "n": "Quilindschy Hartman",
        "corto": "Q. Hartman",
        "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/346210.png",
        "num": "3",
-       "pos": "D",
-       "sale": true,
-       "entra": true
+       "pos": "CD-L",
+       "sale": false,
+       "entra": false
       },
       {
        "n": "Vanja Drkusic",
        "corto": "V. Drkusic",
        "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/277314.png",
        "num": "16",
-       "pos": "D",
-       "sale": true,
-       "entra": true
+       "pos": "CD",
+       "sale": false,
+       "entra": false
       },
       {
        "n": "Clemens Riedel",
        "corto": "C. Riedel",
        "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/323737.png",
        "num": "5",
-       "pos": "D",
-       "sale": true,
-       "entra": true
+       "pos": "CD-R",
+       "sale": false,
+       "entra": false
       },
       {
-       "n": "Javi Hernandez",
-       "corto": "J. Hernandez",
-       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/367946.png",
-       "num": "28",
-       "pos": "M",
-       "sale": true,
-       "entra": true
+       "n": "Leandro Cabrera",
+       "corto": "L. Cabrera",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/133259.png",
+       "num": "6",
+       "pos": "SUB",
+       "sale": false,
+       "entra": true,
+       "por": "Javi Hernandez"
       },
       {
-       "n": "Bryan Zaragoza",
-       "corto": "B. Zaragoza",
-       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/311571.png",
-       "num": "15",
-       "pos": "M",
-       "sale": true,
-       "entra": true
-      },
-      {
-       "n": "Marcos Fernández",
-       "corto": "M. Fernández",
-       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/354621.png",
-       "num": "18",
-       "pos": "F",
-       "sale": true,
-       "entra": true
+       "n": "Edu Expósito",
+       "corto": "E. Expósito",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/255272.png",
+       "num": "8",
+       "pos": "CM-L",
+       "sale": false,
+       "entra": false
       },
       {
        "n": "Roberto Fernández",
@@ -2407,17 +2682,28 @@
        "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/318773.png",
        "num": "9",
        "pos": "F",
-       "sale": true,
-       "entra": true
+       "sale": false,
+       "entra": false
       },
       {
-       "n": "Edu Expósito",
-       "corto": "E. Expósito",
-       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/255272.png",
-       "num": "8",
-       "pos": "M",
-       "sale": true,
-       "entra": true
+       "n": "Jofre Carreras",
+       "corto": "J. Carreras",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/307270.png",
+       "num": "17",
+       "pos": "SUB",
+       "sale": false,
+       "entra": true,
+       "por": "Marcos Fernández"
+      },
+      {
+       "n": "Tyrhys Dolan",
+       "corto": "T. Dolan",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/306520.png",
+       "num": "24",
+       "pos": "SUB",
+       "sale": false,
+       "entra": true,
+       "por": "Bryan Zaragoza"
       }
      ],
      "inicial": [
@@ -2427,80 +2713,71 @@
        "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/307419.png",
        "num": "1",
        "pos": "G",
-       "sale": true,
-       "entra": true
+       "sale": false,
+       "entra": false
       },
       {
        "n": "Alejandro Santiago",
        "corto": "A. Santiago",
        "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/3111255.png",
        "num": "36",
-       "pos": "M",
+       "pos": "RM",
        "sale": true,
-       "entra": true
+       "entra": false
       },
       {
        "n": "Roger Hinojo",
        "corto": "R. Hinojo",
        "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/401377.png",
        "num": "21",
-       "pos": "M",
+       "pos": "LM",
        "sale": true,
-       "entra": true
+       "entra": false
       },
       {
        "n": "Quilindschy Hartman",
        "corto": "Q. Hartman",
        "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/346210.png",
        "num": "3",
-       "pos": "D",
-       "sale": true,
-       "entra": true
+       "pos": "CD-L",
+       "sale": false,
+       "entra": false
       },
       {
        "n": "Vanja Drkusic",
        "corto": "V. Drkusic",
        "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/277314.png",
        "num": "16",
-       "pos": "D",
-       "sale": true,
-       "entra": true
+       "pos": "CD",
+       "sale": false,
+       "entra": false
       },
       {
        "n": "Clemens Riedel",
        "corto": "C. Riedel",
        "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/323737.png",
        "num": "5",
-       "pos": "D",
-       "sale": true,
-       "entra": true
+       "pos": "CD-R",
+       "sale": false,
+       "entra": false
       },
       {
        "n": "Javi Hernandez",
        "corto": "J. Hernandez",
        "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/367946.png",
        "num": "28",
-       "pos": "M",
+       "pos": "CM-R",
        "sale": true,
-       "entra": true
+       "entra": false
       },
       {
-       "n": "Bryan Zaragoza",
-       "corto": "B. Zaragoza",
-       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/311571.png",
-       "num": "15",
-       "pos": "M",
-       "sale": true,
-       "entra": true
-      },
-      {
-       "n": "Marcos Fernández",
-       "corto": "M. Fernández",
-       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/354621.png",
-       "num": "18",
-       "pos": "F",
-       "sale": true,
-       "entra": true
+       "n": "Edu Expósito",
+       "corto": "E. Expósito",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/255272.png",
+       "num": "8",
+       "pos": "CM-L",
+       "sale": false,
+       "entra": false
       },
       {
        "n": "Roberto Fernández",
@@ -2508,17 +2785,26 @@
        "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/318773.png",
        "num": "9",
        "pos": "F",
-       "sale": true,
-       "entra": true
+       "sale": false,
+       "entra": false
       },
       {
-       "n": "Edu Expósito",
-       "corto": "E. Expósito",
-       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/255272.png",
-       "num": "8",
-       "pos": "M",
+       "n": "Marcos Fernández",
+       "corto": "M. Fernández",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/354621.png",
+       "num": "18",
+       "pos": "CF-R",
        "sale": true,
-       "entra": true
+       "entra": false
+      },
+      {
+       "n": "Bryan Zaragoza",
+       "corto": "B. Zaragoza",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/311571.png",
+       "num": "15",
+       "pos": "CF-L",
+       "sale": true,
+       "entra": false
       }
      ],
      "suplentes": [
@@ -2528,9 +2814,9 @@
        "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/133259.png",
        "num": "6",
        "pos": "SUB",
-       "sale": true,
+       "sale": false,
        "entra": true,
-       "en_cancha": false
+       "en_cancha": true
       },
       {
        "n": "Makar Kotovshchikov",
@@ -2538,8 +2824,8 @@
        "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/5334016.png",
        "num": "34",
        "pos": "SUB",
-       "sale": true,
-       "entra": true,
+       "sale": false,
+       "entra": false,
        "en_cancha": false
       },
       {
@@ -2548,8 +2834,8 @@
        "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/196914.png",
        "num": "11",
        "pos": "SUB",
-       "sale": true,
-       "entra": true,
+       "sale": false,
+       "entra": false,
        "en_cancha": false
       },
       {
@@ -2558,8 +2844,8 @@
        "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/307915.png",
        "num": "4",
        "pos": "SUB",
-       "sale": true,
-       "entra": true,
+       "sale": false,
+       "entra": false,
        "en_cancha": false
       },
       {
@@ -2568,9 +2854,9 @@
        "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/307270.png",
        "num": "17",
        "pos": "SUB",
-       "sale": true,
+       "sale": false,
        "entra": true,
-       "en_cancha": false
+       "en_cancha": true
       },
       {
        "n": "Tyrhys Dolan",
@@ -2578,9 +2864,9 @@
        "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/306520.png",
        "num": "24",
        "pos": "SUB",
-       "sale": true,
+       "sale": false,
        "entra": true,
-       "en_cancha": false
+       "en_cancha": true
       },
       {
        "n": "Unai Núñez",
@@ -2588,8 +2874,8 @@
        "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/260902.png",
        "num": "14",
        "pos": "SUB",
-       "sale": true,
-       "entra": true,
+       "sale": false,
+       "entra": false,
        "en_cancha": false
       },
       {
@@ -2598,9 +2884,9 @@
        "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/260243.png",
        "num": "7",
        "pos": "SUB",
-       "sale": true,
+       "sale": false,
        "entra": true,
-       "en_cancha": false
+       "en_cancha": true
       },
       {
        "n": "Pol Lozano",
@@ -2608,9 +2894,9 @@
        "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/260242.png",
        "num": "10",
        "pos": "SUB",
-       "sale": true,
+       "sale": false,
        "entra": true,
-       "en_cancha": false
+       "en_cancha": true
       },
       {
        "n": "Andoni Gorosabel",
@@ -2618,8 +2904,8 @@
        "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/245839.png",
        "num": "2",
        "pos": "SUB",
-       "sale": true,
-       "entra": true,
+       "sale": false,
+       "entra": false,
        "en_cancha": false
       },
       {
@@ -2628,8 +2914,8 @@
        "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/383900.png",
        "num": "26",
        "pos": "SUB",
-       "sale": true,
-       "entra": true,
+       "sale": false,
+       "entra": false,
        "en_cancha": false
       },
       {
@@ -2638,8 +2924,8 @@
        "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/179211.png",
        "num": "13",
        "pos": "SUB",
-       "sale": true,
-       "entra": true,
+       "sale": false,
+       "entra": false,
        "en_cancha": false
       }
      ]
@@ -2653,98 +2939,103 @@
        "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/144720.png",
        "num": "13",
        "pos": "G",
-       "sale": true,
-       "entra": true
+       "sale": false,
+       "entra": false
       },
       {
        "n": "Javi Rueda",
        "corto": "J. Rueda",
        "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/331586.png",
        "num": "17",
-       "pos": "M",
-       "sale": true,
-       "entra": true
+       "pos": "RM",
+       "sale": false,
+       "entra": false
       },
       {
-       "n": "Javi Galán",
-       "corto": "J. Galán",
-       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/231838.png",
-       "num": "22",
-       "pos": "M",
-       "sale": true,
-       "entra": true
+       "n": "Williot Swedberg",
+       "corto": "W. Swedberg",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/322652.png",
+       "num": "19",
+       "pos": "SUB",
+       "sale": false,
+       "entra": true,
+       "por": "Javi Galán"
       },
       {
-       "n": "Marcos Alonso",
-       "corto": "M. Alonso",
-       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/146127.png",
-       "num": "3",
-       "pos": "D",
-       "sale": true,
-       "entra": true
+       "n": "Ilaix Moriba",
+       "corto": "I. Moriba",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/297829.png",
+       "num": "6",
+       "pos": "SUB",
+       "sale": false,
+       "entra": true,
+       "por": "Marcos Alonso"
       },
       {
        "n": "Yoel Lago",
        "corto": "Y. Lago",
        "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/384643.png",
        "num": "18",
-       "pos": "D",
-       "sale": true,
-       "entra": true
+       "pos": "CD",
+       "sale": false,
+       "entra": false
       },
       {
-       "n": "Javi Rodríguez",
-       "corto": "J. Rodríguez",
-       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/376147.png",
-       "num": "20",
-       "pos": "D",
-       "sale": true,
-       "entra": true
-      },
-      {
-       "n": "Hugo Burcio",
-       "corto": "H. Burcio",
-       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/414293.png",
-       "num": "30",
-       "pos": "M",
-       "sale": true,
-       "entra": true
+       "n": "Sergio Carreira",
+       "corto": "S. Carreira",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/298343.png",
+       "num": "5",
+       "pos": "SUB",
+       "sale": false,
+       "entra": true,
+       "por": "Javi Rodríguez"
       },
       {
        "n": "Aleix Febas",
        "corto": "A. Febas",
        "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/240235.png",
        "num": "14",
-       "pos": "M",
-       "sale": true,
-       "entra": true
+       "pos": "CM-R",
+       "sale": false,
+       "entra": false
       },
       {
-       "n": "Pablo Durán",
-       "corto": "P. Durán",
-       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/138448.png",
-       "num": "11",
-       "pos": "F",
-       "sale": true,
-       "entra": true
+       "n": "Hugo Burcio",
+       "corto": "H. Burcio",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/414293.png",
+       "num": "30",
+       "pos": "CM-L",
+       "sale": false,
+       "entra": false
+      },
+      {
+       "n": "Hugo González",
+       "corto": "H. González",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/324811.png",
+       "num": "16",
+       "pos": "SUB",
+       "sale": false,
+       "entra": true,
+       "por": "Pablo Durán"
       },
       {
        "n": "Ferran Jutglà",
        "corto": "F. Jutglà",
        "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/279904.png",
        "num": "9",
-       "pos": "F",
-       "sale": true,
-       "entra": true
+       "pos": "CF-R",
+       "sale": false,
+       "entra": false
       },
       {
-       "n": "Hugo Álvarez",
-       "corto": "H. Álvarez",
-       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/188391.png",
-       "num": "23",
-       "pos": "F",
-       "sale": true,
-       "entra": true
+       "n": "Couhaib Driouech",
+       "corto": "C. Driouech",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/304592.png",
+       "num": "24",
+       "pos": "SUB",
+       "sale": false,
+       "entra": true,
+       "por": "Hugo Álvarez"
       }
      ],
      "inicial": [
@@ -2754,71 +3045,71 @@
        "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/144720.png",
        "num": "13",
        "pos": "G",
-       "sale": true,
-       "entra": true
+       "sale": false,
+       "entra": false
       },
       {
        "n": "Javi Rueda",
        "corto": "J. Rueda",
        "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/331586.png",
        "num": "17",
-       "pos": "M",
-       "sale": true,
-       "entra": true
+       "pos": "RM",
+       "sale": false,
+       "entra": false
       },
       {
        "n": "Javi Galán",
        "corto": "J. Galán",
        "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/231838.png",
        "num": "22",
-       "pos": "M",
+       "pos": "LM",
        "sale": true,
-       "entra": true
+       "entra": false
       },
       {
        "n": "Marcos Alonso",
        "corto": "M. Alonso",
        "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/146127.png",
        "num": "3",
-       "pos": "D",
+       "pos": "CD-L",
        "sale": true,
-       "entra": true
+       "entra": false
       },
       {
        "n": "Yoel Lago",
        "corto": "Y. Lago",
        "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/384643.png",
        "num": "18",
-       "pos": "D",
-       "sale": true,
-       "entra": true
+       "pos": "CD",
+       "sale": false,
+       "entra": false
       },
       {
        "n": "Javi Rodríguez",
        "corto": "J. Rodríguez",
        "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/376147.png",
        "num": "20",
-       "pos": "D",
+       "pos": "CD-R",
        "sale": true,
-       "entra": true
-      },
-      {
-       "n": "Hugo Burcio",
-       "corto": "H. Burcio",
-       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/414293.png",
-       "num": "30",
-       "pos": "M",
-       "sale": true,
-       "entra": true
+       "entra": false
       },
       {
        "n": "Aleix Febas",
        "corto": "A. Febas",
        "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/240235.png",
        "num": "14",
-       "pos": "M",
-       "sale": true,
-       "entra": true
+       "pos": "CM-R",
+       "sale": false,
+       "entra": false
+      },
+      {
+       "n": "Hugo Burcio",
+       "corto": "H. Burcio",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/414293.png",
+       "num": "30",
+       "pos": "CM-L",
+       "sale": false,
+       "entra": false
       },
       {
        "n": "Pablo Durán",
@@ -2827,25 +3118,25 @@
        "num": "11",
        "pos": "F",
        "sale": true,
-       "entra": true
+       "entra": false
       },
       {
        "n": "Ferran Jutglà",
        "corto": "F. Jutglà",
        "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/279904.png",
        "num": "9",
-       "pos": "F",
-       "sale": true,
-       "entra": true
+       "pos": "CF-R",
+       "sale": false,
+       "entra": false
       },
       {
        "n": "Hugo Álvarez",
        "corto": "H. Álvarez",
        "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/188391.png",
        "num": "23",
-       "pos": "F",
+       "pos": "CF-L",
        "sale": true,
-       "entra": true
+       "entra": false
       }
      ],
      "suplentes": [
@@ -2855,8 +3146,8 @@
        "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/414292.png",
        "num": "28",
        "pos": "SUB",
-       "sale": true,
-       "entra": true,
+       "sale": false,
+       "entra": false,
        "en_cancha": false
       },
       {
@@ -2865,8 +3156,8 @@
        "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/353736.png",
        "num": "8",
        "pos": "SUB",
-       "sale": true,
-       "entra": true,
+       "sale": false,
+       "entra": false,
        "en_cancha": false
       },
       {
@@ -2875,9 +3166,9 @@
        "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/304592.png",
        "num": "24",
        "pos": "SUB",
-       "sale": true,
+       "sale": false,
        "entra": true,
-       "en_cancha": false
+       "en_cancha": true
       },
       {
        "n": "Abdoulaye Faye",
@@ -2885,8 +3176,8 @@
        "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/21990.png",
        "num": "4",
        "pos": "SUB",
-       "sale": true,
-       "entra": true,
+       "sale": false,
+       "entra": false,
        "en_cancha": false
       },
       {
@@ -2895,8 +3186,8 @@
        "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/334111.png",
        "num": "39",
        "pos": "SUB",
-       "sale": true,
-       "entra": true,
+       "sale": false,
+       "entra": false,
        "en_cancha": false
       },
       {
@@ -2905,9 +3196,9 @@
        "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/322652.png",
        "num": "19",
        "pos": "SUB",
-       "sale": true,
+       "sale": false,
        "entra": true,
-       "en_cancha": false
+       "en_cancha": true
       },
       {
        "n": "Ilaix Moriba",
@@ -2915,9 +3206,9 @@
        "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/297829.png",
        "num": "6",
        "pos": "SUB",
-       "sale": true,
+       "sale": false,
        "entra": true,
-       "en_cancha": false
+       "en_cancha": true
       },
       {
        "n": "Hugo González",
@@ -2925,9 +3216,9 @@
        "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/324811.png",
        "num": "16",
        "pos": "SUB",
-       "sale": true,
+       "sale": false,
        "entra": true,
-       "en_cancha": false
+       "en_cancha": true
       },
       {
        "n": "Sergio Carreira",
@@ -2935,9 +3226,9 @@
        "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/298343.png",
        "num": "5",
        "pos": "SUB",
-       "sale": true,
+       "sale": false,
        "entra": true,
-       "en_cancha": false
+       "en_cancha": true
       },
       {
        "n": "Altay Bayindir",
@@ -2945,8 +3236,8 @@
        "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/274272.png",
        "num": "1",
        "pos": "SUB",
-       "sale": true,
-       "entra": true,
+       "sale": false,
+       "entra": false,
        "en_cancha": false
       },
       {
@@ -2955,8 +3246,8 @@
        "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/195790.png",
        "num": "2",
        "pos": "SUB",
-       "sale": true,
-       "entra": true,
+       "sale": false,
+       "entra": false,
        "en_cancha": false
       },
       {
@@ -2965,23 +3256,165 @@
        "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/214995.png",
        "num": "7",
        "pos": "SUB",
-       "sale": true,
-       "entra": true,
+       "sale": false,
+       "entra": false,
        "en_cancha": false
       }
      ]
     }
    },
+   "eventos": [
+    {
+     "min": "16'",
+     "tipo": "gol",
+     "eq": "h",
+     "j": "Javi Hernandez",
+     "j2": "Roberto Fernández"
+    },
+    {
+     "min": "25'",
+     "tipo": "amarilla",
+     "eq": "a",
+     "j": "Javi Rodríguez",
+     "j2": null
+    },
+    {
+     "min": "45'+2'",
+     "tipo": "entretiempo",
+     "eq": "",
+     "j": null,
+     "j2": null
+    },
+    {
+     "min": "48'",
+     "tipo": "amarilla",
+     "eq": "h",
+     "j": "Javi Hernandez",
+     "j2": null
+    },
+    {
+     "min": "62'",
+     "tipo": "cambio",
+     "eq": "a",
+     "j": "Sergio Carreira",
+     "j2": "Javi Rodríguez"
+    },
+    {
+     "min": "62'",
+     "tipo": "cambio",
+     "eq": "a",
+     "j": "Williot Swedberg",
+     "j2": "Javi Galán"
+    },
+    {
+     "min": "70'",
+     "tipo": "cambio",
+     "eq": "h",
+     "j": "Jofre Carreras",
+     "j2": "Marcos Fernández"
+    },
+    {
+     "min": "70'",
+     "tipo": "cambio",
+     "eq": "h",
+     "j": "Pol Lozano",
+     "j2": "Alejandro Santiago"
+    },
+    {
+     "min": "79'",
+     "tipo": "cambio",
+     "eq": "a",
+     "j": "Ilaix Moriba",
+     "j2": "Marcos Alonso"
+    },
+    {
+     "min": "83'",
+     "tipo": "cambio",
+     "eq": "h",
+     "j": "Tyrhys Dolan",
+     "j2": "Bryan Zaragoza"
+    },
+    {
+     "min": "83'",
+     "tipo": "cambio",
+     "eq": "h",
+     "j": "Leandro Cabrera",
+     "j2": "Javi Hernández"
+    },
+    {
+     "min": "84'",
+     "tipo": "gol",
+     "eq": "a",
+     "j": "Ilaix Moriba",
+     "j2": "Williot Swedberg"
+    },
+    {
+     "min": "89'",
+     "tipo": "cambio",
+     "eq": "a",
+     "j": "Couhaib Driouech",
+     "j2": "Hugo Álvarez"
+    },
+    {
+     "min": "89'",
+     "tipo": "cambio",
+     "eq": "a",
+     "j": "Hugo González",
+     "j2": "Pablo Durán"
+    },
+    {
+     "min": "89'",
+     "tipo": "cambio",
+     "eq": "h",
+     "j": "Javi Puado",
+     "j2": "Roger Hinojo"
+    },
+    {
+     "min": "90'+2'",
+     "tipo": "amarilla",
+     "eq": "a",
+     "j": "Ferran Jutglà",
+     "j2": null
+    },
+    {
+     "min": "90'+3'",
+     "tipo": "amarilla",
+     "eq": "a",
+     "j": "Aleix Febas",
+     "j2": null
+    },
+    {
+     "min": "90'+4'",
+     "tipo": "roja",
+     "eq": "a",
+     "j": "Aleix Febas",
+     "j2": null
+    },
+    {
+     "min": "90'+7'",
+     "tipo": "penal fallado",
+     "eq": "h",
+     "j": "Javier Puado",
+     "j2": null
+    },
+    {
+     "min": "90'+9'",
+     "tipo": "final",
+     "eq": "",
+     "j": null,
+     "j2": null
+    }
+   ],
    "res": {
-    "h": 0,
-    "a": 0,
-    "estado": "pre",
-    "detalle": "12/14 - 3:00 PM EST",
+    "h": 1,
+    "a": 1,
+    "estado": "post",
+    "detalle": "FT",
     "reloj": "",
     "periodo": null,
     "wp": null,
-    "corners": null,
-    "tarjetas": null
+    "corners": 18,
+    "tarjetas": 3
    }
   },
   {
@@ -3005,9 +3438,9 @@
     "h": "11-1-1",
     "a": "6-3-4"
    },
-   "estado": "Scheduled",
+   "estado": "Second Half",
    "p": null,
-   "cuotas": "Hándicap: SLB -275 · Total: 3.5 (DraftKings)",
+   "cuotas": "Hándicap: SLB -285 · Total: 3.5 (DraftKings)",
    "form": {
     "Benfica": "GPGGG",
     "Braga": "GGEGP"
@@ -3023,71 +3456,73 @@
        "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/286109.png",
        "num": "1",
        "pos": "G",
-       "sale": true,
-       "entra": true
+       "sale": false,
+       "entra": false
       },
       {
        "n": "Alexander Bah",
        "corto": "A. Bah",
        "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/265944.png",
        "num": "6",
-       "pos": "D",
-       "sale": true,
-       "entra": true
+       "pos": "RB",
+       "sale": false,
+       "entra": false
       },
       {
        "n": "Samuel Dahl",
        "corto": "S. Dahl",
        "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/329653.png",
        "num": "26",
-       "pos": "D",
-       "sale": true,
-       "entra": true
+       "pos": "LB",
+       "sale": false,
+       "entra": false
       },
       {
        "n": "João Palhinha",
        "corto": "J. Palhinha",
        "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/224144.png",
        "num": "36",
-       "pos": "M",
-       "sale": true,
-       "entra": true
+       "pos": "LM",
+       "sale": false,
+       "entra": false
       },
       {
        "n": "Alessandro Circati",
        "corto": "A. Circati",
        "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/332081.png",
        "num": "3",
-       "pos": "D",
-       "sale": true,
-       "entra": true
+       "pos": "CD-R",
+       "sale": false,
+       "entra": false
       },
       {
        "n": "Clément Lenglet",
        "corto": "C. Lenglet",
        "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/193917.png",
        "num": "2",
-       "pos": "D",
-       "sale": true,
-       "entra": true
+       "pos": "CD-L",
+       "sale": false,
+       "entra": false
       },
       {
-       "n": "Andreas Schjelderup",
-       "corto": "A. Schjelderup",
-       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/313415.png",
-       "num": "21",
-       "pos": "M",
-       "sale": true,
-       "entra": true
+       "n": "Dodi Lukébakio",
+       "corto": "D. Lukébakio",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/229443.png",
+       "num": "11",
+       "pos": "SUB",
+       "sale": false,
+       "entra": true,
+       "por": "Andreas Schjelderup"
       },
       {
-       "n": "Fredrik Aursnes",
-       "corto": "F. Aursnes",
-       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/212900.png",
-       "num": "8",
-       "pos": "M",
-       "sale": true,
-       "entra": true
+       "n": "Georgiy Sudakov",
+       "corto": "G. Sudakov",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/308603.png",
+       "num": "10",
+       "pos": "SUB",
+       "sale": false,
+       "entra": true,
+       "por": "Fredrik Aursnes"
       },
       {
        "n": "Vangelis Pavlidis",
@@ -3095,26 +3530,27 @@
        "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/220819.png",
        "num": "14",
        "pos": "F",
-       "sale": true,
-       "entra": true
+       "sale": false,
+       "entra": false
       },
       {
-       "n": "Claudio Echeverri",
-       "corto": "C. Echeverri",
-       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/361355.png",
-       "num": "30",
-       "pos": "M",
-       "sale": true,
-       "entra": true
+       "n": "Rafa Silva",
+       "corto": "R. Silva",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/192421.png",
+       "num": "27",
+       "pos": "SUB",
+       "sale": false,
+       "entra": true,
+       "por": "Claudio Echeverri"
       },
       {
        "n": "Gianluca Prestianni",
        "corto": "G. Prestianni",
        "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/339191.png",
        "num": "25",
-       "pos": "M",
-       "sale": true,
-       "entra": true
+       "pos": "AM-L",
+       "sale": false,
+       "entra": false
       }
      ],
      "inicial": [
@@ -3124,71 +3560,71 @@
        "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/286109.png",
        "num": "1",
        "pos": "G",
-       "sale": true,
-       "entra": true
+       "sale": false,
+       "entra": false
       },
       {
        "n": "Alexander Bah",
        "corto": "A. Bah",
        "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/265944.png",
        "num": "6",
-       "pos": "D",
-       "sale": true,
-       "entra": true
+       "pos": "RB",
+       "sale": false,
+       "entra": false
       },
       {
        "n": "Samuel Dahl",
        "corto": "S. Dahl",
        "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/329653.png",
        "num": "26",
-       "pos": "D",
-       "sale": true,
-       "entra": true
+       "pos": "LB",
+       "sale": false,
+       "entra": false
       },
       {
        "n": "João Palhinha",
        "corto": "J. Palhinha",
        "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/224144.png",
        "num": "36",
-       "pos": "M",
-       "sale": true,
-       "entra": true
+       "pos": "LM",
+       "sale": false,
+       "entra": false
       },
       {
        "n": "Alessandro Circati",
        "corto": "A. Circati",
        "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/332081.png",
        "num": "3",
-       "pos": "D",
-       "sale": true,
-       "entra": true
+       "pos": "CD-R",
+       "sale": false,
+       "entra": false
       },
       {
        "n": "Clément Lenglet",
        "corto": "C. Lenglet",
        "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/193917.png",
        "num": "2",
-       "pos": "D",
-       "sale": true,
-       "entra": true
+       "pos": "CD-L",
+       "sale": false,
+       "entra": false
       },
       {
        "n": "Andreas Schjelderup",
        "corto": "A. Schjelderup",
        "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/313415.png",
        "num": "21",
-       "pos": "M",
+       "pos": "AM-R",
        "sale": true,
-       "entra": true
+       "entra": false
       },
       {
        "n": "Fredrik Aursnes",
        "corto": "F. Aursnes",
        "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/212900.png",
        "num": "8",
-       "pos": "M",
+       "pos": "RM",
        "sale": true,
-       "entra": true
+       "entra": false
       },
       {
        "n": "Vangelis Pavlidis",
@@ -3196,26 +3632,26 @@
        "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/220819.png",
        "num": "14",
        "pos": "F",
-       "sale": true,
-       "entra": true
+       "sale": false,
+       "entra": false
       },
       {
        "n": "Claudio Echeverri",
        "corto": "C. Echeverri",
        "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/361355.png",
        "num": "30",
-       "pos": "M",
+       "pos": "AM",
        "sale": true,
-       "entra": true
+       "entra": false
       },
       {
        "n": "Gianluca Prestianni",
        "corto": "G. Prestianni",
        "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/339191.png",
        "num": "25",
-       "pos": "M",
-       "sale": true,
-       "entra": true
+       "pos": "AM-L",
+       "sale": false,
+       "entra": false
       }
      ],
      "suplentes": [
@@ -3225,9 +3661,9 @@
        "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/229443.png",
        "num": "11",
        "pos": "SUB",
-       "sale": true,
+       "sale": false,
        "entra": true,
-       "en_cancha": false
+       "en_cancha": true
       },
       {
        "n": "Tiago Dias Freitas",
@@ -3235,8 +3671,8 @@
        "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/400474.png",
        "num": "88",
        "pos": "SUB",
-       "sale": true,
-       "entra": true,
+       "sale": false,
+       "entra": false,
        "en_cancha": false
       },
       {
@@ -3245,8 +3681,8 @@
        "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/307631.png",
        "num": "24",
        "pos": "SUB",
-       "sale": true,
-       "entra": true,
+       "sale": false,
+       "entra": false,
        "en_cancha": false
       },
       {
@@ -3255,8 +3691,8 @@
        "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/358451.png",
        "num": "16",
        "pos": "SUB",
-       "sale": true,
-       "entra": true,
+       "sale": false,
+       "entra": false,
        "en_cancha": false
       },
       {
@@ -3265,9 +3701,9 @@
        "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/308603.png",
        "num": "10",
        "pos": "SUB",
-       "sale": true,
+       "sale": false,
        "entra": true,
-       "en_cancha": false
+       "en_cancha": true
       },
       {
        "n": "Souffian El Karouani",
@@ -3275,8 +3711,8 @@
        "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/291730.png",
        "num": "34",
        "pos": "SUB",
-       "sale": true,
-       "entra": true,
+       "sale": false,
+       "entra": false,
        "en_cancha": false
       },
       {
@@ -3285,8 +3721,8 @@
        "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/292921.png",
        "num": "5",
        "pos": "SUB",
-       "sale": true,
-       "entra": true,
+       "sale": false,
+       "entra": false,
        "en_cancha": false
       },
       {
@@ -3295,8 +3731,8 @@
        "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/403874.png",
        "num": "58",
        "pos": "SUB",
-       "sale": true,
-       "entra": true,
+       "sale": false,
+       "entra": false,
        "en_cancha": false
       },
       {
@@ -3305,9 +3741,9 @@
        "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/192421.png",
        "num": "27",
        "pos": "SUB",
-       "sale": true,
+       "sale": false,
        "entra": true,
-       "en_cancha": false
+       "en_cancha": true
       },
       {
        "n": "João Fonseca",
@@ -3315,8 +3751,8 @@
        "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/399408.png",
        "num": "55",
        "pos": "SUB",
-       "sale": true,
-       "entra": true,
+       "sale": false,
+       "entra": false,
        "en_cancha": false
       },
       {
@@ -3325,8 +3761,8 @@
        "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/403873.png",
        "num": "72",
        "pos": "SUB",
-       "sale": true,
-       "entra": true,
+       "sale": false,
+       "entra": false,
        "en_cancha": false
       },
       {
@@ -3335,8 +3771,8 @@
        "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/304933.png",
        "num": "13",
        "pos": "SUB",
-       "sale": true,
-       "entra": true,
+       "sale": false,
+       "entra": false,
        "en_cancha": false
       }
      ]
@@ -3350,98 +3786,103 @@
        "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/340560.png",
        "num": "31",
        "pos": "G",
-       "sale": true,
-       "entra": true
+       "sale": false,
+       "entra": false
       },
       {
        "n": "Víctor Gómez",
        "corto": "V. Gómez",
        "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/265984.png",
        "num": "2",
-       "pos": "D",
-       "sale": true,
-       "entra": true
+       "pos": "RB",
+       "sale": false,
+       "entra": false
       },
       {
        "n": "Diogo Travassos",
        "corto": "D. Travassos",
        "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/352651.png",
        "num": "7",
-       "pos": "D",
-       "sale": true,
-       "entra": true
+       "pos": "LB",
+       "sale": false,
+       "entra": false
       },
       {
        "n": "Gorby",
        "corto": "Gorby",
        "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/326029.png",
        "num": "29",
-       "pos": "M",
-       "sale": true,
-       "entra": true
+       "pos": "LM",
+       "sale": false,
+       "entra": false
       },
       {
-       "n": "Adrian Leon Barisic",
-       "corto": "A. Barisic",
-       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/322209.png",
-       "num": "37",
-       "pos": "D",
-       "sale": true,
-       "entra": true
+       "n": "Bright Arrey-Mbi",
+       "corto": "B. Arrey-Mbi",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/301417.png",
+       "num": "26",
+       "pos": "SUB",
+       "sale": false,
+       "entra": true,
+       "por": "Adrian Leon Barisic"
       },
       {
        "n": "Sergio Barcia",
        "corto": "S. Barcia",
        "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/310231.png",
        "num": "22",
-       "pos": "D",
-       "sale": true,
-       "entra": true
+       "pos": "CD-L",
+       "sale": false,
+       "entra": false
       },
       {
-       "n": "Pau Víctor",
-       "corto": "P. Víctor",
-       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/303808.png",
-       "num": "10",
-       "pos": "M",
-       "sale": true,
-       "entra": true
+       "n": "Flinto Augusto Patrão Da Costa",
+       "corto": "F. Da Costa",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/3113464.png",
+       "num": "98",
+       "pos": "SUB",
+       "sale": false,
+       "entra": true,
+       "por": "Gabriel Silva"
       },
       {
-       "n": "João Moutinho",
-       "corto": "J. Moutinho",
-       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/50959.png",
-       "num": "8",
-       "pos": "M",
-       "sale": true,
-       "entra": true
+       "n": "Vítor Carvalho",
+       "corto": "V. Carvalho",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/250906.png",
+       "num": "6",
+       "pos": "SUB",
+       "sale": false,
+       "entra": true,
+       "por": "João Moutinho"
       },
       {
-       "n": "Jovan Milosevic",
-       "corto": "J. Milosevic",
-       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/364204.png",
-       "num": "17",
-       "pos": "F",
-       "sale": true,
-       "entra": true
+       "n": "Diego Rodrigues",
+       "corto": "Diego Rodrigues",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/398386.png",
+       "num": "50",
+       "pos": "SUB",
+       "sale": false,
+       "entra": true,
+       "por": "Jovan Milosevic"
+      },
+      {
+       "n": "Fran Navarro",
+       "corto": "F. Navarro",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/285434.png",
+       "num": "9",
+       "pos": "SUB",
+       "sale": false,
+       "entra": true,
+       "por": "Pau Víctor"
       },
       {
        "n": "Ricardo Horta",
        "corto": "R. Horta",
        "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/184423.png",
        "num": "21",
-       "pos": "M",
-       "sale": true,
-       "entra": true
-      },
-      {
-       "n": "Gabriel Silva",
-       "corto": "G. Silva",
-       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/297080.png",
-       "num": "11",
-       "pos": "M",
-       "sale": true,
-       "entra": true
+       "pos": "AM-L",
+       "sale": false,
+       "entra": false
       }
      ],
      "inicial": [
@@ -3451,71 +3892,71 @@
        "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/340560.png",
        "num": "31",
        "pos": "G",
-       "sale": true,
-       "entra": true
+       "sale": false,
+       "entra": false
       },
       {
        "n": "Víctor Gómez",
        "corto": "V. Gómez",
        "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/265984.png",
        "num": "2",
-       "pos": "D",
-       "sale": true,
-       "entra": true
+       "pos": "RB",
+       "sale": false,
+       "entra": false
       },
       {
        "n": "Diogo Travassos",
        "corto": "D. Travassos",
        "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/352651.png",
        "num": "7",
-       "pos": "D",
-       "sale": true,
-       "entra": true
+       "pos": "LB",
+       "sale": false,
+       "entra": false
       },
       {
        "n": "Gorby",
        "corto": "Gorby",
        "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/326029.png",
        "num": "29",
-       "pos": "M",
-       "sale": true,
-       "entra": true
+       "pos": "LM",
+       "sale": false,
+       "entra": false
       },
       {
        "n": "Adrian Leon Barisic",
        "corto": "A. Barisic",
        "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/322209.png",
        "num": "37",
-       "pos": "D",
+       "pos": "CD-R",
        "sale": true,
-       "entra": true
+       "entra": false
       },
       {
        "n": "Sergio Barcia",
        "corto": "S. Barcia",
        "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/310231.png",
        "num": "22",
-       "pos": "D",
-       "sale": true,
-       "entra": true
+       "pos": "CD-L",
+       "sale": false,
+       "entra": false
       },
       {
-       "n": "Pau Víctor",
-       "corto": "P. Víctor",
-       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/303808.png",
-       "num": "10",
-       "pos": "M",
+       "n": "Gabriel Silva",
+       "corto": "G. Silva",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/297080.png",
+       "num": "11",
+       "pos": "AM-R",
        "sale": true,
-       "entra": true
+       "entra": false
       },
       {
        "n": "João Moutinho",
        "corto": "J. Moutinho",
        "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/50959.png",
        "num": "8",
-       "pos": "M",
+       "pos": "RM",
        "sale": true,
-       "entra": true
+       "entra": false
       },
       {
        "n": "Jovan Milosevic",
@@ -3524,25 +3965,25 @@
        "num": "17",
        "pos": "F",
        "sale": true,
-       "entra": true
+       "entra": false
+      },
+      {
+       "n": "Pau Víctor",
+       "corto": "P. Víctor",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/303808.png",
+       "num": "10",
+       "pos": "AM",
+       "sale": true,
+       "entra": false
       },
       {
        "n": "Ricardo Horta",
        "corto": "R. Horta",
        "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/184423.png",
        "num": "21",
-       "pos": "M",
-       "sale": true,
-       "entra": true
-      },
-      {
-       "n": "Gabriel Silva",
-       "corto": "G. Silva",
-       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/297080.png",
-       "num": "11",
-       "pos": "M",
-       "sale": true,
-       "entra": true
+       "pos": "AM-L",
+       "sale": false,
+       "entra": false
       }
      ],
      "suplentes": [
@@ -3552,8 +3993,8 @@
        "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/343969.png",
        "num": "23",
        "pos": "SUB",
-       "sale": true,
-       "entra": true,
+       "sale": false,
+       "entra": false,
        "en_cancha": false
       },
       {
@@ -3562,9 +4003,9 @@
        "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/3113464.png",
        "num": "98",
        "pos": "SUB",
-       "sale": true,
+       "sale": false,
        "entra": true,
-       "en_cancha": false
+       "en_cancha": true
       },
       {
        "n": "João Aragão",
@@ -3572,8 +4013,8 @@
        "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/403877.png",
        "num": "72",
        "pos": "SUB",
-       "sale": true,
-       "entra": true,
+       "sale": false,
+       "entra": false,
        "en_cancha": false
       },
       {
@@ -3582,8 +4023,8 @@
        "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/328795.png",
        "num": "34",
        "pos": "SUB",
-       "sale": true,
-       "entra": true,
+       "sale": false,
+       "entra": false,
        "en_cancha": false
       },
       {
@@ -3592,9 +4033,9 @@
        "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/250906.png",
        "num": "6",
        "pos": "SUB",
-       "sale": true,
+       "sale": false,
        "entra": true,
-       "en_cancha": false
+       "en_cancha": true
       },
       {
        "n": "Tiago Sá",
@@ -3602,8 +4043,8 @@
        "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/151272.png",
        "num": "12",
        "pos": "SUB",
-       "sale": true,
-       "entra": true,
+       "sale": false,
+       "entra": false,
        "en_cancha": false
       },
       {
@@ -3612,9 +4053,9 @@
        "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/398386.png",
        "num": "50",
        "pos": "SUB",
-       "sale": true,
+       "sale": false,
        "entra": true,
-       "en_cancha": false
+       "en_cancha": true
       },
       {
        "n": "Bright Arrey-Mbi",
@@ -3622,9 +4063,9 @@
        "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/301417.png",
        "num": "26",
        "pos": "SUB",
-       "sale": true,
+       "sale": false,
        "entra": true,
-       "en_cancha": false
+       "en_cancha": true
       },
       {
        "n": "Fran Navarro",
@@ -3632,9 +4073,9 @@
        "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/285434.png",
        "num": "9",
        "pos": "SUB",
-       "sale": true,
+       "sale": false,
        "entra": true,
-       "en_cancha": false
+       "en_cancha": true
       },
       {
        "n": "João Carvalho",
@@ -3642,8 +4083,8 @@
        "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/370134.png",
        "num": "78",
        "pos": "SUB",
-       "sale": true,
-       "entra": true,
+       "sale": false,
+       "entra": false,
        "en_cancha": false
       },
       {
@@ -3652,8 +4093,8 @@
        "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/347459.png",
        "num": "20",
        "pos": "SUB",
-       "sale": true,
-       "entra": true,
+       "sale": false,
+       "entra": false,
        "en_cancha": false
       },
       {
@@ -3662,12 +4103,151 @@
        "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/338057.png",
        "num": "44",
        "pos": "SUB",
-       "sale": true,
-       "entra": true,
+       "sale": false,
+       "entra": false,
        "en_cancha": false
       }
      ]
     }
+   },
+   "eventos": [
+    {
+     "min": "19'",
+     "tipo": "amarilla",
+     "eq": "h",
+     "j": "Gianluca Prestianni",
+     "j2": null
+    },
+    {
+     "min": "23'",
+     "tipo": "gol",
+     "eq": "h",
+     "j": "Andreas Schjelderup",
+     "j2": "Alexander Bah"
+    },
+    {
+     "min": "30'",
+     "tipo": "cambio",
+     "eq": "a",
+     "j": "Bright Arrey-Mbi",
+     "j2": "Adrian Barisic because of an injury"
+    },
+    {
+     "min": "37'",
+     "tipo": "amarilla",
+     "eq": "h",
+     "j": "Samuel Dahl",
+     "j2": null
+    },
+    {
+     "min": "45'+4'",
+     "tipo": "entretiempo",
+     "eq": "",
+     "j": null,
+     "j2": null
+    },
+    {
+     "min": "51'",
+     "tipo": "gol",
+     "eq": "a",
+     "j": "Pau Víctor",
+     "j2": "Ricardo Horta"
+    },
+    {
+     "min": "56'",
+     "tipo": "amarilla",
+     "eq": "a",
+     "j": "Gabriel Silva",
+     "j2": null
+    },
+    {
+     "min": "58'",
+     "tipo": "gol",
+     "eq": "h",
+     "j": "Claudio Echeverri",
+     "j2": "Clément Lenglet"
+    },
+    {
+     "min": "61'",
+     "tipo": "amarilla",
+     "eq": "a",
+     "j": "Víctor Gómez",
+     "j2": null
+    },
+    {
+     "min": "62'",
+     "tipo": "gol",
+     "eq": "a",
+     "j": "Ricardo Horta",
+     "j2": "Gorby"
+    },
+    {
+     "min": "64'",
+     "tipo": "cambio",
+     "eq": "a",
+     "j": "Flinto Costa",
+     "j2": "Gabriel Silva"
+    },
+    {
+     "min": "64'",
+     "tipo": "cambio",
+     "eq": "a",
+     "j": "Vítor Carvalho",
+     "j2": "João Moutinho"
+    },
+    {
+     "min": "68'",
+     "tipo": "amarilla",
+     "eq": "a",
+     "j": "Pau Víctor",
+     "j2": null
+    },
+    {
+     "min": "73'",
+     "tipo": "cambio",
+     "eq": "h",
+     "j": "Rafa",
+     "j2": "Claudio Echeverri"
+    },
+    {
+     "min": "73'",
+     "tipo": "cambio",
+     "eq": "h",
+     "j": "Dodi Lukébakio",
+     "j2": "Andreas Schjelderup"
+    },
+    {
+     "min": "76'",
+     "tipo": "cambio",
+     "eq": "h",
+     "j": "Heorhiy Sudakov",
+     "j2": "Fredrik Aursnes"
+    },
+    {
+     "min": "83'",
+     "tipo": "cambio",
+     "eq": "a",
+     "j": "Diego Rodrigues",
+     "j2": "Jovan Milosevic"
+    },
+    {
+     "min": "83'",
+     "tipo": "cambio",
+     "eq": "a",
+     "j": "Fran Navarro",
+     "j2": "Pau Víctor"
+    }
+   ],
+   "res": {
+    "h": 2,
+    "a": 2,
+    "estado": "in",
+    "detalle": "86'",
+    "reloj": "86'",
+    "periodo": 2,
+    "wp": null,
+    "corners": 9,
+    "tarjetas": 5
    }
   },
   {
@@ -3688,7 +4268,7 @@
     "h": "24-24",
     "a": "23-23"
    },
-   "estado": "Scheduled",
+   "estado": "Pre-Game",
    "abridores": {
     "h": null,
     "a": null
@@ -3696,7 +4276,33 @@
    "p": null,
    "cuotas": null,
    "injuries": [],
-   "form": {}
+   "form": {},
+   "analysis": "Cómo llegan\nAmbos equipos presentan récords muy parejos en la temporada, reflejando la alta competitividad de la liga venezolana.\nBajas y su impacto\nNo se reportan ausencias de peso crítico, manteniendo ambas novenas sus alineaciones estelares habituales.\nClaves del partido\nEl bateo oportuno y el rendimiento del bullpen serán determinantes en un duelo que promete ser de muchas carreras.\nPredicción\nTiburones de La Guaira se lleva la victoria ajustadamente gracias al empuje de su localía.",
+   "ia": {
+    "prob": {
+     "h": 53.0,
+     "a": 47.0
+    },
+    "ganador": "h",
+    "confianza": "baja",
+    "marcador": "7-5",
+    "mercados": [
+     {
+      "tipo": "puntos_mas",
+      "linea": 9.5,
+      "prob": 58.0,
+      "nombre": "Más de 9,5 carreras"
+     },
+     {
+      "tipo": "handicap",
+      "linea": -1.5,
+      "prob": 45.0,
+      "equipo": "h",
+      "nombre": "Tiburones de La Guaira -1,5"
+     }
+    ],
+    "razon": "Tiburones de La Guaira suele aprovechar su condición de local y el buen momento de su ofensiva en este tramo del torneo."
+   }
   },
   {
    "eid": "mlb-872056",
@@ -3724,7 +4330,33 @@
    "p": null,
    "cuotas": null,
    "injuries": [],
-   "form": {}
+   "form": {},
+   "analysis": "Cómo llegan\nAmbos equipos llegan con campañas muy parecidas en la liga de baloncesto de Puerto Rico, con Leones de Ponce mostrando un leve mejor récord general pero con Criollos de Caguas siendo tradicionalmente muy fuerte en su estadio.\n\nBajas y su impacto\nNo se reportan bajas confirmadas de peso de última hora, por lo que ambos conjuntos dispondrán de sus planteles estelares para este compromiso de alta intensidad.\n\nClaves del partido\nEl control de los tableros y la eficiencia en los tiros de larga distancia definirán el ritmo. Caguas suele imponer una defensa asfixiante en su casa que complica a los visitantes.\n\nPredicción\nEsperamos un encuentro sumamente nivelado que se definirá en los minutos finales, con una ligera ventaja para los locales debido al factor cancha.",
+   "ia": {
+    "prob": {
+     "h": 52.0,
+     "a": 48.0
+    },
+    "ganador": "h",
+    "confianza": "baja",
+    "marcador": "88-85",
+    "mercados": [
+     {
+      "tipo": "puntos_mas",
+      "linea": 168.5,
+      "prob": 55.0,
+      "nombre": "Más de 168,5 carreras"
+     },
+     {
+      "tipo": "handicap",
+      "linea": -2.5,
+      "prob": 51.0,
+      "equipo": "h",
+      "nombre": "Criollos de Caguas -2,5"
+     }
+    ],
+    "razon": "Criollos de Caguas hace valer su localía en un duelo muy apretado ante Leones de Ponce."
+   }
   },
   {
    "eid": "401910104",
@@ -3749,8 +4381,8 @@
    },
    "estado": "Scheduled",
    "p": {
-    "h": 27.7,
-    "a": 72.3
+    "h": 28.5,
+    "a": 71.5
    },
    "cuotas": "Hándicap: TOR -1.5 · Total: 211.5 (Draft Kings)",
    "form": {
@@ -3766,6 +4398,32 @@
    "dt": {
     "h": "Charles Lee",
     "a": "Darko Rajakovic"
+   },
+   "analysis": "Cómo llegan\nCharlotte Hornets se encuentra en el fondo de la conferencia con un registro negativo y una localía deficiente, mientras que Toronto Raptors muestra mayor competitividad a pesar de alternar resultados recientes.\nBajas y su impacto\nCharlotte no cuenta con Kon Knueppel por lesión muscular. Toronto sufre ausencias importantes como RJ Barrett y Trayce Jackson-Davis, pero mantiene una rotación más sólida.\nClaves del partido\nLa capacidad defensiva de los Raptors y el control de los tableros marcarán la diferencia ante un ataque local inconsistente y limitado en variantes ofensivas.\nPredicción\nToronto Raptors se llevará la victoria cubriendo el hándicap corto en un encuentro de bajo goleo.",
+   "ia": {
+    "prob": {
+     "h": 32.0,
+     "a": 68.0
+    },
+    "ganador": "a",
+    "confianza": "media",
+    "marcador": "103-110",
+    "mercados": [
+     {
+      "tipo": "puntos_menos",
+      "linea": 211.5,
+      "prob": 58.0,
+      "nombre": "Menos de 211,5 puntos"
+     },
+     {
+      "tipo": "handicap",
+      "linea": -1.5,
+      "prob": 55.0,
+      "equipo": "a",
+      "nombre": "Toronto Raptors -1,5"
+     }
+    ],
+    "razon": "Toronto tiene un mejor registro y mayor profundidad a pesar de las lesiones, enfrentando a unos Hornets muy débiles como local."
    }
   },
   {
@@ -3791,8 +4449,8 @@
    },
    "estado": "Scheduled",
    "p": {
-    "h": 77.4,
-    "a": 22.6
+    "h": 76.2,
+    "a": 23.8
    },
    "cuotas": "Hándicap: DET -9.5 · Total: 213.5 (Draft Kings)",
    "form": {
@@ -3812,6 +4470,32 @@
    "dt": {
     "h": "J.B. Bickerstaff",
     "a": "Jordi Fernandez"
+   },
+   "analysis": "Cómo llegan: Detroit Pistons llega con un récord de quince victorias y nueve derrotas, mostrando altibajos recientes, mientras Brooklyn Nets sufre con ocho triunfos y dieciséis caídas fuera de casa. Bajas y su impacto: Detroit sufre la baja importantisima de su jugador clave Cade Cunningham por lesión en la rodilla, ademas de Jalen Duren. Brooklyn tampoco cuenta con Trey Murphy III. Claves del partido: La ausencia de Cunningham merma drásticamente la ofensiva local, obligando a un juego de posesiones más largas y defensivas. Brooklyn intentara aprovechar esto con su plantilla disponible. Predicción: A pesar de las numerosas bajas en los Pistons, su localía y mejor récord de temporada les otorgan la ventaja para llevarse un ajustado triunfo en un marcador de baja anotación.",
+   "ia": {
+    "prob": {
+     "h": 58.0,
+     "a": 42.0
+    },
+    "ganador": "h",
+    "confianza": "media",
+    "marcador": "108-102",
+    "mercados": [
+     {
+      "tipo": "puntos_menos",
+      "linea": 213.5,
+      "prob": 62.0,
+      "nombre": "Menos de 213,5 puntos"
+     },
+     {
+      "tipo": "handicap",
+      "linea": 9.5,
+      "prob": 58.0,
+      "equipo": "a",
+      "nombre": "Brooklyn Nets +9,5"
+     }
+    ],
+    "razon": "Detroit local mantiene solidez defensiva a pesar de la ausencia de su estrella."
    }
   },
   {
@@ -3837,8 +4521,8 @@
    },
    "estado": "Scheduled",
    "p": {
-    "h": 39.9,
-    "a": 60.1
+    "h": 46.1,
+    "a": 53.9
    },
    "cuotas": "Hándicap: PHI -2.5 · Total: 210.5 (Draft Kings)",
    "form": {
@@ -3851,15 +4535,41 @@
     "Orlando Magic: Noah Penda: Out - Hamstring",
     "Orlando Magic: Jonathan Isaac: Out - Knee",
     "Orlando Magic: Paolo Banchero: Out - Ankle",
+    "Philadelphia 76ers: Jaylen Brown: Out - Hamstring",
     "Philadelphia 76ers: Joel Embiid: Day-To-Day - Hip (JUGADOR CLAVE)",
     "Philadelphia 76ers: Dominick Barlow: Day-To-Day - Knee",
-    "Philadelphia 76ers: Jaylen Brown: Out - Hamstring",
     "Philadelphia 76ers: Dean Wade: Out - Hamstring",
     "Philadelphia 76ers: Ariel Hukporti: Out - Achilles"
    ],
    "dt": {
     "h": "Sean Sweeney",
     "a": "Nick Nurse"
+   },
+   "analysis": "Cómo llegan\nPhiladelphia 76ers y Orlando Magic se enfrentan en un duelo con realidades distintas en cuanto a disponibilidad de jugadores. Los Magic sufren bajas muy sensibles en su ofensiva titular.\n\nBajas y su impacto\nOrlando no puede contar con Paolo Banchero ni con Franz Wagner, sus dos principales referencias ofensivas, lo que merma drásticamente su capacidad anotadora. Philadelphia tiene la duda de Joel Embiid, pero mantiene profundidad para competir.\n\nClaves del partido\nEl control de la pintura y la defensa zonal serán determinantes. Sin sus estrellas, Orlando dependerá de ejecuciones colectivas muy precisas y de un bajo ritmo de juego para mantenerse competitivos.\n\nPredicción\nLos 76ers aprovecharán las ausencias rivales para imponer su jerarquía en el cierre y llevarse la victoria a domicilio.",
+   "ia": {
+    "prob": {
+     "h": 38.0,
+     "a": 62.0
+    },
+    "ganador": "a",
+    "confianza": "media",
+    "marcador": "103-108",
+    "mercados": [
+     {
+      "tipo": "puntos_menos",
+      "linea": 210.5,
+      "prob": 60.0,
+      "nombre": "Menos de 210,5 puntos"
+     },
+     {
+      "tipo": "handicap",
+      "linea": 2.5,
+      "prob": 58.0,
+      "equipo": "a",
+      "nombre": "Philadelphia 76ers +2,5"
+     }
+    ],
+    "razon": "Philadelphia cuenta con una plantilla más completa y menos afectada por lesiones críticas en comparación con un Orlando diezmado."
    }
   },
   {
@@ -3898,6 +4608,32 @@
    "dt": {
     "h": "Rick Tocchet",
     "a": "Paul Maurice"
+   },
+   "analysis": "Cómo llegan\nPhiladelphia Flyers atraviesa una racha negativa acumulando cuatro derrotas en sus últimos cinco encuentros y un récord flojo como local. Por su parte Florida Panthers llega con paso firme sumando cuatro victorias en cinco partidos y consolidado en la parte alta de la tabla.\nBajas y su impacto\nPhiladelphia no cuenta con Dan Vladar ni Porter Martone afectando profundidad. Florida sufre la importante ausencia de Matthew Tkachuk por lesión superior pero mantiene suficiente talento ofensivo para compensar.\nClaves del partido\nLa solidez en la portería y el buen momento colectivo de la visita marcarán la diferencia ante una defensa local muy permeable.\nPredicción\nVictoria clara para Florida Panthers aprovechando la fragilidad actual de Philadelphia.",
+   "ia": {
+    "prob": {
+     "h": 38.0,
+     "a": 62.0
+    },
+    "ganador": "a",
+    "confianza": "media",
+    "marcador": "2-4",
+    "mercados": [
+     {
+      "tipo": "puntos_mas",
+      "linea": 5.5,
+      "prob": 58.0,
+      "nombre": "Más de 5,5 goles"
+     },
+     {
+      "tipo": "handicap",
+      "linea": -1.5,
+      "prob": 52.0,
+      "equipo": "a",
+      "nombre": "Florida Panthers -1,5"
+     }
+    ],
+    "razon": "Florida mantiene un gran rendimiento a pesar de la baja de Tkachuk frente a unos Flyers en pésimo momento."
    }
   },
   {
@@ -3923,10 +4659,10 @@
    },
    "estado": "Scheduled",
    "p": {
-    "h": 85.3,
-    "a": 14.7
+    "h": 78.5,
+    "a": 21.5
    },
-   "cuotas": "Hándicap: BOS -7.5 · Total: 212.5 (Draft Kings)",
+   "cuotas": "Hándicap: BOS -8.5 · Total: 212.5 (Draft Kings)",
    "form": {
     "Boston Celtics": "GGGGG",
     "Washington Wizards": "PPGGP"
@@ -3943,6 +4679,32 @@
    "dt": {
     "h": "Joe Mazzulla",
     "a": "Adam Caporn"
+   },
+   "analysis": "Cómo llegan\nBoston Celtics lidera la Conferencia Este con un gran momento y cinco triunfos consecutivos, mientras que Washington Wizards sufre con un récord negativo de nueve victorias y dieciséis derrotas.\nBajas y su impacto\nLos Celtics no cuentan con su máxima estrella Jayson Tatum por descanso, además de Mitchell Robinson y Payton Pritchard. Los Wizards tienen ausencias menores como Tristan Vukcevic, pero el peso de la baja de Tatum en Boston reduce considerablemente su poder ofensivo habitual.\nClaves del partido\nLa profundidad del banquillo de Boston y su defensa colectiva deberán frenar a Washington. El ritmo del juego tenderá a ser más lento debido a la ausencia de la principal referencia ofensiva local.\nPredicción\nBoston Celtics se llevará la victoria gracias a su superioridad táctica y solidez en casa, aunque cubriendo un margen ajustado por la falta de Tatum.",
+   "ia": {
+    "prob": {
+     "h": 68.0,
+     "a": 32.0
+    },
+    "ganador": "h",
+    "confianza": "media",
+    "marcador": "114-106",
+    "mercados": [
+     {
+      "tipo": "handicap",
+      "linea": -8.5,
+      "prob": 52.0,
+      "equipo": "h",
+      "nombre": "Boston Celtics -8,5"
+     },
+     {
+      "tipo": "puntos_menos",
+      "linea": 212.5,
+      "prob": 58.0,
+      "nombre": "Menos de 212,5 puntos"
+     }
+    ],
+    "razon": "A pesar de la ausencia de Jayson Tatum, Boston mantiene una localía muy sólida y una racha perfecta de cinco victorias frente a unos Wizards irregulares."
    }
   },
   {
@@ -3985,6 +4747,32 @@
    "dt": {
     "h": "Martin St. Louis",
     "a": "Mike Babcock"
+   },
+   "analysis": "Cómo llegan\nEdmonton Oilers llega en un momento excepcional con cinco triunfos al hilo y un récord de visita dominante de 24-7-4. Montreal Canadiens muestra irregularidad con marca de 16-12-6 y altibajos en su juego defensivo.\n\nBajas y su impacto\nMontreal sufre ausencias sensibles como Kaiden Guhle y Chris Kreider que debilitan su estructura. Edmonton no cuenta con Zach Hyman, pero mantiene su impresionante profundidad ofensiva liderada por sus máximas figuras.\n\nClaves del partido\nLa velocidad en transiciones de los Oilers y su superioridad en equipos especiales serán determinantes ante unos Canadiens que ceden muchos espacios en su zona defensiva.\n\nPredicción\nLa visita impondrá condiciones desde el primer periodo gracias a su gran momento colectivo y superioridad en el hielo.",
+   "ia": {
+    "prob": {
+     "h": 35.0,
+     "a": 65.0
+    },
+    "ganador": "a",
+    "confianza": "media",
+    "marcador": "2-4",
+    "mercados": [
+     {
+      "tipo": "puntos_mas",
+      "linea": 6.5,
+      "prob": 62.0,
+      "nombre": "Más de 6,5 goles"
+     },
+     {
+      "tipo": "handicap",
+      "linea": -1.5,
+      "prob": 55.0,
+      "equipo": "a",
+      "nombre": "Edmonton Oilers -1,5"
+     }
+    ],
+    "razon": "Edmonton llega con una excelente racha de cinco victorias consecutivas y un récord muy superior al de Montreal."
    }
   },
   {
@@ -4010,8 +4798,8 @@
    },
    "estado": "Scheduled",
    "p": {
-    "h": 30.6,
-    "a": 69.4
+    "h": 31.4,
+    "a": 68.6
    },
    "cuotas": "Hándicap: MIA -8.5 · Total: 234.5 (Draft Kings)",
    "form": {
@@ -4025,6 +4813,32 @@
    "dt": {
     "h": "Tiago Splitter",
     "a": "Erik Spoelstra"
+   },
+   "analysis": "Cómo llegan / Chicago Bulls muestra una localía inestable con récord negativo y altibajos en su juego, mientras que Miami Heat se consolidad como visitante fuerte con una campaña destacada. Bajas y su impacto / Los Bulls presentan ausencias menores como Leonard Miller y Caleb Wilson, las cuales limitan su rotación pero no alteran drásticamente su columna vertebral. Claves del partido / La defensa perimetral de Miami y su eficiencia ofensiva en momentos clave serán determinantes para contrarrestar los intentos de reacción de Chicago. Predicción / Miami Heat se llevará la victoria cubriendo el hándicap gracias a su superioridad táctica y mayor profundidad de plantilla.",
+   "ia": {
+    "prob": {
+     "h": 32.0,
+     "a": 68.0
+    },
+    "ganador": "a",
+    "confianza": "media",
+    "marcador": "114-123",
+    "mercados": [
+     {
+      "tipo": "puntos_mas",
+      "linea": 234.5,
+      "prob": 55.0,
+      "nombre": "Más de 234,5 puntos"
+     },
+     {
+      "tipo": "handicap",
+      "linea": -8.5,
+      "prob": 54.0,
+      "equipo": "a",
+      "nombre": "Miami Heat -8,5"
+     }
+    ],
+    "razon": "Miami Heat llega con mejor récord y solidez colectiva frente a unos irregulares Bulls."
    }
   },
   {
@@ -4050,10 +4864,10 @@
    },
    "estado": "Scheduled",
    "p": {
-    "h": 80.2,
-    "a": 19.8
+    "h": 80.5,
+    "a": 19.5
    },
-   "cuotas": "Hándicap: DAL -6.5 · Total: 231.5 (Draft Kings)",
+   "cuotas": "Hándicap: DAL -6.5 · Total: 232.5 (Draft Kings)",
    "form": {
     "Dallas Mavericks": "GPPPG",
     "Milwaukee Bucks": "GGPPP"
@@ -4071,6 +4885,32 @@
    "dt": {
     "h": "Dusty May",
     "a": "Taylor Jenkins"
+   },
+   "analysis": "Cómo llegan\nDallas Mavericks mantiene un récord positivo de 13-10 y una localía respetable, mientras Milwaukee Bucks sufre en la carretera con un pobre registro de 5-21 y una racha reciente muy irregular.\nBajas y su impacto\nLos Bucks resienten enormemente las ausencias de jugadores clave como Myles Turner y Kyle Kuzma, restando profundidad y gol. Dallas tampoco tiene a Dereck Lively II, pero su columna vertebral se mantiene.\nClaves del partido\nLa localía de los Mavericks y el pobre momento defensivo de Milwaukee serán determinantes. Dallas debe controlar el ritmo y aprovechar las falencias en la pintura del rival.\nPredicción\nVictoria clara para Dallas Mavericks cubriendo el hándicap sin mayores problemas.",
+   "ia": {
+    "prob": {
+     "h": 75.0,
+     "a": 25.0
+    },
+    "ganador": "h",
+    "confianza": "alta",
+    "marcador": "120-108",
+    "mercados": [
+     {
+      "tipo": "handicap",
+      "linea": -6.5,
+      "prob": 68.0,
+      "equipo": "h",
+      "nombre": "Dallas Mavericks -6,5"
+     },
+     {
+      "tipo": "puntos_mas",
+      "linea": 232.5,
+      "prob": 58.0,
+      "nombre": "Más de 232,5 puntos"
+     }
+    ],
+    "razon": "Dallas es muy fuerte como local y Milwaukee llega con bajas muy sensibles que merman su competitividad."
    }
   },
   {
@@ -4099,7 +4939,7 @@
     "h": 57.6,
     "a": 42.4
    },
-   "cuotas": "Hándicap: MEM -1.5 · Total: 224.5 (Draft Kings)",
+   "cuotas": "Hándicap: MEM -1.5 · Total: 225.5 (Draft Kings)",
    "form": {
     "Memphis Grizzlies": "PPGPG",
     "Golden State Warriors": "GPGGG"
@@ -4119,6 +4959,32 @@
    "dt": {
     "h": "Tuomas Iisalo",
     "a": "Steve Kerr"
+   },
+   "analysis": "Cómo llegan\nMemphis Grizzlies muestra un rendimiento irregular con dos derrotas en sus últimos cinco partidos, reflejando problemas de consistencia. En tanto, Golden State Warriors llega en un momento más sólido con tres victorias en sus recientes presentaciones.\n\nBajas y su impacto\nLos locales sufren ausencias determinantes como Ty Jerome y Cameron Boozer, lo que debilita profundamente su profundidad ofensiva. Por la visita, la posible ausencia de Draymond Green resta liderazgo defensivo, pero compensan mejor sus bajas.\n\nClaves del partido\nEl control del ritmo de juego y la eficiencia en el perímetro serán vitales. Golden State debe aprovechar las desconcentraciones defensivas de un Memphis disminuido físicamente.\n\nPredicción\nLos Warriors capitalizarán las ausencias rivales para imponer su juego coral y llevarse el triunfo a domicilio.",
+   "ia": {
+    "prob": {
+     "h": 46.0,
+     "a": 54.0
+    },
+    "ganador": "a",
+    "confianza": "media",
+    "marcador": "114-118",
+    "mercados": [
+     {
+      "tipo": "puntos_menos",
+      "linea": 225.5,
+      "prob": 58.0,
+      "nombre": "Menos de 225,5 puntos"
+     },
+     {
+      "tipo": "handicap",
+      "linea": -1.5,
+      "prob": 55.0,
+      "equipo": "a",
+      "nombre": "Golden State Warriors -1,5"
+     }
+    ],
+    "razon": "Golden State llega con mejor dinámica reciente y Memphis sufre bajas críticas en su rotación."
    }
   },
   {
@@ -4153,6 +5019,32 @@
    "dt": {
     "h": "Chris Kent",
     "a": null
+   },
+   "analysis": "Cómo llegan\nAustin Spurs llega como uno de los mejores equipos locales de la temporada con un impresionante registro de once victorias y una derrota. Por su parte, Texas Legends muestra un irregular desempeño como visitante con seis ganados y seis perdidos. La dinámica reciente favorece a los locales que suman tres victorias seguidas.\n\nBajas y su impacto\nAmbos equipos no reportan lesiones de gravedad en sus plantillas principales, lo que permite ver planteles completos y de alto ritmo ofensivo para este compromiso.\n\nClaves del partido\nLa localía y la fuerte defensa perimetral de Austin Spurs marcarán el ritmo. Además, su ofensiva colectiva suele abrumar a defensas visitantes inconstantes como la de Texas Legends.\n\nPredicción\nVictoria clara para Austin Spurs aprovechando su fortaleza en casa y superioridad general en la temporada.",
+   "ia": {
+    "prob": {
+     "h": 72.0,
+     "a": 28.0
+    },
+    "ganador": "h",
+    "confianza": "alta",
+    "marcador": "118-106",
+    "mercados": [
+     {
+      "tipo": "puntos_mas",
+      "linea": 220.5,
+      "prob": 68.0,
+      "nombre": "Más de 220,5 puntos"
+     },
+     {
+      "tipo": "handicap",
+      "linea": -7.5,
+      "prob": 65.0,
+      "equipo": "h",
+      "nombre": "Austin Spurs -7,5"
+     }
+    ],
+    "razon": "Austin Spurs domina en casa con un solido record de once y uno y mejor momento que Texas Legends."
    }
   },
   {
@@ -4181,7 +5073,7 @@
     "h": 67.3,
     "a": 32.5
    },
-   "cuotas": "Hándicap: JAX -6 · Total: 37.5 (Draft Kings)",
+   "cuotas": "Hándicap: JAX -5.5 · Total: 37.5 (Draft Kings)",
    "form": {
     "Jacksonville Jaguars": "GGPGP",
     "Pittsburgh Steelers": "GPPGG"
@@ -4190,8 +5082,8 @@
     "Jacksonville Jaguars: Bhayshul Tuten: Questionable - Ankle (JUGADOR CLAVE)",
     "Jacksonville Jaguars: Parker Washington: Out - Shoulder - AC Joint (JUGADOR CLAVE)",
     "Jacksonville Jaguars: Matt Dickerson: Injured Reserve - Neck",
-    "Jacksonville Jaguars: Caleb Ransaw: Questionable - Concussion",
-    "Jacksonville Jaguars: Jalen McLeod: Questionable - Concussion",
+    "Jacksonville Jaguars: Walker Little: Injured Reserve - Knee",
+    "Jacksonville Jaguars: Jarrian Jones: Injured Reserve - Knee - ACL",
     "Pittsburgh Steelers: Donte Kent: Out - Knee - ACL",
     "Pittsburgh Steelers: Jack Sawyer: Out - Knee",
     "Pittsburgh Steelers: Brandin Echols: Out - Quadriceps",
@@ -4201,6 +5093,32 @@
    "dt": {
     "h": "Liam Coen",
     "a": "Mike McCarthy"
+   },
+   "analysis": "Cómo llegan\nAmbos equipos comparten un registro idéntico de ocho victorias y cuatro derrotas en la temporada, mostrando una paridad teórica interesante. Sin embargo, Jacksonville mantiene un impulso ligeramente superior en su rendimiento general como local.\nBajas y su impacto\nLos Jaguars sufren ausencias sensibles como Bhayshul Tuten y Parker Washington, lo que limita variantes ofensivas. Por parte de los Steelers, las bajas defensivas y la posible ausencia de Rico Dowdle restan profundidad, afectando más su esquema.\nClaves del partido\nLa localía y la eficacia en zona roja serán determinantes en un encuentro con un pronóstico de baja anotación. Controlar el reloj y evitar pérdidas marcará la diferencia para inclinar la balanza.\nPredicción\nJacksonville Jaguars aprovechará su condición de local para imponerse en un partido cerrado pero controlado defensivamente.",
+   "ia": {
+    "prob": {
+     "h": 58.0,
+     "a": 42.0
+    },
+    "ganador": "h",
+    "confianza": "media",
+    "marcador": "24-17",
+    "mercados": [
+     {
+      "tipo": "handicap",
+      "linea": -5.5,
+      "prob": 55.0,
+      "equipo": "h",
+      "nombre": "Jacksonville Jaguars -5,5"
+     },
+     {
+      "tipo": "puntos_menos",
+      "linea": 37.5,
+      "prob": 58.0,
+      "nombre": "Menos de 37,5 puntos"
+     }
+    ],
+    "razon": "Jacksonville llega con mejor momento y mayor solidez ofensiva a pesar de algunas bajas importantes."
    }
   },
   {
@@ -4226,10 +5144,10 @@
    },
    "estado": "Scheduled",
    "p": {
-    "h": 64.4,
-    "a": 35.6
+    "h": 61.4,
+    "a": 38.6
    },
-   "cuotas": "Hándicap: HOU -3.5 · Total: 212.5 (Draft Kings)",
+   "cuotas": "Hándicap: HOU -3.5 · Total: 213.5 (Draft Kings)",
    "form": {
     "Houston Rockets": "GGGGP",
     "New York Knicks": "PPPGP"
@@ -4245,6 +5163,32 @@
    "dt": {
     "h": "Ime Udoka",
     "a": "Mike Brown"
+   },
+   "analysis": "Cómo llegan\nHouston Rockets llega con una campaña muy sólida de diecinueve victorias y seis derrotas, aunque viene de un traspié en su último encuentro. Por su parte, New York Knicks atraviesa un momento irregular con tres derrotas en sus últimas cinco presentaciones.\n\nBajas y su impacto\nLos Rockets resienten la ausencia de Fred VanVleet y la posible baja del pilar Alperen Sengun. Sin embargo, los Knicks sufren aún más problemas físicos, destacando las dudas sobre Jalen Brunson y las bajas de Jordan Clarkson y Miles McBride.\n\nClaves del partido\nLa profundidad de la banca local y la defensa en el perímetro serán vitales para frenar el ataque rival. La incertidumbre sobre la estrella visitante condiciona fuertemente sus opciones ofensivas.\n\nPredicción\nCon un diferencial de plantilla más estable y el factor casa, Houston Rockets se quedará con la victoria cubriendo el hándicap corto.",
+   "ia": {
+    "prob": {
+     "h": 58.0,
+     "a": 42.0
+    },
+    "ganador": "h",
+    "confianza": "media",
+    "marcador": "110-104",
+    "mercados": [
+     {
+      "tipo": "puntos_menos",
+      "linea": 213.5,
+      "prob": 62.0,
+      "nombre": "Menos de 213,5 puntos"
+     },
+     {
+      "tipo": "handicap",
+      "linea": -3.5,
+      "prob": 55.0,
+      "equipo": "h",
+      "nombre": "Houston Rockets -3,5"
+     }
+    ],
+    "razon": "Houston mantiene una sólida localía y mejor récord general a pesar de sus ausencias."
    }
   },
   {
@@ -4291,6 +5235,32 @@
    "dt": {
     "h": "Jordan Ott",
     "a": "Quin Snyder"
+   },
+   "analysis": "Cómo llegan\nPhoenix Suns registra un récord negativo de 10-14 y una forma recente irregular con tres derrotas al hilo, aunque juegan en casa. Atlanta Hawks muestra mejor campaña con 15-9 pero llega con altibajos.\n\nBajas y su impacto\nPhoenix sufre ausencias importantes como Luke Kennard y Mark Williams, pero Atlanta Hawks sufre un golpe durisimo al no contar con Jalen Johnson, su jugador clave, ademas de la baja de CJ McCollum, lo que debilita severamente su rotacion titular.\n\nClaves del partido\nLos Suns deben capitalizar la falta de profundidad de los Hawks en la pintura y controlar el ritmo del encuentro para frenar cualquier intento de reaccion visitante.\n\nPrediccion\nCon un rival mermado por las lesiones en jugadores esenciales, Phoenix Suns tiene el escenario ideal para llevarse la victoria en casa y cubrir el hándicap corto.",
+   "ia": {
+    "prob": {
+     "h": 58.0,
+     "a": 42.0
+    },
+    "ganador": "h",
+    "confianza": "media",
+    "marcador": "115-110",
+    "mercados": [
+     {
+      "tipo": "puntos_menos",
+      "linea": 222.5,
+      "prob": 56.0,
+      "nombre": "Menos de 222,5 puntos"
+     },
+     {
+      "tipo": "handicap",
+      "linea": -1.5,
+      "prob": 54.0,
+      "equipo": "h",
+      "nombre": "Phoenix Suns -1,5"
+     }
+    ],
+    "razon": "Phoenix Suns aprovecha la ausencia de la figura clave Jalen Johnson en Atlanta para imponer su localia."
    }
   },
   {
@@ -4319,7 +5289,7 @@
     "h": 35.2,
     "a": 64.8
    },
-   "cuotas": "Hándicap: MIN -4.5 · Total: 225.5 (Draft Kings)",
+   "cuotas": "Hándicap: MIN -5.5 · Total: 228.5 (Draft Kings)",
    "form": {
     "Utah Jazz": "GPGGP",
     "Minnesota Timberwolves": "GGGPG"
@@ -4336,6 +5306,32 @@
    "dt": {
     "h": "Will Hardy",
     "a": "Chris Finch"
+   },
+   "analysis": "Cómo llegan\nUtah Jazz atraviesa una temporada muy irregular con apenas siete victorias, mientras que Minnesota Timberwolves se consolide en la parte alta de la conferencia con un gran registro de diecinueve triunfos.\n\nBajas y su impacto\nLos locales no contarán con piezas importantes como Jaren Jackson Junior y Josh Green. La visita sufre la baja sensible de LaMelo Ball y Donte DiVincenzo, pero mantiene mayor profundidad.\n\nClaves del partido\nLa defensa visitante y el control del ritmo de juego serán fundamentales para neutralizar los intentos de reacción de un local mermado físicamente.\n\nPredicción\nMinnesota Timberwolves se llevará la victoria con comodidad cubriendo el hándicap propuesto.",
+   "ia": {
+    "prob": {
+     "h": 28.0,
+     "a": 72.0
+    },
+    "ganador": "a",
+    "confianza": "alta",
+    "marcador": "108-116",
+    "mercados": [
+     {
+      "tipo": "puntos_menos",
+      "linea": 228.5,
+      "prob": 62.5,
+      "nombre": "Menos de 228,5 puntos"
+     },
+     {
+      "tipo": "handicap",
+      "linea": -5.5,
+      "prob": 60.0,
+      "equipo": "a",
+      "nombre": "Minnesota Timberwolves -5,5"
+     }
+    ],
+    "razon": "Minnesota llega con un excelente récord y superioridad colectiva a pesar de algunas ausencias, enfrentando a un debilitado Utah."
    }
   },
   {
@@ -4370,6 +5366,32 @@
    "dt": {
     "h": "Vitor Galvani",
     "a": "Rob Sanicola"
+   },
+   "analysis": "Cómo llegan\nAmbos equipos comparten idéntico récord de cuatro victorias y ocho derrotas en la temporada de la G League. Ciudad de México registra una racha negativa reciente con tres derrotas en cinco partidos, mientras que Memphis muestra una dinámica un poco más alterna pero con problemas similares fuera de casa.\n\nBajas y su impacto\nNo se reportan lesiones de gravedad en los planteles principales para este encuentro, por lo que ambos conjuntos podrán contar con sus rotaciones habituales y principales anotadores.\n\nClaves del partido\nEl ritmo ofensivo elevado que caracteriza a la liga será determinante. Capitanes suele rendir mejor ante su afición, donde encuentra mayor fluidez en el perímetro, mientras que Hustle sufre en la transición defensiva.\n\nPredicción\nCon planteles equilibrados pero un factor local relevante, Mexico City Capitanes tiene una ligera ventaja para imponer su juego y llevarse el triunfo en un duelo de muchos puntos.",
+   "ia": {
+    "prob": {
+     "h": 58.0,
+     "a": 42.0
+    },
+    "ganador": "h",
+    "confianza": "baja",
+    "marcador": "114-108",
+    "mercados": [
+     {
+      "tipo": "puntos_mas",
+      "linea": 221.5,
+      "prob": 62.0,
+      "nombre": "Más de 221,5 puntos"
+     },
+     {
+      "tipo": "handicap",
+      "linea": -3.5,
+      "prob": 55.0,
+      "equipo": "h",
+      "nombre": "Mexico City Capitanes -3,5"
+     }
+    ],
+    "razon": "Mexico City Capitanes aprovecha la localía y la irregularidad defensiva de Memphis Hustle para quedarse con la victoria."
    }
   },
   {
@@ -4411,6 +5433,32 @@
    "dt": {
     "h": "Jared Bednar",
     "a": "Andre Tourigny"
+   },
+   "analysis": "Cómo llegan\nColorado Avalanche se encuentra en la parte alta con un registro de veinte victorias, mostrando fortaleza en casa, mientras que Utah Mammoth llega con altibajos en sus últimos encuentros y un rendimiento visitante más irregular.\n\nBajas y su impacto\nColorado sufre una baja muy sensible con la ausencia de Nathan MacKinnon y la de Mackenzie Blackwood, lo que merma su capacidad ofensiva estelar. Utah tampoco se queda atrás y lamenta la baja de Mikhail Sergachev en la defensa.\n\nClaves del partido\nLa profundidad del plantel de Colorado será puesta a prueba sin su máxima estrella, obligando a los secundarios a dar un paso al frente frente a un Utah que buscará aprovechar las fragilidades defensivas rivales.\n\nPredicción\nA pesar de las importantes ausencias, la localía y la estructura táctica de Colorado Avalanche deberían imponerse para asegurar una victoria ajustada pero merecida.",
+   "ia": {
+    "prob": {
+     "h": 58.0,
+     "a": 42.0
+    },
+    "ganador": "h",
+    "confianza": "media",
+    "marcador": "4-2",
+    "mercados": [
+     {
+      "tipo": "puntos_mas",
+      "linea": 6.5,
+      "prob": 55.0,
+      "nombre": "Más de 6,5 goles"
+     },
+     {
+      "tipo": "handicap",
+      "linea": -1.5,
+      "prob": 52.0,
+      "equipo": "h",
+      "nombre": "Colorado Avalanche -1,5"
+     }
+    ],
+    "razon": "Colorado mantiene una sólida localía y mejor registro general a pesar de las ausencias."
    }
   },
   {
@@ -4439,12 +5487,13 @@
     "h": 71.7,
     "a": 28.3
    },
-   "cuotas": "Hándicap: LAL -6.5 · Total: 226.5 (Draft Kings)",
+   "cuotas": "Hándicap: LAL -7.5 · Total: 225.5 (Draft Kings)",
    "form": {
     "Los Angeles Lakers": "GPGGP",
     "New Orleans Pelicans": "GPPPG"
    },
    "injuries": [
+    "Los Angeles Lakers: Bronny James: Out - Illness",
     "Los Angeles Lakers: Luka Doncic: Out - Calf (JUGADOR CLAVE)",
     "New Orleans Pelicans: Bennedict Mathurin: Out - Foot",
     "New Orleans Pelicans: Karlo Matkovic: Out - Achilles"
@@ -4452,6 +5501,32 @@
    "dt": {
     "h": "JJ Redick",
     "a": "Jamahl Mosley"
+   },
+   "analysis": "Cómo llegan\nLos Angeles Lakers registra un gran récord de 18-6 en la temporada, aunque viene de caer en su último encuentro. New Orleans Pelicans sufre con un pobre 8-18 fuera de casa y una forma reciente muy inestable.\n\nBajas y su impacto\nLos Lakers resienten profundamente la baja de su jugador clave Luka Doncic por lesión en la pantorrilla, limitando su potencial ofensivo. Los Pelicans no cuentan con Bennedict Mathurin, pero el impacto de la ausencia local es mayor.\n\nClaves del partido\nLa localía y el notable rendimiento general de los angelinos deben pesar más que las bajas. La defensa de New Orleans deberá contener el juego colectivo de los locales para tener opciones.\n\nPredicción\nLos Lakers se llevan la victoria gracias a su superioridad en la tabla y fortaleza en casa, cubriendo el hándicap los Pelicans.",
+   "ia": {
+    "prob": {
+     "h": 58.0,
+     "a": 42.0
+    },
+    "ganador": "h",
+    "confianza": "media",
+    "marcador": "115-108",
+    "mercados": [
+     {
+      "tipo": "puntos_menos",
+      "linea": 225.5,
+      "prob": 58.0,
+      "nombre": "Menos de 225,5 puntos"
+     },
+     {
+      "tipo": "handicap",
+      "linea": -7.5,
+      "prob": 62.0,
+      "equipo": "a",
+      "nombre": "New Orleans Pelicans -7,5"
+     }
+    ],
+    "razon": "Los Lakers mantienen su solidez en casa a pesar de la importante baja de Luka Doncic frente a unos Pelicans irregulares como visitantes."
    }
   },
   {
@@ -4483,8 +5558,8 @@
     "Vancouver Canucks": "PPPPG"
    },
    "injuries": [
-    "San Jose Sharks: Tyler Toffoli: Out - Illness",
     "San Jose Sharks: Igor Chernyshov: Injured Reserve - Upper Body",
+    "San Jose Sharks: Tyler Toffoli: Out - Illness",
     "San Jose Sharks: Quentin Musty: Injured Reserve - Upper Body",
     "Vancouver Canucks: Jake DeBrusk: Injured Reserve - Upper Body",
     "Vancouver Canucks: Zeev Buium: Injured Reserve - Lower Body",
@@ -4495,6 +5570,32 @@
    "dt": {
     "h": "Ryan Warsofsky",
     "a": "Manny Malhotra"
+   },
+   "analysis": "Cómo llegan\nSan Jose Sharks muestra una forma relativamente estable con tres victorias en sus últimos cinco encuentros y un rendimiento decente en casa. En contraparte, Vancouver Canucks atraviesa una crisis profunda acumulando cuatro derrotas consecutivas y un desempeño lamentable como visitante.\n\nBajas y su impacto\nSan Jose presenta ausencias sensibles como Tyler Toffoli, pero Vancouver sufre bajas críticas en múltiples posiciones incluyendo a Jake DeBrusk y Filip Chytil, mermando gravemente su profundidad y capacidad ofensiva para este duelo.\n\nClaves del partido\nLa sólida localía de los Sharks y la desesperación defensiva de unos Canucks diezmados marcarán el ritmo del encuentro, permitiendo que San Jose controle el disco y domine las acciones especiales.\n\nPredicción\nSan Jose Sharks se quedará con la victoria sin mayores complicaciones ante un rival que no encuentra respuestas tácticas ni anímicas.",
+   "ia": {
+    "prob": {
+     "h": 72.0,
+     "a": 28.0
+    },
+    "ganador": "h",
+    "confianza": "alta",
+    "marcador": "4-2",
+    "mercados": [
+     {
+      "tipo": "puntos_mas",
+      "linea": 5.5,
+      "prob": 68.0,
+      "nombre": "Más de 5,5 goles"
+     },
+     {
+      "tipo": "handicap",
+      "linea": -1.5,
+      "prob": 58.0,
+      "equipo": "h",
+      "nombre": "San Jose Sharks -1,5"
+     }
+    ],
+    "razon": "Los Sharks tienen un récord local ampliamente superior frente a unos Canucks colapsados por lesiones y pésima racha."
    }
   }
  ]
