@@ -329,6 +329,7 @@ main{padding:8px 0 30px}
       <button class="go" id="go" hidden>Análisis profundo con IA</button>
     </section>
     <section class="sec"><h3>Lesionados y noticias</h3><div id="inj"></div></section>
+    <section class="sec" id="tbs" hidden><h3>Tabla de posiciones</h3><div id="tabd"></div></section>
     <div id="mk"></div>
   </div>
 </div>
@@ -336,6 +337,7 @@ main{padding:8px 0 30px}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
 <script src="firebase-config.js"></script>
 <script src="auth.js"></script>
+<script src="tablas.js"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -589,9 +591,10 @@ document.addEventListener('error',e=>{if(e.target&&e.target.tagName=='IMG')e.tar
 function tabs(){
   const F=favs();const c={todos:D.games.length};for(const g of D.games){c[g.sport]=(c[g.sport]||0)+1;if(g.res&&g.res.estado=='in')c.vivo=(c.vivo||0)+1;if(F.has(g.home)||F.has(g.away))c.fav=(c.fav||0)+1}
   if((tab=='vivo'&&!c.vivo)||(tab=='fav'&&!c.fav))tab='todos';
-  $('tabs').innerHTML=Object.keys(SP).filter(k=>c[k]).map(k=>`<button data-t="${k}" class="${k=='vivo'?'lvb':''}" aria-pressed="${k==tab}">${SP[k]}<small>${c[k]}</small></button>`).join('');
+  $('tabs').innerHTML=Object.keys(SP).filter(k=>c[k]).map(k=>`<button data-t="${k}" class="${k=='vivo'?'lvb':''}" aria-pressed="${k==tab}">${SP[k]}<small>${c[k]}</small></button>`).join('')+`<button data-t="tablas" aria-pressed="${tab=='tablas'}">Tablas</button>`;
 }
 function list(){
+  if(tab=='tablas'){if(window.SMT)SMT.vista($('list'),D);return}
   const F=favs();const gs=D.games.filter(g=>tab=='todos'||g.sport==tab||(tab=='vivo'&&g.res&&g.res.estado=='in')||(tab=='fav'&&(F.has(g.home)||F.has(g.away))));
   const by={};for(const g of gs)(by[g.league]=by[g.league]||[]).push(g);
   const nm=(g,k)=>k=='h'?g.home:k=='a'?g.away:'Empate';
@@ -662,6 +665,8 @@ function openG(id,refresh){
   $('ver').innerHTML=ver;$('mk').innerHTML=info+mk;$('alin').innerHTML=alinH(g);{const r=relatoH(g);$('relb').innerHTML=r;$('rel').hidden=!r}
   $('ai').textContent=g.analysis||'';
   $('go').hidden=!sample;$('go').disabled=false;
+  if(!refresh&&window.SMT)SMT.detalle(g,$('tabd'));
+  for(const k of ['h','a']){const el=$(k=='h'?'sht':'sha');el.style.cursor='pointer';el.title='Ver ficha del equipo';el.onclick=()=>window.SMT&&SMT.equipo({id:(g.tid||{})[k],nombre:k=='h'?g.home:g.away,logo:(g.logo||{})[k],ruta:g.ruta,sport:g.sport,league:g.league,fuente:g.fuente})}
   $('sheet').classList.add('on');if(!refresh){$('sheet').scrollTop=0;document.body.style.overflow='hidden';$('back').focus()}
 }
 function closeG(){$('sheet').classList.remove('on');document.body.style.overflow='';cur=null}
