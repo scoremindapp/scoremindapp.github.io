@@ -1,8 +1,8 @@
 {
  "date": "2026-12-14",
  "label": "Lunes 14 de diciembre",
- "updated": "18:55",
- "source": "Datos de ESPN y análisis de IA (gemini-flash-lite-latest), actualizados hoy a las 18:55. Horario de Chile.",
+ "updated": "19:17",
+ "source": "Datos de ESPN y análisis de IA (gemini-3.1-flash-lite), actualizados hoy a las 19:17. Horario de Chile.",
  "record": {
   "dias": 0,
   "ganador": [
@@ -1786,12 +1786,12 @@
     "a": "367"
    },
    "rec": {
-    "h": "5-6-3",
-    "a": "5-5-4"
+    "h": "6-6-3",
+    "a": "5-5-5"
    },
-   "estado": "Second Half",
+   "estado": "Full Time",
    "p": null,
-   "cuotas": "Hándicap: TOT -130 · Total: 2.5 (DraftKings)",
+   "cuotas": null,
    "form": {
     "Hull City": "PGGEG",
     "Tottenham Hotspur": "PGGEE"
@@ -2586,12 +2586,12 @@
     "a": "85"
    },
    "rec": {
-    "h": "4-5-6",
-    "a": "2-7-6"
+    "h": "4-6-6",
+    "a": "2-8-6"
    },
-   "estado": "Second Half",
+   "estado": "Full Time",
    "p": null,
-   "cuotas": "Hándicap: CEL +155 · Total: 2.5 (DraftKings)",
+   "cuotas": null,
    "form": {
     "Espanyol": "GEGEE",
     "Celta Vigo": "PPPPE"
@@ -3435,12 +3435,12 @@
     "a": "2994"
    },
    "rec": {
-    "h": "11-1-1",
-    "a": "6-3-4"
+    "h": "12-1-1",
+    "a": "6-3-5"
    },
-   "estado": "Second Half",
+   "estado": "Full Time",
    "p": null,
-   "cuotas": "Hándicap: SLB -285 · Total: 3.5 (DraftKings)",
+   "cuotas": null,
    "form": {
     "Benfica": "GPGGG",
     "Braga": "GGEGP"
@@ -3544,13 +3544,14 @@
        "por": "Claudio Echeverri"
       },
       {
-       "n": "Gianluca Prestianni",
-       "corto": "G. Prestianni",
-       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/339191.png",
-       "num": "25",
-       "pos": "AM-L",
+       "n": "Jakub Kaminski",
+       "corto": "J. Kaminski",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/304933.png",
+       "num": "13",
+       "pos": "SUB",
        "sale": false,
-       "entra": false
+       "entra": true,
+       "por": "Gianluca Prestianni"
       }
      ],
      "inicial": [
@@ -3650,7 +3651,7 @@
        "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/339191.png",
        "num": "25",
        "pos": "AM-L",
-       "sale": false,
+       "sale": true,
        "entra": false
       }
      ],
@@ -3772,8 +3773,8 @@
        "num": "13",
        "pos": "SUB",
        "sale": false,
-       "entra": false,
-       "en_cancha": false
+       "entra": true,
+       "en_cancha": true
       }
      ]
     },
@@ -4227,27 +4228,55 @@
      "min": "83'",
      "tipo": "cambio",
      "eq": "a",
-     "j": "Diego Rodrigues",
-     "j2": "Jovan Milosevic"
+     "j": "Fran Navarro",
+     "j2": "Pau Víctor"
     },
     {
      "min": "83'",
      "tipo": "cambio",
      "eq": "a",
-     "j": "Fran Navarro",
-     "j2": "Pau Víctor"
+     "j": "Diego Rodrigues",
+     "j2": "Jovan Milosevic"
+    },
+    {
+     "min": "90'+4'",
+     "tipo": "amarilla",
+     "eq": "a",
+     "j": "Bernardo",
+     "j2": null
+    },
+    {
+     "min": "90'+5'",
+     "tipo": "gol",
+     "eq": "h",
+     "j": "João Palhinha",
+     "j2": null
+    },
+    {
+     "min": "90'+7'",
+     "tipo": "cambio",
+     "eq": "h",
+     "j": "Jakub Kaminski",
+     "j2": "Gianluca Prestianni"
+    },
+    {
+     "min": "90'+8'",
+     "tipo": "final",
+     "eq": "",
+     "j": null,
+     "j2": null
     }
    ],
    "res": {
-    "h": 2,
+    "h": 3,
     "a": 2,
-    "estado": "in",
-    "detalle": "86'",
-    "reloj": "86'",
-    "periodo": 2,
+    "estado": "post",
+    "detalle": "FT",
+    "reloj": "",
+    "periodo": null,
     "wp": null,
-    "corners": 9,
-    "tarjetas": 5
+    "corners": 12,
+    "tarjetas": 6
    }
   },
   {
@@ -4277,7 +4306,6 @@
    "cuotas": null,
    "injuries": [],
    "form": {},
-   "analysis": "Cómo llegan\nAmbos equipos presentan récords muy parejos en la temporada, reflejando la alta competitividad de la liga venezolana.\nBajas y su impacto\nNo se reportan ausencias de peso crítico, manteniendo ambas novenas sus alineaciones estelares habituales.\nClaves del partido\nEl bateo oportuno y el rendimiento del bullpen serán determinantes en un duelo que promete ser de muchas carreras.\nPredicción\nTiburones de La Guaira se lleva la victoria ajustadamente gracias al empuje de su localía.",
    "ia": {
     "prob": {
      "h": 53.0,
@@ -4302,7 +4330,8 @@
      }
     ],
     "razon": "Tiburones de La Guaira suele aprovechar su condición de local y el buen momento de su ofensiva en este tramo del torneo."
-   }
+   },
+   "analysis": "Cómo llegan\nAmbos equipos presentan récords muy parejos en la temporada, reflejando la alta competitividad de la liga venezolana.\nBajas y su impacto\nNo se reportan ausencias de peso crítico, manteniendo ambas novenas sus alineaciones estelares habituales.\nClaves del partido\nEl bateo oportuno y el rendimiento del bullpen serán determinantes en un duelo que promete ser de muchas carreras.\nPredicción\nTiburones de La Guaira se lleva la victoria ajustadamente gracias al empuje de su localía."
   },
   {
    "eid": "mlb-872056",
@@ -4331,7 +4360,6 @@
    "cuotas": null,
    "injuries": [],
    "form": {},
-   "analysis": "Cómo llegan\nAmbos equipos llegan con campañas muy parecidas en la liga de baloncesto de Puerto Rico, con Leones de Ponce mostrando un leve mejor récord general pero con Criollos de Caguas siendo tradicionalmente muy fuerte en su estadio.\n\nBajas y su impacto\nNo se reportan bajas confirmadas de peso de última hora, por lo que ambos conjuntos dispondrán de sus planteles estelares para este compromiso de alta intensidad.\n\nClaves del partido\nEl control de los tableros y la eficiencia en los tiros de larga distancia definirán el ritmo. Caguas suele imponer una defensa asfixiante en su casa que complica a los visitantes.\n\nPredicción\nEsperamos un encuentro sumamente nivelado que se definirá en los minutos finales, con una ligera ventaja para los locales debido al factor cancha.",
    "ia": {
     "prob": {
      "h": 52.0,
@@ -4356,7 +4384,8 @@
      }
     ],
     "razon": "Criollos de Caguas hace valer su localía en un duelo muy apretado ante Leones de Ponce."
-   }
+   },
+   "analysis": "Cómo llegan\nAmbos equipos llegan con campañas muy parecidas en la liga de baloncesto de Puerto Rico, con Leones de Ponce mostrando un leve mejor récord general pero con Criollos de Caguas siendo tradicionalmente muy fuerte en su estadio.\n\nBajas y su impacto\nNo se reportan bajas confirmadas de peso de última hora, por lo que ambos conjuntos dispondrán de sus planteles estelares para este compromiso de alta intensidad.\n\nClaves del partido\nEl control de los tableros y la eficiencia en los tiros de larga distancia definirán el ritmo. Caguas suele imponer una defensa asfixiante en su casa que complica a los visitantes.\n\nPredicción\nEsperamos un encuentro sumamente nivelado que se definirá en los minutos finales, con una ligera ventaja para los locales debido al factor cancha."
   },
   {
    "eid": "401910104",
@@ -4399,7 +4428,6 @@
     "h": "Charles Lee",
     "a": "Darko Rajakovic"
    },
-   "analysis": "Cómo llegan\nCharlotte Hornets se encuentra en el fondo de la conferencia con un registro negativo y una localía deficiente, mientras que Toronto Raptors muestra mayor competitividad a pesar de alternar resultados recientes.\nBajas y su impacto\nCharlotte no cuenta con Kon Knueppel por lesión muscular. Toronto sufre ausencias importantes como RJ Barrett y Trayce Jackson-Davis, pero mantiene una rotación más sólida.\nClaves del partido\nLa capacidad defensiva de los Raptors y el control de los tableros marcarán la diferencia ante un ataque local inconsistente y limitado en variantes ofensivas.\nPredicción\nToronto Raptors se llevará la victoria cubriendo el hándicap corto en un encuentro de bajo goleo.",
    "ia": {
     "prob": {
      "h": 32.0,
@@ -4424,7 +4452,8 @@
      }
     ],
     "razon": "Toronto tiene un mejor registro y mayor profundidad a pesar de las lesiones, enfrentando a unos Hornets muy débiles como local."
-   }
+   },
+   "analysis": "Cómo llegan\nCharlotte Hornets se encuentra en el fondo de la conferencia con un registro negativo y una localía deficiente, mientras que Toronto Raptors muestra mayor competitividad a pesar de alternar resultados recientes.\nBajas y su impacto\nCharlotte no cuenta con Kon Knueppel por lesión muscular. Toronto sufre ausencias importantes como RJ Barrett y Trayce Jackson-Davis, pero mantiene una rotación más sólida.\nClaves del partido\nLa capacidad defensiva de los Raptors y el control de los tableros marcarán la diferencia ante un ataque local inconsistente y limitado en variantes ofensivas.\nPredicción\nToronto Raptors se llevará la victoria cubriendo el hándicap corto en un encuentro de bajo goleo."
   },
   {
    "eid": "401910105",
@@ -4471,7 +4500,6 @@
     "h": "J.B. Bickerstaff",
     "a": "Jordi Fernandez"
    },
-   "analysis": "Cómo llegan: Detroit Pistons llega con un récord de quince victorias y nueve derrotas, mostrando altibajos recientes, mientras Brooklyn Nets sufre con ocho triunfos y dieciséis caídas fuera de casa. Bajas y su impacto: Detroit sufre la baja importantisima de su jugador clave Cade Cunningham por lesión en la rodilla, ademas de Jalen Duren. Brooklyn tampoco cuenta con Trey Murphy III. Claves del partido: La ausencia de Cunningham merma drásticamente la ofensiva local, obligando a un juego de posesiones más largas y defensivas. Brooklyn intentara aprovechar esto con su plantilla disponible. Predicción: A pesar de las numerosas bajas en los Pistons, su localía y mejor récord de temporada les otorgan la ventaja para llevarse un ajustado triunfo en un marcador de baja anotación.",
    "ia": {
     "prob": {
      "h": 58.0,
@@ -4496,7 +4524,8 @@
      }
     ],
     "razon": "Detroit local mantiene solidez defensiva a pesar de la ausencia de su estrella."
-   }
+   },
+   "analysis": "Cómo llegan: Detroit Pistons llega con un récord de quince victorias y nueve derrotas, mostrando altibajos recientes, mientras Brooklyn Nets sufre con ocho triunfos y dieciséis caídas fuera de casa. Bajas y su impacto: Detroit sufre la baja importantisima de su jugador clave Cade Cunningham por lesión en la rodilla, ademas de Jalen Duren. Brooklyn tampoco cuenta con Trey Murphy III. Claves del partido: La ausencia de Cunningham merma drásticamente la ofensiva local, obligando a un juego de posesiones más largas y defensivas. Brooklyn intentara aprovechar esto con su plantilla disponible. Predicción: A pesar de las numerosas bajas en los Pistons, su localía y mejor récord de temporada les otorgan la ventaja para llevarse un ajustado triunfo en un marcador de baja anotación."
   },
   {
    "eid": "401910106",
@@ -4524,7 +4553,7 @@
     "h": 46.1,
     "a": 53.9
    },
-   "cuotas": "Hándicap: PHI -2.5 · Total: 210.5 (Draft Kings)",
+   "cuotas": "Hándicap: PHI -1.5 · Total: 210.5 (Draft Kings)",
    "form": {
     "Orlando Magic": "GGGPG",
     "Philadelphia 76ers": "GGPPP"
@@ -4545,7 +4574,6 @@
     "h": "Sean Sweeney",
     "a": "Nick Nurse"
    },
-   "analysis": "Cómo llegan\nPhiladelphia 76ers y Orlando Magic se enfrentan en un duelo con realidades distintas en cuanto a disponibilidad de jugadores. Los Magic sufren bajas muy sensibles en su ofensiva titular.\n\nBajas y su impacto\nOrlando no puede contar con Paolo Banchero ni con Franz Wagner, sus dos principales referencias ofensivas, lo que merma drásticamente su capacidad anotadora. Philadelphia tiene la duda de Joel Embiid, pero mantiene profundidad para competir.\n\nClaves del partido\nEl control de la pintura y la defensa zonal serán determinantes. Sin sus estrellas, Orlando dependerá de ejecuciones colectivas muy precisas y de un bajo ritmo de juego para mantenerse competitivos.\n\nPredicción\nLos 76ers aprovecharán las ausencias rivales para imponer su jerarquía en el cierre y llevarse la victoria a domicilio.",
    "ia": {
     "prob": {
      "h": 38.0,
@@ -4570,7 +4598,8 @@
      }
     ],
     "razon": "Philadelphia cuenta con una plantilla más completa y menos afectada por lesiones críticas en comparación con un Orlando diezmado."
-   }
+   },
+   "analysis": "Cómo llegan\nPhiladelphia 76ers y Orlando Magic se enfrentan en un duelo con realidades distintas en cuanto a disponibilidad de jugadores. Los Magic sufren bajas muy sensibles en su ofensiva titular.\n\nBajas y su impacto\nOrlando no puede contar con Paolo Banchero ni con Franz Wagner, sus dos principales referencias ofensivas, lo que merma drásticamente su capacidad anotadora. Philadelphia tiene la duda de Joel Embiid, pero mantiene profundidad para competir.\n\nClaves del partido\nEl control de la pintura y la defensa zonal serán determinantes. Sin sus estrellas, Orlando dependerá de ejecuciones colectivas muy precisas y de un bajo ritmo de juego para mantenerse competitivos.\n\nPredicción\nLos 76ers aprovecharán las ausencias rivales para imponer su jerarquía en el cierre y llevarse la victoria a domicilio."
   },
   {
    "eid": "401892927",
@@ -4609,7 +4638,6 @@
     "h": "Rick Tocchet",
     "a": "Paul Maurice"
    },
-   "analysis": "Cómo llegan\nPhiladelphia Flyers atraviesa una racha negativa acumulando cuatro derrotas en sus últimos cinco encuentros y un récord flojo como local. Por su parte Florida Panthers llega con paso firme sumando cuatro victorias en cinco partidos y consolidado en la parte alta de la tabla.\nBajas y su impacto\nPhiladelphia no cuenta con Dan Vladar ni Porter Martone afectando profundidad. Florida sufre la importante ausencia de Matthew Tkachuk por lesión superior pero mantiene suficiente talento ofensivo para compensar.\nClaves del partido\nLa solidez en la portería y el buen momento colectivo de la visita marcarán la diferencia ante una defensa local muy permeable.\nPredicción\nVictoria clara para Florida Panthers aprovechando la fragilidad actual de Philadelphia.",
    "ia": {
     "prob": {
      "h": 38.0,
@@ -4634,7 +4662,8 @@
      }
     ],
     "razon": "Florida mantiene un gran rendimiento a pesar de la baja de Tkachuk frente a unos Flyers en pésimo momento."
-   }
+   },
+   "analysis": "Cómo llegan\nPhiladelphia Flyers atraviesa una racha negativa acumulando cuatro derrotas en sus últimos cinco encuentros y un récord flojo como local. Por su parte Florida Panthers llega con paso firme sumando cuatro victorias en cinco partidos y consolidado en la parte alta de la tabla.\nBajas y su impacto\nPhiladelphia no cuenta con Dan Vladar ni Porter Martone afectando profundidad. Florida sufre la importante ausencia de Matthew Tkachuk por lesión superior pero mantiene suficiente talento ofensivo para compensar.\nClaves del partido\nLa solidez en la portería y el buen momento colectivo de la visita marcarán la diferencia ante una defensa local muy permeable.\nPredicción\nVictoria clara para Florida Panthers aprovechando la fragilidad actual de Philadelphia."
   },
   {
    "eid": "401910107",
@@ -4680,7 +4709,6 @@
     "h": "Joe Mazzulla",
     "a": "Adam Caporn"
    },
-   "analysis": "Cómo llegan\nBoston Celtics lidera la Conferencia Este con un gran momento y cinco triunfos consecutivos, mientras que Washington Wizards sufre con un récord negativo de nueve victorias y dieciséis derrotas.\nBajas y su impacto\nLos Celtics no cuentan con su máxima estrella Jayson Tatum por descanso, además de Mitchell Robinson y Payton Pritchard. Los Wizards tienen ausencias menores como Tristan Vukcevic, pero el peso de la baja de Tatum en Boston reduce considerablemente su poder ofensivo habitual.\nClaves del partido\nLa profundidad del banquillo de Boston y su defensa colectiva deberán frenar a Washington. El ritmo del juego tenderá a ser más lento debido a la ausencia de la principal referencia ofensiva local.\nPredicción\nBoston Celtics se llevará la victoria gracias a su superioridad táctica y solidez en casa, aunque cubriendo un margen ajustado por la falta de Tatum.",
    "ia": {
     "prob": {
      "h": 68.0,
@@ -4705,7 +4733,8 @@
      }
     ],
     "razon": "A pesar de la ausencia de Jayson Tatum, Boston mantiene una localía muy sólida y una racha perfecta de cinco victorias frente a unos Wizards irregulares."
-   }
+   },
+   "analysis": "Cómo llegan\nBoston Celtics lidera la Conferencia Este con un gran momento y cinco triunfos consecutivos, mientras que Washington Wizards sufre con un récord negativo de nueve victorias y dieciséis derrotas.\nBajas y su impacto\nLos Celtics no cuentan con su máxima estrella Jayson Tatum por descanso, además de Mitchell Robinson y Payton Pritchard. Los Wizards tienen ausencias menores como Tristan Vukcevic, pero el peso de la baja de Tatum en Boston reduce considerablemente su poder ofensivo habitual.\nClaves del partido\nLa profundidad del banquillo de Boston y su defensa colectiva deberán frenar a Washington. El ritmo del juego tenderá a ser más lento debido a la ausencia de la principal referencia ofensiva local.\nPredicción\nBoston Celtics se llevará la victoria gracias a su superioridad táctica y solidez en casa, aunque cubriendo un margen ajustado por la falta de Tatum."
   },
   {
    "eid": "401892928",
@@ -4748,7 +4777,6 @@
     "h": "Martin St. Louis",
     "a": "Mike Babcock"
    },
-   "analysis": "Cómo llegan\nEdmonton Oilers llega en un momento excepcional con cinco triunfos al hilo y un récord de visita dominante de 24-7-4. Montreal Canadiens muestra irregularidad con marca de 16-12-6 y altibajos en su juego defensivo.\n\nBajas y su impacto\nMontreal sufre ausencias sensibles como Kaiden Guhle y Chris Kreider que debilitan su estructura. Edmonton no cuenta con Zach Hyman, pero mantiene su impresionante profundidad ofensiva liderada por sus máximas figuras.\n\nClaves del partido\nLa velocidad en transiciones de los Oilers y su superioridad en equipos especiales serán determinantes ante unos Canadiens que ceden muchos espacios en su zona defensiva.\n\nPredicción\nLa visita impondrá condiciones desde el primer periodo gracias a su gran momento colectivo y superioridad en el hielo.",
    "ia": {
     "prob": {
      "h": 35.0,
@@ -4773,7 +4801,8 @@
      }
     ],
     "razon": "Edmonton llega con una excelente racha de cinco victorias consecutivas y un récord muy superior al de Montreal."
-   }
+   },
+   "analysis": "Cómo llegan\nEdmonton Oilers llega en un momento excepcional con cinco triunfos al hilo y un récord de visita dominante de 24-7-4. Montreal Canadiens muestra irregularidad con marca de 16-12-6 y altibajos en su juego defensivo.\n\nBajas y su impacto\nMontreal sufre ausencias sensibles como Kaiden Guhle y Chris Kreider que debilitan su estructura. Edmonton no cuenta con Zach Hyman, pero mantiene su impresionante profundidad ofensiva liderada por sus máximas figuras.\n\nClaves del partido\nLa velocidad en transiciones de los Oilers y su superioridad en equipos especiales serán determinantes ante unos Canadiens que ceden muchos espacios en su zona defensiva.\n\nPredicción\nLa visita impondrá condiciones desde el primer periodo gracias a su gran momento colectivo y superioridad en el hielo."
   },
   {
    "eid": "401910108",
@@ -4807,14 +4836,13 @@
     "Miami Heat": "GGPGG"
    },
    "injuries": [
-    "Chicago Bulls: Leonard Miller: Day-To-Day - Illness",
+    "Chicago Bulls: Leonard Miller: Out - Illness",
     "Chicago Bulls: Caleb Wilson: Out - Hand"
    ],
    "dt": {
     "h": "Tiago Splitter",
     "a": "Erik Spoelstra"
    },
-   "analysis": "Cómo llegan / Chicago Bulls muestra una localía inestable con récord negativo y altibajos en su juego, mientras que Miami Heat se consolidad como visitante fuerte con una campaña destacada. Bajas y su impacto / Los Bulls presentan ausencias menores como Leonard Miller y Caleb Wilson, las cuales limitan su rotación pero no alteran drásticamente su columna vertebral. Claves del partido / La defensa perimetral de Miami y su eficiencia ofensiva en momentos clave serán determinantes para contrarrestar los intentos de reacción de Chicago. Predicción / Miami Heat se llevará la victoria cubriendo el hándicap gracias a su superioridad táctica y mayor profundidad de plantilla.",
    "ia": {
     "prob": {
      "h": 32.0,
@@ -4839,7 +4867,8 @@
      }
     ],
     "razon": "Miami Heat llega con mejor récord y solidez colectiva frente a unos irregulares Bulls."
-   }
+   },
+   "analysis": "Cómo llegan / Chicago Bulls muestra una localía inestable con récord negativo y altibajos en su juego, mientras que Miami Heat se consolidad como visitante fuerte con una campaña destacada. Bajas y su impacto / Los Bulls presentan ausencias menores como Leonard Miller y Caleb Wilson, las cuales limitan su rotación pero no alteran drásticamente su columna vertebral. Claves del partido / La defensa perimetral de Miami y su eficiencia ofensiva en momentos clave serán determinantes para contrarrestar los intentos de reacción de Chicago. Predicción / Miami Heat se llevará la victoria cubriendo el hándicap gracias a su superioridad táctica y mayor profundidad de plantilla."
   },
   {
    "eid": "401910109",
@@ -4873,8 +4902,8 @@
     "Milwaukee Bucks": "GGPPP"
    },
    "injuries": [
-    "Dallas Mavericks: Kyrie Irving: Day-To-Day - Thumb",
     "Dallas Mavericks: Moussa Cisse: Day-To-Day - Shoulder",
+    "Dallas Mavericks: Kyrie Irving: Day-To-Day - Thumb",
     "Dallas Mavericks: Sergio de Larrea: Out - Knee",
     "Dallas Mavericks: Jett Howard: Day-To-Day - Knee",
     "Dallas Mavericks: Dereck Lively II: Out - Foot",
@@ -4886,7 +4915,6 @@
     "h": "Dusty May",
     "a": "Taylor Jenkins"
    },
-   "analysis": "Cómo llegan\nDallas Mavericks mantiene un récord positivo de 13-10 y una localía respetable, mientras Milwaukee Bucks sufre en la carretera con un pobre registro de 5-21 y una racha reciente muy irregular.\nBajas y su impacto\nLos Bucks resienten enormemente las ausencias de jugadores clave como Myles Turner y Kyle Kuzma, restando profundidad y gol. Dallas tampoco tiene a Dereck Lively II, pero su columna vertebral se mantiene.\nClaves del partido\nLa localía de los Mavericks y el pobre momento defensivo de Milwaukee serán determinantes. Dallas debe controlar el ritmo y aprovechar las falencias en la pintura del rival.\nPredicción\nVictoria clara para Dallas Mavericks cubriendo el hándicap sin mayores problemas.",
    "ia": {
     "prob": {
      "h": 75.0,
@@ -4911,7 +4939,8 @@
      }
     ],
     "razon": "Dallas es muy fuerte como local y Milwaukee llega con bajas muy sensibles que merman su competitividad."
-   }
+   },
+   "analysis": "Cómo llegan\nDallas Mavericks mantiene un récord positivo de 13-10 y una localía respetable, mientras Milwaukee Bucks sufre en la carretera con un pobre registro de 5-21 y una racha reciente muy irregular.\nBajas y su impacto\nLos Bucks resienten enormemente las ausencias de jugadores clave como Myles Turner y Kyle Kuzma, restando profundidad y gol. Dallas tampoco tiene a Dereck Lively II, pero su columna vertebral se mantiene.\nClaves del partido\nLa localía de los Mavericks y el pobre momento defensivo de Milwaukee serán determinantes. Dallas debe controlar el ritmo y aprovechar las falencias en la pintura del rival.\nPredicción\nVictoria clara para Dallas Mavericks cubriendo el hándicap sin mayores problemas."
   },
   {
    "eid": "401910110",
@@ -4939,7 +4968,7 @@
     "h": 57.6,
     "a": 42.4
    },
-   "cuotas": "Hándicap: MEM -1.5 · Total: 225.5 (Draft Kings)",
+   "cuotas": "Hándicap: MEM -1.5 · Total: 224.5 (Draft Kings)",
    "form": {
     "Memphis Grizzlies": "PPGPG",
     "Golden State Warriors": "GPGGG"
@@ -4960,7 +4989,6 @@
     "h": "Tuomas Iisalo",
     "a": "Steve Kerr"
    },
-   "analysis": "Cómo llegan\nMemphis Grizzlies muestra un rendimiento irregular con dos derrotas en sus últimos cinco partidos, reflejando problemas de consistencia. En tanto, Golden State Warriors llega en un momento más sólido con tres victorias en sus recientes presentaciones.\n\nBajas y su impacto\nLos locales sufren ausencias determinantes como Ty Jerome y Cameron Boozer, lo que debilita profundamente su profundidad ofensiva. Por la visita, la posible ausencia de Draymond Green resta liderazgo defensivo, pero compensan mejor sus bajas.\n\nClaves del partido\nEl control del ritmo de juego y la eficiencia en el perímetro serán vitales. Golden State debe aprovechar las desconcentraciones defensivas de un Memphis disminuido físicamente.\n\nPredicción\nLos Warriors capitalizarán las ausencias rivales para imponer su juego coral y llevarse el triunfo a domicilio.",
    "ia": {
     "prob": {
      "h": 46.0,
@@ -4985,7 +5013,8 @@
      }
     ],
     "razon": "Golden State llega con mejor dinámica reciente y Memphis sufre bajas críticas en su rotación."
-   }
+   },
+   "analysis": "Cómo llegan\nMemphis Grizzlies muestra un rendimiento irregular con dos derrotas en sus últimos cinco partidos, reflejando problemas de consistencia. En tanto, Golden State Warriors llega en un momento más sólido con tres victorias en sus recientes presentaciones.\n\nBajas y su impacto\nLos locales sufren ausencias determinantes como Ty Jerome y Cameron Boozer, lo que debilita profundamente su profundidad ofensiva. Por la visita, la posible ausencia de Draymond Green resta liderazgo defensivo, pero compensan mejor sus bajas.\n\nClaves del partido\nEl control del ritmo de juego y la eficiencia en el perímetro serán vitales. Golden State debe aprovechar las desconcentraciones defensivas de un Memphis disminuido físicamente.\n\nPredicción\nLos Warriors capitalizarán las ausencias rivales para imponer su juego coral y llevarse el triunfo a domicilio."
   },
   {
    "eid": "401914698",
@@ -5020,7 +5049,6 @@
     "h": "Chris Kent",
     "a": null
    },
-   "analysis": "Cómo llegan\nAustin Spurs llega como uno de los mejores equipos locales de la temporada con un impresionante registro de once victorias y una derrota. Por su parte, Texas Legends muestra un irregular desempeño como visitante con seis ganados y seis perdidos. La dinámica reciente favorece a los locales que suman tres victorias seguidas.\n\nBajas y su impacto\nAmbos equipos no reportan lesiones de gravedad en sus plantillas principales, lo que permite ver planteles completos y de alto ritmo ofensivo para este compromiso.\n\nClaves del partido\nLa localía y la fuerte defensa perimetral de Austin Spurs marcarán el ritmo. Además, su ofensiva colectiva suele abrumar a defensas visitantes inconstantes como la de Texas Legends.\n\nPredicción\nVictoria clara para Austin Spurs aprovechando su fortaleza en casa y superioridad general en la temporada.",
    "ia": {
     "prob": {
      "h": 72.0,
@@ -5045,7 +5073,8 @@
      }
     ],
     "razon": "Austin Spurs domina en casa con un solido record de once y uno y mejor momento que Texas Legends."
-   }
+   },
+   "analysis": "Cómo llegan\nAustin Spurs llega como uno de los mejores equipos locales de la temporada con un impresionante registro de once victorias y una derrota. Por su parte, Texas Legends muestra un irregular desempeño como visitante con seis ganados y seis perdidos. La dinámica reciente favorece a los locales que suman tres victorias seguidas.\n\nBajas y su impacto\nAmbos equipos no reportan lesiones de gravedad en sus plantillas principales, lo que permite ver planteles completos y de alto ritmo ofensivo para este compromiso.\n\nClaves del partido\nLa localía y la fuerte defensa perimetral de Austin Spurs marcarán el ritmo. Además, su ofensiva colectiva suele abrumar a defensas visitantes inconstantes como la de Texas Legends.\n\nPredicción\nVictoria clara para Austin Spurs aprovechando su fortaleza en casa y superioridad general en la temporada."
   },
   {
    "eid": "401873123",
@@ -5094,7 +5123,6 @@
     "h": "Liam Coen",
     "a": "Mike McCarthy"
    },
-   "analysis": "Cómo llegan\nAmbos equipos comparten un registro idéntico de ocho victorias y cuatro derrotas en la temporada, mostrando una paridad teórica interesante. Sin embargo, Jacksonville mantiene un impulso ligeramente superior en su rendimiento general como local.\nBajas y su impacto\nLos Jaguars sufren ausencias sensibles como Bhayshul Tuten y Parker Washington, lo que limita variantes ofensivas. Por parte de los Steelers, las bajas defensivas y la posible ausencia de Rico Dowdle restan profundidad, afectando más su esquema.\nClaves del partido\nLa localía y la eficacia en zona roja serán determinantes en un encuentro con un pronóstico de baja anotación. Controlar el reloj y evitar pérdidas marcará la diferencia para inclinar la balanza.\nPredicción\nJacksonville Jaguars aprovechará su condición de local para imponerse en un partido cerrado pero controlado defensivamente.",
    "ia": {
     "prob": {
      "h": 58.0,
@@ -5119,7 +5147,8 @@
      }
     ],
     "razon": "Jacksonville llega con mejor momento y mayor solidez ofensiva a pesar de algunas bajas importantes."
-   }
+   },
+   "analysis": "Cómo llegan\nAmbos equipos comparten un registro idéntico de ocho victorias y cuatro derrotas en la temporada, mostrando una paridad teórica interesante. Sin embargo, Jacksonville mantiene un impulso ligeramente superior en su rendimiento general como local.\nBajas y su impacto\nLos Jaguars sufren ausencias sensibles como Bhayshul Tuten y Parker Washington, lo que limita variantes ofensivas. Por parte de los Steelers, las bajas defensivas y la posible ausencia de Rico Dowdle restan profundidad, afectando más su esquema.\nClaves del partido\nLa localía y la eficacia en zona roja serán determinantes en un encuentro con un pronóstico de baja anotación. Controlar el reloj y evitar pérdidas marcará la diferencia para inclinar la balanza.\nPredicción\nJacksonville Jaguars aprovechará su condición de local para imponerse en un partido cerrado pero controlado defensivamente."
   },
   {
    "eid": "401910111",
@@ -5164,7 +5193,6 @@
     "h": "Ime Udoka",
     "a": "Mike Brown"
    },
-   "analysis": "Cómo llegan\nHouston Rockets llega con una campaña muy sólida de diecinueve victorias y seis derrotas, aunque viene de un traspié en su último encuentro. Por su parte, New York Knicks atraviesa un momento irregular con tres derrotas en sus últimas cinco presentaciones.\n\nBajas y su impacto\nLos Rockets resienten la ausencia de Fred VanVleet y la posible baja del pilar Alperen Sengun. Sin embargo, los Knicks sufren aún más problemas físicos, destacando las dudas sobre Jalen Brunson y las bajas de Jordan Clarkson y Miles McBride.\n\nClaves del partido\nLa profundidad de la banca local y la defensa en el perímetro serán vitales para frenar el ataque rival. La incertidumbre sobre la estrella visitante condiciona fuertemente sus opciones ofensivas.\n\nPredicción\nCon un diferencial de plantilla más estable y el factor casa, Houston Rockets se quedará con la victoria cubriendo el hándicap corto.",
    "ia": {
     "prob": {
      "h": 58.0,
@@ -5189,7 +5217,8 @@
      }
     ],
     "razon": "Houston mantiene una sólida localía y mejor récord general a pesar de sus ausencias."
-   }
+   },
+   "analysis": "Cómo llegan\nHouston Rockets llega con una campaña muy sólida de diecinueve victorias y seis derrotas, aunque viene de un traspié en su último encuentro. Por su parte, New York Knicks atraviesa un momento irregular con tres derrotas en sus últimas cinco presentaciones.\n\nBajas y su impacto\nLos Rockets resienten la ausencia de Fred VanVleet y la posible baja del pilar Alperen Sengun. Sin embargo, los Knicks sufren aún más problemas físicos, destacando las dudas sobre Jalen Brunson y las bajas de Jordan Clarkson y Miles McBride.\n\nClaves del partido\nLa profundidad de la banca local y la defensa en el perímetro serán vitales para frenar el ataque rival. La incertidumbre sobre la estrella visitante condiciona fuertemente sus opciones ofensivas.\n\nPredicción\nCon un diferencial de plantilla más estable y el factor casa, Houston Rockets se quedará con la victoria cubriendo el hándicap corto."
   },
   {
    "eid": "401910112",
@@ -5236,7 +5265,6 @@
     "h": "Jordan Ott",
     "a": "Quin Snyder"
    },
-   "analysis": "Cómo llegan\nPhoenix Suns registra un récord negativo de 10-14 y una forma recente irregular con tres derrotas al hilo, aunque juegan en casa. Atlanta Hawks muestra mejor campaña con 15-9 pero llega con altibajos.\n\nBajas y su impacto\nPhoenix sufre ausencias importantes como Luke Kennard y Mark Williams, pero Atlanta Hawks sufre un golpe durisimo al no contar con Jalen Johnson, su jugador clave, ademas de la baja de CJ McCollum, lo que debilita severamente su rotacion titular.\n\nClaves del partido\nLos Suns deben capitalizar la falta de profundidad de los Hawks en la pintura y controlar el ritmo del encuentro para frenar cualquier intento de reaccion visitante.\n\nPrediccion\nCon un rival mermado por las lesiones en jugadores esenciales, Phoenix Suns tiene el escenario ideal para llevarse la victoria en casa y cubrir el hándicap corto.",
    "ia": {
     "prob": {
      "h": 58.0,
@@ -5261,7 +5289,8 @@
      }
     ],
     "razon": "Phoenix Suns aprovecha la ausencia de la figura clave Jalen Johnson en Atlanta para imponer su localia."
-   }
+   },
+   "analysis": "Cómo llegan\nPhoenix Suns registra un récord negativo de 10-14 y una forma recente irregular con tres derrotas al hilo, aunque juegan en casa. Atlanta Hawks muestra mejor campaña con 15-9 pero llega con altibajos.\n\nBajas y su impacto\nPhoenix sufre ausencias importantes como Luke Kennard y Mark Williams, pero Atlanta Hawks sufre un golpe durisimo al no contar con Jalen Johnson, su jugador clave, ademas de la baja de CJ McCollum, lo que debilita severamente su rotacion titular.\n\nClaves del partido\nLos Suns deben capitalizar la falta de profundidad de los Hawks en la pintura y controlar el ritmo del encuentro para frenar cualquier intento de reaccion visitante.\n\nPrediccion\nCon un rival mermado por las lesiones en jugadores esenciales, Phoenix Suns tiene el escenario ideal para llevarse la victoria en casa y cubrir el hándicap corto."
   },
   {
    "eid": "401910113",
@@ -5307,7 +5336,6 @@
     "h": "Will Hardy",
     "a": "Chris Finch"
    },
-   "analysis": "Cómo llegan\nUtah Jazz atraviesa una temporada muy irregular con apenas siete victorias, mientras que Minnesota Timberwolves se consolide en la parte alta de la conferencia con un gran registro de diecinueve triunfos.\n\nBajas y su impacto\nLos locales no contarán con piezas importantes como Jaren Jackson Junior y Josh Green. La visita sufre la baja sensible de LaMelo Ball y Donte DiVincenzo, pero mantiene mayor profundidad.\n\nClaves del partido\nLa defensa visitante y el control del ritmo de juego serán fundamentales para neutralizar los intentos de reacción de un local mermado físicamente.\n\nPredicción\nMinnesota Timberwolves se llevará la victoria con comodidad cubriendo el hándicap propuesto.",
    "ia": {
     "prob": {
      "h": 28.0,
@@ -5332,7 +5360,8 @@
      }
     ],
     "razon": "Minnesota llega con un excelente récord y superioridad colectiva a pesar de algunas ausencias, enfrentando a un debilitado Utah."
-   }
+   },
+   "analysis": "Cómo llegan\nUtah Jazz atraviesa una temporada muy irregular con apenas siete victorias, mientras que Minnesota Timberwolves se consolide en la parte alta de la conferencia con un gran registro de diecinueve triunfos.\n\nBajas y su impacto\nLos locales no contarán con piezas importantes como Jaren Jackson Junior y Josh Green. La visita sufre la baja sensible de LaMelo Ball y Donte DiVincenzo, pero mantiene mayor profundidad.\n\nClaves del partido\nLa defensa visitante y el control del ritmo de juego serán fundamentales para neutralizar los intentos de reacción de un local mermado físicamente.\n\nPredicción\nMinnesota Timberwolves se llevará la victoria con comodidad cubriendo el hándicap propuesto."
   },
   {
    "eid": "401914699",
@@ -5367,7 +5396,6 @@
     "h": "Vitor Galvani",
     "a": "Rob Sanicola"
    },
-   "analysis": "Cómo llegan\nAmbos equipos comparten idéntico récord de cuatro victorias y ocho derrotas en la temporada de la G League. Ciudad de México registra una racha negativa reciente con tres derrotas en cinco partidos, mientras que Memphis muestra una dinámica un poco más alterna pero con problemas similares fuera de casa.\n\nBajas y su impacto\nNo se reportan lesiones de gravedad en los planteles principales para este encuentro, por lo que ambos conjuntos podrán contar con sus rotaciones habituales y principales anotadores.\n\nClaves del partido\nEl ritmo ofensivo elevado que caracteriza a la liga será determinante. Capitanes suele rendir mejor ante su afición, donde encuentra mayor fluidez en el perímetro, mientras que Hustle sufre en la transición defensiva.\n\nPredicción\nCon planteles equilibrados pero un factor local relevante, Mexico City Capitanes tiene una ligera ventaja para imponer su juego y llevarse el triunfo en un duelo de muchos puntos.",
    "ia": {
     "prob": {
      "h": 58.0,
@@ -5392,7 +5420,8 @@
      }
     ],
     "razon": "Mexico City Capitanes aprovecha la localía y la irregularidad defensiva de Memphis Hustle para quedarse con la victoria."
-   }
+   },
+   "analysis": "Cómo llegan\nAmbos equipos comparten idéntico récord de cuatro victorias y ocho derrotas en la temporada de la G League. Ciudad de México registra una racha negativa reciente con tres derrotas en cinco partidos, mientras que Memphis muestra una dinámica un poco más alterna pero con problemas similares fuera de casa.\n\nBajas y su impacto\nNo se reportan lesiones de gravedad en los planteles principales para este encuentro, por lo que ambos conjuntos podrán contar con sus rotaciones habituales y principales anotadores.\n\nClaves del partido\nEl ritmo ofensivo elevado que caracteriza a la liga será determinante. Capitanes suele rendir mejor ante su afición, donde encuentra mayor fluidez en el perímetro, mientras que Hustle sufre en la transición defensiva.\n\nPredicción\nCon planteles equilibrados pero un factor local relevante, Mexico City Capitanes tiene una ligera ventaja para imponer su juego y llevarse el triunfo en un duelo de muchos puntos."
   },
   {
    "eid": "401892929",
@@ -5434,7 +5463,6 @@
     "h": "Jared Bednar",
     "a": "Andre Tourigny"
    },
-   "analysis": "Cómo llegan\nColorado Avalanche se encuentra en la parte alta con un registro de veinte victorias, mostrando fortaleza en casa, mientras que Utah Mammoth llega con altibajos en sus últimos encuentros y un rendimiento visitante más irregular.\n\nBajas y su impacto\nColorado sufre una baja muy sensible con la ausencia de Nathan MacKinnon y la de Mackenzie Blackwood, lo que merma su capacidad ofensiva estelar. Utah tampoco se queda atrás y lamenta la baja de Mikhail Sergachev en la defensa.\n\nClaves del partido\nLa profundidad del plantel de Colorado será puesta a prueba sin su máxima estrella, obligando a los secundarios a dar un paso al frente frente a un Utah que buscará aprovechar las fragilidades defensivas rivales.\n\nPredicción\nA pesar de las importantes ausencias, la localía y la estructura táctica de Colorado Avalanche deberían imponerse para asegurar una victoria ajustada pero merecida.",
    "ia": {
     "prob": {
      "h": 58.0,
@@ -5459,7 +5487,8 @@
      }
     ],
     "razon": "Colorado mantiene una sólida localía y mejor registro general a pesar de las ausencias."
-   }
+   },
+   "analysis": "Cómo llegan\nColorado Avalanche se encuentra en la parte alta con un registro de veinte victorias, mostrando fortaleza en casa, mientras que Utah Mammoth llega con altibajos en sus últimos encuentros y un rendimiento visitante más irregular.\n\nBajas y su impacto\nColorado sufre una baja muy sensible con la ausencia de Nathan MacKinnon y la de Mackenzie Blackwood, lo que merma su capacidad ofensiva estelar. Utah tampoco se queda atrás y lamenta la baja de Mikhail Sergachev en la defensa.\n\nClaves del partido\nLa profundidad del plantel de Colorado será puesta a prueba sin su máxima estrella, obligando a los secundarios a dar un paso al frente frente a un Utah que buscará aprovechar las fragilidades defensivas rivales.\n\nPredicción\nA pesar de las importantes ausencias, la localía y la estructura táctica de Colorado Avalanche deberían imponerse para asegurar una victoria ajustada pero merecida."
   },
   {
    "eid": "401910114",
@@ -5487,7 +5516,7 @@
     "h": 71.7,
     "a": 28.3
    },
-   "cuotas": "Hándicap: LAL -7.5 · Total: 225.5 (Draft Kings)",
+   "cuotas": "Hándicap: LAL -7.5 · Total: 226.5 (Draft Kings)",
    "form": {
     "Los Angeles Lakers": "GPGGP",
     "New Orleans Pelicans": "GPPPG"
@@ -5502,7 +5531,6 @@
     "h": "JJ Redick",
     "a": "Jamahl Mosley"
    },
-   "analysis": "Cómo llegan\nLos Angeles Lakers registra un gran récord de 18-6 en la temporada, aunque viene de caer en su último encuentro. New Orleans Pelicans sufre con un pobre 8-18 fuera de casa y una forma reciente muy inestable.\n\nBajas y su impacto\nLos Lakers resienten profundamente la baja de su jugador clave Luka Doncic por lesión en la pantorrilla, limitando su potencial ofensivo. Los Pelicans no cuentan con Bennedict Mathurin, pero el impacto de la ausencia local es mayor.\n\nClaves del partido\nLa localía y el notable rendimiento general de los angelinos deben pesar más que las bajas. La defensa de New Orleans deberá contener el juego colectivo de los locales para tener opciones.\n\nPredicción\nLos Lakers se llevan la victoria gracias a su superioridad en la tabla y fortaleza en casa, cubriendo el hándicap los Pelicans.",
    "ia": {
     "prob": {
      "h": 58.0,
@@ -5527,7 +5555,8 @@
      }
     ],
     "razon": "Los Lakers mantienen su solidez en casa a pesar de la importante baja de Luka Doncic frente a unos Pelicans irregulares como visitantes."
-   }
+   },
+   "analysis": "Cómo llegan\nLos Angeles Lakers registra un gran récord de 18-6 en la temporada, aunque viene de caer en su último encuentro. New Orleans Pelicans sufre con un pobre 8-18 fuera de casa y una forma reciente muy inestable.\n\nBajas y su impacto\nLos Lakers resienten profundamente la baja de su jugador clave Luka Doncic por lesión en la pantorrilla, limitando su potencial ofensivo. Los Pelicans no cuentan con Bennedict Mathurin, pero el impacto de la ausencia local es mayor.\n\nClaves del partido\nLa localía y el notable rendimiento general de los angelinos deben pesar más que las bajas. La defensa de New Orleans deberá contener el juego colectivo de los locales para tener opciones.\n\nPredicción\nLos Lakers se llevan la victoria gracias a su superioridad en la tabla y fortaleza en casa, cubriendo el hándicap los Pelicans."
   },
   {
    "eid": "401892930",
@@ -5571,7 +5600,6 @@
     "h": "Ryan Warsofsky",
     "a": "Manny Malhotra"
    },
-   "analysis": "Cómo llegan\nSan Jose Sharks muestra una forma relativamente estable con tres victorias en sus últimos cinco encuentros y un rendimiento decente en casa. En contraparte, Vancouver Canucks atraviesa una crisis profunda acumulando cuatro derrotas consecutivas y un desempeño lamentable como visitante.\n\nBajas y su impacto\nSan Jose presenta ausencias sensibles como Tyler Toffoli, pero Vancouver sufre bajas críticas en múltiples posiciones incluyendo a Jake DeBrusk y Filip Chytil, mermando gravemente su profundidad y capacidad ofensiva para este duelo.\n\nClaves del partido\nLa sólida localía de los Sharks y la desesperación defensiva de unos Canucks diezmados marcarán el ritmo del encuentro, permitiendo que San Jose controle el disco y domine las acciones especiales.\n\nPredicción\nSan Jose Sharks se quedará con la victoria sin mayores complicaciones ante un rival que no encuentra respuestas tácticas ni anímicas.",
    "ia": {
     "prob": {
      "h": 72.0,
@@ -5596,7 +5624,8 @@
      }
     ],
     "razon": "Los Sharks tienen un récord local ampliamente superior frente a unos Canucks colapsados por lesiones y pésima racha."
-   }
+   },
+   "analysis": "Cómo llegan\nSan Jose Sharks muestra una forma relativamente estable con tres victorias en sus últimos cinco encuentros y un rendimiento decente en casa. En contraparte, Vancouver Canucks atraviesa una crisis profunda acumulando cuatro derrotas consecutivas y un desempeño lamentable como visitante.\n\nBajas y su impacto\nSan Jose presenta ausencias sensibles como Tyler Toffoli, pero Vancouver sufre bajas críticas en múltiples posiciones incluyendo a Jake DeBrusk y Filip Chytil, mermando gravemente su profundidad y capacidad ofensiva para este duelo.\n\nClaves del partido\nLa sólida localía de los Sharks y la desesperación defensiva de unos Canucks diezmados marcarán el ritmo del encuentro, permitiendo que San Jose controle el disco y domine las acciones especiales.\n\nPredicción\nSan Jose Sharks se quedará con la victoria sin mayores complicaciones ante un rival que no encuentra respuestas tácticas ni anímicas."
   }
  ]
 }
