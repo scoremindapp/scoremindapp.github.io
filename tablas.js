@@ -95,13 +95,23 @@
     return { id: t.id, nombre: t.displayName || t.name, corto: t.shortDisplayName || t.abbreviation, logo: ((t.logos || [])[0] || {}).href, s, d, nota: n.description, color: n.color ? '#' + String(n.color).replace(/#/g, '') : null };
   }
   // MLB Stats API (ligas de invierno, NPB, LMB)
+  const gb = t => { for (const k of ['gamesBack', 'leagueGamesBack', 'sportGamesBack', 'divisionGamesBack']) { const v = parseFloat(t[k]); if (!isNaN(v) && v > 0) return v; } return 0; };
   function deMlb(j) {
+    const out = deMlb0(j);
+    for (const g of out) {
+      const L = g.filas[0];
+      if (!L) continue;
+      for (const f of g.filas) { const v = ((L.s.wins - f.s.wins) + (f.s.losses - L.s.losses)) / 2; f.s.gamesBehind = v; f.d.gamesBehind = v > 0 ? String(v) : '-'; }
+    }
+    return out;
+  }
+  function deMlb0(j) {
     return (j.records || []).map(r => ({
       nombre: (r.division && r.division.name) || '',
       filas: (r.teamRecords || []).sort((a, b) => (+a.leagueRank || 99) - (+b.leagueRank || 99)).map((t, i) => ({
         id: t.team.id, nombre: t.team.name, corto: t.team.teamName || t.team.name, logo: `https://www.mlbstatic.com/team-logos/${t.team.id}.svg`, pos: i + 1,
-        s: { wins: t.wins, losses: t.losses, winPercent: parseFloat(t.winningPercentage), gamesBehind: t.gamesBack == '-' ? 0 : parseFloat(t.gamesBack) },
-        d: { winPercent: t.winningPercentage, gamesBehind: t.gamesBack, streak: (t.streak || {}).streakCode },
+        s: { wins: t.wins, losses: t.losses, winPercent: parseFloat(t.winningPercentage), gamesBehind: gb(t) },
+        d: { winPercent: t.winningPercentage, gamesBehind: gb(t) ? String(gb(t)) : '-', streak: (t.streak || {}).streakCode },
       })),
     }));
   }
@@ -193,7 +203,7 @@
 
   // ---------- Ficha del equipo ----------
   const PALABRA = { futbol: 'club de fútbol', basquet: 'baloncesto', beisbol: 'béisbol', americano: 'fútbol americano', hockey: 'hockey' };
-  const FICHAJE = /fichaj|traspas|mercado de pases|refuerz|cedid|préstamo|prestamo|firm[aó]|contrat|transfer|lleg[aó] a|nuevo jugador|se va|salida|renov|cambio|canje|agente libre|waiv|draft/i;
+  const FICHAJE = /\b(fichaj\w*|ficha por|traspas\w*|mercado de pases|refuerzo\w*|cedid[oa]s?|préstamo|prestamo|firma con|firmó con|firmará|renov\w*|canje\w*|agente libre|transfer\w*|libro de pases|llega al|nuevo jugador)\b/i;
   let teamEl = null;
   function abrirPanel() {
     if (!teamEl) {
