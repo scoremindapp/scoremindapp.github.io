@@ -769,6 +769,11 @@ def validar(texto, g):
     if tot <= 0:
         return None
     pr = {k: round(100 * v / tot, 1) for k, v in pr.items()}
+    base = (g.get("modelo") or {}).get("prob") or {}
+    if all(k in base for k in pr):  # como los profesionales: la IA no se aleja más de 10 puntos del modelo matemático
+        pr = {k: min(max(v, base[k] - 10), base[k] + 10) for k, v in pr.items()}
+        t2 = sum(pr.values())
+        pr = {k: round(100 * v / t2, 1) for k, v in pr.items()}
     gan = max(pr, key=pr.get)  # el ganador siempre es el de mayor probabilidad
     conf = r.get("confianza") if r.get("confianza") in ("alta", "media", "baja") else "media"
     if conf == "alta" and pr[gan] < 65:
@@ -813,7 +818,7 @@ def validar(texto, g):
 def pedir_ia(g, fecha_txt):
     if not GEMINI_KEY:
         return None
-    datos = {k: g.get(k) for k in ("league", "time", "home", "away", "rec", "p", "cuotas", "form", "injuries_by_team", "contexto")}
+    datos = {k: g.get(k) for k in ("league", "time", "home", "away", "rec", "p", "cuotas", "form", "injuries_by_team", "contexto", "modelo")}
     datos["deporte"] = {"futbol": "fútbol", "basquet": "básquetbol", "beisbol": "béisbol (el marcador son carreras, normalmente entre 0 y 12 por equipo)",
                         "americano": "fútbol americano (NFL)", "hockey": "hockey sobre hielo (el marcador son goles, normalmente entre 0 y 7)"}.get(g.get("sport"), g.get("sport"))
     empate = "futbol" == g.get("sport")
@@ -821,7 +826,7 @@ def pedir_ia(g, fecha_txt):
         "Eres un analista deportivo de élite. Trabajas con el mismo método que los mejores analistas y modelos "
         "del mundo (Dixon-Coles, SPI de FiveThirtyEight, modelos profesionales de béisbol y NBA, mercados eficientes). "
         f"Analiza este partido que se juega hoy {fecha_txt} (hora de Chile).\n\n"
-        + experto.instrucciones(g.get("sport")) + "\n\n"
+        + experto.instrucciones(g.get("sport")) + (experto.INSTRUCCION_MODELO if g.get("modelo") else "") + "\n\n"
         "DATOS REALES DE HOY:\n" + json.dumps(datos, ensure_ascii=False) + "\n\n"
         "Significado: rec = récord de temporada; p = probabilidad base de ganar en % según las casas de apuestas "
         "(h local, a visita, d empate); form = últimos 5 partidos (G gana, P pierde, E empata, el más reciente al "
@@ -910,6 +915,7 @@ def main():
             break
         print(f"IA analizando {g['home']} vs {g['away']}…")
         experto.contexto(g, get_json)
+        g["modelo"] = experto.modelo(g)
         ia = pedir_ia(g, fecha_txt)
         if ia:
             g["analysis"] = ia.pop("analisis")

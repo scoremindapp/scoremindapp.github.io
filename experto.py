@@ -386,3 +386,153 @@ SIGNIFICADO_CONTEXTO = (
     "contexto.elo = rating Elo europeo de cada club y expectativa del local según Elo; contexto.xg = goles esperados a favor y en contra "
     "por partido (temporada y últimos 6) comparados con los goles reales; contexto.clima = pronóstico a la hora del partido."
 )
+
+
+# ================================================================== MODELO MATEMÁTICO (como los profesionales)
+# Fútbol: Poisson con corrección Dixon-Coles + Elo. Básquet/NFL: margen esperado con distribución normal.
+# Hockey: Poisson. Béisbol: carreras esperadas con ajuste por abridor (FIP) y Poisson.
+# Si hay cuotas de las casas, se mezclan (el mercado pesa más, como hacen los analistas serios).
+import math
+
+
+def _pois(k, lam):
+    return math.exp(-lam) * lam ** k / math.factorial(k)
+
+
+def _matriz(lh, la, rho=0.0, n=11):
+    """Probabilidades de cada marcador. rho < 0 = corrección Dixon-Coles (más empates 0-0 y 1-1)."""
+    m = [[_pois(i, lh) * _pois(j, la) for j in range(n)] for i in range(n)]
+    if rho:
+        m[0][0] *= 1 - lh * la * rho
+        m[0][1] *= 1 + lh * rho
+        m[1][0] *= 1 + la * rho
+        m[1][1] *= 1 - rho
+    s = sum(map(sum, m))
+    return [[v / s for v in fila] for fila in m]
+
+
+def _resumen(m):
+    n = len(m)
+    h = sum(m[i][j] for i in range(n) for j in range(n) if i > j)
+    d = sum(m[i][i] for i in range(n))
+    a = 1 - h - d
+    i, j = max(((i, j) for i in range(n) for j in range(n)), key=lambda x: m[x[0]][x[1]])
+    tot = [0.0] * (2 * n)
+    for x in range(n):
+        for y in range(n):
+            tot[x + y] += m[x][y]
+    return h, d, a, f"{i}-{j}", tot
+
+
+def _ncdf(x):
+    return 0.5 * (1 + math.erf(x / math.sqrt(2)))
+
+
+def _promedio_liga(tabla, k):
+    v = [t[k] for t in tabla.values() if t and t.get(k) is not None]
+    return sum(v) / len(v) if v else None
+
+
+def modelo(g):
+    """Calcula probabilidades con matemáticas, sin IA. Devuelve dict o None si faltan datos."""
+    c = g.get("contexto") or {}
+    tab = c.get("tabla") or {}
+    th, ta = tab.get("h") or {}, tab.get("a") or {}
+    dep = g.get("sport")
+    des = c.get("descanso") or {}
+    cansado = {k: bool((des.get(k) or {}).get("jugo_ayer")) for k in ("h", "a")}
+    out = None
+    try:
+        if dep == "futbol":
+            liga = _tablas.get(g.get("ruta")) or {}
+            prom = _promedio_liga(liga, "a_favor_por_partido") or 1.35
+            def ataque(t, x):
+                gf = (x or {}).get("xg_a_favor_por_partido") or t.get("a_favor_por_partido")
+                return (gf or prom) / prom
+            def defensa(t, x):
+                gc = (x or {}).get("xg_en_contra_por_partido") or t.get("en_contra_por_partido")
+                return (gc or prom) / prom
+            xg = c.get("xg") or {}
+            if th.get("a_favor_por_partido") is None and not xg.get("h"):
+                return None
+            lh = prom * ataque(th, xg.get("h")) * defensa(ta, xg.get("a")) * 1.12   # localía ≈ +0,3 goles
+            la = prom * ataque(ta, xg.get("a")) * defensa(th, xg.get("h")) * 0.90
+            lh *= 0.95 if cansado["h"] else 1
+            la *= 0.95 if cansado["a"] else 1
+            h, d, a, marc, tot = _resumen(_matriz(lh, la, rho=-0.10))
+            elo = c.get("elo") or {}
+            if elo.get("expectativa_local"):  # mezcla con Elo: reparte la expectativa en local/empate/visita
+                e = elo["expectativa_local"] / 100
+                eh, ea = max(0.0, e - d / 2), max(0.0, 1 - e - d / 2)
+                h, a = 0.6 * h + 0.4 * eh, 0.6 * a + 0.4 * ea
+                s = h + d + a
+                h, d, a = h / s, d / s, a / s
+            out = {"prob": {"h": h, "d": d, "a": a}, "esperado": {"h": round(lh, 2), "a": round(la, 2)}, "marcador": marc,
+                   "mas_2_5": round(100 * (1 - sum(tot[:3])), 1), "ambos_marcan": None}
+        elif dep in ("basquet", "americano"):
+            if th.get("dif_por_partido") is None or ta.get("dif_por_partido") is None:
+                return None
+            loc, sd, b2b = {"basquet": (2.5, 12.0, 2.5), "americano": (1.8, 13.5, 0.0)}[dep]
+            margen = (th["dif_por_partido"] - ta["dif_por_partido"]) / 2 + loc
+            margen += (-b2b if cansado["h"] else 0) + (b2b if cansado["a"] else 0)
+            ph = _ncdf(margen / sd)
+            total = None
+            if all(x.get(k) is not None for x in (th, ta) for k in ("a_favor_por_partido", "en_contra_por_partido")):
+                total = round((th["a_favor_por_partido"] + ta["en_contra_por_partido"]) / 2 + (ta["a_favor_por_partido"] + th["en_contra_por_partido"]) / 2, 1)
+            out = {"prob": {"h": ph, "a": 1 - ph}, "margen_local": round(margen, 1), "total_esperado": total}
+        elif dep == "hockey":
+            if th.get("a_favor_por_partido") is None:
+                return None
+            lh = (th["a_favor_por_partido"] + ta["en_contra_por_partido"]) / 2 * 1.04
+            la = (ta["a_favor_por_partido"] + th["en_contra_por_partido"]) / 2 * 0.96
+            lh *= 0.94 if cansado["h"] else 1
+            la *= 0.94 if cansado["a"] else 1
+            h, d, a, marc, tot = _resumen(_matriz(lh, la))
+            ph = h + d * (lh / (lh + la))  # los empates se definen en prórroga/penales
+            ph = 0.5 + (ph - 0.5) * 0.85  # el hockey tiene mucha suerte (arqueros, rebotes)
+            out = {"prob": {"h": ph, "a": 1 - ph}, "esperado": {"h": round(lh, 2), "a": round(la, 2)}, "marcador": marc}
+        elif dep == "beisbol":
+            if th.get("carreras_anotadas_por_juego") is None or ta.get("carreras_anotadas_por_juego") is None:
+                return None
+            liga = 0.5 * (th["carreras_anotadas_por_juego"] + ta["carreras_anotadas_por_juego"] + th["carreras_permitidas_por_juego"] + ta["carreras_permitidas_por_juego"]) / 2
+            ab = c.get("abridores") or {}
+            def pitcheo(lado, permitidas):
+                fip = (ab.get(lado) or {}).get("fip")
+                ent = (ab.get(lado) or {}).get("entradas") or 0
+                if fip and ent >= 15:  # el abridor lanza ~60% del juego; el resto es el bullpen del equipo
+                    return 0.6 * (fip / 4.3) * liga + 0.4 * permitidas
+                return permitidas
+            lh = (th["carreras_anotadas_por_juego"] + pitcheo("a", ta["carreras_permitidas_por_juego"])) / 2 * 1.03
+            la = (ta["carreras_anotadas_por_juego"] + pitcheo("h", th["carreras_permitidas_por_juego"])) / 2 * 0.97
+            h, d, a, marc, tot = _resumen(_matriz(lh, la, n=21))
+            ph = h + d * 0.53  # los empates van a extra innings (leve ventaja local)
+            ph = 0.5 + (ph - 0.5) * 0.65  # el béisbol es muy aleatorio: Poisson exagera la ventaja (los favoritos rara vez pasan de 65%)
+            out = {"prob": {"h": ph, "a": 1 - ph}, "esperado": {"h": round(lh, 2), "a": round(la, 2)}, "marcador": marc,
+                   "total_esperado": round(lh + la, 1)}
+    except Exception as e:  # noqa: BLE001
+        print(f"  ! modelo matemático falló en {g.get('home')}: {e}")
+        return None
+    if not out:
+        return None
+    # Mezcla con el mercado: si hay cuotas, pesan 65% (son la referencia más precisa que existe)
+    p = g.get("p") or {}
+    pm = {k: v * 100 for k, v in out["prob"].items()}
+    if p and all(p.get(k) is not None for k in pm):
+        base = {k: 0.65 * float(p[k]) + 0.35 * pm[k] for k in pm}
+        out["fuente"] = "mercado 65% + modelo 35%"
+    else:
+        base = pm
+        out["fuente"] = "modelo matemático (sin cuotas)"
+    s = sum(base.values())
+    out["prob"] = {k: round(100 * v / s, 1) for k, v in base.items()}
+    out["prob_modelo_puro"] = {k: round(v, 1) for k, v in pm.items()}
+    return out
+
+
+INSTRUCCION_MODELO = (
+    "\n\nMODELO MATEMÁTICO (ya calculado para ti con los métodos de los profesionales: Poisson/Dixon-Coles y Elo en fútbol, "
+    "margen esperado con distribución normal en básquet y NFL, Poisson en hockey, carreras esperadas con FIP del abridor en béisbol; "
+    "y mezclado con el mercado si hay cuotas). Úsalo como tu punto de partida: tu probabilidad final debe quedar cerca de "
+    "modelo.prob (normalmente a menos de 5 puntos) y solo alejarte hasta 10 puntos si tienes información concreta que el "
+    "modelo no ve (bajas de estrellas, motivación, noticias). Los goles/carreras esperados te dicen el marcador y los totales."
+)
