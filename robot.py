@@ -685,6 +685,8 @@ def cifrar_vip(data):
         if not paquete:
             continue
         g["tiene_ia"] = "ia" in paquete
+        if "ia" in paquete and not g.get("p"):
+            g["pb"] = paquete["ia"].get("prob")  # probabilidades visibles en el plan básico
         nonce = os.urandom(12)
         g["vip"] = base64.b64encode(nonce + aes.encrypt(nonce, json.dumps(paquete, ensure_ascii=False).encode(), None)).decode()
     return data

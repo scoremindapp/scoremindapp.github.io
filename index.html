@@ -512,6 +512,10 @@ function aplicarVip(){
     if(lib!=null)g.libre=g.id==lib;
     if(v){if(g._o){Object.assign(g,g._o);delete g._o}}
     else if(!g.libre&&!g._o&&CV.some(k=>g[k])){g._o={};for(const k of CV)if(g[k]!=null){g._o[k]=g[k];delete g[k]}g.tiene_ia=!!g._o.ia}
+    // Plan básico: si no hay probabilidades de las casas, se muestran las de la IA (gana / empate / gana)
+    if(g._pIA&&(v||g.libre)){g.p=null;delete g._pIA}
+    const pb=g.pb||(g._o&&g._o.ia&&g._o.ia.prob);
+    if(!g.p&&pb&&!g.ia){g.p=Object.assign({},pb);g._pIA=true;g._lam=null}
   }
 }
 let claveVip=null;
@@ -668,7 +672,7 @@ $('back').addEventListener("click",closeG);
 document.addEventListener('keydown',e=>{if(e.key=='Escape'&&cur)closeG()});
 $('go').addEventListener('click',async()=>{
   if(!sample||!cur)return;const g=cur;const b=$('go');b.disabled=true;$('ai').textContent='Analizando…';
-  const p=g.p?`Probabilidades de victoria (modelo Sportradar): ${g.home} ${g.p.h}%${g.p.d!=null?`, empate ${g.p.d}%`:''}, ${g.away} ${g.p.a}%.`:'Sin probabilidades publicadas.';
+  const p=g.p?`Probabilidades de victoria (${g._pIA?'IA de ScoreMind':'modelo base'}): ${g.home} ${g.p.h}%${g.p.d!=null?`, empate ${g.p.d}%`:''}, ${g.away} ${g.p.a}%.`:'Sin probabilidades publicadas.';
   const inj=g.injuries&&g.injuries.length?'Bajas reportadas hoy: '+g.injuries.join('; ')+'.':'No hay reporte de bajas cargado.';
   const prompt=`Eres un analista deportivo experto. Escribe en español latino un análisis previo del partido ${g.home} (local) vs ${g.away} (visita), ${g.league}, que se juega hoy ${D.label} a las ${g.time} hora de Chile.\n${p}\n${inj}\nIncluye, con títulos cortos en texto plano (sin markdown ni asteriscos): 1) Cómo llega cada equipo y su estilo, según lo que sepas (aclara en una línea que tu información puede no estar al día). 2) Jugadores clave y cómo influyen. 3) Claves del partido. 4) Predicción: ganador, marcador o puntaje probable y 2 o 3 mercados con mayor probabilidad (goles/puntos totales, etc.) con nivel de confianza bajo, medio o alto. Usa las probabilidades dadas como base. Máximo 260 palabras.`;
   try{const r=await sample(prompt,{modelTier:'default',onText:({text})=>{if(cur===g)$('ai').textContent=text}});if(cur===g)$('ai').textContent=r.text}
