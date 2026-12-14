@@ -564,6 +564,38 @@ def actualizar_resultados(juegos):
 MAX_VIVO = int(os.environ.get("MAX_VIVO") or 12)  # comentarios de IA en vivo por día (cuota gratis)
 
 
+MODELOS_IA = [m for m in dict.fromkeys([GEMINI_MODEL, "gemini-flash-latest", "gemini-2.5-flash", "gemini-2.5-flash-lite", "gemini-flash-lite-latest"]) if m]
+_modelo_ok = None
+
+
+def gemini(prompt, temperatura=0.4):
+    """Llama a Gemini y devuelve el texto. Prueba varios modelos si uno ya no existe."""
+    global _modelo_ok
+    body = json.dumps({"contents": [{"parts": [{"text": prompt}]}],
+                       "generationConfig": {"responseMimeType": "application/json", "temperature": temperatura}}).encode("utf-8")
+    modelos = [_modelo_ok] if _modelo_ok else MODELOS_IA
+    for m in modelos:
+        for i in range(3):
+            url = f"https://generativelanguage.googleapis.com/v1beta/models/{m}:generateContent"
+            req = urllib.request.Request(url, data=body, headers={"Content-Type": "application/json", "x-goog-api-key": GEMINI_KEY})
+            try:
+                with urllib.request.urlopen(req, timeout=90) as r:
+                    res = json.loads(r.read().decode("utf-8"))
+                _modelo_ok = m
+                return res["candidates"][0]["content"]["parts"][0]["text"]
+            except urllib.error.HTTPError as e:
+                detalle = e.read().decode("utf-8", "ignore")[:300]
+                print(f"  ! IA ({m}) respondió {e.code}: {detalle}")
+                if e.code in (429, 500, 503):
+                    time.sleep(20 * (i + 1))
+                    continue
+                break  # 400/403/404: probar el siguiente modelo
+            except Exception as e:  # noqa: BLE001
+                print(f"  ! error IA ({m}): {e}")
+                time.sleep(5)
+    return None
+
+
 def comentario_vivo(g, data):
     """Cada 30 min como máximo, la IA comenta un partido en juego y dice qué es más probable que pase."""
     r, ia = g.get("res") or {}, g.get("ia")
@@ -584,13 +616,10 @@ def comentario_vivo(g, data):
               "\nResponde SOLO con JSON: {\"texto\": \"máximo 70 palabras en español latino, sin markdown: qué está "
               "pasando y qué es más probable que pase de aquí al final (próximo gol, ganador, goles/puntos, corners o "
               "tarjetas)\", \"proximo\": \"h\" | \"a\" | \"nadie\" (quién es más probable que anote primero desde ahora)}")
-    url = f"https://generativelanguage.googleapis.com/v1beta/models/{GEMINI_MODEL}:generateContent?key={GEMINI_KEY}"
-    body = json.dumps({"contents": [{"parts": [{"text": prompt}]}],
-                       "generationConfig": {"responseMimeType": "application/json", "temperature": 0.5}}).encode("utf-8")
     try:
-        req = urllib.request.Request(url, data=body, headers={"Content-Type": "application/json"})
-        with urllib.request.urlopen(req, timeout=60) as resp:
-            t = json.loads(resp.read().decode("utf-8"))["candidates"][0]["content"]["parts"][0]["text"]
+        t = gemini(prompt, 0.5)
+        if not t:
+            return
         j = json.loads(t[t.find("{"): t.rfind("}") + 1])
         g["vivo"] = {"ts": ahora.isoformat(), "hora": ahora.strftime("%H:%M"), "momento": r.get("detalle", ""),
                      "marcador": f"{r['h']}-{r['a']}", "texto": str(j.get("texto", "")).replace("*", "")[:600],
@@ -782,24 +811,13 @@ def pedir_ia(g, fecha_txt):
         'Cómo llegan / Bajas y su impacto / Claves del partido / Predicción. Máximo 220 palabras."}\n'
         "Confianza alta solo si el favorito supera 65% y la información lo respalda."
     )
-    url = f"https://generativelanguage.googleapis.com/v1beta/models/{GEMINI_MODEL}:generateContent?key={GEMINI_KEY}"
-    body = json.dumps({"contents": [{"parts": [{"text": prompt}]}],
-                       "generationConfig": {"responseMimeType": "application/json", "temperature": 0.4}}).encode("utf-8")
-    for i in range(3):
-        try:
-            req = urllib.request.Request(url, data=body, headers={"Content-Type": "application/json"})
-            with urllib.request.urlopen(req, timeout=60) as r:
-                res = json.loads(r.read().decode("utf-8"))
-            return validar(res["candidates"][0]["content"]["parts"][0]["text"], g)
-        except urllib.error.HTTPError as e:
-            print(f"  ! IA respondió {e.code}")
-            if e.code == 429:  # límite gratis: espera y reintenta
-                time.sleep(30 * (i + 1))
-                continue
-            return None
-        except Exception as e:  # noqa: BLE001
-            print(f"  ! error IA: {e}")
-            time.sleep(5)
+    t = gemini(prompt, 0.4)
+    if not t:
+        return None
+    try:
+        return validar(t, g)
+    except Exception as e:  # noqa: BLE001
+        print(f"  ! respuesta IA no válida: {e}")
     return None
 
 
@@ -867,7 +885,7 @@ def main():
 
     salida = {
         "date": hoy, "label": fecha_txt, "updated": ahora.strftime("%H:%M"),
-        "source": f"Datos de ESPN y análisis de IA ({GEMINI_MODEL}), actualizados hoy a las {ahora.strftime('%H:%M')}. Horario de Chile.",
+        "source": f"Datos de ESPN y análisis de IA ({_modelo_ok or GEMINI_MODEL}), actualizados hoy a las {ahora.strftime('%H:%M')}. Horario de Chile.",
         "record": record(hist), "vivo_usados": previo.get("vivo_usados", 0) if previo.get("date") == hoy else 0,
         "games": juegos,
     }
