@@ -1,0 +1,37 @@
+name: Resultados en vivo
+
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: robot
+  cancel-in-progress: false
+
+jobs:
+  vivo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install cryptography
+      - name: Actualizar resultados
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+          VIP_KEY: ${{ secrets.VIP_KEY }}
+        run: python robot.py --resultados
+      - name: Guardar
+        run: |
+          git config user.name "robot-deportes"
+          git config user.email "robot@users.noreply.github.com"
+          git add data.json; git add historial.json 2>/dev/null || true; git add dias 2>/dev/null || true
+          git commit -m "En vivo $(date -u +%H:%M)" || exit 0
+          git pull --rebase && git push
