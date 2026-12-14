@@ -257,7 +257,7 @@ def partidos_de_hoy():
                     "rec": {"h": rec(th), "a": rec(ta)}, "estado": (gm.get("status") or {}).get("detailedState", ""),
                     "abridores": {"h": (th.get("probablePitcher") or {}).get("fullName"), "a": (ta.get("probablePitcher") or {}).get("fullName")},
                     "abridores_id": {"h": (th.get("probablePitcher") or {}).get("id"), "a": (ta.get("probablePitcher") or {}).get("id")},
-                    "temporada": gm.get("season"), "mlb_sid": int(sid),
+                    "temporada": gm.get("season"), "mlb_sid": int(sid), "venue_id": (gm.get("venue") or {}).get("id"),
                     "p": None, "cuotas": None,
                 })
     for deporte, lid, nombre_liga in LIGAS_TSDB:
@@ -399,6 +399,10 @@ def completar(g):
     if pred and not g["p"]:
         g["p"] = pred
     g["injuries_by_team"] = lesionados(s, lideres_por_equipo(s))
+    ven = (s.get("gameInfo") or {}).get("venue") or {}
+    if ven:
+        g["sede"] = {"estadio": ven.get("fullName"), "ciudad": (ven.get("address") or {}).get("city"),
+                     "pais": (ven.get("address") or {}).get("country"), "interior": bool(ven.get("indoor"))}
     g["form"] = forma(s)
     g["injuries"] = [f"{eq}: {x}" for eq, xs in g["injuries_by_team"].items() for x in xs]
     al = alineaciones(s)
