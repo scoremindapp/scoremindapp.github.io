@@ -1,0 +1,23 @@
+{"date":"2026-12-14","label":"Lunes 14 de diciembre","source":"Probabilidades de victoria: Sportradar. Horario de Chile.","games":[
+{"id":"f1","sport":"futbol","league":"Serie A","time":"14:30","home":"Atalanta","away":"Genoa","p":{"h":53.4,"d":24.1,"a":22.5}},
+{"id":"f2","sport":"futbol","league":"Serie A","time":"16:45","home":"Juventus","away":"Monza","p":{"h":70.6,"d":17.7,"a":11.7}},
+{"id":"f3","sport":"futbol","league":"Premier League","time":"17:00","home":"Hull City","away":"Tottenham","p":{"h":22.7,"d":26.4,"a":50.9}},
+{"id":"f4","sport":"futbol","league":"La Liga","time":"17:00","home":"Espanyol","away":"Celta de Vigo","p":{"h":35.9,"d":29.7,"a":34.4}},
+{"id":"n1","sport":"nhl","league":"NHL","time":"16:00","home":"Ottawa Senators","away":"Buffalo Sabres","p":{"h":62.3,"a":37.7}},
+{"id":"n2","sport":"nhl","league":"NHL","time":"21:00","home":"Philadelphia Flyers","away":"Florida Panthers","p":{"h":45.2,"a":54.8}},
+{"id":"n3","sport":"nhl","league":"NHL","time":"21:30","home":"Montreal Canadiens","away":"Edmonton Oilers","p":{"h":50.5,"a":49.5}},
+{"id":"n4","sport":"nhl","league":"NHL","time":"23:00","home":"Colorado Avalanche","away":"Utah Mammoth","p":{"h":57.2,"a":42.8}},
+{"id":"n5","sport":"nhl","league":"NHL","time":"00:00","home":"San Jose Sharks","away":"Vancouver Canucks","p":{"h":66.2,"a":33.8}},
+{"id":"b1","sport":"nba","league":"NBA","time":"21:00","home":"Orlando Magic","away":"Philadelphia 76ers","p":{"h":44.9,"a":55.1}},
+{"id":"b2","sport":"nba","league":"NBA","time":"21:00","home":"Detroit Pistons","away":"Brooklyn Nets","p":{"h":74.6,"a":25.4}},
+{"id":"b3","sport":"nba","league":"NBA","time":"21:00","home":"Charlotte Hornets","away":"Toronto Raptors","p":{"h":48.6,"a":51.4}},
+{"id":"b4","sport":"nba","league":"NBA","time":"21:30","home":"Boston Celtics","away":"Washington Wizards","p":{"h":76.0,"a":24.0}},
+{"id":"b5","sport":"nba","league":"NBA","time":"22:00","home":"Dallas Mavericks","away":"Milwaukee Bucks","p":{"h":71.4,"a":28.6}},
+{"id":"b6","sport":"nba","league":"NBA","time":"22:00","home":"Memphis Grizzlies","away":"Golden State Warriors","p":{"h":47.5,"a":52.5}},
+{"id":"b7","sport":"nba","league":"NBA","time":"22:00","home":"Chicago Bulls","away":"Miami Heat","p":{"h":26.5,"a":73.5}},
+{"id":"b8","sport":"nba","league":"NBA","time":"22:30","home":"Houston Rockets","away":"New York Knicks","p":{"h":62.1,"a":37.9}},
+{"id":"b9","sport":"nba","league":"NBA","time":"23:00","home":"Utah Jazz","away":"Minnesota Timberwolves","p":{"h":36.4,"a":63.6}},
+{"id":"b10","sport":"nba","league":"NBA","time":"23:00","home":"Phoenix Suns","away":"Atlanta Hawks","p":{"h":53.4,"a":46.6}},
+{"id":"b11","sport":"nba","league":"NBA","time":"00:00","home":"Los Angeles Lakers","away":"New Orleans Pelicans","p":null},
+{"id":"a1","sport":"nfl","league":"NFL · Monday Night Football","time":"22:15","home":"Jacksonville Jaguars","away":"Pittsburgh Steelers","p":{"h":70.8,"a":29.2}}
+]}

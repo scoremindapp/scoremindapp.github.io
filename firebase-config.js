@@ -1,0 +1,22 @@
+// Configuración de Firebase (cuentas de usuario de ScoreMind).
+// Mientras esté en null, la app funciona en "modo demostración" (las cuentas solo se guardan en ese teléfono).
+// Cuando crees tu proyecto en Firebase, reemplaza null por el objeto que te da Firebase, por ejemplo:
+// window.FIREBASE_CONFIG = {
+//   apiKey: "AIza...",
+//   authDomain: "scoremind-xxxx.firebaseapp.com",
+//   projectId: "scoremind-xxxx",
+//   appId: "1:123:web:abc"
+// };
+window.FIREBASE_CONFIG = null;
+
+// Pagos y VIP. Mientras "servidor" esté en null, la página VIP funciona en modo demostración.
+window.SM_PAGOS = {
+  servidor: null,                 // dirección de tu servidor de pagos en Cloudflare, ej "https://scoremind-pagos.tu-usuario.workers.dev"
+  precios: { semanal: "$2.990", mensual: "$7.990" },
+  moneda: "CLP",
+  admin: null,                    // tu correo: verás el panel para activar VIP a mano
+  paypal: { clientId: null, planSemanal: null, planMensual: null },  // opcional
+  usdt: { activo: true, precios: { semanal: "3 USDT", mensual: "8 USDT" } },  // pagos automáticos en USDT (TRC20)
+  binance: { payId: null },       // opcional: tu Binance Pay ID (activación manual)
+  contacto: null                  // correo o WhatsApp donde te mandan el comprobante de Binance
+};

@@ -1,0 +1,879 @@
+"""
+Robot de análisis deportivo diario.
+1) Busca en internet todos los partidos de HOY (hora de Chile) en muchas ligas.
+2) Para cada partido descarga lesionados, forma reciente, récord, cuotas y probabilidades.
+3) Le pide a una IA gratuita (Gemini) que escriba el análisis.
+4) Guarda todo en data.json para que la app lo muestre.
+
+Corre solo todos los días en GitHub Actions. Costo: $0.
+"""
+import json
+import os
+import sys
+import time
+import urllib.request
+import urllib.error
+from datetime import datetime, timedelta
+from zoneinfo import ZoneInfo
+
+TZ = ZoneInfo("America/Santiago")
+ESPN = "https://site.api.espn.com/apis/site/v2/sports"
+GEMINI_KEY = os.environ.get("GEMINI_API_KEY", "").strip()
+GEMINI_MODEL = (os.environ.get("GEMINI_MODEL") or "gemini-2.5-flash-lite").strip()
+MAX_IA = int(os.environ.get("MAX_IA") or 25)  # máximo de análisis con IA por día (límite gratis)
+PAUSA_IA = float(os.environ.get("PAUSA_IA") or 7)  # segundos entre llamadas a la IA
+
+# (deporte_app, ruta_espn, nombre visible). Agrega o quita ligas aquí.
+LIGAS = [
+    # ---- Fútbol ----
+    ("futbol", "soccer/uefa.champions", "Champions League"),
+    ("futbol", "soccer/uefa.europa", "Europa League"),
+    ("futbol", "soccer/conmebol.libertadores", "Copa Libertadores"),
+    ("futbol", "soccer/eng.1", "Premier League"),
+    ("futbol", "soccer/esp.1", "La Liga"),
+    ("futbol", "soccer/ita.1", "Serie A"),
+    ("futbol", "soccer/ger.1", "Bundesliga"),
+    ("futbol", "soccer/fra.1", "Ligue 1"),
+    ("futbol", "soccer/por.1", "Liga de Portugal"),
+    ("futbol", "soccer/ned.1", "Eredivisie"),
+    ("futbol", "soccer/mex.1", "Liga MX"),
+    ("futbol", "soccer/arg.1", "Liga Argentina"),
+    ("futbol", "soccer/bra.1", "Brasileirão"),
+    ("futbol", "soccer/chi.1", "Primera División de Chile"),
+    ("futbol", "soccer/usa.1", "MLS"),
+    ("futbol", "soccer/eng.w.1", "Superliga Femenina (Inglaterra)"),
+    ("futbol", "soccer/usa.nwsl", "NWSL (Femenino EE.UU.)"),
+    # ---- Básquet ----
+    ("basquet", "basketball/nba", "NBA"),
+    ("basquet", "basketball/wnba", "WNBA"),
+    ("basquet", "basketball/nba-development", "NBA G League"),
+    ("basquet", "basketball/fiba", "FIBA (selecciones)"),
+    ("basquet", "basketball/nbl", "NBL Australia"),
+    # ("basquet", "basketball/mens-college-basketball", "NCAA"),  # muchos partidos al día: quita el # si la quieres
+    # ---- Fútbol americano ----
+    ("americano", "football/nfl", "NFL"),
+    ("americano", "football/college-football", "NCAA Football"),
+    # ---- Hockey ----
+    ("hockey", "hockey/nhl", "NHL"),
+    # ---- Béisbol ----
+    ("beisbol", "baseball/mlb", "MLB"),
+]
+
+# Béisbol de invierno, Japón y México: API oficial de MLB (gratis). (sportId, filtro de liga)
+MLBAPI = "https://statsapi.mlb.com/api/v1"
+LIGAS_MLBAPI = [
+    ("17", None),       # Ligas de invierno: LVBP Venezuela, LIDOM, Liga Mexicana del Pacífico, Puerto Rico, Serie del Caribe
+    ("31", None),       # NPB Japón (temporada marzo-octubre)
+    ("23", "mexic"),    # Liga Mexicana de Béisbol (LMB, verano)
+]
+
+
+def nombre_liga_mlb(n):
+    t = (n or "").lower()
+    for clave, bonito in (("venez", "LVBP Venezuela"), ("domin", "LIDOM República Dominicana"),
+                          ("pac", "Liga Mexicana del Pacífico"), ("clemente", "LBPRC Puerto Rico"),
+                          ("puerto", "LBPRC Puerto Rico"), ("caribe", "Serie del Caribe"), ("carib", "Serie del Caribe"),
+                          ("nippon", "NPB Japón"), ("central league", "NPB Japón"), ("pacific league", "NPB Japón"),
+                          ("mexic", "LMB México")):
+        if clave in t:
+            return bonito
+    return n or "Béisbol"
+
+
+# Ligas que no están en ESPN: se buscan en TheSportsDB (gratis). (deporte, id de liga, nombre)
+TSDB_KEY = os.environ.get("TSDB_KEY") or "123"
+LIGAS_TSDB = [
+    ("basquet", "4546", "EuroLiga"),
+    ("basquet", "4408", "Liga ACB España"),
+    ("basquet", "4734", "Liga Nacional Argentina"),
+]
+
+
+def get_json(url, intentos=3):
+    for i in range(intentos):
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 scoremind"})
+            with urllib.request.urlopen(req, timeout=25) as r:
+                return json.loads(r.read().decode("utf-8"))
+        except Exception as e:  # noqa: BLE001
+            if i == intentos - 1:
+                print(f"  ! no se pudo leer {url}: {e}")
+                return None
+            time.sleep(2 * (i + 1))
+
+
+def ml_a_prob(ml):
+    """Convierte cuota americana (moneyline) a probabilidad implícita."""
+    try:
+        ml = float(ml)
+    except (TypeError, ValueError):
+        return None
+    if ml == 0:
+        return None
+    return 100 / (ml + 100) if ml > 0 else -ml / (-ml + 100)
+
+
+def probs_desde_cuotas(comp):
+    odds = (comp.get("odds") or [None])[0]
+    if not odds:
+        return None
+    h = ml_a_prob((odds.get("homeTeamOdds") or {}).get("moneyLine"))
+    a = ml_a_prob((odds.get("awayTeamOdds") or {}).get("moneyLine"))
+    d = ml_a_prob((odds.get("drawOdds") or {}).get("moneyLine"))
+    if h is None or a is None:
+        return None
+    tot = h + a + (d or 0)  # quita el margen de la casa
+    out = {"h": round(100 * h / tot, 1), "a": round(100 * a / tot, 1)}
+    if d:
+        out["d"] = round(100 * d / tot, 1)
+    return out
+
+
+def linea_cuotas(comp):
+    odds = (comp.get("odds") or [None])[0]
+    if not odds:
+        return None
+    partes = []
+    if odds.get("details"):
+        partes.append(f"Hándicap: {odds['details']}")
+    if odds.get("overUnder") is not None:
+        partes.append(f"Total: {odds['overUnder']}")
+    prov = (odds.get("provider") or {}).get("name")
+    return " · ".join(partes) + (f" ({prov})" if prov and partes else "") if partes else None
+
+
+def lesionados(summary, lideres):
+    out = {}
+    for t in summary.get("injuries") or []:
+        nombre_eq = (t.get("team") or {}).get("displayName", "")
+        lista = []
+        for inj in t.get("injuries") or []:
+            atl = (inj.get("athlete") or {}).get("displayName", "?")
+            estado = inj.get("status", "")
+            tipo = (inj.get("details") or {}).get("type") or ""
+            clave = " (JUGADOR CLAVE)" if atl in lideres else ""
+            lista.append(f"{atl}: {estado}{' - ' + tipo if tipo else ''}{clave}")
+        if lista:
+            out[nombre_eq] = lista
+    return out
+
+
+def lideres_por_equipo(summary):
+    """Jugadores que lideran estadísticas de su equipo (sirve para saber si un lesionado es importante)."""
+    nombres = set()
+    for t in summary.get("leaders") or []:
+        for cat in t.get("leaders") or []:
+            for l in (cat.get("leaders") or [])[:1]:
+                n = (l.get("athlete") or {}).get("displayName")
+                if n:
+                    nombres.add(n)
+    return nombres
+
+
+def forma(summary):
+    out = {}
+    for t in summary.get("lastFiveGames") or []:
+        nombre = (t.get("team") or {}).get("displayName", "")
+        res = [e.get("gameResult", "") for e in (t.get("events") or [])]
+        res = "".join({"W": "G", "L": "P", "D": "E"}.get(r, r) for r in res)
+        if res:
+            out[nombre] = res
+    return out
+
+
+def probs_predictor(summary):
+    p = summary.get("predictor") or {}
+    try:
+        h = float((p.get("homeTeam") or {}).get("gameProjection"))
+        a = float((p.get("awayTeam") or {}).get("gameProjection"))
+    except (TypeError, ValueError):
+        return None
+    return {"h": round(h, 1), "a": round(a, 1)}
+
+
+def partidos_de_hoy():
+    hoy = datetime.now(TZ).date()
+    fechas = [(hoy + timedelta(days=d)).strftime("%Y%m%d") for d in (0, 1)]
+    juegos, vistos = [], set()
+    for deporte, ruta, nombre_liga in LIGAS:
+        print(f"Buscando {nombre_liga}…")
+        for f in fechas:
+            sb = get_json(f"{ESPN}/{ruta}/scoreboard?dates={f}")
+            if not sb:
+                continue
+            for ev in sb.get("events") or []:
+                if ev["id"] in vistos:
+                    continue
+                inicio = datetime.fromisoformat(ev["date"].replace("Z", "+00:00")).astimezone(TZ)
+                # día deportivo: de 06:00 de hoy a 05:59 de mañana (incluye partidos de madrugada)
+                if not (datetime.combine(hoy, datetime.min.time(), TZ) + timedelta(hours=6)
+                        <= inicio < datetime.combine(hoy, datetime.min.time(), TZ) + timedelta(hours=30)):
+                    continue
+                vistos.add(ev["id"])
+                comp = ev["competitions"][0]
+                eq = {c["homeAway"]: c for c in comp["competitors"]}
+                if "home" not in eq or "away" not in eq:
+                    continue
+                rec = lambda c: ((c.get("records") or [{}])[0]).get("summary")  # noqa: E731
+                juegos.append({
+                    "eid": ev["id"], "sport": deporte, "league": nombre_liga, "ruta": ruta,
+                    "inicio": inicio.isoformat(), "time": inicio.strftime("%H:%M"),
+                    "home": eq["home"]["team"]["displayName"], "away": eq["away"]["team"]["displayName"],
+                    "logo": {"h": eq["home"]["team"].get("logo"), "a": eq["away"]["team"].get("logo")},
+                    "tid": {"h": eq["home"]["team"].get("id"), "a": eq["away"]["team"].get("id")},
+                    "rec": {"h": rec(eq["home"]), "a": rec(eq["away"])},
+                    "estado": ((ev.get("status") or {}).get("type") or {}).get("description", ""),
+                    "p": probs_desde_cuotas(comp), "cuotas": linea_cuotas(comp),
+                })
+    for sid, filtro in LIGAS_MLBAPI:
+        print(f"Buscando béisbol (MLB API, sportId {sid})…")
+        r = get_json(f"{MLBAPI}/schedule?sportId={sid}&startDate={hoy.isoformat()}"
+                     f"&endDate={(hoy + timedelta(days=1)).isoformat()}&hydrate=team(league),probablePitcher")
+        for d in (r or {}).get("dates") or []:
+            for gm in d.get("games") or []:
+                eid = f"mlb-{gm.get('gamePk')}"
+                if eid in vistos or not gm.get("gameDate"):
+                    continue
+                inicio = datetime.fromisoformat(gm["gameDate"].replace("Z", "+00:00")).astimezone(TZ)
+                base = datetime.combine(hoy, datetime.min.time(), TZ)
+                if not (base + timedelta(hours=6) <= inicio < base + timedelta(hours=30)):
+                    continue
+                th, ta = gm["teams"]["home"], gm["teams"]["away"]
+                liga = ((th.get("team") or {}).get("league") or {}).get("name", "")
+                if filtro and filtro not in liga.lower():
+                    continue
+                vistos.add(eid)
+                rec = lambda t: (f"{t['leagueRecord']['wins']}-{t['leagueRecord']['losses']}"  # noqa: E731
+                                 if t.get("leagueRecord") else None)
+                juegos.append({
+                    "eid": eid, "sport": "beisbol", "league": nombre_liga_mlb(liga), "ruta": "mlbapi", "fuente": "mlbapi",
+                    "inicio": inicio.isoformat(), "time": inicio.strftime("%H:%M"),
+                    "home": th["team"]["name"], "away": ta["team"]["name"],
+                    "logo": {"h": f"https://www.mlbstatic.com/team-logos/{th['team']['id']}.svg",
+                             "a": f"https://www.mlbstatic.com/team-logos/{ta['team']['id']}.svg"},
+                    "rec": {"h": rec(th), "a": rec(ta)}, "estado": (gm.get("status") or {}).get("detailedState", ""),
+                    "abridores": {"h": (th.get("probablePitcher") or {}).get("fullName"), "a": (ta.get("probablePitcher") or {}).get("fullName")},
+                    "p": None, "cuotas": None,
+                })
+    for deporte, lid, nombre_liga in LIGAS_TSDB:
+        print(f"Buscando {nombre_liga}…")
+        for d in (hoy, hoy + timedelta(days=1)):
+            r = get_json(f"https://www.thesportsdb.com/api/v1/json/{TSDB_KEY}/eventsday.php?d={d.isoformat()}&l={lid}")
+            for ev in (r or {}).get("events") or []:
+                eid = "tsdb-" + str(ev.get("idEvent"))
+                ts = ev.get("strTimestamp")
+                if eid in vistos or not ts:
+                    continue
+                inicio = datetime.fromisoformat(ts.replace("Z", "")).replace(tzinfo=ZoneInfo("UTC")).astimezone(TZ)
+                base = datetime.combine(hoy, datetime.min.time(), TZ)
+                if not (base + timedelta(hours=6) <= inicio < base + timedelta(hours=30)):
+                    continue
+                vistos.add(eid)
+                juegos.append({
+                    "eid": eid, "sport": deporte, "league": nombre_liga, "ruta": "tsdb", "fuente": "tsdb",
+                    "inicio": inicio.isoformat(), "time": inicio.strftime("%H:%M"),
+                    "home": ev.get("strHomeTeam"), "away": ev.get("strAwayTeam"),
+                    "logo": {"h": ev.get("strHomeTeamBadge"), "a": ev.get("strAwayTeamBadge")},
+                    "rec": {}, "estado": ev.get("strStatus") or "", "p": None, "cuotas": None,
+                })
+    juegos.sort(key=lambda g: g["inicio"])
+    return juegos
+
+
+_DT = {}
+
+
+def tecnico(ruta, tid):
+    """Director técnico desde la ficha del equipo (si la fuente lo publica)."""
+    if not tid or ruta in ("tsdb", "mlbapi"):
+        return None
+    clave = f"{ruta}/{tid}"
+    if clave not in _DT:
+        j = get_json(f"{ESPN}/{ruta}/teams/{tid}/roster") or {}
+        c = j.get("coach") or (j.get("team") or {}).get("coach")
+        if isinstance(c, list):
+            c = c[0] if c else None
+        nombre = None
+        if isinstance(c, dict):
+            nombre = c.get("displayName") or " ".join(x for x in (c.get("firstName"), c.get("lastName")) if x) or None
+        _DT[clave] = nombre
+    return _DT[clave]
+
+
+def nombre_de(x):
+    """Nombre de un jugador venga como venga (objeto, atleta o texto)."""
+    if not x:
+        return None
+    if isinstance(x, str):
+        return x
+    if isinstance(x, list):
+        x = x[0] if x else {}
+    at = x.get("athlete") if isinstance(x.get("athlete"), dict) else x
+    return at.get("displayName") or at.get("fullName")
+
+
+TIPOS_EV = {"goal": "gol", "penalty - scored": "gol de penal", "own goal": "autogol", "yellow card": "amarilla",
+            "red card": "roja", "second yellow card": "roja", "substitution": "cambio", "penalty - missed": "penal fallado",
+            "penalty - saved": "penal atajado", "halftime": "entretiempo", "end regular time": "final"}
+
+
+def eventos(summary, g):
+    """Relato del partido: goles, tarjetas y cambios con su minuto."""
+    out = []
+    nombres = {g["home"]: "h", g["away"]: "a"}
+    for e in summary.get("keyEvents") or []:
+        t = ((e.get("type") or {}).get("text") or "").lower()
+        tipo = TIPOS_EV.get(t) or ("gol" if "goal" in t and "own" not in t else None)
+        if not tipo:
+            continue
+        eq = nombres.get((e.get("team") or {}).get("displayName"), "")
+        part = [nombre_de(p) for p in e.get("participants") or []]
+        txt = e.get("text") or e.get("shortText") or ""
+        j1, j2 = (part + [None, None])[:2]
+        if tipo == "cambio":
+            import re
+            m = re.search(r"\.\s*(.+?) replaces (.+?)(?:\.|$)", txt)
+            if m:
+                j1, j2 = m.group(1).strip(), m.group(2).strip()
+        out.append({"min": (e.get("clock") or {}).get("displayValue", ""), "tipo": tipo, "eq": eq, "j": j1, "j2": j2})
+    return out
+
+
+def alineaciones(summary):
+    """Titulares, suplentes y formación de cada equipo (fútbol), cuando ya fueron publicadas."""
+    out = {}
+    for t in summary.get("rosters") or []:
+        lado = {"home": "h", "away": "a"}.get(t.get("homeAway"))
+        lista = t.get("roster") or []
+        if not lado or not lista:
+            continue
+        def jug(p):
+            at = p.get("athlete") or {}
+            foto = (at.get("headshot") or {}).get("href") or (
+                f"https://a.espncdn.com/i/headshots/soccer/players/full/{at['id']}.png" if at.get("id") else None)
+            return {"n": at.get("displayName", "?"), "corto": at.get("shortName") or at.get("lastName") or "",
+                    "foto": foto, "num": p.get("jersey") or "",
+                    "pos": (p.get("position") or {}).get("abbreviation", ""),
+                    "sale": bool(p.get("subbedOut")), "entra": bool(p.get("subbedIn"))}
+        tit = sorted([p for p in lista if p.get("starter")], key=lambda p: int(p.get("formationPlace") or 99))
+        sup = [p for p in lista if not p.get("starter")]
+        cancha = [jug(p) for p in tit]
+        # cambios: el que entra ocupa la posición del que salió
+        for _ in range(5):
+            hubo = False
+            for p in sup:
+                if not p.get("subbedIn"):
+                    continue
+                por = nombre_de(p.get("subbedInFor"))
+                nuevo = jug(p)
+                if any(x["n"] == nuevo["n"] for x in cancha):
+                    continue
+                for i, x in enumerate(cancha):
+                    if por and x["n"] == por:
+                        nuevo["por"] = por
+                        cancha[i] = nuevo
+                        hubo = True
+                        break
+            if not hubo:
+                break
+        en_cancha = {x["n"] for x in cancha}
+        out[lado] = {"formacion": t.get("formation") or "", "titulares": cancha,
+                     "inicial": [jug(p) for p in tit],
+                     "suplentes": [dict(jug(p), en_cancha=jug(p)["n"] in en_cancha) for p in sup]}
+    return out if len(out) == 2 and out["h"]["titulares"] and out["a"]["titulares"] else None
+
+
+def completar(g):
+    if g.get("fuente") in ("tsdb", "mlbapi"):  # sin lesionados ni cuotas: la IA usa su conocimiento
+        g["injuries"], g["form"] = [], {}
+        return
+    s = get_json(f"{ESPN}/{g['ruta']}/summary?event={g['eid']}")
+    if not s:
+        return
+    pred = probs_predictor(s)
+    if pred and not g["p"]:
+        g["p"] = pred
+    g["injuries_by_team"] = lesionados(s, lideres_por_equipo(s))
+    g["form"] = forma(s)
+    g["injuries"] = [f"{eq}: {x}" for eq, xs in g["injuries_by_team"].items() for x in xs]
+    al = alineaciones(s)
+    if al:
+        g["alin"] = al
+    dts = {k: tecnico(g["ruta"], (g.get("tid") or {}).get(k)) for k in ("h", "a")}
+    if any(dts.values()):
+        g["dt"] = dts
+
+
+TIPOS_F = ["goles_mas", "goles_menos", "ambos_marcan_si", "ambos_marcan_no", "corners_mas", "corners_menos",
+           "tarjetas_mas", "tarjetas_menos", "handicap"]
+TIPOS_O = ["puntos_mas", "puntos_menos", "handicap"]
+
+
+def num(x):
+    return f"{x:g}".replace(".", ",")
+
+
+def nombre_mercado(m, g):
+    t, l = m["tipo"], m["linea"]
+    if t == "handicap":
+        eq = g["home"] if m.get("equipo") == "h" else g["away"]
+        return f"{eq} {'+' if l > 0 else ''}{num(l)}"
+    if t == "ambos_marcan_si":
+        return "Ambos marcan: sí"
+    if t == "ambos_marcan_no":
+        return "Ambos marcan: no"
+    que = {"goles": "goles", "corners": "corners", "tarjetas": "amarillas", "puntos": "puntos"}[t.split("_")[0]]
+    if g.get("sport") == "hockey" and que == "puntos":
+        que = "goles"
+    if g.get("sport") == "beisbol" and que == "puntos":
+        que = "carreras"
+    return f"{'Más' if t.endswith('_mas') else 'Menos'} de {num(l)} {que}"
+
+
+def calificar(g):
+    """Marca cada predicción de la IA: True (acertó), False (falló) o None (todavía no se sabe)."""
+    r, ia = g.get("res"), g.get("ia")
+    if not r or not ia or r.get("estado") == "pre":
+        return
+    h, a, fin = r["h"], r["a"], r["estado"] == "post"
+    tot = h + a
+
+    def linea_total(valor, linea, mas):
+        if valor is None:
+            return None
+        if mas:
+            return True if valor > linea else (False if fin else None)
+        return False if valor > linea else (True if fin else None)
+
+    out = {"ganador": None, "marcador": None, "mercados": []}
+    if fin:
+        real = "h" if h > a else "a" if a > h else "d"
+        out["ganador"] = ia["ganador"] == real
+        try:
+            ph, pa = [int(x) for x in ia.get("marcador", "").replace(" ", "").split("-")[:2]]
+            out["marcador"] = (ph, pa) == (h, a)
+        except ValueError:
+            out["marcador"] = None
+    for m in ia.get("mercados") or []:
+        t, l = m["tipo"], m["linea"]
+        mas = t.endswith("_mas")
+        if t.startswith(("goles", "puntos")):
+            v = linea_total(tot, l, mas)
+        elif t.startswith("corners"):
+            v = linea_total(r.get("corners"), l, mas)
+        elif t.startswith("tarjetas"):
+            v = linea_total(r.get("tarjetas"), l, mas)
+        elif t == "ambos_marcan_si":
+            v = True if (h > 0 and a > 0) else (False if fin else None)
+        elif t == "ambos_marcan_no":
+            v = False if (h > 0 and a > 0) else (True if fin else None)
+        elif t == "handicap" and fin:
+            mio, otro = (h, a) if m.get("equipo") == "h" else (a, h)
+            v = mio + l > otro if mio + l != otro else None
+        else:
+            v = None
+        out["mercados"].append(v)
+    g["check"] = out
+
+
+def estadistica(box, nombre):
+    total, hay = 0, False
+    for t in box.get("teams") or []:
+        for st in t.get("statistics") or []:
+            if st.get("name") == nombre:
+                try:
+                    total += int(float(st.get("displayValue")))
+                    hay = True
+                except (TypeError, ValueError):
+                    pass
+    return total if hay else None
+
+
+def actualizar_resultados(juegos):
+    ahora = datetime.now(TZ)
+    for g in juegos:
+        if (g.get("res") or {}).get("estado") == "post" and "check" in g:
+            continue
+        falta = datetime.fromisoformat(g["inicio"]) - ahora
+        if falta > timedelta(0):
+            # alineaciones: se publican ~1 hora antes; las buscamos desde 90 minutos antes
+            if g.get("sport") == "futbol" and g.get("fuente") is None and not g.get("alin") and falta < timedelta(minutes=90):
+                s0 = get_json(f"{ESPN}/{g['ruta']}/summary?event={g['eid']}")
+                al = alineaciones(s0 or {})
+                if al:
+                    g["alin"] = al
+            continue
+        if g.get("fuente") == "mlbapi":
+            r = get_json(f"{MLBAPI}/schedule?gamePk={g['eid'][4:]}&hydrate=linescore")
+            gm = (((r or {}).get("dates") or [{}])[0].get("games") or [None])[0]
+            if not gm:
+                continue
+            ab = (gm.get("status") or {}).get("abstractGameState", "Preview")
+            ls = gm.get("linescore") or {}
+            lado = {"Top": "Alta", "Bottom": "Baja", "Middle": "Mitad", "End": "Final"}.get(ls.get("inningState"), "")
+            g["res"] = {"h": int((ls.get("teams") or {}).get("home", {}).get("runs") or 0),
+                        "a": int((ls.get("teams") or {}).get("away", {}).get("runs") or 0),
+                        "estado": {"Live": "in", "Final": "post"}.get(ab, "pre"),
+                        "detalle": "Final" if ab == "Final" else (f"{lado} {ls.get('currentInning', '')}ª".strip() if ab == "Live" else ""),
+                        "corners": None, "tarjetas": None}
+            calificar(g)
+            continue
+        if g.get("fuente") == "tsdb":
+            r = get_json(f"https://www.thesportsdb.com/api/v1/json/{TSDB_KEY}/lookupevent.php?id={g['eid'][5:]}")
+            ev = ((r or {}).get("events") or [None])[0]
+            if not ev or ev.get("intHomeScore") in (None, ""):
+                continue
+            stt = (ev.get("strStatus") or "").lower()
+            fin = stt in ("ft", "aot", "aet", "match finished", "finished", "ended", "final") or "fin" in stt
+            g["res"] = {"h": int(ev["intHomeScore"]), "a": int(ev["intAwayScore"] or 0),
+                        "estado": "post" if fin else "in", "detalle": ev.get("strStatus") or "",
+                        "corners": None, "tarjetas": None}
+            calificar(g)
+            continue
+        s = get_json(f"{ESPN}/{g['ruta']}/summary?event={g['eid']}")
+        if not s:
+            continue
+        comp = ((s.get("header") or {}).get("competitions") or [{}])[0]
+        st = (comp.get("status") or {}).get("type") or {}
+        sc = {c.get("homeAway"): c.get("score") for c in comp.get("competitors") or []}
+        try:
+            h, a = int(float(sc.get("home") or 0)), int(float(sc.get("away") or 0))
+        except (TypeError, ValueError):
+            continue
+        if g.get("sport") == "futbol":
+            al = alineaciones(s)
+            if al:
+                g["alin"] = al
+            ev = eventos(s, g)
+            if ev:
+                g["eventos"] = ev
+        box = s.get("boxscore") or {}
+        wp = None
+        try:
+            wp = float((s.get("winprobability") or [])[-1]["homeWinPercentage"])
+        except (IndexError, KeyError, TypeError, ValueError):
+            pass
+        g["res"] = {"h": h, "a": a, "estado": st.get("state", "pre"), "detalle": st.get("shortDetail", ""),
+                    "reloj": (comp.get("status") or {}).get("displayClock", ""),
+                    "periodo": (comp.get("status") or {}).get("period"), "wp": wp,
+                    "corners": estadistica(box, "wonCorners") if g["sport"] == "futbol" else None,
+                    "tarjetas": estadistica(box, "yellowCards") if g["sport"] == "futbol" else None}
+        calificar(g)
+
+
+MAX_VIVO = int(os.environ.get("MAX_VIVO") or 12)  # comentarios de IA en vivo por día (cuota gratis)
+
+
+def comentario_vivo(g, data):
+    """Cada 30 min como máximo, la IA comenta un partido en juego y dice qué es más probable que pase."""
+    r, ia = g.get("res") or {}, g.get("ia")
+    if not GEMINI_KEY or r.get("estado") != "in" or not ia:
+        return
+    if data.get("vivo_usados", 0) >= MAX_VIVO:
+        return
+    ahora = datetime.now(TZ)
+    ult = (g.get("vivo") or {}).get("ts")
+    if ult and ahora - datetime.fromisoformat(ult) < timedelta(minutes=30):
+        return
+    datos = {"liga": g["league"], "local": g["home"], "visita": g["away"], "marcador": f"{r['h']}-{r['a']}",
+             "momento": r.get("detalle"), "corners": r.get("corners"), "amarillas": r.get("tarjetas"),
+             "prob_local_en_vivo": r.get("wp"), "prediccion_previa": {k: ia.get(k) for k in ("prob", "marcador", "mercados")},
+             "formaciones": {k: (g.get("alin") or {}).get(k, {}).get("formacion") for k in ("h", "a")}}
+    prompt = ("Eres un comentarista y analista deportivo. Este partido se está jugando AHORA. Datos en vivo:\n"
+              + json.dumps(datos, ensure_ascii=False) +
+              "\nResponde SOLO con JSON: {\"texto\": \"máximo 70 palabras en español latino, sin markdown: qué está "
+              "pasando y qué es más probable que pase de aquí al final (próximo gol, ganador, goles/puntos, corners o "
+              "tarjetas)\", \"proximo\": \"h\" | \"a\" | \"nadie\" (quién es más probable que anote primero desde ahora)}")
+    url = f"https://generativelanguage.googleapis.com/v1beta/models/{GEMINI_MODEL}:generateContent?key={GEMINI_KEY}"
+    body = json.dumps({"contents": [{"parts": [{"text": prompt}]}],
+                       "generationConfig": {"responseMimeType": "application/json", "temperature": 0.5}}).encode("utf-8")
+    try:
+        req = urllib.request.Request(url, data=body, headers={"Content-Type": "application/json"})
+        with urllib.request.urlopen(req, timeout=60) as resp:
+            t = json.loads(resp.read().decode("utf-8"))["candidates"][0]["content"]["parts"][0]["text"]
+        j = json.loads(t[t.find("{"): t.rfind("}") + 1])
+        g["vivo"] = {"ts": ahora.isoformat(), "hora": ahora.strftime("%H:%M"), "momento": r.get("detalle", ""),
+                     "marcador": f"{r['h']}-{r['a']}", "texto": str(j.get("texto", "")).replace("*", "")[:600],
+                     "proximo": j.get("proximo") if j.get("proximo") in ("h", "a", "nadie") else None}
+        data["vivo_usados"] = data.get("vivo_usados", 0) + 1
+        time.sleep(PAUSA_IA)
+    except Exception as e:  # noqa: BLE001
+        print(f"  ! comentario en vivo falló: {e}")
+
+
+def resumen_dia(data):
+    """Cuenta aciertos de la IA de un día terminado."""
+    c = {"ganador": [0, 0], "marcador": [0, 0], "mercados": [0, 0], "alta": [0, 0]}
+    for g in data.get("games") or []:
+        ch = g.get("check")
+        if not ch or (g.get("res") or {}).get("estado") != "post":
+            continue
+        for k in ("ganador", "marcador"):
+            if ch[k] is not None:
+                c[k][0] += ch[k]
+                c[k][1] += 1
+        if g["ia"]["confianza"] == "alta" and ch["ganador"] is not None:
+            c["alta"][0] += ch["ganador"]
+            c["alta"][1] += 1
+        for v in ch["mercados"]:
+            if v is not None:
+                c["mercados"][0] += v
+                c["mercados"][1] += 1
+    return {"date": data.get("date"), **c}
+
+
+# ---------- Contenido VIP cifrado (AES-GCM) ----------
+VIP_KEY = os.environ.get("VIP_KEY", "").strip()
+CAMPOS_VIP = ("ia", "analysis", "vivo")
+
+
+def _aes():
+    if not VIP_KEY:
+        return None
+    from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+    import base64
+    return AESGCM(base64.b64decode(VIP_KEY)), base64
+
+
+def pick_gratis(juegos):
+    """El pick #1 del día queda abierto para todos (gancho para que se hagan VIP)."""
+    con = [g for g in juegos if g.get("ia")]
+    con.sort(key=lambda g: (g["ia"]["confianza"] != "alta", -g["ia"]["prob"][g["ia"]["ganador"]]))
+    return con[0].get("eid") if con else None
+
+
+def cifrar_vip(data):
+    a = _aes()
+    if not a:
+        return data
+    aes, base64 = a
+    libre = pick_gratis(data.get("games") or [])
+    for g in data.get("games") or []:
+        g["libre"] = g.get("eid") == libre
+        if g["libre"]:
+            continue
+        paquete = {k: g.pop(k) for k in CAMPOS_VIP if k in g}
+        if not paquete:
+            continue
+        g["tiene_ia"] = "ia" in paquete
+        nonce = os.urandom(12)
+        g["vip"] = base64.b64encode(nonce + aes.encrypt(nonce, json.dumps(paquete, ensure_ascii=False).encode(), None)).decode()
+    return data
+
+
+def descifrar_vip(data):
+    a = _aes()
+    for g in data.get("games") or []:
+        if not g.get("vip") or not a:
+            continue
+        aes, base64 = a
+        try:
+            crudo = base64.b64decode(g["vip"])
+            g.update(json.loads(aes.decrypt(crudo[:12], crudo[12:], None)))
+            g.pop("vip", None)
+        except Exception as e:  # noqa: BLE001
+            print(f"  ! no se pudo descifrar un partido: {e}")
+    return data
+
+
+def leer(ruta, defecto):
+    try:
+        with open(ruta, encoding="utf-8") as f:
+            return json.load(f)
+    except (OSError, ValueError):
+        return defecto
+
+
+def guardar(ruta, obj):
+    if os.path.dirname(ruta):
+        os.makedirs(os.path.dirname(ruta), exist_ok=True)
+    with open(ruta, "w", encoding="utf-8") as f:
+        json.dump(obj, f, ensure_ascii=False, indent=1)
+
+
+def record(hist):
+    tot = {"ganador": [0, 0], "marcador": [0, 0], "mercados": [0, 0], "alta": [0, 0]}
+    for d in hist[-30:]:
+        for k in tot:
+            tot[k][0] += d[k][0]
+            tot[k][1] += d[k][1]
+    return {"dias": len(hist[-30:]), **tot}
+
+
+def validar(texto, g):
+    """Revisa la respuesta de la IA y la deja ordenada. Si viene mal, devuelve None."""
+    t = texto.strip()
+    if t.startswith("```"):
+        t = t.strip("`").split("\n", 1)[-1]
+    try:
+        r = json.loads(t[t.find("{"): t.rfind("}") + 1])
+    except ValueError:
+        print("  ! la IA no devolvió JSON válido")
+        return None
+    claves = ["h", "d", "a"] if g.get("sport") == "futbol" else ["h", "a"]
+    try:
+        pr = {k: max(0.0, float((r.get("prob") or {}).get(k, 0))) for k in claves}
+    except (TypeError, ValueError):
+        return None
+    tot = sum(pr.values())
+    if tot <= 0:
+        return None
+    pr = {k: round(100 * v / tot, 1) for k, v in pr.items()}
+    gan = max(pr, key=pr.get)  # el ganador siempre es el de mayor probabilidad
+    conf = r.get("confianza") if r.get("confianza") in ("alta", "media", "baja") else "media"
+    if conf == "alta" and pr[gan] < 65:
+        conf = "media"
+    merc = []
+    validos = TIPOS_F if g.get("sport") == "futbol" else TIPOS_O
+    for m in (r.get("mercados") or [])[:4]:
+        try:
+            tipo = str(m["tipo"])
+            if tipo not in validos:
+                continue
+            linea = float(m.get("linea") or 0)
+            if tipo.startswith("ambos"):
+                linea = 0
+            elif tipo != "handicap" and linea == int(linea):
+                linea += 0.5  # evita empates en la línea (8 -> 8.5)
+            eq = m.get("equipo") if m.get("equipo") in ("h", "a") else "h"
+            mm = {"tipo": tipo, "linea": linea, "prob": max(0.0, min(100.0, float(m["prob"])))}
+            if tipo == "handicap":
+                mm["equipo"] = eq
+            mm["nombre"] = nombre_mercado(mm, g)
+            merc.append(mm)
+        except (KeyError, TypeError, ValueError):
+            pass
+    return {
+        "prob": pr, "ganador": gan, "confianza": conf,
+        "marcador": str(r.get("marcador") or "")[:20], "mercados": merc,
+        "razon": str(r.get("razon") or "")[:240],
+        "analisis": str(r.get("analisis") or "").replace("*", "").strip(),
+    }
+
+
+def pedir_ia(g, fecha_txt):
+    if not GEMINI_KEY:
+        return None
+    datos = {k: g.get(k) for k in ("league", "time", "home", "away", "rec", "p", "cuotas", "form", "injuries_by_team")}
+    empate = "futbol" == g.get("sport")
+    prompt = (
+        "Eres un analista deportivo experto. Analiza este partido que se juega hoy "
+        f"{fecha_txt} (hora de Chile). Usa estos datos reales de hoy y tu conocimiento general de los equipos:\n"
+        + json.dumps(datos, ensure_ascii=False) + "\n\n"
+        "Significado: rec = récord de temporada; p = probabilidad base de ganar en % según las casas de apuestas "
+        "(h local, a visita, d empate); form = últimos 5 partidos (G gana, P pierde, E empata, el más reciente al "
+        "final); injuries_by_team = bajas (JUGADOR CLAVE = lidera estadísticas de su equipo).\n\n"
+        "Si p es null (no hay cuotas para esta liga), estima tú las probabilidades base con lo que sepas de los "
+        "equipos y usa confianza baja o media.\n"
+        "TAREA: parte de las probabilidades base y AJÚSTALAS con toda la información: bajas (pesa mucho más un "
+        "JUGADOR CLAVE fuera), forma reciente, récord y localía. Los ajustes deben ser realistas: normalmente "
+        "entre 0 y 10 puntos; más solo si falta una estrella. Luego decide quién es más probable que gane.\n\n"
+        "Responde SOLO con un JSON válido con estas claves:\n"
+        '{"prob": {"h": número, ' + ('"d": número, ' if empate else '') + '"a": número} (suman 100),\n'
+        ' "ganador": "local" | "visita"' + (' | "empate"' if empate else '') + ',\n'
+        ' "confianza": "alta" | "media" | "baja",\n'
+        ' "marcador": "marcador o puntaje estimado, ej 2-1 o 112-105",\n'
+        ' "mercados": [{"tipo": uno de ' + json.dumps(TIPOS_F if empate else TIPOS_O) + ', "linea": número '
+        '(ej 2.5 goles, 8.5 corners, 4.5 tarjetas amarillas, 215.5 puntos, -5.5 hándicap), "equipo": "h" o "a" '
+        '(solo para handicap), "prob": número 0-100}] (2 a 4 mercados con mayor probabilidad. Usa corners o '
+        'tarjetas solo si conoces bien el estilo de los equipos),\n'
+        ' "razon": "una frase de por qué gana ese equipo",\n'
+        ' "analisis": "texto en español latino, sin markdown ni asteriscos, con estos títulos en líneas propias: '
+        'Cómo llegan / Bajas y su impacto / Claves del partido / Predicción. Máximo 220 palabras."}\n'
+        "Confianza alta solo si el favorito supera 65% y la información lo respalda."
+    )
+    url = f"https://generativelanguage.googleapis.com/v1beta/models/{GEMINI_MODEL}:generateContent?key={GEMINI_KEY}"
+    body = json.dumps({"contents": [{"parts": [{"text": prompt}]}],
+                       "generationConfig": {"responseMimeType": "application/json", "temperature": 0.4}}).encode("utf-8")
+    for i in range(3):
+        try:
+            req = urllib.request.Request(url, data=body, headers={"Content-Type": "application/json"})
+            with urllib.request.urlopen(req, timeout=60) as r:
+                res = json.loads(r.read().decode("utf-8"))
+            return validar(res["candidates"][0]["content"]["parts"][0]["text"], g)
+        except urllib.error.HTTPError as e:
+            print(f"  ! IA respondió {e.code}")
+            if e.code == 429:  # límite gratis: espera y reintenta
+                time.sleep(30 * (i + 1))
+                continue
+            return None
+        except Exception as e:  # noqa: BLE001
+            print(f"  ! error IA: {e}")
+            time.sleep(5)
+    return None
+
+
+def main():
+    ahora = datetime.now(TZ)
+    hoy = ahora.strftime("%Y-%m-%d")
+    previo = descifrar_vip(leer("data.json", {}))
+    hist = leer("historial.json", [])
+
+    if "--resultados" in sys.argv:  # modo en vivo: solo actualiza marcadores y aciertos
+        if previo.get("games") and previo.get("date") == hoy:
+            actualizar_resultados(previo["games"])
+            vivos = [g for g in previo["games"] if (g.get("res") or {}).get("estado") == "in" and g.get("ia")]
+            vivos.sort(key=lambda g: g["ia"]["confianza"] != "alta")
+            for g in vivos:
+                comentario_vivo(g, previo)
+            previo["live_updated"] = ahora.strftime("%H:%M")
+            guardar("data.json", cifrar_vip(previo))
+        print("Resultados actualizados.")
+        return
+
+    # Cierra el día anterior: resultados finales y conteo de aciertos al historial.
+    if previo.get("date") and previo["date"] != hoy and previo.get("games"):
+        actualizar_resultados(previo["games"])
+        hist = [d for d in hist if d.get("date") != previo["date"]] + [resumen_dia(previo)]
+        guardar("historial.json", hist[-120:])
+        guardar(f"dias/{previo['date']}.json", previo)
+
+    dias = ["Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado", "Domingo"]
+    meses = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto",
+             "septiembre", "octubre", "noviembre", "diciembre"]
+    fecha_txt = f"{dias[ahora.weekday()]} {ahora.day} de {meses[ahora.month - 1]}"
+
+    juegos = partidos_de_hoy()
+    print(f"\n{len(juegos)} partidos hoy. Descargando detalles…")
+    for g in juegos:
+        completar(g)
+
+    # Las predicciones ya hechas hoy NO se cambian (sobre todo si el partido ya empezó).
+    antes = {x.get("eid"): x for x in previo.get("games") or []} if previo.get("date") == hoy else {}
+    for g in juegos:
+        v = antes.get(g["eid"])
+        if v and v.get("ia"):
+            g["ia"], g["analysis"] = v["ia"], v.get("analysis")
+            if v.get("vivo"):
+                g["vivo"] = v["vivo"]
+
+    pendientes = [g for g in juegos if not g.get("ia") and datetime.fromisoformat(g["inicio"]) > ahora]
+    pendientes.sort(key=lambda g: (g["p"] is None, -len(g.get("injuries") or [])))
+    hechos = 0
+    for g in pendientes if GEMINI_KEY else []:
+        if hechos >= MAX_IA:
+            break
+        print(f"IA analizando {g['home']} vs {g['away']}…")
+        ia = pedir_ia(g, fecha_txt)
+        if ia:
+            g["analysis"] = ia.pop("analisis")
+            g["ia"] = ia
+            hechos += 1
+        time.sleep(PAUSA_IA)
+
+    for g in juegos:
+        g.pop("injuries_by_team", None)
+    actualizar_resultados(juegos)
+
+    salida = {
+        "date": hoy, "label": fecha_txt, "updated": ahora.strftime("%H:%M"),
+        "source": f"Datos de ESPN y análisis de IA ({GEMINI_MODEL}), actualizados hoy a las {ahora.strftime('%H:%M')}. Horario de Chile.",
+        "record": record(hist), "vivo_usados": previo.get("vivo_usados", 0) if previo.get("date") == hoy else 0,
+        "games": juegos,
+    }
+    guardar("data.json", cifrar_vip(salida))
+    print(f"\nListo: {len(juegos)} partidos, {hechos} análisis nuevos de IA.")
+
+
+if __name__ == "__main__":
+    main()
