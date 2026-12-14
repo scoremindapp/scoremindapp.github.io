@@ -238,6 +238,8 @@ def partidos_de_hoy():
                 base = datetime.combine(hoy, datetime.min.time(), TZ)
                 if not (base + timedelta(hours=6) <= inicio < base + timedelta(hours=30)):
                     continue
+                if any(x in ((gm.get("status") or {}).get("detailedState") or "") for x in ("Postponed", "Cancelled")):
+                    continue  # juego pospuesto o cancelado
                 th, ta = gm["teams"]["home"], gm["teams"]["away"]
                 liga = ((th.get("team") or {}).get("league") or {}).get("name", "")
                 if filtro and filtro not in liga.lower():
@@ -433,8 +435,8 @@ def nombre_mercado(m, g):
 def calificar(g):
     """Marca cada predicción de la IA: True (acertó), False (falló) o None (todavía no se sabe)."""
     r, ia = g.get("res"), g.get("ia")
-    if not r or not ia or r.get("estado") == "pre":
-        return
+    if not r or not ia or r.get("estado") not in ("in", "post"):
+        return  # sin empezar, suspendido o pospuesto: no se califica
     h, a, fin = r["h"], r["a"], r["estado"] == "post"
     tot = h + a
 
@@ -509,6 +511,12 @@ def actualizar_resultados(juegos):
             if not gm:
                 continue
             ab = (gm.get("status") or {}).get("abstractGameState", "Preview")
+            det = (gm.get("status") or {}).get("detailedState", "")
+            if any(x in det for x in ("Postponed", "Cancelled", "Suspended")):
+                g["res"] = {"h": 0, "a": 0, "estado": "susp", "detalle": "Suspendido" if "Suspended" in det else "Pospuesto",
+                            "corners": None, "tarjetas": None}
+                g.pop("check", None)
+                continue
             ls = gm.get("linescore") or {}
             lado = {"Top": "Alta", "Bottom": "Baja", "Middle": "Mitad", "End": "Final"}.get(ls.get("inningState"), "")
             g["res"] = {"h": int((ls.get("teams") or {}).get("home", {}).get("runs") or 0),
@@ -731,6 +739,10 @@ def record(hist):
     return {"dias": len(hist[-30:]), **tot}
 
 
+# Rango normal de la línea de total (goles / carreras / puntos) por deporte
+ESCALA = {"futbol": (0.5, 6.5), "beisbol": (4.5, 16.5), "hockey": (3.5, 8.5), "basquet": (120.5, 260.5), "americano": (25.5, 70.5)}
+
+
 def validar(texto, g):
     """Revisa la respuesta de la IA y la deja ordenada. Si viene mal, devuelve None."""
     t = texto.strip()
@@ -767,6 +779,8 @@ def validar(texto, g):
             elif tipo != "handicap" and linea == int(linea):
                 linea += 0.5  # evita empates en la línea (8 -> 8.5)
             eq = m.get("equipo") if m.get("equipo") in ("h", "a") else "h"
+            if tipo.startswith("puntos") and not (ESCALA.get(g.get("sport"), (0, 9999))[0] <= linea <= ESCALA.get(g.get("sport"), (0, 9999))[1]):
+                continue  # línea absurda para este deporte (ej. 168,5 carreras en béisbol)
             mm = {"tipo": tipo, "linea": linea, "prob": max(0.0, min(100.0, float(m["prob"])))}
             if tipo == "handicap":
                 mm["equipo"] = eq
@@ -774,9 +788,16 @@ def validar(texto, g):
             merc.append(mm)
         except (KeyError, TypeError, ValueError):
             pass
+    marc = str(r.get("marcador") or "")[:20]
+    try:
+        x, y = [int(v) for v in marc.replace(" ", "").split("-")[:2]]
+        if x + y > ESCALA.get(g.get("sport"), (0, 9999))[1] * 1.6:
+            marc = ""  # marcador fuera de escala para este deporte
+    except ValueError:
+        pass
     return {
         "prob": pr, "ganador": gan, "confianza": conf,
-        "marcador": str(r.get("marcador") or "")[:20], "mercados": merc,
+        "marcador": marc, "mercados": merc,
         "razon": str(r.get("razon") or "")[:240],
         "analisis": str(r.get("analisis") or "").replace("*", "").strip(),
     }
@@ -786,6 +807,8 @@ def pedir_ia(g, fecha_txt):
     if not GEMINI_KEY:
         return None
     datos = {k: g.get(k) for k in ("league", "time", "home", "away", "rec", "p", "cuotas", "form", "injuries_by_team")}
+    datos["deporte"] = {"futbol": "fútbol", "basquet": "básquetbol", "beisbol": "béisbol (el marcador son carreras, normalmente entre 0 y 12 por equipo)",
+                        "americano": "fútbol americano (NFL)", "hockey": "hockey sobre hielo (el marcador son goles, normalmente entre 0 y 7)"}.get(g.get("sport"), g.get("sport"))
     empate = "futbol" == g.get("sport")
     prompt = (
         "Eres un analista deportivo experto. Analiza este partido que se juega hoy "

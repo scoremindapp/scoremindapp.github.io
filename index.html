@@ -357,7 +357,7 @@ const MK=v=>v===true?'<i class="ok" title="Acertó">✓</i>':v===false?'<i class
 const rows=a=>hdr+a.map(([l,p,m])=>`<div class="row${p>=.6?' hi':''}"><span>${MK(m)}${esc(l)}</span><div class="bar"><i style="width:${(p*100).toFixed(1)}%"></i></div><b>${pc(p)}</b></div>`).join('');
 
 function calificar(g){
-  const r=g.res,ia=g.ia;if(!r||!ia||r.estado=='pre')return;
+  const r=g.res,ia=g.ia;if(!r||!ia||(r.estado!='in'&&r.estado!='post'))return;
   const h=r.h,a=r.a,fin=r.estado=='post',tot=h+a;
   const lt=(v,l,mas)=>v==null?null:mas?(v>l?true:fin?false:null):(v>l?false:fin?true:null);
   const o={ganador:null,marcador:null,mercados:[]};
@@ -377,7 +377,7 @@ async function vivo(){
   for(const g of act){
     if(g.ruta=='tsdb')continue;
     if(g.ruta=='mlbapi'){try{const j=await (await fetch(`https://statsapi.mlb.com/api/v1/schedule?gamePk=${encodeURIComponent(g.eid.slice(4))}&hydrate=linescore`)).json();
-      const gm=(((j.dates||[{}])[0]||{}).games||[])[0];if(gm){const ab=(gm.status||{}).abstractGameState,ls=gm.linescore||{},T=ls.teams||{},lado={Top:'Alta',Bottom:'Baja',Middle:'Mitad',End:'Final'}[ls.inningState]||'';
+      const gm=(((j.dates||[{}])[0]||{}).games||[])[0];if(gm){const dsx=(gm.status||{}).detailedState||'';if(/Postponed|Cancelled|Suspended/.test(dsx)){g.res={h:0,a:0,estado:'susp',detalle:/Suspended/.test(dsx)?'Suspendido':'Pospuesto',corners:null,tarjetas:null};delete g.check;cambio=true;continue}const ab=(gm.status||{}).abstractGameState,ls=gm.linescore||{},T=ls.teams||{},lado={Top:'Alta',Bottom:'Baja',Middle:'Mitad',End:'Final'}[ls.inningState]||'';
       g.res={h:+((T.home||{}).runs||0),a:+((T.away||{}).runs||0),estado:ab=='Live'?'in':ab=='Final'?'post':'pre',detalle:ab=='Final'?'Final':ab=='Live'?`${lado} ${ls.currentInning||''}ª`:'',corners:null,tarjetas:null};calificar(g);cambio=true;liveFail=0}}catch(e){liveFail++}continue}
     try{const s=await (await fetch(`https://site.api.espn.com/apis/site/v2/sports/${g.ruta}/summary?event=${encodeURIComponent(g.eid)}`)).json();
       const c=((s.header||{}).competitions||[{}])[0],st=(c.status||{}).type||{},sc={};for(const x of c.competitors||[])sc[x.homeAway]=parseInt(x.score||0,10)||0;
@@ -611,7 +611,7 @@ function list(){
     const p=g.p,R=g.res,on=R&&R.estado!='pre',fin=on&&R.estado=='post',ck=g.check||{};
     let fav='';if(p)fav=p.h>=p.a?'h':'a';if(g.ia)fav=g.ia.ganador;
     const nmT=k=>`${F.has(k=='h'?g.home:g.away)?'★ ':''}${esc(k=='h'?g.home:g.away)}`;
-    const ce=on?`${fin?'<span class="fi">Final</span>':`<span class="mi">${esc(R.detalle||'En vivo')}</span>`}<b>${R.h} - ${R.a}</b>`:`<span class="hr">${esc(g.time)}</span>`;
+    const ce=R&&R.estado=='susp'?`<span class="fi">${esc(R.detalle)}</span>`:on?`${fin?'<span class="fi">Final</span>':`<span class="mi">${esc(R.detalle||'En vivo')}</span>`}<b>${R.h} - ${R.a}</b>`:`<span class="hr">${esc(g.time)}</span>`;
     const pr=g.ia?g.ia.prob:p;let od='';
     if(pr){const ks=pr.d!=null?['h','d','a']:['h','a'],lab={h:g.home,d:'Empate',a:g.away};
       od=`<div class="od${ks.length==2?' dos':''}">${ks.map(k=>`<span class="${g.ia&&g.ia.ganador==k?'ia':''}"><i>${esc(lab[k])}</i><b>${Math.round(pr[k])}%</b></span>`).join('')}</div>`}
@@ -647,7 +647,7 @@ function openG(id,refresh){
     const lvl=gap<.06?'un partido de moneda al aire':gap<.2?'una ventaja moderada':gap<.4?'una ventaja clara':'una ventaja muy amplia';
     txt.push(`${fav} es favorito con ${pc(fp)} de ganar: ${lvl}. ${und} gana en el ${pc(Math.min(h,a))} de los casos.`);
   }
-  const Rs=g.res;if(Rs&&Rs.estado!='pre'){score=Rs.h+' - '+Rs.a;scl=Rs.estado=='post'?'Final':(Rs.detalle||'En vivo')}
+  const Rs=g.res;if(Rs&&Rs.estado=='susp'){score=Rs.detalle;scl='Partido pospuesto'}else if(Rs&&Rs.estado!='pre'){score=Rs.h+' - '+Rs.a;scl=Rs.estado=='post'?'Final':(Rs.detalle||'En vivo')}
   $('sc').textContent=score;$('scl').textContent=scl;
   {const pf=Rs&&Rs.estado=='in'?posibleFinal(g):null;$('spf').textContent=pf?'Posible final: '+pf+(g._pfp?` (${Math.round(g._pfp*100)}%)`:''):''}
   $('txt').innerHTML=txt.map(t=>`<p>${esc(t)}</p>`).join('');
