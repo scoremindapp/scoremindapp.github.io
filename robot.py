@@ -19,7 +19,7 @@ from zoneinfo import ZoneInfo
 TZ = ZoneInfo("America/Santiago")
 ESPN = "https://site.api.espn.com/apis/site/v2/sports"
 GEMINI_KEY = os.environ.get("GEMINI_API_KEY", "").strip()
-GEMINI_MODEL = (os.environ.get("GEMINI_MODEL") or "gemini-2.5-flash-lite").strip()
+GEMINI_MODEL = (os.environ.get("GEMINI_MODEL") or "gemini-3.1-flash-lite").strip()
 MAX_IA = int(os.environ.get("MAX_IA") or 25)  # máximo de análisis con IA por día (límite gratis)
 PAUSA_IA = float(os.environ.get("PAUSA_IA") or 7)  # segundos entre llamadas a la IA
 
@@ -564,7 +564,7 @@ def actualizar_resultados(juegos):
 MAX_VIVO = int(os.environ.get("MAX_VIVO") or 12)  # comentarios de IA en vivo por día (cuota gratis)
 
 
-MODELOS_IA = [m for m in dict.fromkeys([GEMINI_MODEL, "gemini-flash-latest", "gemini-2.5-flash", "gemini-2.5-flash-lite", "gemini-flash-lite-latest"]) if m]
+MODELOS_IA = [m for m in dict.fromkeys([GEMINI_MODEL, "gemini-flash-lite-latest", "gemini-3.5-flash", "gemini-flash-latest", "gemini-2.5-flash", "gemini-2.5-flash-lite", "gemini-flash-lite-latest"]) if m]
 _modelo_ok = None
 
 
@@ -587,7 +587,7 @@ def gemini(prompt, temperatura=0.4):
                 detalle = e.read().decode("utf-8", "ignore")[:300]
                 print(f"  ! IA ({m}) respondió {e.code}: {detalle}")
                 if e.code in (429, 500, 503):
-                    time.sleep(20 * (i + 1))
+                    time.sleep(10 * (i + 1))
                     continue
                 break  # 400/403/404: probar el siguiente modelo
             except Exception as e:  # noqa: BLE001
@@ -867,9 +867,12 @@ def main():
 
     pendientes = [g for g in juegos if not g.get("ia") and datetime.fromisoformat(g["inicio"]) > ahora]
     pendientes.sort(key=lambda g: (g["p"] is None, -len(g.get("injuries") or [])))
-    hechos = 0
+    hechos = fallos = 0
     for g in pendientes if GEMINI_KEY else []:
         if hechos >= MAX_IA:
+            break
+        if fallos >= 3 and hechos == 0:
+            print("  ! La IA no responde (revisa la clave GEMINI_API_KEY). Se guardan los partidos sin análisis.")
             break
         print(f"IA analizando {g['home']} vs {g['away']}…")
         ia = pedir_ia(g, fecha_txt)
@@ -877,6 +880,8 @@ def main():
             g["analysis"] = ia.pop("analisis")
             g["ia"] = ia
             hechos += 1
+        else:
+            fallos += 1
         time.sleep(PAUSA_IA)
 
     for g in juegos:

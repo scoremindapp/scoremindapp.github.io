@@ -7,14 +7,21 @@
 //   projectId: "scoremind-xxxx",
 //   appId: "1:123:web:abc"
 // };
-window.FIREBASE_CONFIG = null;
+window.FIREBASE_CONFIG = {
+  apiKey: "AIzaSyCegX4-FdLpYO62eQKF3VgbBMvWC8ZFbEU",
+  authDomain: "scoremind-e9525.firebaseapp.com",
+  projectId: "scoremind-e9525",
+  storageBucket: "scoremind-e9525.firebasestorage.app",
+  messagingSenderId: "468278126143",
+  appId: "1:468278126143:web:11a989f65f3bc08e9d7a8a"
+};
 
 // Pagos y VIP. Mientras "servidor" esté en null, la página VIP funciona en modo demostración.
 window.SM_PAGOS = {
   servidor: null,                 // dirección de tu servidor de pagos en Cloudflare, ej "https://scoremind-pagos.tu-usuario.workers.dev"
   precios: { semanal: "$2.990", mensual: "$7.990" },
   moneda: "CLP",
-  admin: null,                    // tu correo: verás el panel para activar VIP a mano
+  admin: "asyteocompanyyustiz@gmail.com",                    // tu correo: verás el panel para activar VIP a mano
   paypal: { clientId: null, planSemanal: null, planMensual: null },  // opcional
   usdt: { activo: true, precios: { semanal: "3 USDT", mensual: "8 USDT" } },  // pagos automáticos en USDT (TRC20)
   binance: { payId: null },       // opcional: tu Binance Pay ID (activación manual)
