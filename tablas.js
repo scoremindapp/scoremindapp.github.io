@@ -89,7 +89,7 @@ header{border-radius:0 0 26px 26px;box-shadow:0 14px 40px rgba(4,16,46,.45);posi
 .srch input{width:100%;box-sizing:border-box;min-height:48px;border-radius:16px;border:1px solid rgba(255,255,255,.20);background:rgba(255,255,255,.10);color:#fff;font:500 16px Inter;padding:0 14px 0 44px;outline:none;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 .srch input::placeholder{color:rgba(230,240,255,.7)}
 .srch input:focus{border-color:#3cc8ff;box-shadow:0 0 0 3px rgba(60,200,255,.25)}
-.srch svg{position:absolute;left:14px;top:14px;width:20px;height:20px;opacity:.85;pointer-events:none}
+.srch svg{position:absolute;left:14px;top:14px;width:20px;height:20px;opacity:.85;pointer-events:none;z-index:1}
 .srch .qr{position:absolute;left:0;right:0;top:54px;z-index:40;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:16px;box-shadow:0 18px 40px rgba(0,0,0,.4);overflow:hidden;max-height:60vh;overflow-y:auto}
 .srch .qr[hidden]{display:none}
 .srch .qr button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:12px;width:100%;padding:11px 14px;border-bottom:1px solid var(--line)}
@@ -123,7 +123,7 @@ header{border-radius:0 0 26px 26px;box-shadow:0 14px 40px rgba(4,16,46,.45);posi
 .bd.G{background:#1fbf72}.bd.P{background:#ff3b5c}.bd.E{background:#8a9bb8}
 #team .th{border-radius:0 0 26px 26px;box-shadow:0 14px 40px rgba(4,16,46,.45)}
 `;
-  document.head.appendChild(css);
+  (document.body || document.head).appendChild(css); // al final, para que gane sobre los estilos de la página
 
   // ---------- Columnas por deporte ----------
   const COLS = {
