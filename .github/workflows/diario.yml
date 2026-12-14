@@ -1,0 +1,38 @@
+name: Analisis diario
+
+on:
+  schedule:
+    - cron: "17 11 * * *"
+    - cron: "17 16 * * *"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: robot
+  cancel-in-progress: false
+
+jobs:
+  analizar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install cryptography
+      - name: Correr el robot
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+          VIP_KEY: ${{ secrets.VIP_KEY }}
+        run: python robot.py
+      - name: Guardar resultados
+        run: |
+          git config user.name "robot-deportes"
+          git config user.email "robot@users.noreply.github.com"
+          git add data.json; git add historial.json 2>/dev/null || true; git add dias 2>/dev/null || true
+          git commit -m "Analisis del dia $(date -u +%F)" || exit 0
+          git pull --rebase && git push
