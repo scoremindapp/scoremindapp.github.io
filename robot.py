@@ -12,6 +12,7 @@ import os
 import sys
 import time
 import urllib.request
+import experto
 import urllib.error
 from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
@@ -255,6 +256,8 @@ def partidos_de_hoy():
                              "a": f"https://www.mlbstatic.com/team-logos/{ta['team']['id']}.svg"},
                     "rec": {"h": rec(th), "a": rec(ta)}, "estado": (gm.get("status") or {}).get("detailedState", ""),
                     "abridores": {"h": (th.get("probablePitcher") or {}).get("fullName"), "a": (ta.get("probablePitcher") or {}).get("fullName")},
+                    "abridores_id": {"h": (th.get("probablePitcher") or {}).get("id"), "a": (ta.get("probablePitcher") or {}).get("id")},
+                    "temporada": gm.get("season"), "mlb_sid": int(sid),
                     "p": None, "cuotas": None,
                 })
     for deporte, lid, nombre_liga in LIGAS_TSDB:
@@ -806,22 +809,24 @@ def validar(texto, g):
 def pedir_ia(g, fecha_txt):
     if not GEMINI_KEY:
         return None
-    datos = {k: g.get(k) for k in ("league", "time", "home", "away", "rec", "p", "cuotas", "form", "injuries_by_team")}
+    datos = {k: g.get(k) for k in ("league", "time", "home", "away", "rec", "p", "cuotas", "form", "injuries_by_team", "contexto")}
     datos["deporte"] = {"futbol": "fútbol", "basquet": "básquetbol", "beisbol": "béisbol (el marcador son carreras, normalmente entre 0 y 12 por equipo)",
                         "americano": "fútbol americano (NFL)", "hockey": "hockey sobre hielo (el marcador son goles, normalmente entre 0 y 7)"}.get(g.get("sport"), g.get("sport"))
     empate = "futbol" == g.get("sport")
     prompt = (
-        "Eres un analista deportivo experto. Analiza este partido que se juega hoy "
-        f"{fecha_txt} (hora de Chile). Usa estos datos reales de hoy y tu conocimiento general de los equipos:\n"
-        + json.dumps(datos, ensure_ascii=False) + "\n\n"
+        "Eres un analista deportivo de élite. Trabajas con el mismo método que los mejores analistas y modelos "
+        "del mundo (Dixon-Coles, SPI de FiveThirtyEight, modelos profesionales de béisbol y NBA, mercados eficientes). "
+        f"Analiza este partido que se juega hoy {fecha_txt} (hora de Chile).\n\n"
+        + experto.instrucciones(g.get("sport")) + "\n\n"
+        "DATOS REALES DE HOY:\n" + json.dumps(datos, ensure_ascii=False) + "\n\n"
         "Significado: rec = récord de temporada; p = probabilidad base de ganar en % según las casas de apuestas "
         "(h local, a visita, d empate); form = últimos 5 partidos (G gana, P pierde, E empata, el más reciente al "
-        "final); injuries_by_team = bajas (JUGADOR CLAVE = lidera estadísticas de su equipo).\n\n"
-        "Si p es null (no hay cuotas para esta liga), estima tú las probabilidades base con lo que sepas de los "
-        "equipos y usa confianza baja o media.\n"
-        "TAREA: parte de las probabilidades base y AJÚSTALAS con toda la información: bajas (pesa mucho más un "
-        "JUGADOR CLAVE fuera), forma reciente, récord y localía. Los ajustes deben ser realistas: normalmente "
-        "entre 0 y 10 puntos; más solo si falta una estrella. Luego decide quién es más probable que gane.\n\n"
+        "final); injuries_by_team = bajas (JUGADOR CLAVE = lidera estadísticas de su equipo). "
+        + experto.SIGNIFICADO_CONTEXTO + "\n"
+        "Si un dato no está, no lo inventes: usa lo que sepas de los equipos con prudencia y baja la confianza.\n\n"
+        "TAREA: sigue el método paso a paso. Decide la probabilidad de cada resultado, quién es más probable que "
+        "gane, el marcador más probable y los mercados con más probabilidad. En el análisis explica con números "
+        "concretos de los datos (no frases genéricas) por qué.\n\n"
         "Responde SOLO con un JSON válido con estas claves:\n"
         '{"prob": {"h": número, ' + ('"d": número, ' if empate else '') + '"a": número} (suman 100),\n'
         ' "ganador": "local" | "visita"' + (' | "empate"' if empate else '') + ',\n'
@@ -833,7 +838,7 @@ def pedir_ia(g, fecha_txt):
         'tarjetas solo si conoces bien el estilo de los equipos),\n'
         ' "razon": "una frase de por qué gana ese equipo",\n'
         ' "analisis": "texto en español latino, sin markdown ni asteriscos, con estos títulos en líneas propias: '
-        'Cómo llegan / Bajas y su impacto / Claves del partido / Predicción. Máximo 220 palabras."}\n'
+        'Cómo llegan / Bajas y descanso / Claves del partido / Predicción. Usa los números de los datos. Máximo 230 palabras."}\n'
         "Confianza alta solo si el favorito supera 65% y la información lo respalda."
     )
     t = gemini(prompt, 0.4)
@@ -900,6 +905,7 @@ def main():
             print("  ! La IA no responde (revisa la clave GEMINI_API_KEY). Se guardan los partidos sin análisis.")
             break
         print(f"IA analizando {g['home']} vs {g['away']}…")
+        experto.contexto(g, get_json)
         ia = pedir_ia(g, fecha_txt)
         if ia:
             g["analysis"] = ia.pop("analisis")
@@ -911,6 +917,7 @@ def main():
 
     for g in juegos:
         g.pop("injuries_by_team", None)
+        g.pop("contexto", None)
     actualizar_resultados(juegos)
 
     salida = {
