@@ -204,6 +204,9 @@
   // ---------- Ficha del equipo ----------
   const PALABRA = { futbol: 'club de fútbol', basquet: 'baloncesto', beisbol: 'béisbol', americano: 'fútbol americano', hockey: 'hockey' };
   const FICHAJE = /\b(fichaj\w*|ficha por|traspas\w*|mercado de pases|refuerzo\w*|cedid[oa]s?|préstamo|prestamo|firma con|firmó con|firmará|renov\w*|canje\w*|agente libre|transfer\w*|libro de pases|llega al|nuevo jugador)\b/i;
+  const ALIAS = { 'Internazionale': 'Inter de Milán', 'AC Milan': 'Associazione Calcio Milan', 'AS Roma': 'Associazione Sportiva Roma', 'Como': 'Calcio Como' };
+  const MALW = /^(Temporada|Liga|Serie A|Conferencia|Copa|Playoffs|Campeonato|Estadio|Primera|Premier League|Anexo|Selección|Draft)|\d{4}[–-]\d{2}/i;
+  const pal = s => String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').split(/[^a-z0-9]+/).filter(w => w.length > 3 && !/^\d+$/.test(w));
   let teamEl = null;
   function abrirPanel() {
     if (!teamEl) {
@@ -249,12 +252,17 @@
       $('ttb').onclick = e => { const b = e.target.closest('[data-eq]'); if (b) equipo(Object.assign({}, t, { id: b.dataset.eq, nombre: b.dataset.n, logo: b.dataset.l })); };
     }).catch(() => { $('ttb').innerHTML = '<p class="muted">No se pudo cargar la tabla.</p>'; });
 
-    // Reseña (Wikipedia en español)
+    // Reseña (Wikipedia en español): busca el artículo del club, no el de la liga ni de otro equipo
     (async () => {
       try {
-        const q = encodeURIComponent(`${t.nombre} ${PALABRA[t.sport] || ''}`.trim());
-        const s = await pedir(`https://es.wikipedia.org/w/api.php?action=query&list=search&srsearch=${q}&format=json&origin=*&srlimit=1`);
-        const tit = (((s.query || {}).search || [])[0] || {}).title;
+        const nombre = ALIAS[t.nombre] || t.nombre, W = pal(nombre);
+        const liga = String(t.league || '').replace(/ (Venezuela|Puerto Rico|República Dominicana|México|Japón)$/, '');
+        let tit = null;
+        for (const q of [`${nombre} ${PALABRA[t.sport] || ''} ${liga}`, `${nombre} ${PALABRA[t.sport] || ''}`, nombre]) {
+          const s = await pedir(`https://es.wikipedia.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(q.trim())}&format=json&origin=*&srlimit=6`);
+          const ok = ((s.query || {}).search || []).find(x => !MALW.test(x.title) && !(/women|femenin/i.test(x.title) && !/women|femenin/i.test(nombre)) && (W.length ? pal(x.title).some(w => W.includes(w)) : x.title.includes(nombre)));
+          if (ok) { tit = ok.title; break; }
+        }
         if (!tit) throw 0;
         const w = await pedir(`https://es.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(tit.replace(/ /g, '_'))}`);
         const txt = (w.extract || '').trim();
