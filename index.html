@@ -6,7 +6,8 @@
 <title>ScoreMind</title>
 <meta name="claude:search" content="ScoreMind: app estilo marcador deportivo con todos los partidos del día: fútbol, básquet, béisbol (MLB, ligas de invierno y Japón), fútbol americano y hockey. Tocas un partido y ves probabilidades de victoria, mercados de goles, marcadores probables y un análisis con IA. Diseño oscuro verde cancha, lista por liga y ficha de partido.">
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#04102e">
+<meta name="theme-color" content="#050b17">
+<link rel="stylesheet" href="tema.css?v=1">
 <link rel="icon" href="icono-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
@@ -27,7 +28,7 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 <div class="auth" id="auth">
   <div class="ab">
     <img src="logo.png" alt="ScoreMind">
-    <h1>ScoreMind</h1>
+    <h1>Score<span>Mind</span></h1>
     <p>Pronósticos deportivos con inteligencia artificial</p>
     <div class="seg" id="seg"><button data-m="in" aria-pressed="true">Entrar</button><button data-m="up" aria-pressed="false">Crear cuenta</button></div>
     <form id="af" novalidate>
@@ -126,7 +127,7 @@ body.bloq{overflow:hidden}
 .tabs small{opacity:.6;margin-left:5px;font-weight:700}
 </style>
 <header><div class="wrap">
-  <div class="hd"><img class="lo" src="logo.png" alt="ScoreMind" width="46" height="46"><div><h1>ScoreMind</h1><p class="date" id="dl">Análisis IA de hoy · cargando partidos…</p></div><button class="vb" id="vb" hidden>Hazte VIP</button><button class="uc" id="uc" hidden aria-label="Mi cuenta">?</button></div>
+  <div class="hd"><img class="lo" src="logo.png" alt="ScoreMind" width="46" height="46"><div><h1>Score<span>Mind</span></h1><p class="date" id="dl">Análisis IA de hoy · cargando partidos…</p></div><button class="vb" id="vb" hidden>Hazte VIP</button><button class="uc" id="uc" hidden aria-label="Mi cuenta">?</button></div>
   <div class="um" id="um" hidden><b id="umn"></b><span id="ume"></span><span id="umv"></span><div id="adm" hidden><b style="margin-top:8px">Panel de administrador</b><input id="adme" type="email" placeholder="Correo del usuario"><select id="admp"><option value="semanal">7 días</option><option value="mensual">30 días</option></select><button id="adma">Activar VIP</button><span id="admm"></span></div><button id="uo">Cerrar sesión</button></div>
   <p class="rec" id="rec" hidden></p>
   <div class="renov" id="renov" hidden><span id="renovt"></span><button data-vip="1">Renovar</button></div>
@@ -345,7 +346,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const SP={todos:'Todos',fav:'Mis equipos',vivo:'En vivo',futbol:'Fútbol',basquet:'Básquet',beisbol:'Béisbol',americano:'Fútbol americano',hockey:'Hockey'};
 const pc=p=>(p*100).toFixed(1).replace('.',',')+'%';
 const odd=p=>p>.001?(1/p).toFixed(2).replace('.',','):'—';
-let D=null,tab='todos',cur=null,sample=null;
+let D=null,tab='todos',cur=null,sample=null;window.SMD=()=>({D,cur}); // para volt.js
 
 const pois=(l,k)=>{let p=Math.exp(-l);for(let i=1;i<=k;i++)p*=l/i;return p};
 function grid(lh,la){const A=[],B=[];for(let k=0;k<11;k++){A.push(pois(lh,k));B.push(pois(la,k))}return[A,B]}
