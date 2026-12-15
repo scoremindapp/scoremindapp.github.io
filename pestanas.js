@@ -15,6 +15,7 @@
       vivo: { t: 'En vivo', el: document.createElement('div') },
       ia: { t: 'Predicción IA', el: document.createElement('div') },
       noticias: { t: 'Noticias', el: document.createElement('div') },
+      chat: { t: 'Chat', el: document.createElement('div') },
     };
     const bar = document.createElement('nav');
     bar.className = 'fpt'; bar.id = 'fpt'; bar.setAttribute('role', 'tablist');
@@ -37,12 +38,13 @@
 
     // --- Noticias: lesionados y novedades ---
     P.noticias.el.append(secDe('inj'));
+    const chatBox = document.createElement('section'); chatBox.className = 'sec chw'; P.chat.el.append(chatBox);
 
     cont.prepend(bar, ...Object.values(P).map(p => p.el));
 
     let actual = 'partido';
     function mostrar(k) {
-      actual = k;
+      actual = k; if (k === 'chat') Chat.abrir(window.SMD && SMD().cur, chatBox); else Chat.pausar();
       for (const [kk, p] of Object.entries(P)) p.el.hidden = kk !== k;
       for (const b of bar.querySelectorAll('button')) b.setAttribute('aria-selected', b.dataset.p === k);
           }
@@ -89,7 +91,7 @@
 
     let ultimoId = null;
     function alAbrir() {
-      if (!sheet.classList.contains('on')) { ultimoId = null; Cancha.cerrar(); return; }
+      if (!sheet.classList.contains('on')) { ultimoId = null; Cancha.cerrar(); Chat.cerrar(); return; }
       const s = window.SMD && SMD(), g = s && s.cur;
       separarForma(); pintarInfo();
       const enJuego = estadoVivo();
@@ -144,7 +146,10 @@
       const tiros = el('g', { class: 'cct' }), rastro = el('path', { class: 'ccr', d: '', fill: 'none' });
       const flecha = el('line', { class: 'ccf', x1: 0, y1: 0, x2: 0, y2: 0 });
       const bola = el('g', { class: 'ccb' }); bola.append(el('circle', { r: 2.6, class: 'cch' }), el('circle', { r: 1.25, fill: '#fff', stroke: '#111', 'stroke-width': .25 }));
-      s.append(zona, tiros, rastro, flecha, bola);
+      const jug = el('g', { class: 'ccjs' });
+      for (const l of ['h', 'a']) FORM.forEach((f, i) => { const d = el('g', { class: 'ccj ' + l + (i ? '' : ' gk') }); d.append(el('circle', { r: 1.35 })); jug.append(d); });
+      const tag = el('g', { class: 'cctag' }); tag.append(el('rect', { x: 0, y: -4.6, rx: 1, height: 3.4, width: 10 }), el('text', { x: 1, y: -2.1 }));
+      s.append(zona, tiros, rastro, flecha, jug, bola, tag);
       return s;
     }
 
@@ -178,6 +183,29 @@
       box.querySelector('.ccp').append(cancha());
     }
 
+    // Jugadores ilustrativos: cada equipo en 4-4-2 que se corre hacia donde está la pelota; el que tiene la jugada va a la pelota.
+    const FORM = [[5, 34], [22, 10], [20, 25], [20, 43], [22, 58], [40, 12], [38, 27], [38, 41], [40, 56], [56, 26], [56, 42]];
+    function jugadores(a, lado, quien) {
+      const s = box && box.querySelector('.ccv'); if (!s || !a) return;
+      const dx = (a.x - 52.5) * .42, dy = (a.y - 34) * .22, nodos = [...s.querySelectorAll('.ccj')], pos2 = { h: [], a: [] };
+      nodos.forEach((n, k) => {
+        const l = k < 11 ? 'h' : 'a', i = k % 11, [fx, fy] = FORM[i];
+        let x = l === 'h' ? fx : 105 - fx, y = l === 'h' ? fy : 68 - fy;
+        if (i) { x = Math.min(101, Math.max(4, x + dx)); y = Math.min(65, Math.max(3, y + dy)); }
+        pos2[l].push([n, x, y]);
+      });
+      const cerca = l => pos2[l].slice(1).reduce((m, q) => (Math.hypot(q[1] - a.x, q[2] - a.y) < Math.hypot(m[1] - a.x, m[2] - a.y) ? q : m));
+      if (lado) { const c = cerca(lado); c[1] = a.x - (lado === 'h' ? 1.6 : -1.6); c[2] = a.y; const o = cerca(lado === 'h' ? 'a' : 'h'); o[1] = a.x + (lado === 'h' ? 3 : -3); o[2] = a.y + 2; }
+      for (const l of ['h', 'a']) for (const [n, x, y] of pos2[l]) n.style.transform = `translate(${x}px,${y}px)`;
+      const tag = s.querySelector('.cctag'), tx = tag.querySelector('text');
+      if (quien) {
+        tx.textContent = quien; const w = Math.min(40, quien.length * 1.45 + 2);
+        tag.querySelector('rect').setAttribute('width', w); tag.querySelector('rect').setAttribute('fill', lado ? C[lado] : '#fff');
+        const tx0 = Math.min(105 - w - 1, Math.max(1, a.x - w / 2)), ty0 = a.y < 8 ? a.y + 8 : a.y;
+        tag.style.transform = `translate(${tx0}px,${ty0}px)`; tag.style.opacity = 1;
+      } else tag.style.opacity = 0;
+    }
+
     function mover(p) {
       const s = box && box.querySelector('.ccv'); if (!s) return;
       const a = pos(p), b = pos(p, '2'), lado = ataca(p), col = lado ? C[lado] : '#fff', t = (p.type || {}).text || '';
@@ -190,6 +218,8 @@
         const tercio = a.x < 35 ? 0 : a.x < 70 ? 35 : 70;
         zona.setAttribute('x', tercio); zona.setAttribute('fill', col); zona.setAttribute('opacity', a.x < 35 || a.x >= 70 ? .16 : .08);
         ultimaPos = a;
+        const jg = ((p.participants || [])[0] || {}).athlete || {};
+        jugadores(a, lado, jg.displayName || '');
       }
       if (b && /Shot|Goal|Penalty|Woodwork/.test(t) && a) {
         Object.entries({ x1: a.x, y1: a.y, x2: b.x, y2: b.y }).forEach(([k, v]) => fl.setAttribute(k, v));
@@ -266,12 +296,66 @@
     };
   })();
 
+  // ================= Chat en vivo por partido (Firestore) =================
+  // Las groserías se muestran con asteriscos (se tapan al enviar y también al mostrar).
+  const Chat = (() => {
+    const MALAS = [/^put[aoi](s|ta|to|tas|tos|ica|ico)?$/, /^(hijo?e?puta|hijueputa|jueputa|putamadre|laputamadre|hdp|hp|ptm|ctm|csm|conchetumadre|conchetumare|conchasumadre|chucha|mierda|mierdas|mrd)$/,
+      /^conyo$/, /^verga(s)?$/, /^vrg$/, /^mama(g|h|w)uevo(s)?$/, /^maric(o|on|ones|a|as)$/, /^pendej[oa]s?$/, /^cabron(a|es|as)?$/, /^culo(s)?$/, /^culia(o|do|da|os)$/,
+      /^(hue|gue|we|wue)(v)?on(a|es|as)?$/, /^pinga(s)?$/, /^gonorrea(s)?$/, /^malparid[oa]s?$/, /^zorra(s)?$/, /^perra(s)?$/, /^imbecil(es)?$/, /^idiota(s)?$/,
+      /^estupid[oa]s?$/, /^gilipolla(s)?$/, /^polla(s)?$/, /^jode(r)?$/, /^jodid[oa]s?$/, /^carajo$/, /^cojud[oa]s?$/, /^mamon(a|es)?$/, /^coger$/, /^follar$/,
+      /^veneco(s)?$/, /^veneca(s)?$/, /^sudaca(s)?$/, /^fuck(ing)?$/, /^shit$/, /^bitch(es)?$/, /^nigga|^nigger/];
+    const normal = w => w.toLowerCase().replace(/ñ/g, 'ny').normalize('NFD').replace(/[̀-ͯ]/g, '')
+      .replace(/0/g, 'o').replace(/1/g, 'i').replace(/3/g, 'e').replace(/4|@/g, 'a').replace(/5|\$/g, 's').replace(/7/g, 't').replace(/(.)\1+/g, '$1');
+    const censurar = t => String(t || '').replace(/[\p{L}\p{N}@$]+/gu, w => MALAS.some(r => r.test(normal(w))) ? w[0] + '*'.repeat(Math.max(2, w.length - 1)) : w);
+    const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    let box = null, gid = null, unsub = null, ultimo = 0;
+    const db = () => window.firebase && firebase.apps && firebase.apps.length && firebase.firestore();
+    const hora = t => t && t.toDate ? t.toDate().toLocaleTimeString('es-CL', { hour: '2-digit', minute: '2-digit' }) : '';
+
+    function pintar(docs) {
+      const yo = window.SMAuth && SMAuth.st.user && SMAuth.st.user.uid, l = box.querySelector('.chl');
+      const abajo = l.scrollHeight - l.scrollTop - l.clientHeight < 60;
+      l.innerHTML = docs.length ? docs.map(d => `<div class="chm${d.uid === yo ? ' yo' : ''}"><b>${esc(censurar(d.nombre || 'Hincha'))}</b><small>${hora(d.t)}</small><p>${esc(censurar(d.texto))}</p></div>`).join('')
+        : '<p class="chv">Todavía no hay mensajes. ¡Escribe el primero!</p>';
+      if (abajo) l.scrollTop = l.scrollHeight;
+    }
+    function base(g) {
+      const u = window.SMAuth && SMAuth.st.user;
+      box.innerHTML = `<h3>Chat del partido</h3><p class="chv">${esc(g.home)} vs ${esc(g.away)} · Sé respetuoso: las groserías se tapan solas.</p><div class="chl"><p class="chv">Cargando…</p></div>` +
+        (u ? `<form><input maxlength="200" placeholder="Escribe un mensaje…" autocomplete="off"><button>Enviar</button></form><p class="chv chx"></p>`
+          : `<p class="chv">Inicia sesión para escribir en el chat.</p>`);
+      const f = box.querySelector('form'); if (!f) return;
+      f.addEventListener('submit', async e => {
+        e.preventDefault(); const i = f.querySelector('input'), x = box.querySelector('.chx'), t = i.value.trim();
+        if (!t) return; if (Date.now() - ultimo < 5000) { x.textContent = 'Espera unos segundos antes de enviar otro mensaje.'; return; }
+        const d = db(); if (!d) { x.textContent = 'El chat no está disponible en este momento.'; return; }
+        ultimo = Date.now(); i.value = ''; x.textContent = '';
+        try {
+          await d.collection('chats').doc(String(gid)).collection('msgs').add({ uid: u.uid, nombre: (u.nombre || 'Hincha').slice(0, 40), texto: censurar(t).slice(0, 200), t: firebase.firestore.FieldValue.serverTimestamp() });
+        } catch (er) { x.textContent = 'No se pudo enviar el mensaje. Intenta de nuevo.'; i.value = t; }
+      });
+    }
+    return {
+      censurar,
+      abrir(g, cont) {
+        if (!g) return; const id = g.id || g.eid;
+        if (unsub && gid === id) return;
+        this.pausar(); box = cont; gid = id; base(g);
+        const d = db(); if (!d) { box.querySelector('.chl').innerHTML = '<p class="chv">El chat no está disponible en este momento.</p>'; return; }
+        unsub = d.collection('chats').doc(String(id)).collection('msgs').orderBy('t', 'desc').limit(60)
+          .onSnapshot(s => pintar(s.docs.map(x => x.data()).reverse()), () => { box.querySelector('.chl').innerHTML = '<p class="chv">El chat no está disponible en este momento.</p>'; });
+      },
+      pausar() { if (unsub) unsub(); unsub = null; },
+      cerrar() { this.pausar(); gid = null; if (box) box.innerHTML = ''; },
+    };
+  })();
+
   const css = document.createElement('style');
   css.textContent = `
-.fpt{position:sticky;top:0;z-index:5;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:14px 0;padding:10px 0;
+.fpt{position:sticky;top:0;z-index:5;display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin:14px 0;padding:10px 0;
   background:linear-gradient(180deg,rgba(5,11,23,.97),rgba(5,11,23,.9));backdrop-filter:blur(8px)}
 .fpt button{position:relative;min-height:46px;padding:8px 4px;border-radius:13px;border:1px solid rgba(120,170,255,.16);
-  background:#0b1426;color:#93a4c3;font-family:inherit;font-size:14px;font-weight:700;line-height:1.15;letter-spacing:.1px;cursor:pointer;white-space:normal}
+  background:#0b1426;color:#93a4c3;font-family:inherit;font-size:12.5px;font-weight:700;line-height:1.15;letter-spacing:.1px;cursor:pointer;white-space:normal}
 .fpt button[aria-selected=true]{color:var(--volt,#acce42);border-color:var(--volt,#acce42);background:rgba(172,206,66,.10);
   box-shadow:0 0 7px rgba(172,206,66,.17),inset 0 -3px 0 var(--volt,#acce42)}
 .fpt button i{display:none}
@@ -299,6 +383,16 @@
 .ccpo{display:grid;gap:6px;margin-top:12px}.ccpo div{display:grid;grid-template-columns:40px 1fr 40px;align-items:center;text-align:center;font-size:13px}
 .ccpo span{color:#93a4c3}.ccpo b:first-child{color:#acce42}.ccpo b:last-child{color:#3fa3b9}
 .ccn{font-size:11.5px!important;margin-top:10px!important}
+.ccj{transition:transform 1.1s cubic-bezier(.4,.1,.2,1)}.ccj circle{stroke:rgba(0,0,0,.55);stroke-width:.3}
+.ccj.h circle{fill:#acce42}.ccj.a circle{fill:#3fa3b9}.ccj.gk circle{stroke:#fff;stroke-width:.4}
+.cctag{transition:transform .9s cubic-bezier(.4,.1,.2,1),opacity .4s;opacity:0}.cctag text{font:700 2.3px Inter,system-ui,sans-serif;fill:#06101f}
+.chw .chl{display:flex;flex-direction:column;gap:8px;max-height:52vh;overflow-y:auto;padding:4px 2px 8px}
+.chw .chm{background:#0f1c33;border:1px solid rgba(120,170,255,.12);border-radius:12px;padding:8px 10px}
+.chw .chm.yo{background:rgba(172,206,66,.10);border-color:rgba(172,206,66,.35)}
+.chw .chm b{font-size:12.5px;color:#acce42}.chw .chm small{color:#93a4c3;font-size:11px;margin-left:6px}.chw .chm p{margin:3px 0 0;font-size:14.5px;line-height:1.35;word-wrap:break-word}
+.chw form{display:flex;gap:8px;margin-top:10px}.chw input{flex:1;min-width:0;background:#0b1426;border:1px solid rgba(120,170,255,.2);border-radius:12px;color:#eef4ff;padding:11px 12px;font:inherit;font-size:15px}
+.chw button{background:var(--volt,#acce42);color:#06101f;border:0;border-radius:12px;padding:0 16px;font-weight:800;font-family:inherit;cursor:pointer}
+.chw .chv{color:#93a4c3;font-size:13px;margin:6px 0 0}
 
 .fpp>*+*{margin-top:14px}
 .fpd{display:grid;grid-template-columns:auto 1fr;gap:8px 16px;margin:6px 0 0}
