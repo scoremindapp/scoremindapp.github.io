@@ -32,17 +32,14 @@
     const b = e.target.closest('button'); if (!b) return;
     const k = b.dataset.b;
     if (k === 'vip') { if (window.SMAuth && SMAuth.esVip && SMAuth.esVip()) zonaVip(); else if ($('vb')) $('vb').click(); return; }
-    cerrarZona();   // si estaba en la Zona VIP, los otros botones la cierran y llevan a su parte
+    if (k !== 'top') cerrarZona();   // si estaba en la Zona VIP o en Top Seguros, los otros botones la cierran y llevan a su parte
     cerrarFichas();
     if (k === 'partidos') { pestaña('todos'); marcar(k); window.scrollTo({ top: 0, behavior: 'smooth' }); }
     if (k === 'vivo') {
       if (pestaña('vivo')) { marcar(k); window.scrollTo({ top: 0, behavior: 'smooth' }); }
       else aviso('No hay partidos en vivo en este momento');
     }
-    if (k === 'top') {
-      pestaña('todos'); marcar(k);
-      setTimeout(() => { const t = document.querySelector('#list .top'); if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' }); else aviso('La IA todavía no tiene pronósticos para hoy'); }, 60);
-    }
+    if (k === 'top') { zonaTop(); return; }
   });
 
 
@@ -74,6 +71,34 @@
       ${extra || ''}${estado}
       ${ia.razon ? `<span class="zv-rz">${esc(ia.razon)}</span>` : ''}</button>`;
   }
+  // ---------- TOP SEGUROS: página propia, con los regalos del día para el plan básico ----------
+  let zModo = 'vip';
+  function pintarTop() {
+    const z = $('zvip'), d = datos(); if (!z || !d) return;
+    const vip = !!(window.SMAuth && SMAuth.esVip && SMAuth.esVip());
+    const conIA = (d.games || []).filter(g => (g.ia && g.ia.prob) || g.tiene_ia);
+    const abiertos = conIA.filter(g => g.ia && g.ia.prob && g.ia.ganador);
+    const fuerza = g => g.ia ? g.ia.prob[g.ia.ganador] : Math.max(...Object.values(g.pb || g.p || { x: 0 }));
+    const regalos = (d.games || []).filter(g => g.regalo && g.ia);
+    const ordenados = (vip ? abiertos : conIA).filter(g => !g.res || g.res.estado !== 'post').slice().sort((a, b) => fuerza(b) - fuerza(a)).slice(0, 10);
+    let cuerpo = '';
+    if (!conIA.length) cuerpo = '<p class="zv-i">Los pronósticos de hoy todavía no salen. La IA analiza los partidos cada mañana a las 8:17 (hora de Chile) y aquí aparecen los más seguros.</p>';
+    else {
+      if (!vip && regalos.length) cuerpo += `<h2 class="zv-s">Regalos del día</h2><p class="zv-i">Gratis para todos, todos los días.</p>${regalos.map(g => tarjetaPick(g, `<span class="zv-n zv-g">${g.regalo === 'analisis' ? 'Análisis completo' : 'Quién gana'}</span>`)).join('')}`;
+      cuerpo += `<h2 class="zv-s">Los más seguros de hoy</h2><p class="zv-i">Del más seguro al menos seguro según la IA.</p>`;
+      cuerpo += ordenados.map((g, i) => g.ia && g.ia.prob ? tarjetaPick(g, `<span class="zv-n">#${i + 1}</span>`)
+        : `<button class="zv-c zv-lock" data-vip="1"><span class="zv-n">#${i + 1}</span><span class="zv-l">${esc(NOMDEP[g.sport] || '')} · ${esc(g.league || '')} · ${esc(g.time || '')}</span>
+            <span class="zv-t">${esc(g.home)} <i>vs</i> ${esc(g.away)}</span><span class="zv-r"><span class="zv-pk">Pick bloqueado</span><b class="zv-p">VIP</b></span>
+            <span class="zv-m">Hazte VIP para ver quién gana, con qué confianza y los mercados.</span></button>`).join('');
+      if (!vip) cuerpo += '<button class="zv-cta" data-vip="1">Desbloquear todos los picks · Hazte VIP</button>';
+    }
+    z.innerHTML = `<div class="zv-h zv-ht"><button class="zv-x" aria-label="Cerrar">‹ Volver</button>
+        <h1><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>Top <span>Seguros</span></h1>
+        <p>Los pronósticos donde la IA tiene más confianza hoy.</p></div><div class="zv-b">${cuerpo}</div>`;
+  }
+  function zonaTop() {
+    zonaVip(true); zModo = 'top'; pintarTop(); marcar('top');
+  }
   let zvTab = 'seguros';
   function pintarZona() {
     const z = $('zvip'), d = datos(); if (!z || !d) return;
@@ -101,19 +126,21 @@
       <div class="zv-tabs">${tabs.map(([k, n, c]) => `<button data-zt="${k}" aria-pressed="${k === zvTab}">${n}${c ? ` <small>${c}</small>` : ''}</button>`).join('')}</div>
       <div class="zv-b">${cuerpo}</div>`;
   }
-  function zonaVip() {
+  function zonaVip(soloAbrir) {
+    if (!soloAbrir) zModo = 'vip';
     let z = $('zvip');
     if (!z) {
       z = document.createElement('section'); z.id = 'zvip'; z.className = 'zvip'; document.body.appendChild(z);
       z.addEventListener('click', e => {
         if (e.target.closest('.zv-x')) return cerrarZona();
+        if (e.target.closest('[data-vip]')) return cerrarZona();   // la página de compra VIP se abre debajo: hay que cerrar esta
         const t = e.target.closest('[data-zt]'); if (t) { zvTab = t.dataset.zt; pintarZona(); z.scrollTo({ top: 0 }); return; }
-        const c = e.target.closest('.zv-c'); if (c) abrirPartido(c.dataset.id);
+        const c = e.target.closest('.zv-c'); if (c && !c.dataset.vip) abrirPartido(c.dataset.id);
       });
     }
-    cerrarFichas(); pintarZona(); z.hidden = false; z.scrollTop = 0; document.body.classList.add('zv-on'); marcar('vip');
+    cerrarFichas(); if (!soloAbrir) pintarZona(); z.hidden = false; z.scrollTop = 0; document.body.classList.add('zv-on'); marcar('vip');
   }
-  setInterval(() => { const z = $('zvip'); if (z && !z.hidden) pintarZona(); }, 30000);
+  setInterval(() => { const z = $('zvip'); if (z && !z.hidden) (zModo === 'top' ? pintarTop() : pintarZona()); }, 30000);
 
   // ---------- Cartel "IA veredicto de hoy" ----------
   function cartel() {
