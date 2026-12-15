@@ -118,7 +118,8 @@
       'End Regular Time': 'Fin del tiempo reglamentario', 'Start Extra Time': 'Comienza el alargue', 'Hit Woodwork': 'Pelota en el palo',
       'Free Kick': 'Tiro libre', 'Penalty Awarded': '¡Penal!', 'VAR': 'Revisión VAR' };
     const nombre = t => /^Goal/.test(t || '') ? '¡GOL!' : (ES[t] || t || 'Jugada');
-    let g = null, box = null, ids = new Set(), cola = [], anim = null, timer = null, equipo = {}, ultimaPos = null, datos = null;
+    let g = null, box = null, ids = new Set(), cola = [], anim = null, timer = null, equipo = {}, equipoId = {}, ultimaPos = null, datos = null;
+    const ladoDe = p => { const t = p.team || {}; return t.id && t.id === equipoId.h || t.displayName && t.displayName === equipo.h ? 'h' : t.id && t.id === equipoId.a || t.displayName && t.displayName === equipo.a ? 'a' : null; };
 
     const min = c => { const m = String(c || '').match(/\d+/g); return m ? m.reduce((a, b) => a + +b, 0) : 0; };
     const el = (t, a) => { const n = document.createElementNS(NS, t); for (const k in a) n.setAttribute(k, a[k]); return n; };
@@ -151,12 +152,12 @@
     function pos(p, k = '') {
       const x = p['fieldPosition' + k + 'X'], y = p['fieldPosition' + k + 'Y'];
       if (!(x > 0 || y > 0)) return null;
-      const loc = (p.team || {}).id === equipo.h;
+      const loc = ladoDe(p) === 'h';
       return { x: (loc ? x : 100 - x) * 1.05, y: (loc ? y : 100 - y) * .68 };
     }
     // Quién tiene la iniciativa en la jugada (en una falta, ataca el rival del que la comete).
     function ataca(p) {
-      const t = (p.type || {}).text || '', lado = (p.team || {}).id === equipo.h ? 'h' : (p.team || {}).id === equipo.a ? 'a' : null;
+      const t = (p.type || {}).text || '', lado = ladoDe(p);
       if (!lado) return null;
       return /Foul|Handball|Yellow|Red Card/.test(t) ? (lado === 'h' ? 'a' : 'h') : lado;
     }
@@ -197,7 +198,8 @@
       const lb = box.querySelector('.ccl');
       const quien = lado === 'h' ? g.home : lado === 'a' ? g.away : ((p.team || {}).displayName || '');
       lb.querySelector('b').innerHTML = `<span style="color:${col}">${esc(nombre(t))}</span>${quien ? ' · ' + esc(quien) : ''}`;
-      lb.querySelector('small').textContent = `${(p.clock || {}).displayValue || ''} ${p.text ? '· ' + p.text : ''}`.trim();
+      const jug = ((p.participants || [])[0] || {}).athlete || {};
+      lb.querySelector('small').textContent = [(p.clock || {}).displayValue, jug.displayName].filter(Boolean).join(' · ');
       lb.classList.toggle('gol', /^Goal|Penalty - Scored/.test(t));
     }
 
@@ -212,14 +214,14 @@
       const s = box.querySelector('.ccv'), tg = s.querySelector('.cct'); tg.innerHTML = '';
       for (const p of plays) {
         const t = (p.type || {}).text || ''; if (!/Shot|Goal|Penalty - (Saved|Missed|Scored)|Woodwork/.test(t)) continue;
-        const q = pos(p); if (!q) continue; const l = (p.team || {}).id === equipo.h ? 'h' : 'a';
+        const q = pos(p); if (!q) continue; const l = ladoDe(p) || 'h';
         tg.append(el('circle', { cx: q.x, cy: q.y, r: /^Goal|Scored/.test(t) ? 1.6 : 1, fill: /^Goal|Scored/.test(t) ? C[l] : 'none', stroke: C[l], 'stroke-width': .35, opacity: .85 }));
       }
       // posesión y estadísticas del boxscore
       const st = k => (datos && ((datos.boxscore || {}).teams || []).map(t => ({ id: (t.team || {}).id, v: ((t.statistics || []).find(x => x.name === k) || {}).displayValue })));
-      const v = (k, l) => { const r = st(k) || []; return (r.find(x => x.id === equipo[l]) || {}).v; };
+      const v = (k, l) => { const r = st(k) || []; return (r.find(x => x.id === equipoId[l]) || {}).v; };
       const pos1 = v('possessionPct', 'h'), pos2 = v('possessionPct', 'a');
-      box.querySelector('.ccm').textContent = pos1 && pos2 ? `Posesión ${Math.round(pos1)}% - ${Math.round(pos2)}%` : '';
+      box.querySelector('.ccm').innerHTML = pos1 && pos2 ? `<small>Posesión</small><br>${Math.round(pos1)}% - ${Math.round(pos2)}%` : '';
       const filas = [['Tiros', 'totalShots'], ['Al arco', 'shotsOnTarget'], ['Córners', 'wonCorners'], ['Faltas', 'foulsCommitted']]
         .map(([n, k]) => [n, v(k, 'h'), v(k, 'a')]).filter(r => r[1] != null || r[2] != null);
       box.querySelector('.ccpo').innerHTML = filas.map(([n, x, y]) => `<div><b>${esc(x ?? '-')}</b><span>${n}</span><b>${esc(y ?? '-')}</b></div>`).join('');
@@ -239,7 +241,7 @@
         if (g !== yo || !box) return;
         datos = j;
         const comp = ((j.header || {}).competitions || [])[0] || {};
-        for (const c of comp.competitors || []) equipo[c.homeAway === 'home' ? 'h' : 'a'] = (c.team || {}).id;
+        for (const c of comp.competitors || []) { const k = c.homeAway === 'home' ? 'h' : 'a'; equipoId[k] = (c.team || {}).id; equipo[k] = (c.team || {}).displayName; }
         const plays = (j.commentary || []).map(c => c.play).filter(p => p && p.id);
         if (!plays.length) { box.hidden = true; return; }
         box.hidden = false;
@@ -260,7 +262,7 @@
         cargar(true);
         if (r.estado === 'in') timer = setInterval(() => { if (!document.hidden) cargar(false); }, 30000);
       },
-      cerrar() { clearInterval(timer); clearTimeout(anim); timer = anim = null; g = null; ids = new Set(); cola = []; equipo = {}; ultimaPos = null; datos = null; if (box) { box.innerHTML = ''; box.hidden = true; } box = null; },
+      cerrar() { clearInterval(timer); clearTimeout(anim); timer = anim = null; g = null; ids = new Set(); cola = []; equipo = {}; equipoId = {}; ultimaPos = null; datos = null; if (box) { box.innerHTML = ''; box.hidden = true; } box = null; },
     };
   })();
 
@@ -276,7 +278,7 @@
 .fpt button.live i{display:inline-block;width:8px;height:8px;border-radius:50%;background:#ff4d5e;margin-left:7px;vertical-align:middle;
   box-shadow:0 0 8px #ff4d5e;animation:fpl 1.2s infinite}
 @keyframes fpl{50%{opacity:.35}}
-.ccw .cce{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:700;font-size:14px;margin:4px 0 10px}
+.ccw .cce{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;font-weight:700;font-size:14px;margin:4px 0 10px}.ccw .cce span:last-child{text-align:right}
 .ccw .cce i{display:inline-block;width:10px;height:10px;border-radius:50%;margin:0 6px;vertical-align:middle}
 .ccw .ccm{font-size:12px;color:#93a4c3;font-weight:600;text-align:center}
 .ccp{border-radius:12px;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
