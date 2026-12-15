@@ -35,6 +35,8 @@ LIGAS = [
     ("futbol", "soccer/ita.1", "Serie A"),
     ("futbol", "soccer/ger.1", "Bundesliga"),
     ("futbol", "soccer/fra.1", "Ligue 1"),
+    ("futbol", "soccer/esp.copa_del_rey", "Copa del Rey"),
+    ("futbol", "soccer/eng.league_cup", "Copa de la Liga (Inglaterra)"),
     ("futbol", "soccer/por.1", "Liga de Portugal"),
     ("futbol", "soccer/ned.1", "Eredivisie"),
     ("futbol", "soccer/mex.1", "Liga MX"),
