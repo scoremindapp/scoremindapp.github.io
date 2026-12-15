@@ -23,6 +23,7 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .wrap{max-width:900px;margin:0 auto;padding:0 14px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<script>try{if(localStorage.getItem("sm-ses")==="1")document.documentElement.classList.add("ses")}catch(e){}</script><style>html.ses #auth{display:none!important}</style>
 </head>
 <body>
 <div class="auth" id="auth">
@@ -395,6 +396,15 @@ async function vivo(){
   if(cambio){recBanner();tabs();list();if(cur)openG(cur.id,true)}
 }
 function minuto(r){const m=String(r.reloj||r.detalle||'').match(/(\d+)/);if(/HT|Entretiempo|Half/i.test(r.detalle||''))return 45;return m?Math.min(90,+m[1]):45}
+// Córners y tarjetas antes del partido: promedios de liga ajustados por cuánto ataca cada equipo (goles esperados).
+const pMas=(mu,L)=>{let c=0;for(let k=0;k<=Math.floor(L);k++)c+=pois(mu,k);return Math.max(0,1-c)};
+function cornersSec(g,lh,la){
+  const tot=Math.max(.6,lh+la),cm=10*(.72+.28*tot/2.7),sh=Math.min(.75,Math.max(.25,.5+.35*(lh-la)/tot)),ch=cm*sh,ca=cm-ch,am=4.2;
+  const mi=(g.ia&&g.ia.mercados||[]).filter(x=>/^(corners|tarjetas)/.test(x.tipo||''));
+  const L=v=>String(v).replace('.',',');const b=Math.round(cm)-1.5;
+  return `<section class="sec"><h3>Córners y tarjetas</h3><p class="muted">Se esperan ~${Math.round(cm)} córners (${esc(g.home)} ~${ch.toFixed(1).replace('.',',')} · ${esc(g.away)} ~${ca.toFixed(1).replace('.',',')}) y ~${Math.round(am)} amarillas. Estimación del modelo con el promedio de la liga y el ataque de cada equipo.</p>`+
+    rows([b,b+1,b+2].map(x=>['Más de '+L(x)+' córners',pMas(cm,x)]).concat([[esc(g.home)+' más de 4,5 córners',pMas(ch,4.5)],[esc(g.away)+' más de 4,5 córners',pMas(ca,4.5)],['Más de 3,5 amarillas',pMas(am,3.5)],['Más de 4,5 amarillas',pMas(am,4.5)]]).concat(mi.map(x=>[x.nombre+' (pred. IA)',x.prob/100])))+`</section>`;
+}
 function lam(g){if(g._lam)return g._lam;const b=g.ia?g.ia.prob:g.p;if(!b||b.d==null)return null;return g._lam=fit(b)}
 function posibleFinal(g){
   const r=g.res,live=r&&r.estado=='in';if(r&&r.estado=='post')return null;
@@ -481,12 +491,18 @@ function enVivo(g){
       rows([['Gana '+g.home,ph/s],['Empate',pd/s],['Gana '+g.away,pa/s]])+
       `<h3 style="font-size:20px;margin-top:12px">Próximo gol</h3>`+rows([[g.home,nh],[g.away,na],['Nadie más',nadie]])+
       `<h3 style="font-size:20px;margin-top:12px">Goles al final</h3>`+rows([0,1,2].map(k=>['Más de '+(tot+k)+',5 goles',ov(k)]));
-      const proy=(val,nombre,merc)=>{if(val==null||m<10)return '';const tasa=val/m,fin=val+tasa*(90-m);let t=`<p>${nombre}: van <b>${val}</b>, proyección al final <b>~${Math.round(fin)}</b>.</p>`;
+      // Proyección en vivo: mezcla el ritmo del partido con lo habitual (córners ~10, amarillas ~4 por partido).
+      // Al principio pesa más lo habitual; a medida que avanza, pesa más lo que está pasando. Da un rango y las líneas más jugadas.
+      const proy=(val,nombre,merc,previo)=>{if(val==null)return '';const fr=Math.min(m,90)/90,rest=Math.max(0,90-m)/90;
+        const ritmo=val/Math.max(fr,.12),w=Math.min(1,fr*1.15),lr=(w*ritmo+(1-w)*previo)*rest,fin=val+lr;
+        const q=pp=>{let c=0;for(let k=0;k<60;k++){c+=pois(lr,k);if(c>=pp)return val+k}return val+60};const lo=q(.1),hi=q(.9);
+        let t=`<h3 style="font-size:20px;margin-top:12px">${nombre}</h3><p class="muted">Van <b>${val}</b>. Como viene el partido, terminaría en <b>~${Math.round(fin)}</b>${hi>lo?` (lo más probable, entre <b>${lo}</b> y <b>${hi}</b>)`:''}.</p>`;
+        const base=Math.max(val+.5,Math.round(fin)-1.5),Ls=[base,base+1,base+2],P=L=>{const need=Math.floor(L)-val;if(need<0)return 1;let c=0;for(let k=0;k<=need;k++)c+=pois(lr,k);return Math.max(0,1-c)};
+        t+=rows(Ls.map(L=>['Más de '+String(L).replace('.',',')+' '+nombre.toLowerCase(),P(L)]));
         const mk=(g.ia&&g.ia.mercados||[]).find(x=>x.tipo.startsWith(merc));
-        if(mk){const lr=tasa*(90-m),need=Math.floor(mk.linea)-val;let pOver=0;if(need<0)pOver=1;else{let c=0;for(let k=0;k<=need;k++)c+=pois(lr,k);pOver=1-c}
-          const pr=mk.tipo.endsWith('_mas')?pOver:1-pOver;t+=rows([[mk.nombre+' (pred. IA)',pr]])}
+        if(mk){const pOver=P(mk.linea);t+=rows([[mk.nombre+' (pred. IA)',mk.tipo.endsWith('_mas')?pOver:1-pOver]])}
         return t};
-      body+=proy(r.corners,'Corners','corners')+proy(r.tarjetas,'Amarillas','tarjetas');
+      body+=proy(r.corners,'Córners','corners',10)+proy(r.tarjetas,'Amarillas','tarjetas',4.2);
     } else body+='<p class="muted">Sin probabilidades base para calcular en vivo.</p>';
   } else if(r.wp!=null){
     body+=`<p class="muted">${esc(r.detalle)} · ${r.h}-${r.a}</p>`+rows([['Gana '+g.home,r.wp/100],['Gana '+g.away,1-r.wp/100]]);
@@ -639,7 +655,7 @@ function openG(id,refresh){
     const btts=(1-A[0])*(1-B[0]);if(g.ia){score=(posibleFinal(g)||sc[0][0]+'-'+sc[0][1]).replace('-',' - ');scl='marcador de la IA'}else if(g.tiene_ia){score=g.time;scl='Marcador de la IA: solo VIP'}else{score=(sc[0][0]+'-'+sc[0][1]).replace('-',' - ');scl='marcador probable (modelo básico)'}
     mk=`<section class="sec"><h3>Resultado</h3>${rows([['Gana '+g.home,h],['Empate',d],['Gana '+g.away,a],['Local o empate',h+d],['Visita o empate',a+d],['Sin empate',h+a]])}</section>`+
       `<section class="sec"><h3>Goles</h3><p class="muted">Esperados: ${g.home} ${lh.toFixed(2).replace('.',',')} · ${g.away} ${la.toFixed(2).replace('.',',')}</p>${rows([['Más de 0,5',ov(.5)],['Más de 1,5',ov(1.5)],['Más de 2,5',ov(2.5)],['Más de 3,5',ov(3.5)],['Ambos marcan',btts],['No marcan ambos',1-btts],['Portería a cero local',B[0]],['Portería a cero visita',A[0]]])}</section>`+
-      `<section class="sec"><h3>Marcador exacto</h3><p class="muted">${g.ia?'Según las probabilidades ajustadas por la IA':'Según el modelo básico (probabilidades base)'}</p>${rows(sc.slice(0,8).map(([i,j,q])=>[i+' - '+j,q/s]))}</section>`;
+      `<section class="sec"><h3>Marcador exacto</h3><p class="muted">${g.ia?'Según las probabilidades ajustadas por la IA':'Según el modelo básico (probabilidades base)'}</p>${rows(sc.slice(0,8).map(([i,j,q])=>[i+' - '+j,q/s]))}</section>`+cornersSec(g,lh,la);
     txt.push(gap<.08?`Partido muy parejo: ${g.home} ${pc(h)}, empate ${pc(d)}, ${g.away} ${pc(a)}. Cualquier resultado es posible.`:`${fav} llega como favorito con ${pc(fp)} de ganar; ${und} tiene ${pc(Math.min(h,a))} y el empate ${pc(d)}.`);
     txt.push(`El modelo espera ${(lh+la).toFixed(1).replace('.',',')} goles en total. Más de 2,5 goles sale el ${pc(ov(2.5))} de las veces y ambos marcan el ${pc(btts)}. Los marcadores que más se repiten en el modelo son ${sc[0][0]}-${sc[0][1]}, ${sc[1][0]}-${sc[1][1]} y ${sc[2][0]}-${sc[2][1]}.`);
   } else {
@@ -705,5 +721,6 @@ if('serviceWorker' in navigator&&location.protocol=='https:'&&!/claude/.test(loc
 if(window.claude&&claude.use)claude.use('sample').then(s=>{sample=s;if(cur)$('go').hidden=!s}).catch(()=>{});
 }
 </script>
+<script src="pestanas.js?v=6"></script>
 </body>
 </html>
