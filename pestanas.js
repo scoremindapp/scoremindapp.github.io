@@ -459,7 +459,7 @@
       L.setAttribute('x1', los); L.setAttribute('x2', los); F.style.display = primero ? '' : 'none'; if (primero) { F.setAttribute('x1', primero); F.setAttribute('x2', primero); }
       const tipoJ = (p.type || {}).text || '', txt = EVF[tipoJ] || tipoJ || 'Jugada';
       const yd = p.statYardage, nombres = [...String(p.text || '').matchAll(/#\d+\s+([A-Z][\w.'-]*(?:\s(?:[A-Z][\w.'-]*|II|III|Jr\.))?)/g)].map(m => m[1]);
-      const dd = en.down ? `${ord(en.down)} y ${en.yardsToEndzone <= en.distance ? 'gol' : en.distance} en ${en.possessionText || ''}` : '';
+      const dd = en.down >= 1 && en.down <= 4 && en.possessionText ? `${ord(en.down)} y ${en.yardsToEndzone <= en.distance ? 'gol' : en.distance} en ${en.possessionText || ''}` : '';
       linea(`${abbr(of)}: ${txt}${yd && !/TOUCHDOWN|GOL DE CAMPO|Tiempo/.test(txt) ? ` (${yd > 0 ? '+' : ''}${yd} yardas)` : ''}`, [nombres.slice(0, 2).join(' → '), dd ? 'Ahora: ' + dd : ''].filter(Boolean).join(' · '));
       fijar('.ocx', `<div class="omu"><span><small>Ataca</small><b style="color:${col}">${esc(abbr(of))}</b></span><span><small>Down y distancia</small><b>${esc(dd || '—')}</b></span><span><small>Serie</small><b>${esc(drive.description || '')}</b></span></div>`);
       const id = p.id || (p.text || '').slice(0, 40);
