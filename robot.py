@@ -682,11 +682,11 @@ def _aes():
     return AESGCM(base64.b64decode(VIP_KEY)), base64
 
 
-def pick_gratis(juegos):
-    """El pick #1 del día queda abierto para todos (gancho para que se hagan VIP)."""
+def regalos_del_dia(juegos):
+    """Regalos para el plan básico: el pick más seguro (solo quién gana) y el análisis completo del segundo."""
     con = [g for g in juegos if g.get("ia")]
     con.sort(key=lambda g: (g["ia"]["confianza"] != "alta", -g["ia"]["prob"][g["ia"]["ganador"]]))
-    return con[0].get("eid") if con else None
+    return {"pick": con[0].get("eid") if con else None, "analisis": con[1].get("eid") if len(con) > 1 else None}
 
 
 def cifrar_vip(data):
@@ -694,14 +694,20 @@ def cifrar_vip(data):
     if not a:
         return data
     aes, base64 = a
-    libre = pick_gratis(data.get("games") or [])
+    reg = regalos_del_dia(data.get("games") or [])
     for g in data.get("games") or []:
-        g["libre"] = g.get("eid") == libre
-        if g["libre"]:
+        g.pop("regalo", None)
+        g["libre"] = g.get("eid") in (reg["pick"], reg["analisis"])
+        if g.get("eid") == reg["analisis"]:   # regalo: análisis completo abierto para todos
+            g["regalo"] = "analisis"
             continue
         paquete = {k: g.pop(k) for k in CAMPOS_VIP if k in g}
         if not paquete:
             continue
+        if g.get("eid") == reg["pick"] and "ia" in paquete:   # regalo: solo quién gana (lo demás queda para VIP)
+            ia = paquete["ia"]
+            g["ia"] = {"prob": ia.get("prob"), "ganador": ia.get("ganador"), "confianza": ia.get("confianza"), "mercados": [], "marcador": "", "razon": ""}
+            g["regalo"] = "pick"
         g["tiene_ia"] = "ia" in paquete
         if "ia" in paquete and not g.get("p"):
             g["pb"] = paquete["ia"].get("prob")  # probabilidades visibles en el plan básico

@@ -32,6 +32,7 @@
     const b = e.target.closest('button'); if (!b) return;
     const k = b.dataset.b;
     if (k === 'vip') { if (window.SMAuth && SMAuth.esVip && SMAuth.esVip()) zonaVip(); else if ($('vb')) $('vb').click(); return; }
+    cerrarZona();   // si estaba en la Zona VIP, los otros botones la cierran y llevan a su parte
     cerrarFichas();
     if (k === 'partidos') { pestaña('todos'); marcar(k); window.scrollTo({ top: 0, behavior: 'smooth' }); }
     if (k === 'vivo') {
@@ -131,7 +132,13 @@
   function campos() {
     const d = datos(); if (!d || !d.games) return;
     const dep = {}; for (const g of d.games) dep[g.id] = g.sport;
-    document.querySelectorAll('#list .m[data-id]').forEach(b => { const s = dep[b.dataset.id]; if (s && !b.classList.contains('dep-' + s)) b.classList.add('dep-' + s); });
+    const nota = {}; for (const g of d.games) if (g.nota) nota[g.id] = g.nota;
+    document.querySelectorAll('#list .m[data-id]').forEach(b => {
+      const s = dep[b.dataset.id]; if (s && !b.classList.contains('dep-' + s)) b.classList.add('dep-' + s);
+      const gg = d.games.find(x => x.id === b.dataset.id);
+      if (gg && gg.regalo && !(window.SMAuth && SMAuth.esVip && SMAuth.esVip()) && !b.querySelector('.regalo')) { const r = document.createElement('span'); r.className = 'regalo'; r.textContent = gg.regalo === 'analisis' ? 'Regalo del día · Análisis completo' : 'Regalo del día · Quién gana'; b.prepend(r); }
+      if (nota[b.dataset.id] && !b.querySelector('.nota')) { const n = document.createElement('span'); n.className = 'nota'; n.textContent = nota[b.dataset.id]; b.prepend(n); }   // ej. doble cartelera
+    });
   }
   function campoFicha() {
     const g = actual(), sh = document.querySelector('#sheet .sh'); if (!sh) return;

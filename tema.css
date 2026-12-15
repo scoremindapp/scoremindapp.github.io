@@ -226,3 +226,5 @@ body.zv-on{overflow:hidden}
 .zv-cb{padding:14px;border-radius:16px;border:1px solid #d9b84a;background:rgba(217,184,74,.08);font-size:15px}
 .zv-cb b{font:800 26px "Barlow Condensed",Inter;color:#f1d77a;margin-left:6px}
 .zv-cb small{display:block;margin-top:4px;color:var(--mut);font-size:12px}
+.m .nota{display:block;width:max-content;max-width:100%;margin:0 auto 6px;padding:2px 10px;border-radius:999px;background:rgba(217,184,74,.16);border:1px solid rgba(217,184,74,.45);color:#f1d77a;font:700 12px Inter;text-shadow:none}
+.m .regalo{display:block;width:max-content;max-width:100%;margin:0 auto 6px;padding:2px 10px;border-radius:999px;background:rgba(172,206,66,.16);border:1px solid rgba(172,206,66,.5);color:var(--volt);font:700 12px Inter;text-shadow:none}

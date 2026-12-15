@@ -249,6 +249,16 @@
     const g = actual(), sheet = $('sheet'), lv = $('lv');
     let el = $('proy');
     if (!g || !sheet || !sheet.classList.contains('on') || !lv || !(g.res && g.res.estado === 'in')) { if (el) el.hidden = true; return; }
+    if (!(window.SMAuth && SMAuth.esVip && SMAuth.esVip())) {   // el análisis en vivo es solo para VIP
+      if (!el) { el = document.createElement('section'); el.className = 'sec'; el.id = 'proy'; lv.after(el); }
+      el.hidden = false; ultimoId = null;
+      if (!el.querySelector('.pylock')) el.innerHTML = `<div class="pylock"><h3>En vivo: mercados y proyección</h3>
+        <p>Mientras se juega el partido, la IA calcula en tiempo real:</p>
+        <ul><li>Quién gana y el próximo gol</li><li>Total de goles, puntos o carreras</li><li>Córners, tarjetas y hándicap</li><li>Lo que va a hacer cada jugador</li></ul>
+        <button class="gold" data-vip="1">Hazte VIP para verlo</button></div>`;
+      return;
+    }
+    if (el && el.querySelector('.pylock')) el.innerHTML = '';
     if (!forzar && g.id === ultimoId && Date.now() - ultimo < 45000) return;
     if (ocupado) return; ocupado = true;
     try {
@@ -300,6 +310,8 @@
 .mko i{position:absolute;left:0;top:0;bottom:0;background:rgba(120,170,255,.10)}
 .mko em{position:relative;z-index:1;font:800 17px "Barlow Condensed",Inter;font-style:normal}
 .mko.top{border:1px solid var(--volt,#acce42)}.mko.top i{background:rgba(172,206,66,.22)}.mko.top em{color:var(--volt,#acce42)}
-.mk small{font-size:12px;color:var(--mut)}`;
+.mk small{font-size:12px;color:var(--mut)}
+.pylock{display:grid;gap:8px;padding:4px 2px}.pylock p{margin:0;color:var(--mut)}.pylock ul{margin:0;padding-left:20px;color:#cfdaf0;line-height:1.6}
+#proy:has(.pylock){border:2px solid #d9b84a!important;background:linear-gradient(160deg,rgba(217,184,74,.10),rgba(8,17,34,.9))!important}`;
   document.head.appendChild(css);
 })();
