@@ -683,10 +683,29 @@ def _aes():
 
 
 def regalos_del_dia(juegos):
-    """Regalos para el plan básico: el pick más seguro (solo quién gana) y el análisis completo del segundo."""
+    """Regalos para el plan básico: el pick más seguro (solo quién gana) y, de OTRO deporte, un análisis con 2 mercados."""
     con = [g for g in juegos if g.get("ia")]
     con.sort(key=lambda g: (g["ia"]["confianza"] != "alta", -g["ia"]["prob"][g["ia"]["ganador"]]))
-    return {"pick": con[0].get("eid") if con else None, "analisis": con[1].get("eid") if len(con) > 1 else None}
+    if not con:
+        return {"pick": None, "analisis": None}
+    pick = con[0]
+    otro = next((g for g in con[1:] if g.get("sport") != pick.get("sport") and g["ia"].get("mercados")), None) \
+        or next((g for g in con[1:] if g.get("sport") != pick.get("sport")), None) or (con[1] if len(con) > 1 else None)
+    return {"pick": pick.get("eid"), "analisis": otro.get("eid") if otro else None}
+
+
+def dos_mercados(ia):
+    """Los 2 mercados más probables, de tipos distintos (ej. fútbol: goles y córners; básquet: total y hándicap)."""
+    out, tipos = [], set()
+    for m in sorted(ia.get("mercados") or [], key=lambda m: -m.get("prob", 0)):
+        base = str(m.get("tipo", "")).split("_")[0]
+        if base in tipos:
+            continue
+        tipos.add(base)
+        out.append(m)
+        if len(out) == 2:
+            break
+    return out
 
 
 def cifrar_vip(data):
@@ -698,12 +717,14 @@ def cifrar_vip(data):
     for g in data.get("games") or []:
         g.pop("regalo", None)
         g["libre"] = g.get("eid") in (reg["pick"], reg["analisis"])
-        if g.get("eid") == reg["analisis"]:   # regalo: análisis completo abierto para todos
-            g["regalo"] = "analisis"
-            continue
+        visible_analisis = g.get("analysis") if g.get("eid") == reg["analisis"] else None
         paquete = {k: g.pop(k) for k in CAMPOS_VIP if k in g}
         if not paquete:
             continue
+        if g.get("eid") == reg["analisis"] and "ia" in paquete:   # regalo: análisis + 2 mercados (el resto queda para VIP)
+            g["ia"] = dict(paquete["ia"], mercados=dos_mercados(paquete["ia"]))
+            g["analysis"] = visible_analisis
+            g["regalo"] = "analisis"
         if g.get("eid") == reg["pick"] and "ia" in paquete:   # regalo: solo quién gana (lo demás queda para VIP)
             ia = paquete["ia"]
             g["ia"] = {"prob": ia.get("prob"), "ganador": ia.get("ganador"), "confianza": ia.get("confianza"), "mercados": [], "marcador": "", "razon": ""}
