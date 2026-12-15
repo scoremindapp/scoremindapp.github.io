@@ -286,13 +286,329 @@
     return {
       abrir(juego, cont) {
         this.cerrar();
+        if (juego && juego.sport !== 'futbol' && Otros.sirve(juego)) { const r0 = juego.res || {}; if (!r0.estado || r0.estado === 'pre' || r0.estado === 'susp') { cont.innerHTML = ''; cont.hidden = true; return; } Otros.abrir(juego, cont); return; }
         if (!juego || juego.sport !== 'futbol' || !juego.ruta || /tsdb|mlbapi/.test(juego.ruta) || !juego.eid) { cont.innerHTML = ''; cont.hidden = true; return; }
         const r = juego.res || {}; if (!r.estado || r.estado === 'pre' || r.estado === 'susp') { cont.innerHTML = ''; cont.hidden = true; return; }
         g = juego; box = cont; box.innerHTML = ''; box.hidden = true;
         cargar(true);
         if (r.estado === 'in') timer = setInterval(() => { if (!document.hidden) cargar(false); }, 30000);
       },
-      cerrar() { clearInterval(timer); clearTimeout(anim); timer = anim = null; g = null; ids = new Set(); cola = []; equipo = {}; equipoId = {}; ultimaPos = null; datos = null; if (box) { box.innerHTML = ''; box.hidden = true; } box = null; },
+      cerrar() { Otros.cerrar(); clearInterval(timer); clearTimeout(anim); timer = anim = null; g = null; ids = new Set(); cola = []; equipo = {}; equipoId = {}; ultimaPos = null; datos = null; if (box) { box.innerHTML = ''; box.hidden = true; } box = null; },
+    };
+  })();
+
+  // ================= Canchas en vivo de otros deportes: béisbol, americano, básquet y hockey =================
+  const Otros = (() => {
+    const ESPN = 'https://site.api.espn.com/apis/site/v2/sports';
+    const NS = 'http://www.w3.org/2000/svg';
+    const C = { h: '#acce42', a: '#3fa3b9' };
+    const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const el = (t, a) => { const n = document.createElementNS(NS, t); for (const k in a) n.setAttribute(k, a[k]); return n; };
+    const ape = n => { const p = String(n || '').trim().split(/\s+/); return p.length > 1 ? p[0][0] + '. ' + p.slice(1).join(' ') : (p[0] || ''); };
+    const ult = n => { const p = String(n || '').trim().split(/\s+/); return p[p.length - 1] || ''; };
+    let g = null, box = null, timer = null, tipo = null, firma = '', anim = null;
+
+    function base(titulo, nota) {
+      box.innerHTML = `<section class="sec ccw ocw"><h3>${titulo}</h3>
+        <div class="cce"><span><i style="background:${C.h}"></i>${esc(g.home)}</span><b class="ccm"></b><span>${esc(g.away)}<i style="background:${C.a}"></i></span></div>
+        <div class="ccp ocp"><div class="ocban"></div></div><div class="ocx"></div><div class="ccl"><b></b><small></small></div><div class="ocs"></div>
+        <p class="muted ccn">${nota}</p></section>`;
+      box.hidden = false;
+    }
+    function banner(txt, col) {
+      const b = box && box.querySelector('.ocban'); if (!b || !txt) return;
+      b.textContent = txt; b.style.color = col || '#fff'; b.classList.remove('on'); void b.offsetWidth; b.classList.add('on');
+    }
+    const fijar = (sel, html) => { const n = box && box.querySelector(sel); if (n && n.innerHTML !== html) n.innerHTML = html; };
+    const linea = (t, s) => { fijar('.ccl b', esc(t)); fijar('.ccl small', esc(s || '')); };
+    function tag(svg, x, y, txt, col, w) {   // cartelito con nombre sobre un punto
+      const gtag = el('g', { class: 'octag', transform: `translate(${x},${y})` });
+      const ancho = Math.max(10, txt.length * (w || 1.15) + 3);
+      gtag.append(el('rect', { x: -ancho / 2, y: -(w ? w * 4.6 : 5.6), width: ancho, height: w ? w * 3.4 : 4, rx: 1, fill: col }));
+      const t = el('text', { x: 0, y: -(w ? w * 2.2 : 2.6), 'text-anchor': 'middle' }); t.textContent = txt; t.style.fontSize = (w ? w * 2 : 2.4) + 'px';
+      gtag.append(t); svg.append(gtag); return gtag;
+    }
+
+    // ---------------- BÉISBOL (MLB / ligas de invierno, statsapi) ----------------
+    const EVB = { 'Single': ['¡HIT! Sencillo', 1], 'Double': ['¡DOBLE!', 1], 'Triple': ['¡TRIPLE!', 1], 'Home Run': ['¡JONRÓN!', 1],
+      'Strikeout': ['PONCHE', 0], 'Strikeout Double Play': ['PONCHE + DOBLE PLAY', 0], 'Walk': ['BASE POR BOLAS', 1], 'Intent Walk': ['BASE INTENCIONAL', 1],
+      'Hit By Pitch': ['GOLPEADO POR LANZAMIENTO', 1], 'Groundout': ['OUT · rodado', 0], 'Flyout': ['OUT · elevado', 0], 'Lineout': ['OUT · línea', 0],
+      'Pop Out': ['OUT · globito', 0], 'Forceout': ['OUT FORZADO', 0], 'Grounded Into DP': ['¡DOBLE PLAY!', 0], 'Double Play': ['¡DOBLE PLAY!', 0],
+      'Triple Play': ['¡TRIPLE PLAY!', 0], 'Sac Fly': ['ELEVADO DE SACRIFICIO', 0], 'Sac Bunt': ['TOQUE DE SACRIFICIO', 0], 'Field Error': ['ERROR DE LA DEFENSA', 1],
+      'Fielders Choice': ['BOLA OCUPADA', 0], 'Fielders Choice Out': ['BOLA OCUPADA · out', 0], 'Bunt Groundout': ['OUT · toque', 0], 'Bunt Pop Out': ['OUT · toque elevado', 0],
+      'Stolen Base 2B': ['¡BASE ROBADA!', 1], 'Stolen Base 3B': ['¡BASE ROBADA!', 1], 'Caught Stealing 2B': ['ATRAPADO ROBANDO', 0], 'Caught Stealing 3B': ['ATRAPADO ROBANDO', 0],
+      'Wild Pitch': ['WILD PITCH', 1], 'Passed Ball': ['PASSED BALL', 1], 'Balk': ['BALK', 1], 'Pickoff 1B': ['PICKOFF', 0], 'Catcher Interference': ['INTERFERENCIA', 1] };
+    const PIT = { 'Ball': 'Bola', 'Called Strike': 'Strike cantado', 'Swinging Strike': 'Strike tirándole', 'Foul': 'Foul', 'In play, out(s)': 'En juego · out',
+      'In play, no out': 'En juego · se embasa', 'In play, run(s)': 'En juego · ¡carrera!', 'Ball In Dirt': 'Bola (en el suelo)', 'Foul Tip': 'Foul tip', 'Hit By Pitch': 'Golpeado',
+      'Swinging Strike (Blocked)': 'Strike tirándole', 'Automatic Ball': 'Bola automática', 'Automatic Strike': 'Strike automático', 'Intent Ball': 'Bola intencional', 'Foul Bunt': 'Toque de foul' };
+    const POSB = { pitcher: [50, 66], catcher: [50, 95], first: [77, 59], second: [61, 48], shortstop: [39, 48], third: [23, 59], left: [20, 30], center: [50, 17], right: [80, 30] };
+    const NPOS = { pitcher: 'P', catcher: 'C', first: '1B', second: '2B', shortstop: 'SS', third: '3B', left: 'LF', center: 'CF', right: 'RF' };
+    function campoBeisbol() {
+      const s = el('svg', { viewBox: '0 0 100 100', class: 'ccv' });
+      s.append(el('rect', { x: 0, y: 0, width: 100, height: 100, fill: '#1b5e33' }));
+      s.append(el('path', { d: 'M50 90 L8 48 Q50 -6 92 48 Z', fill: '#227040' }));
+      s.append(el('path', { d: 'M50 92 L26 68 Q50 38 74 68 Z', fill: '#a8774a', opacity: .9 }));
+      s.append(el('path', { d: 'M50 88 L70 68 L50 48 L30 68 Z', fill: '#2a7a46' }));
+      s.append(el('path', { d: 'M50 90 L4 44 M50 90 L96 44', stroke: 'rgba(255,255,255,.7)', 'stroke-width': .4, fill: 'none' }));
+      s.append(el('circle', { cx: 50, cy: 67, r: 2.6, fill: '#a8774a' }));
+      const bases = el('g', { class: 'obases' });
+      for (const [k, x, y] of [['first', 70, 68], ['second', 50, 48], ['third', 30, 68]]) bases.append(el('rect', { x: x - 1.7, y: y - 1.7, width: 3.4, height: 3.4, transform: `rotate(45 ${x} ${y})`, fill: '#fff', class: 'ob ob-' + k }));
+      bases.append(el('path', { d: 'M48.3 88 h3.4 v1.4 l-1.7 1.6 l-1.7 -1.6 z', fill: '#fff' }));
+      s.append(bases, el('g', { class: 'ofield' }), el('g', { class: 'ohit' }), el('g', { class: 'orun' }));
+      return s;
+    }
+    async function beisbol(primera) {
+      const pk = String(g.eid).replace(/^mlb-/, '');
+      const f = await (await fetch(`https://statsapi.mlb.com/api/v1.1/game/${pk}/feed/live`)).json();
+      const ld = f.liveData || {}, ls = ld.linescore || {}, gd = f.gameData || {}, tm = gd.teams || {};
+      const lado = id => id === (tm.home || {}).id ? 'h' : 'a';
+      if (primera || !box.querySelector('.ccv')) { base('Diamante en vivo', 'Datos oficiales jugada a jugada (MLB). Se actualiza solo cada 20 segundos.'); box.querySelector('.ocp').prepend(campoBeisbol()); }
+      const svg = box.querySelector('.ccv'), def = ls.defense || {}, of = ls.offense || {};
+      const colD = C[lado((def.team || {}).id)] || '#fff', colO = C[lado((of.team || {}).id)] || '#fff';
+      const fin = (gd.status || {}).abstractGameState === 'Final';
+      fijar('.ccm', fin ? 'Final' : `${ls.inningHalf === 'Top' ? 'Alta' : ls.inningHalf === 'Bottom' ? 'Baja' : ''} ${ls.currentInningOrdinal || ''}`.replace(/(\d+)(st|nd|rd|th)/, '$1ª'));
+      // Defensa: los 9 en su posición con su nombre
+      const fld = svg.querySelector('.ofield'); fld.innerHTML = '';
+      if (!fin) for (const k of Object.keys(POSB)) {
+        const p = def[k]; if (!p) continue; const [x, y] = POSB[k];
+        fld.append(el('circle', { cx: x, cy: y, r: 1.9, fill: colD, stroke: 'rgba(0,0,0,.6)', 'stroke-width': .35 }));
+        const t = el('text', { x, y: y + 4.6, 'text-anchor': 'middle', class: 'onm' }); t.textContent = NPOS[k] + ' ' + ult(p.fullName); fld.append(t);
+      }
+      // Corredores en base y bateador
+      const run = svg.querySelector('.orun'); run.innerHTML = '';
+      for (const [k, x, y] of [['first', 70, 68], ['second', 50, 48], ['third', 30, 68]]) {
+        const b = svg.querySelector('.ob-' + k), r = !fin && of[k];
+        b.setAttribute('fill', r ? '#ffd23f' : '#fff'); b.classList.toggle('on', !!r);
+        if (r) tag(run, x, y - 1.5, ult(r.fullName), '#ffd23f', .8);
+      }
+      if (!fin && of.batter) { run.append(el('circle', { cx: 46, cy: 89, r: 1.9, fill: colO, stroke: '#000', 'stroke-width': .35 })); tag(run, 46, 87.5, '🏏 ' + ult(of.batter.fullName), colO, .8); }
+      // Conteo
+      const pts = (n, max, c) => Array.from({ length: max }, (_, i) => `<i style="background:${i < n ? c : 'transparent'}"></i>`).join('');
+      fijar('.ocx', fin ? '' : `<div class="obso"><span>B ${pts(ls.balls || 0, 4, '#4cd964')}</span><span>S ${pts(ls.strikes || 0, 3, '#ffcc00')}</span><span>O ${pts(ls.outs || 0, 3, '#ff5a4f')}</span></div>
+        <div class="omu"><span><small>Lanza</small><b style="color:${colD}">${esc((def.pitcher || {}).fullName || '—')}</b></span><span><small>Batea</small><b style="color:${colO}">${esc((of.batter || {}).fullName || '—')}</b></span></div>`);
+      // Última jugada terminada + último lanzamiento
+      const all = (ld.plays || {}).allPlays || [], cur = (ld.plays || {}).currentPlay;
+      const hecho = [...all].reverse().find(p => p.about && p.about.isComplete && p.result && p.result.event);
+      const pitch = cur && (cur.playEvents || []).filter(e => e.isPitch).slice(-1)[0];
+      const id = hecho ? hecho.atBatIndex + '|' + (hecho.playEvents || []).length : '';
+      if (hecho) {
+        const [txt, bueno] = EVB[hecho.result.event] || [hecho.result.event, 0];
+        const col = C[lado(hecho.about.isTopInning ? (tm.away || {}).id : (tm.home || {}).id)];
+        const carreras = (hecho.runners || []).filter(r => r.movement && r.movement.end === 'score').map(r => ult(r.details && r.details.runner && r.details.runner.fullName));
+        linea(`${hecho.matchup.batter.fullName}: ${txt}`, (carreras.length ? `Anota${carreras.length > 1 ? 'n' : ''}: ${carreras.join(', ')}. ` : '') + (pitch && !fin ? `Último lanzamiento: ${PIT[(pitch.details || {}).description] || (pitch.details || {}).description || ''}${pitch.pitchData && pitch.pitchData.startSpeed ? ' · ' + Math.round(pitch.pitchData.startSpeed * 1.609) + ' km/h' : ''}` : ''));
+        if (id !== firma) {
+          firma = id; banner(txt, bueno ? '#ffd23f' : '#fff');
+          const hd = (hecho.playEvents || []).filter(e => e.hitData && e.hitData.coordinates && e.hitData.coordinates.coordX).slice(-1)[0];
+          const hg = svg.querySelector('.ohit'); hg.innerHTML = '';
+          if (hd) {
+            const c = hd.hitData.coordinates, k = .62, x = Math.max(2, Math.min(98, 50 + (c.coordX - 125.42) * k)), y = Math.max(2, Math.min(98, 90 - (198.27 - c.coordY) * k));
+            const elev = /fly|popup|line/.test(hd.hitData.trajectory || '');
+            const ruta = el('path', { d: `M50 89 Q${(50 + x) / 2} ${elev ? Math.min(y, 89) - 18 : (89 + y) / 2} ${x} ${y}`, class: 'otray', stroke: col });
+            const bola = el('circle', { r: 1.3, fill: '#fff', class: 'obola' }); bola.style.offsetPath = `path('M50 89 Q${(50 + x) / 2} ${elev ? Math.min(y, 89) - 18 : (89 + y) / 2} ${x} ${y}')`;
+            hg.append(ruta, bola);
+          }
+        }
+      }
+      const tot = t => (ls.teams || {})[t] || {};
+      fijar('.ocs', `<div class="ccpo"><div><b>${tot('home').hits ?? '-'}</b><span>Hits</span><b>${tot('away').hits ?? '-'}</b></div><div><b>${tot('home').errors ?? '-'}</b><span>Errores</span><b>${tot('away').errors ?? '-'}</b></div><div><b>${tot('home').leftOnBase ?? '-'}</b><span>Dejados en base</span><b>${tot('away').leftOnBase ?? '-'}</b></div></div>`);
+      return !fin;
+    }
+
+    // ---------------- FÚTBOL AMERICANO (NFL / universitario, ESPN) ----------------
+    const EVF = { 'Rush': 'Carrera', 'Pass Reception': 'Pase completo', 'Pass Incompletion': 'Pase incompleto', 'Sack': '¡CAPTURA! (sack)', 'Rushing Touchdown': '¡TOUCHDOWN!',
+      'Passing Touchdown': '¡TOUCHDOWN!', 'Field Goal Good': '¡GOL DE CAMPO!', 'Field Goal Missed': 'Gol de campo fallado', 'Blocked Field Goal': 'Gol de campo bloqueado', 'Punt': 'Despeje (punt)',
+      'Kickoff': 'Patada de salida', 'Pass Interception Return': '¡INTERCEPCIÓN!', 'Interception Return Touchdown': '¡PICK SIX! Touchdown de intercepción', 'Fumble Recovery (Opponent)': '¡BALÓN SUELTO! Lo recupera la defensa',
+      'Fumble Recovery (Own)': 'Balón suelto, lo recupera el ataque', 'Penalty': 'Castigo', 'Timeout': 'Tiempo fuera', 'Extra Point Good': 'Punto extra bueno', 'Extra Point Missed': 'Punto extra fallado',
+      'Two-point Conversion': 'Conversión de 2', 'Safety': '¡SAFETY!', 'End Period': 'Fin del cuarto', 'End of Half': 'Fin del medio tiempo', 'Kickoff Return (Offense)': 'Devolución de patada',
+      'Punt Return Touchdown': '¡TOUCHDOWN de devolución!', 'Kickoff Return Touchdown': '¡TOUCHDOWN de devolución!', 'Fumble Return Touchdown': '¡TOUCHDOWN de balón suelto!', 'Blocked Punt': 'Despeje bloqueado' };
+    const ord = n => ({ 1: '1º', 2: '2º', 3: '3º', 4: '4º' })[n] || '';
+    function campoAmericano() {   // 120 x 53.3 yardas (con las zonas de anotación)
+      const s = el('svg', { viewBox: '0 0 120 53.3', class: 'ccv' });
+      s.append(el('rect', { x: 0, y: 0, width: 120, height: 53.3, fill: '#1f6b3a' }));
+      s.append(el('rect', { x: 0, y: 0, width: 10, height: 53.3, class: 'oez1' }), el('rect', { x: 110, y: 0, width: 10, height: 53.3, class: 'oez2' }));
+      for (let i = 10; i <= 110; i += 5) s.append(el('line', { x1: i, x2: i, y1: 0, y2: 53.3, stroke: 'rgba(255,255,255,' + (i % 10 ? .25 : .6) + ')', 'stroke-width': i === 60 ? .6 : .3 }));
+      for (let i = 20; i <= 100; i += 10) { const t = el('text', { x: i, y: 9, 'text-anchor': 'middle', class: 'oyd' }); t.textContent = 60 - Math.abs(60 - i) - 10; s.append(t); }
+      const z1 = el('text', { x: 5, y: 27, class: 'oezt', transform: 'rotate(-90 5 27)', 'text-anchor': 'middle' }), z2 = el('text', { x: 115, y: 27, class: 'oezt', transform: 'rotate(90 115 27)', 'text-anchor': 'middle' });
+      z1.classList.add('oz1'); z2.classList.add('oz2'); s.append(z1, z2);
+      s.append(el('rect', { class: 'odrv', x: 10, y: 20, width: 0, height: 13.3, rx: 1 }));
+      s.append(el('line', { class: 'olos', x1: 0, x2: 0, y1: 0, y2: 53.3 }), el('line', { class: 'o1st', x1: 0, x2: 0, y1: 0, y2: 53.3 }));
+      s.append(el('g', { class: 'oplay' }));
+      return s;
+    }
+    async function americano(primera) {
+      const d = await (await fetch(`${ESPN}/${g.ruta}/summary?event=${g.eid}`)).json();
+      const comp = ((d.header || {}).competitions || [])[0] || {}, cs = comp.competitors || [];
+      const ladoT = id => { const c = cs.find(x => x.id === String(id)); return c ? (c.homeAway === 'home' ? 'h' : 'a') : null; };
+      const abbr = id => { const c = cs.find(x => x.id === String(id)); return c ? (c.team || {}).abbreviation || '' : ''; };
+      if (primera || !box.querySelector('.ccv')) { base('Campo en vivo', 'Posición del balón, línea de golpeo y primer down según el relato oficial de ESPN. Se actualiza solo cada 20 segundos.'); box.querySelector('.ocp').prepend(campoAmericano()); }
+      const svg = box.querySelector('.ccv'), st = (comp.status || {}), fin = (st.type || {}).completed;
+      fijar('.ccm', fin ? 'Final' : `${(st.period ? st.period + 'º C' : '')} ${st.displayClock || ''}`);
+      const dr = d.drives || {}, drive = dr.current || (dr.previous || []).slice(-1)[0];
+      const plays = (drive && drive.plays) || [], p = plays[plays.length - 1];
+      if (!drive || !p) { linea('Esperando la primera jugada…', ''); return !fin; }
+      const of = (p.end && p.end.team && p.end.team.id) || (p.start && p.start.team && p.start.team.id) || (drive.team || {}).id;
+      const lado = ladoT(of) || 'h', col = C[lado], rival = cs.find(x => x.id !== String(of));
+      const yx = s => s ? (s.yardsToEndzone != null ? 110 - s.yardsToEndzone : 10 + (s.yardLine || 0)) : null;
+      const x0 = yx(p.start), x1 = yx(p.end) ?? x0, dstart = yx(drive.start || (plays[0] || {}).start);
+      svg.querySelector('.oez1').setAttribute('fill', col); svg.querySelector('.oez1').setAttribute('opacity', .55);
+      svg.querySelector('.oez2').setAttribute('fill', rival ? C[rival.homeAway === 'home' ? 'h' : 'a'] : '#555'); svg.querySelector('.oez2').setAttribute('opacity', .55);
+      svg.querySelector('.oz1').textContent = abbr(of); svg.querySelector('.oz2').textContent = rival ? (rival.team || {}).abbreviation || '' : '';
+      const drv = svg.querySelector('.odrv'); if (dstart != null && x1 != null) { drv.setAttribute('x', Math.min(dstart, x1)); drv.setAttribute('width', Math.abs(x1 - dstart)); drv.setAttribute('fill', col); }
+      const en = p.end || {}, los = x1, primero = en.distance && en.yardsToEndzone > en.distance ? los + en.distance : null;
+      const L = svg.querySelector('.olos'), F = svg.querySelector('.o1st');
+      L.setAttribute('x1', los); L.setAttribute('x2', los); F.style.display = primero ? '' : 'none'; if (primero) { F.setAttribute('x1', primero); F.setAttribute('x2', primero); }
+      const tipoJ = (p.type || {}).text || '', txt = EVF[tipoJ] || tipoJ || 'Jugada';
+      const yd = p.statYardage, nombres = [...String(p.text || '').matchAll(/#\d+\s+([A-Z][\w.'-]*(?:\s(?:[A-Z][\w.'-]*|II|III|Jr\.))?)/g)].map(m => m[1]);
+      const dd = en.down ? `${ord(en.down)} y ${en.yardsToEndzone <= en.distance ? 'gol' : en.distance} en ${en.possessionText || ''}` : '';
+      linea(`${abbr(of)}: ${txt}${yd && !/TOUCHDOWN|GOL DE CAMPO|Tiempo/.test(txt) ? ` (${yd > 0 ? '+' : ''}${yd} yardas)` : ''}`, [nombres.slice(0, 2).join(' → '), dd ? 'Ahora: ' + dd : ''].filter(Boolean).join(' · '));
+      fijar('.ocx', `<div class="omu"><span><small>Ataca</small><b style="color:${col}">${esc(abbr(of))}</b></span><span><small>Down y distancia</small><b>${esc(dd || '—')}</b></span><span><small>Serie</small><b>${esc(drive.description || '')}</b></span></div>`);
+      const id = p.id || (p.text || '').slice(0, 40);
+      if (id !== firma) {
+        firma = id; const bueno = /TOUCH|GOL DE|INTERCEP|CAPTURA|SUELTO|SAFETY|PICK/.test(txt);
+        banner(bueno ? txt : (yd >= 15 ? `¡+${yd} YARDAS!` : ''), '#ffd23f');
+        const pg = svg.querySelector('.oplay'); pg.innerHTML = '';
+        if (x0 != null && x1 != null) {
+          const ruta = `M${x0} 26.6 Q${(x0 + x1) / 2} ${/Pass|Punt|Kick|Field/.test(tipoJ) ? 12 : 24} ${x1} 26.6`;
+          pg.append(el('path', { d: ruta, class: 'otray', stroke: col }));
+          if (/Rush|Reception|Sack|Return|Fumble/.test(tipoJ)) { const ch = el('g', { class: 'ochoque', transform: `translate(${x1},26.6)` }); ch.innerHTML = '<circle r="3.5"/><path d="M-4 0h8M0-4v8M-2.8-2.8l5.6 5.6M2.8-2.8l-5.6 5.6"/>'; pg.append(ch); }
+          const bal = el('ellipse', { rx: 1.5, ry: .9, fill: '#8b4a1f', stroke: '#fff', 'stroke-width': .25, class: 'obola' }); bal.style.offsetPath = `path('${ruta}')`; pg.append(bal);
+          if (nombres[nombres.length - 1]) tag(pg, x1, 22, nombres[nombres.length - 1], col, 1.4);
+        }
+      }
+      const est = k => { const r = {}; for (const t of ((d.boxscore || {}).teams || [])) { const s = (t.statistics || []).find(x => x.name === k); r[t.homeAway === 'home' ? 'h' : 'a'] = s ? s.displayValue : '-'; } return r; };
+      const fila = (k, n) => { const r = est(k); return `<div><b>${esc(r.h ?? '-')}</b><span>${n}</span><b>${esc(r.a ?? '-')}</b></div>`; };
+      fijar('.ocs', `<div class="ccpo">${fila('totalYards', 'Yardas totales')}${fila('netPassingYards', 'Yardas por pase')}${fila('rushingYards', 'Yardas por tierra')}${fila('turnovers', 'Pérdidas de balón')}</div>`);
+      return !fin;
+    }
+
+    // ---------------- BÁSQUET (NBA, G League, universitario, ESPN) ----------------
+    function canchaBasquet() {   // media cancha 50 x 47 pies; el aro abajo
+      const s = el('svg', { viewBox: '0 0 50 47', class: 'ccv' });
+      const L = { fill: 'none', stroke: 'rgba(255,255,255,.75)', 'stroke-width': .3 };
+      s.append(el('rect', { x: 0, y: 0, width: 50, height: 47, fill: '#b9814a' }));
+      s.append(el('rect', { x: 17, y: 28, width: 16, height: 19, fill: 'rgba(30,60,140,.55)', ...L }), el('circle', { cx: 25, cy: 28, r: 6, ...L }));
+      s.append(el('path', { d: 'M3 47 V33 A23.75 23.75 0 0 1 47 33 V47', ...L }), el('path', { d: 'M19 0 A6 6 0 0 0 31 0', ...L }));
+      s.append(el('line', { x1: 22, x2: 28, y1: 43, y2: 43, stroke: '#fff', 'stroke-width': .4 }), el('circle', { cx: 25, cy: 41.75, r: .9, fill: 'none', stroke: '#ff6a2b', 'stroke-width': .35 }));
+      s.append(el('g', { class: 'otiros' }), el('g', { class: 'oplay' }));
+      return s;
+    }
+    const nomMap = d => { const m = {}; for (const t of ((d.boxscore || {}).players || [])) for (const st of t.statistics || []) for (const a of st.athletes || []) if (a.athlete) m[a.athlete.id] = a.athlete.displayName || a.athlete.shortName; return m; };
+    async function basquet(primera) {
+      const d = await (await fetch(`${ESPN}/${g.ruta}/summary?event=${g.eid}`)).json();
+      const comp = ((d.header || {}).competitions || [])[0] || {}, cs = comp.competitors || [];
+      const ladoT = id => { const c = cs.find(x => x.id === String(id)); return c ? (c.homeAway === 'home' ? 'h' : 'a') : 'h'; };
+      if (primera || !box.querySelector('.ccv')) { base('Cancha en vivo', 'Lugar exacto de cada tiro (los dos equipos atacando el mismo aro). ● acertado · ✕ fallado. Se actualiza solo cada 20 segundos.'); box.querySelector('.ocp').prepend(canchaBasquet()); }
+      const svg = box.querySelector('.ccv'), st = comp.status || {}, fin = (st.type || {}).completed, nm = nomMap(d);
+      fijar('.ccm', fin ? 'Final' : `${st.period ? st.period + 'º C' : ''} ${st.displayClock || ''}`);
+      const plays = d.plays || [], ok = c => c && c.x >= 0 && c.x <= 50 && c.y >= 0 && c.y <= 47;
+      const tiros = plays.filter(p => p.shootingPlay && ok(p.coordinate)).slice(-30);
+      const tg = svg.querySelector('.otiros'); tg.innerHTML = '';
+      for (const p of tiros) {
+        const x = p.coordinate.x, col = C[ladoT((p.team || {}).id)];
+        const Y = Math.max(.8, Math.min(46.2, 47 - p.coordinate.y));
+        if (p.scoringPlay) tg.append(el('circle', { cx: x, cy: Y, r: .9, fill: col, stroke: 'rgba(0,0,0,.5)', 'stroke-width': .2 }));
+        else tg.append(el('path', { d: `M${x - .7} ${Y - .7}l1.4 1.4M${x + .7} ${Y - .7}l-1.4 1.4`, stroke: col, 'stroke-width': .35 }));
+      }
+      const p = [...plays].reverse().find(x => x.shootingPlay) || plays[plays.length - 1];
+      if (p) {
+        const col = C[ladoT((p.team || {}).id)], quien = nm[((p.participants || [])[0] || {}).athlete && p.participants[0].athlete.id] || '';
+        const ft = /free throw/i.test(p.text || ''), tres = /three point/i.test(p.text || ''), dunk = /dunk/i.test(p.text || ''), pies = (String(p.text || '').match(/(\d+)-foot/) || [])[1];
+        const hizo = p.scoringPlay, txt = ft ? (hizo ? 'Tiro libre anotado' : 'Tiro libre fallado') : hizo ? (tres ? '¡TRIPLE!' : dunk ? '¡VOLCADA!' : '¡CANASTA!') : (tres ? 'Falla el triple' : 'Falla el tiro');
+        const asist = /assists\)/.test(p.text || '') && p.participants && p.participants[1] ? nm[p.participants[1].athlete.id] : '';
+        linea(`${quien || 'Jugada'}: ${txt}`, [pies ? `Tiro de ${Math.round(pies * .3048 * 10) / 10} m` : '', asist ? 'Asistencia de ' + asist : '', `Marcador ${comp.competitors ? cs.map(c => c.score).join(' - ') : ''}`].filter(Boolean).join(' · '));
+        if ((p.id || '') !== firma) {
+          firma = p.id || ''; banner(hizo && !ft ? txt : '', col);
+          const pg = svg.querySelector('.oplay'); pg.innerHTML = '';
+          const x = ok(p.coordinate) ? p.coordinate.x : 25, y = ok(p.coordinate) ? Math.max(.8, 47 - p.coordinate.y) : 28;
+          const ruta = `M${x} ${y} Q${(x + 25) / 2} ${Math.min(y, 41.75) - 8} 25 41.75`;
+          pg.append(el('path', { d: ruta, class: 'otray', stroke: col }));
+          const bal = el('circle', { r: .85, fill: '#ff7a1a', stroke: '#000', 'stroke-width': .15, class: 'obola' }); bal.style.offsetPath = `path('${ruta}')`; pg.append(bal);
+          if (quien) tag(pg, x, y - .5, ape(quien), col, .75);
+        }
+      }
+      const ult8 = plays.filter(x => x.scoringPlay).slice(-8), racha = { h: 0, a: 0 };
+      for (const x of ult8) racha[ladoT((x.team || {}).id)] += x.scoreValue || 0;
+      const ef = l => { const t = tiros.filter(x => ladoT((x.team || {}).id) === l); return t.length ? Math.round(t.filter(x => x.scoringPlay).length * 100 / t.length) + '%' : '-'; };
+      fijar('.ocx', `<div class="ccmo"><div class="ccmt"><small>Racha (últimas 8 anotaciones)</small><small>${racha.h} - ${racha.a}</small></div><div class="ccmb"><span class="ccmh" style="width:${racha.h + racha.a ? racha.h * 100 / (racha.h + racha.a) : 50}%"></span><span class="ccma" style="width:${racha.h + racha.a ? racha.a * 100 / (racha.h + racha.a) : 50}%"></span></div></div>`);
+      const est = k => { const r = {}; for (const t of ((d.boxscore || {}).teams || [])) { const s = (t.statistics || []).find(x => x.name === k); r[t.homeAway === 'home' ? 'h' : 'a'] = s ? s.displayValue : '-'; } return r; };
+      const fila = (k, n) => { const r = est(k); return `<div><b>${esc(r.h)}</b><span>${n}</span><b>${esc(r.a)}</b></div>`; };
+      fijar('.ocs', `<div class="ccpo"><div><b>${ef('h')}</b><span>Acierto (últimos tiros)</span><b>${ef('a')}</b></div>${fila('fieldGoalPct', '% de campo')}${fila('threePointFieldGoalPct', '% de triples')}${fila('totalRebounds', 'Rebotes')}${fila('turnovers', 'Pérdidas')}</div>`);
+      return !fin;
+    }
+
+    // ---------------- HOCKEY (NHL, ESPN) ----------------
+    const EVH = { 'Goal': '¡GOL!', 'Shot': 'Tiro al arco', 'Missed': 'Tiro desviado', 'Blocked': 'Tiro bloqueado', 'Hit': 'Choque', 'Faceoff': 'Saque neutral',
+      'Giveaway': 'Pérdida de disco', 'Takeaway': 'Robo de disco', 'Penalty': 'Penalidad', 'Stoppage': 'Juego detenido', 'Period Start': 'Comienza el período', 'Period End': 'Fin del período' };
+    function pistaHockey() {   // 200 x 85 pies
+      const s = el('svg', { viewBox: '0 0 200 85', class: 'ccv' });
+      s.append(el('rect', { x: 0, y: 0, width: 200, height: 85, rx: 28, fill: '#e9f2f8' }));
+      const R = (x, c, w) => el('line', { x1: x, x2: x, y1: 0, y2: 85, stroke: c, 'stroke-width': w });
+      s.append(R(100, '#d33', 1), R(75, '#2a5bd7', 1.2), R(125, '#2a5bd7', 1.2), R(11, '#d33', .5), R(189, '#d33', .5));
+      for (const [x, y] of [[31, 20.5], [31, 64.5], [169, 20.5], [169, 64.5], [100, 42.5]]) s.append(el('circle', { cx: x, cy: y, r: 15, fill: 'none', stroke: x === 100 ? '#2a5bd7' : '#d33', 'stroke-width': .5 }));
+      s.append(el('path', { d: 'M11 38.5 a4 4 0 0 1 0 8', fill: 'rgba(80,150,255,.35)', stroke: '#d33', 'stroke-width': .4, transform: 'translate(0 0) scale(1 1)' }));
+      s.append(el('path', { d: 'M189 38.5 a4 4 0 0 0 0 8', fill: 'rgba(80,150,255,.35)', stroke: '#d33', 'stroke-width': .4 }));
+      s.append(el('rect', { x: 0, y: 0, width: 200, height: 85, rx: 28, fill: 'none', stroke: '#24324d', 'stroke-width': 1.2 }));
+      s.append(el('g', { class: 'otiros' }), el('g', { class: 'oplay' }));
+      return s;
+    }
+    async function hockey(primera) {
+      const d = await (await fetch(`${ESPN}/${g.ruta}/summary?event=${g.eid}`)).json();
+      const comp = ((d.header || {}).competitions || [])[0] || {}, cs = comp.competitors || [];
+      const ladoT = id => { const c = cs.find(x => x.id === String(id)); return c ? (c.homeAway === 'home' ? 'h' : 'a') : 'h'; };
+      if (primera || !box.querySelector('.ccv')) { base('Pista en vivo', 'Lugar de cada tiro, choque y gol según el relato oficial de ESPN. ★ gol · ● tiro al arco · ○ desviado. Se actualiza solo cada 20 segundos.'); box.querySelector('.ocp').prepend(pistaHockey()); }
+      const svg = box.querySelector('.ccv'), st = comp.status || {}, fin = (st.type || {}).completed, nm = nomMap(d);
+      fijar('.ccm', fin ? 'Final' : `${st.period ? st.period + 'º P' : ''} ${st.displayClock || ''}`);
+      const plays = d.plays || [], X = c => 100 + c.x, Y = c => 42.5 - c.y;
+      const per = (plays[plays.length - 1] || {}).period ? plays[plays.length - 1].period.number : 0;
+      const tiros = plays.filter(p => p.coordinate && /Goal|Shot|Missed/.test((p.type || {}).text || '') && (!per || (p.period || {}).number >= per - 1)).slice(-40);
+      const tg = svg.querySelector('.otiros'); tg.innerHTML = '';
+      for (const p of tiros) {
+        const col = C[ladoT((p.team || {}).id)], x = X(p.coordinate), y = Y(p.coordinate), t = p.type.text, viejo = (p.period || {}).number !== per;
+        const gq = el('g', { opacity: viejo ? .3 : 1 }); tg.append(gq);
+        if (t === 'Goal') { const s = el('text', { x, y: y + 1.8, 'text-anchor': 'middle', class: 'ogol' }); s.textContent = '★'; s.setAttribute('fill', col); gq.append(s); }
+        else gq.append(el('circle', { cx: x, cy: y, r: 1.6, fill: t === 'Shot' ? col : 'none', stroke: col, 'stroke-width': .6 }));
+      }
+      const p = [...plays].reverse().find(x => x.coordinate && !/Period|Stoppage/.test((x.type || {}).text || ''));
+      if (p) {
+        const t = (p.type || {}).text || '', col = C[ladoT((p.team || {}).id)], quien = nm[((p.participants || [])[0] || {}).athlete && p.participants[0].athlete.id] || '';
+        const txt = EVH[t] || t;
+        linea(`${quien ? quien + ': ' : ''}${txt}`, `Período ${per} · los equipos cambian de lado cada período (el anterior se ve más claro)`);
+        if ((p.id || '') !== firma) {
+          firma = p.id || ''; banner(t === 'Goal' ? '¡GOL!' : t === 'Penalty' ? 'PENALIDAD' : t === 'Hit' ? '¡CHOQUE!' : '', t === 'Goal' ? col : '#fff');
+          const pg = svg.querySelector('.oplay'); pg.innerHTML = '';
+          const x = X(p.coordinate), y = Y(p.coordinate);
+          const dsk = el('circle', { cx: 0, cy: 0, r: 1.5, fill: '#111', class: 'odisco' }); dsk.style.transform = `translate(${x}px,${y}px)`; pg.append(dsk);
+          if (/Goal|Shot|Missed/.test(t)) { const arco = x > 100 ? 189 : 11; pg.append(el('line', { x1: x, y1: y, x2: arco, y2: 42.5, class: 'otray', stroke: col })); }
+          if (t === 'Hit') { const ch = el('g', { class: 'ochoque', transform: `translate(${x},${y})` }); ch.innerHTML = '<circle r="5"/><path d="M-6 0h12M0-6v12M-4-4l8 8M4-4l-8 8"/>'; pg.append(ch); }
+          if (quien) tag(pg, x, y - 1.5, ape(quien), col, 2.2);
+        }
+      }
+      const cnt = (l, re) => plays.filter(x => re.test((x.type || {}).text || '') && ladoT((x.team || {}).id) === l).length;
+      const sog = l => cnt(l, /^(Shot|Goal)$/);
+      fijar('.ocx', `<div class="ccmo"><div class="ccmt"><small>Tiros al arco</small><small>${sog('h')} - ${sog('a')}</small></div><div class="ccmb"><span class="ccmh" style="width:${sog('h') + sog('a') ? sog('h') * 100 / (sog('h') + sog('a')) : 50}%"></span><span class="ccma" style="width:${sog('h') + sog('a') ? sog('a') * 100 / (sog('h') + sog('a')) : 50}%"></span></div></div>`);
+      fijar('.ocs', `<div class="ccpo"><div><b>${cnt('h', /^Hit$/)}</b><span>Choques</span><b>${cnt('a', /^Hit$/)}</b></div><div><b>${cnt('h', /^Blocked$/)}</b><span>Tiros bloqueados</span><b>${cnt('a', /^Blocked$/)}</b></div><div><b>${cnt('h', /^Takeaway$/)}</b><span>Robos de disco</span><b>${cnt('a', /^Takeaway$/)}</b></div><div><b>${cnt('h', /^Penalty$/)}</b><span>Penalidades</span><b>${cnt('a', /^Penalty$/)}</b></div></div>`);
+      return !fin;
+    }
+
+    const F = { beisbol, americano, basquet, hockey };
+    async function cargar(primera) {
+      const j = g; if (!j || !F[tipo]) return;
+      try { const vivo = await F[tipo](primera); if (j !== g) return; if (!vivo) { clearInterval(timer); timer = null; } }
+      catch (e) { if (primera && box) { box.innerHTML = ''; box.hidden = true; } }
+    }
+    return {
+      sirve(j) {
+        if (!j || !j.eid) return false;
+        if (j.sport === 'beisbol') return /^mlb-/.test(j.eid);
+        if (/tsdb/.test(j.ruta || '') || /^tsdb/.test(j.eid)) return false;
+        return ['americano', 'basquet', 'hockey'].includes(j.sport) && !!j.ruta;
+      },
+      abrir(j, cont) {
+        this.cerrar(); g = j; box = cont; tipo = j.sport; firma = '';
+        cont.innerHTML = ''; cont.hidden = true; cargar(true);
+        if ((j.res || {}).estado === 'in') timer = setInterval(() => { if (!document.hidden) cargar(false); }, 20000);
+      },
+      cerrar() { clearInterval(timer); timer = null; g = null; tipo = null; firma = ''; },
     };
   })();
 
@@ -394,6 +710,21 @@
 .chw button{background:var(--volt,#acce42);color:#06101f;border:0;border-radius:12px;padding:0 16px;font-weight:800;font-family:inherit;cursor:pointer}
 .chw .chv{color:#93a4c3;font-size:13px;margin:6px 0 0}
 
+.ocp{position:relative}.ocban{position:absolute;left:0;right:0;top:38%;text-align:center;font:900 26px 'Barlow Condensed',Inter,sans-serif;letter-spacing:1px;text-shadow:0 2px 10px rgba(0,0,0,.85),0 0 2px #000;opacity:0;pointer-events:none;z-index:2}
+.ocban.on{animation:ocb 2.6s ease forwards}@keyframes ocb{0%{opacity:0;transform:scale(.6)}12%{opacity:1;transform:scale(1.12)}22%{transform:scale(1)}80%{opacity:1}100%{opacity:0}}
+.otray{fill:none;stroke-width:.5;stroke-dasharray:1.4 1;opacity:.9}
+.obola{offset-distance:100%;animation:obv 1.3s cubic-bezier(.3,.1,.3,1) both}@keyframes obv{from{offset-distance:0%}to{offset-distance:100%}}
+.octag rect{opacity:.95}.octag text{font-weight:800;fill:#06101f;font-family:Inter,system-ui,sans-serif}
+.onm{font:700 2.5px Inter,system-ui,sans-serif;fill:#fff;paint-order:stroke;stroke:rgba(0,0,0,.6);stroke-width:.5px}
+.ob.on{filter:drop-shadow(0 0 1.5px #ffd23f)}
+.ochoque circle{fill:rgba(255,210,63,.25);stroke:#ffd23f;stroke-width:.3}.ochoque path{stroke:#ffd23f;stroke-width:.35}.ochoque{animation:och 1s ease-out 1.1s both}@keyframes och{0%{opacity:0;transform-box:fill-box}30%{opacity:1}100%{opacity:.35}}
+.oyd{font:700 3px Inter,sans-serif;fill:rgba(255,255,255,.55)}.oezt{font:900 4px Inter,sans-serif;fill:#fff;letter-spacing:.5px}
+.olos{stroke:#2f7bff;stroke-width:.7}.o1st{stroke:#ffd23f;stroke-width:.7}.odrv{opacity:.25;transition:x .8s,width .8s}
+.ogol{font-size:5px;paint-order:stroke;stroke:#000;stroke-width:.4px}.odisco{transition:transform 1s cubic-bezier(.4,.1,.2,1)}
+.obso{display:flex;justify-content:center;gap:18px;margin:10px 0 4px;font:800 14px Inter,sans-serif}.obso span{display:flex;align-items:center;gap:4px}
+.obso i{display:inline-block;width:11px;height:11px;border-radius:50%;border:1.5px solid #5d6f91}
+.omu{display:flex;gap:8px;margin:8px 0 2px}.omu span{flex:1;background:#0f1c33;border:1px solid rgba(120,170,255,.12);border-radius:10px;padding:7px 9px;min-width:0}
+.omu small{display:block;color:#93a4c3;font-size:11px}.omu b{display:block;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .fpp>*+*{margin-top:14px}
 .fpd{display:grid;grid-template-columns:auto 1fr;gap:8px 16px;margin:6px 0 0}
 .fpd dt{color:#93a4c3}.fpd dd{margin:0;font-weight:700;text-align:right}
