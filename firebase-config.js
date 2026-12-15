@@ -18,7 +18,7 @@ window.FIREBASE_CONFIG = {
 
 // Pagos y VIP. Mientras "servidor" esté en null, la página VIP funciona en modo demostración.
 window.SM_PAGOS = {
-  servidor: null,                 // dirección de tu servidor de pagos en Cloudflare, ej "https://scoremind-pagos.tu-usuario.workers.dev"
+  servidor: "https://scoremind-pagos.sebastianyustiz9.workers.dev",  // servidor de pagos en Cloudflare
   precios: { semanal: "$2.990", mensual: "$7.990" },
   moneda: "CLP",
   admin: "asyteocompanyyustiz@gmail.com",                    // tu correo: verás el panel para activar VIP a mano
