@@ -57,7 +57,20 @@
     b.onclick = () => { const t = L.querySelector('.top'); if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
     L.prepend(b);
   }
+  // Campo de cada deporte de fondo en las tarjetas y en la ficha del partido
+  function campos() {
+    const d = datos(); if (!d || !d.games) return;
+    const dep = {}; for (const g of d.games) dep[g.id] = g.sport;
+    document.querySelectorAll('#list .m[data-id]').forEach(b => { const s = dep[b.dataset.id]; if (s && !b.classList.contains('dep-' + s)) b.classList.add('dep-' + s); });
+  }
+  function campoFicha() {
+    const g = actual(), sh = document.querySelector('#sheet .sh'); if (!sh) return;
+    sh.className = sh.className.replace(/\s*dep-\w+/g, '') + (g && g.sport ? ' dep-' + g.sport : '');
+  }
   const lista = $('list');
+  if (lista) new MutationObserver(campos).observe(lista, { childList: true });
+  campos();
+  if ($('x3')) new MutationObserver(campoFicha).observe($('x3'), { childList: true, attributes: true });
   if (lista) new MutationObserver(cartel).observe(lista, { childList: true });
   cartel();
 

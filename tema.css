@@ -174,3 +174,25 @@ body.bloq .bnav,.vipP:not([hidden])~.bnav{display:none}
 .vbn .vbi{font-size:0;color:#acce42}.vbn .vbi svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .bnav button[aria-pressed=true],.bnav button[aria-pressed=true] svg{text-shadow:none;filter:none}
 .vs .c,.vipP h1 span{text-shadow:none!important}
+
+/* ---- Estadio de fondo (foto) y tarjetas tipo estadio, como la imagen de referencia ---- */
+body{background:linear-gradient(180deg,rgba(5,11,23,.30) 0%,rgba(5,11,23,.55) 40%,rgba(5,11,23,.25) 100%),url('fondo-estadio.jpg?v=1') center bottom/cover no-repeat fixed,#050b17!important}
+.lgb{background:rgba(8,16,32,.72)!important;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.lgb .lg{background:linear-gradient(90deg,rgba(172,206,66,.12),transparent 70%)!important}
+.m[class*="dep-"]{background-size:cover!important;background-position:center!important}
+.m.dep-futbol{background-image:linear-gradient(180deg,rgba(6,14,30,.40),rgba(6,14,30,.20) 45%,rgba(6,14,30,.78)),url('tarjeta-futbol.jpg?v=2')!important}
+.m.dep-basquet{background-image:linear-gradient(180deg,rgba(6,14,30,.40),rgba(6,14,30,.20) 45%,rgba(6,14,30,.78)),url('tarjeta-basquet.jpg?v=2')!important}
+.m.dep-beisbol{background-image:linear-gradient(180deg,rgba(6,14,30,.40),rgba(6,14,30,.20) 45%,rgba(6,14,30,.78)),url('tarjeta-beisbol.jpg?v=2')!important}
+.m.dep-hockey{background-image:linear-gradient(180deg,rgba(6,14,30,.55),rgba(6,14,30,.45) 45%,rgba(6,14,30,.85)),url('tarjeta-hockey.jpg?v=2')!important}
+.m.dep-americano{background-image:linear-gradient(180deg,rgba(6,14,30,.40),rgba(6,14,30,.20) 45%,rgba(6,14,30,.78)),url('tarjeta-americano.jpg?v=2')!important}
+.m .fx .t1,.m .fx .t2,.m .fx .ce{text-shadow:0 1px 6px rgba(0,0,0,.95)}
+.od span{background:rgba(6,13,28,.78)!important;backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+.sh[class*="dep-"]{background-size:cover!important;background-position:center top!important;background-repeat:no-repeat!important}
+.sh.dep-futbol{background-image:linear-gradient(180deg,rgba(6,14,30,.40),rgba(6,14,30,.25) 40%,rgba(6,14,30,.92)),url('ficha-futbol.jpg?v=2')!important}
+.sh.dep-basquet{background-image:linear-gradient(180deg,rgba(6,14,30,.40),rgba(6,14,30,.25) 40%,rgba(6,14,30,.92)),url('ficha-basquet.jpg?v=2')!important}
+.sh.dep-beisbol{background-image:linear-gradient(180deg,rgba(6,14,30,.40),rgba(6,14,30,.25) 40%,rgba(6,14,30,.92)),url('ficha-beisbol.jpg?v=2')!important}
+.sh.dep-hockey{background-image:linear-gradient(180deg,rgba(6,14,30,.40),rgba(6,14,30,.25) 40%,rgba(6,14,30,.92)),url('ficha-hockey.jpg?v=2')!important}
+.sh.dep-americano{background-image:linear-gradient(180deg,rgba(6,14,30,.40),rgba(6,14,30,.25) 40%,rgba(6,14,30,.92)),url('ficha-americano.jpg?v=2')!important}
+.sh .vs h2,.sh .meta{text-shadow:0 1px 6px rgba(0,0,0,.95)}
+.sh .x3,.sh .gv{backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+.gv{background:rgba(6,13,28,.7)!important}
