@@ -19,7 +19,7 @@
     }
     let [np, lp] = DUR[g.sport] || [4, 12];
     if (/college|ncaa/i.test(g.ruta || '')) { np = 2; lp = 20; }
-    const [mm, ss] = reloj.split(':').map(x => parseInt(x, 10) || 0);
+    const pz = reloj.split(':'), mm = pz.length > 1 ? parseFloat(pz[0]) || 0 : 0, ss = parseFloat(pz[pz.length - 1]) || 0;   // "4:32" o "12.5" (último minuto)
     const jugado = Math.min(np, p - 1) * lp + (p <= np ? lp - (mm + ss / 60) : 0);
     return { frac: Math.max(0.01, Math.min(1, jugado / (np * lp))), min: jugado };
   }
@@ -62,7 +62,9 @@
           if (a.didNotPlay || !a.stats || !a.stats.length) continue;
           const v = {};
           lab.forEach((k, i) => { v[k] = a.stats[i]; });
-          lista.push({ lado, grupo: (grp.name || grp.type || '').toLowerCase(), nombre: (a.athlete || {}).shortName || (a.athlete || {}).displayName || '?', v });
+          const nombre = (a.athlete || {}).shortName || (a.athlete || {}).displayName || '?';
+          if (lista.some(x => x.nombre === nombre && x.lado === lado)) continue;   // el hockey repite jugadores en "skaters"
+          lista.push({ lado, grupo: (grp.name || grp.type || '').toLowerCase(), nombre, v });
         }
       }
     }
@@ -153,8 +155,10 @@
       const id = (t.pitchers || [])[ (t.pitchers || []).length - 1 ];
       const p = (t.players || {})['ID' + id]; if (!p) continue;
       const s = (p.stats || {}).pitching || {}, ip = num(String(s.inningsPitched || '0').replace(/\.(\d)/, (m, d) => '.' + Math.round(d / 3 * 10)));
-      const k = num(s.strikeOuts), meta = Math.max(ip, ip < 5 ? 6 : ip + 1);
-      lanz.push({ lado, nombre: (p.person || {}).fullName || '?', v: { K: k, P: num(s.numberOfPitches || s.pitchesThrown), IP: ip }, proyK: ip > 0 ? k / ip * meta : k, meta });
+      // abridor: hasta ~6 entradas; relevista: 1 o 2 entradas. Nunca más de lo que le queda al juego.
+      const k = num(s.strikeOuts), abridor = (t.pitchers || [])[0] === id, queda = 9 * (1 - frac);
+      const extra = Math.min(queda, Math.max(0, (abridor ? 6 : 1.5) - ip));
+      lanz.push({ lado, nombre: (p.person || {}).fullName || '?', v: { K: k, P: num(s.numberOfPitches || s.pitchesThrown), IP: ip }, proyK: ip > 0 ? k + k / ip * extra : k });
     }
     if (lanz.length) html += `<h4>Lanzadores en el montículo</h4><div class="pyj">${lanz.map(l => `<div><span class="pyn"><em class="${l.lado}"></em>${esc(l.nombre)}<small>${esc(l.lado === 'h' ? g.home : g.away)}</small></span>
       <span class="pyv"><b>${l.v.K}<i>→ ${Math.round(l.proyK)}</i><small>ponches</small></b><b>${r1(l.v.IP)}<small>entradas</small></b><b>${l.v.P}<small>lanzamientos</small></b></span></div>`).join('')}</div>`;
