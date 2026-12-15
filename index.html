@@ -7,7 +7,7 @@
 <meta name="claude:search" content="ScoreMind: app estilo marcador deportivo con todos los partidos del día: fútbol, básquet, béisbol (MLB, ligas de invierno y Japón), fútbol americano y hockey. Tocas un partido y ves probabilidades de victoria, mercados de goles, marcadores probables y un análisis con IA. Diseño oscuro verde cancha, lista por liga y ficha de partido.">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#050b17">
-<link rel="stylesheet" href="tema.css?v=7">
+<link rel="stylesheet" href="tema.css?v=8">
 <link rel="icon" href="icono-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
@@ -686,6 +686,21 @@ $('go').addEventListener('click',async()=>{
 });
 
 fetch('data.json',{cache:'no-store'}).then(r=>r.json()).then(j=>{D=j;prep();vivo();setInterval(vivo,45000);$('dl').textContent='Análisis IA · '+j.label+' · '+j.games.length+' partidos';$('src').textContent=j.source+' Mercados de goles calculados con modelo de Poisson a partir de esas probabilidades. Son estimaciones, no certezas.';tabs();list()}).catch(()=>{$('dl').textContent='No se pudieron cargar los partidos.'});
+// Cambiar de día (como 365Scores): toda la app pasa a mostrar los partidos y resultados del día elegido
+let HOYD=null;
+window.SMDia=async f=>{
+  if(!D)return null;if(!HOYD)HOYD=D;
+  let j=null;
+  if(f===HOYD.date)j=HOYD;
+  else{try{const r=await fetch('dias/'+f+'.json',{cache:'no-cache'});if(r.ok){j=await r.json();for(const g of j.games||[]){g.libre=true;delete g.vip}}}catch(e){}}
+  if(!j)j={date:f,label:'',games:[],vacio:true};
+  D=j;cur=null;tab='todos';$('sheet').classList.remove('on');
+  if(j!==HOYD)for(const g of D.games){g.id=g.id||g.eid;g.libre=true}
+  prep();tabs();list();
+  $('dl').textContent=j===HOYD?'Análisis IA · '+j.label+' · '+j.games.length+' partidos':(j.vacio?'Sin datos guardados de ese día':'Resultados · '+(j.label||f)+' · '+j.games.length+' partidos');
+  return j;
+};
+window.SMHoy=()=>HOYD?HOYD.date:(D&&D.date);
 if('serviceWorker' in navigator&&location.protocol=='https:'&&!/claude/.test(location.host))navigator.serviceWorker.register('sw.js').catch(()=>{});
 if(window.claude&&claude.use)claude.use('sample').then(s=>{sample=s;if(cur)$('go').hidden=!s}).catch(()=>{});
 }

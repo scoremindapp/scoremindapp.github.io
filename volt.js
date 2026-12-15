@@ -10,7 +10,8 @@
     partidos: '<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>',
     vivo: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="2.5"/><path d="M8 8a5.6 5.6 0 0 0 0 8M16 8a5.6 5.6 0 0 1 0 8M5 5a10 10 0 0 0 0 14M19 5a10 10 0 0 1 0 14"/></svg>',
     top: '<svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>',
-    vip: '<svg viewBox="0 0 24 24"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 10H5z"/></svg>'
+    vip: '<svg viewBox="0 0 24 24"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 10H5z"/></svg>',
+    cal: '<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4M7.5 14.5l2 2 4-4"/></svg>'
   };
   const nav = document.createElement('nav');
   nav.className = 'bnav';
@@ -32,14 +33,16 @@
     const b = e.target.closest('button'); if (!b) return;
     const k = b.dataset.b;
     if (k === 'vip') { if (window.SMAuth && SMAuth.esVip && SMAuth.esVip()) zonaVip(); else if ($('vb')) $('vb').click(); return; }
-    if (k !== 'top') cerrarZona();   // si estaba en la Zona VIP o en Top Seguros, los otros botones la cierran y llevan a su parte
+    if (k !== 'top' && k !== 'cal') cerrarZona();   // si estaba en la Zona VIP o en Top Seguros, los otros botones la cierran y llevan a su parte
     cerrarFichas();
     if (k === 'partidos') { pestaña('todos'); marcar(k); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+    if ((k === 'vivo' || k === 'partidos') && window.SMHoy && datos() && datos().date !== SMHoy()) irDia(SMHoy());   // En Vivo siempre es de hoy
     if (k === 'vivo') {
       if (pestaña('vivo')) { marcar(k); window.scrollTo({ top: 0, behavior: 'smooth' }); }
       else aviso('No hay partidos en vivo en este momento');
     }
     if (k === 'top') { zonaTop(); return; }
+    if (k === 'cal') { zonaCal(); return; }
   });
 
 
@@ -140,12 +143,116 @@
     }
     cerrarFichas(); if (!soloAbrir) pintarZona(); z.hidden = false; z.scrollTop = 0; document.body.classList.add('zv-on'); marcar('vip');
   }
-  setInterval(() => { const z = $('zvip'); if (z && !z.hidden) (zModo === 'top' ? pintarTop() : pintarZona()); }, 30000);
+  setInterval(() => { const z = $('zvip'); if (z && !z.hidden && zModo !== 'cal') (zModo === 'top' ? pintarTop() : pintarZona()); }, 30000);
+
+  // ---------- CALENDARIO: eliges un día y ves todos los resultados con los aciertos (✓) y fallos (✗) de la IA ----------
+  const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+  const DIAS = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
+  const iso = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  const deIso = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
+  const largo = s => { const d = deIso(s); return `${DIAS[d.getDay()]} ${d.getDate()} de ${MESES[d.getMonth()]}`; };
+  const cacheDias = {};
+  let calFecha = null;
+  async function diaDatos(f) {
+    const d = datos();
+    if (d && d.date === f) return d;
+    if (cacheDias[f]) return cacheDias[f];
+    try { const r = await fetch(`dias/${f}.json?v=${Date.now() >> 22}`); if (!r.ok) return null; return (cacheDias[f] = await r.json()); } catch (e) { return null; }
+  }
+  function veredicto(g) {   // 1 = acertó, 0 = falló, null = sin pick o sin resultado
+    const R = g.res || {}, ia = g.ia;
+    if (!ia || !ia.ganador || R.estado !== 'post') return null;
+    if (g.check && g.check.ganador != null) return g.check.ganador ? 1 : 0;
+    const va = R.h > R.a ? 'h' : R.h < R.a ? 'a' : 'd';
+    return va === ia.ganador ? 1 : 0;
+  }
+  async function pintarCal() {
+    const z = $('zvip'); if (!z) return;
+    const hoy = new Date(), f = calFecha || iso(new Date(hoy.getTime() - 864e5));
+    const chips = []; for (let i = 6; i >= -1; i--) { const d = new Date(hoy.getTime() - i * 864e5), s = iso(d); chips.push(`<button data-cf="${s}" aria-pressed="${s === f}"><small>${i === 0 ? 'Hoy' : i === 1 ? 'Ayer' : i === -1 ? 'Mañana' : DIAS[d.getDay()].slice(0, 3)}</small><b>${d.getDate()}</b></button>`); }
+    const cab = `<div class="zv-h zv-hc"><button class="zv-x" aria-label="Cerrar">‹ Volver</button>
+        <h1><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Calendario</h1>
+        <p>Elige un día y mira los resultados y los aciertos de la IA.</p>
+        <div class="zc-d">${chips.join('')}</div>
+        <label class="zc-f">Otra fecha: <input type="date" value="${f}" max="${iso(new Date(hoy.getTime() + 864e5))}"></label></div>`;
+    z.innerHTML = cab + `<div class="zv-b"><p class="zv-i">Cargando ${esc(largo(f))}…</p></div>`;
+    const sel = z.querySelector('.zc-d [aria-pressed=true]'); if (sel) sel.scrollIntoView({ inline: 'center', block: 'nearest' });
+    const d = await diaDatos(f);
+    if (calFecha !== f && calFecha !== null) return;   // el usuario ya eligió otro día
+    let cuerpo;
+    if (!d || !(d.games || []).length) cuerpo = `<p class="zv-i">No hay datos guardados del ${esc(largo(f))}. ${deIso(f) > hoy ? 'Los partidos de ese día aparecen la mañana del mismo día.' : 'ScoreMind empezó a guardar los días a mediados de diciembre de 2026.'}</p>`;
+    else {
+      const gs = d.games.slice().sort((a, b) => (a.inicio || a.time || '').localeCompare(b.inicio || b.time || ''));
+      const vs = gs.map(veredicto), ok = vs.filter(x => x === 1).length, mal = vs.filter(x => x === 0).length;
+      const pct = ok + mal ? Math.round(100 * ok / (ok + mal)) : null;
+      const ligas = {}; gs.forEach(g => (ligas[g.league || 'Otros'] = ligas[g.league || 'Otros'] || []).push(g));
+      cuerpo = `<h2 class="zv-s">${esc(largo(f))}</h2>
+        <div class="zv-k"><span><b class="zc-ok">${ok} ✓</b>acertadas</span><span><b class="zc-no">${mal} ✗</b>falladas</span><span><b>${pct == null ? '—' : pct + '%'}</b>de acierto</span></div>
+        ${Object.entries(ligas).map(([lg, arr]) => `<div class="zc-lg"><h3>${esc(lg)}</h3>${arr.map(g => {
+          const R = g.res || {}, v = veredicto(g), ia = g.ia;
+          const marcador = R.estado === 'post' || R.estado === 'in' ? `${R.h}-${R.a}` : R.estado === 'susp' ? 'Pospuesto' : esc(g.time || '');
+          const pick = ia && ia.ganador ? `${ia.ganador === 'd' ? 'Empate' : 'Gana ' + (ia.ganador === 'h' ? g.home : g.away)} · ${Math.round(ia.prob[ia.ganador])}%` : (g.tiene_ia ? 'Pick VIP' : 'Sin pick');
+          return `<div class="zc-p"><span class="zc-v ${v === 1 ? 'ok' : v === 0 ? 'no' : ''}">${v === 1 ? '✓' : v === 0 ? '✗' : '·'}</span>
+            <span class="zc-e"><b>${esc(g.home)}</b><b>${esc(g.away)}</b><small>${esc(pick)}</small></span>
+            <span class="zc-m">${marcador}${R.estado === 'in' ? '<small>en juego</small>' : R.estado === 'post' ? '<small>final</small>' : ''}</span></div>`; }).join('')}</div>`).join('')}`;
+    }
+    z.querySelector('.zv-b').innerHTML = cuerpo;
+  }
+  function zonaCal() {
+    zonaVip(true); zModo = 'cal'; marcar('cal'); pintarCal();
+    const z = $('zvip');
+    if (!z.dataset.cal) {
+      z.dataset.cal = '1';
+      z.addEventListener('click', e => { const c = e.target.closest('[data-cf]'); if (c && zModo === 'cal') { calFecha = c.dataset.cf; pintarCal(); } });
+      z.addEventListener('change', e => { if (e.target.matches('.zc-f input') && e.target.value && zModo === 'cal') { calFecha = e.target.value; pintarCal(); } });
+    }
+  }
+
+  // ---------- Botón de calendario al lado del buscador: eliges una fecha y toda la app cambia a ese día ----------
+  let diaSel = null;
+  const calBtn = document.createElement('label'); calBtn.className = 'fcal'; calBtn.setAttribute('aria-label', 'Calendario: ver otro día');
+  calBtn.innerHTML = '<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>Calendario</span><input type="date">';
+  const calIn = calBtn.querySelector('input');
+  calBtn.addEventListener('click', e => { if (e.target !== calIn && calIn.showPicker) { e.preventDefault(); try { calIn.showPicker(); } catch (x) { calIn.focus(); } } });
+  calIn.addEventListener('change', () => { if (calIn.value) irDia(calIn.value); });
+  function ponerCal() {
+    const s = document.querySelector('.srch'); if (!s || calBtn.isConnected) return !!calBtn.isConnected;
+    s.classList.add('con-cal'); s.appendChild(calBtn); return true;
+  }
+  const esperarSrch = setInterval(() => { if (ponerCal()) clearInterval(esperarSrch); }, 400);
+  function pintarFechas() { if (window.SMHoy && SMHoy()) calIn.value = diaSel || SMHoy(); }
+  async function irDia(f) {
+    if (!window.SMDia) return;
+    diaSel = f; pintarFechas(); cerrarZona();
+    const L = $('list'); if (L && f !== SMHoy()) L.innerHTML = '<p class="zv-i" style="padding:20px">Cargando…</p>';
+    const j = await SMDia(f);
+    if (diaSel !== f) return;
+    ponerBanner();
+  }
+  function ponerBanner() {   // se vuelve a poner cada vez que la lista se redibuja
+    const L = $('list'), d = datos(); if (!L || !d || !window.SMHoy) return;
+    const hoyS = SMHoy(), f = d.date, j = d;
+    const old = L.querySelector('.diaban');
+    if (f === hoyS) { if (old) old.remove(); return; }
+    const h2 = L.querySelector('.top h2'); if (h2 && /HOY/i.test(h2.textContent)) h2.textContent = h2.textContent.replace(/de hoy/i, 'de ese día');
+    if (old) return;
+    {
+      const gs = (j && j.games) || [], ok = gs.filter(g => veredicto(g) === 1).length, mal = gs.filter(g => veredicto(g) === 0).length;
+      const ban = document.createElement('div'); ban.className = 'diaban';
+      ban.innerHTML = j && !j.vacio
+        ? `<span><b>${esc(largo(f))}</b><small>Resultados de ese día</small></span><button data-dia="${hoyS}">Volver a hoy</button>`
+        : `<span><b>${esc(largo(f))}</b><small>${deIso(f) > deIso(hoyS) ? 'Los partidos de este día aparecen esa misma mañana, cuando la IA los analiza.' : 'No hay datos guardados de este día. ScoreMind guarda cada día desde el 14 de diciembre de 2026.'}</small></span><button data-dia="${hoyS}">Volver a hoy</button>`;
+      L.prepend(ban);
+    }
+  }
+  document.addEventListener('click', e => { const b = e.target.closest('.diaban [data-dia]'); if (b) irDia(b.dataset.dia); });
+  const esperarHoy = setInterval(() => { if (window.SMHoy && SMHoy()) { clearInterval(esperarHoy); pintarFechas(); } }, 300);
 
   // ---------- Cartel "IA veredicto de hoy" ----------
   function cartel() {
     const L = $('list'); if (!L || L.querySelector('.vbn')) return;
     const d = datos(); if (!d || !d.games) return;
+    if (window.SMHoy && d.date !== SMHoy()) return;
     const n = d.games.filter(g => g.ia || g.tiene_ia).length;
     const vivos = d.games.filter(g => g.res && g.res.estado === 'in').length;
     if (!n && !vivos) return;
@@ -175,7 +282,7 @@
   if (lista) new MutationObserver(campos).observe(lista, { childList: true });
   campos();
   if ($('x3')) new MutationObserver(campoFicha).observe($('x3'), { childList: true, attributes: true });
-  if (lista) new MutationObserver(cartel).observe(lista, { childList: true });
+  if (lista) new MutationObserver(() => { cartel(); ponerBanner(); }).observe(lista, { childList: true });
   cartel();
 
   // ---------- Círculo de confianza en la ficha del partido ----------
