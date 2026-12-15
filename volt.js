@@ -31,7 +31,7 @@
   nav.addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) return;
     const k = b.dataset.b;
-    if (k === 'vip') { if ($('vb')) $('vb').click(); return; }
+    if (k === 'vip') { if (window.SMAuth && SMAuth.esVip && SMAuth.esVip()) zonaVip(); else if ($('vb')) $('vb').click(); return; }
     cerrarFichas();
     if (k === 'partidos') { pestaña('todos'); marcar(k); window.scrollTo({ top: 0, behavior: 'smooth' }); }
     if (k === 'vivo') {
@@ -43,6 +43,76 @@
       setTimeout(() => { const t = document.querySelector('#list .top'); if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' }); else aviso('La IA todavía no tiene pronósticos para hoy'); }, 60);
     }
   });
+
+
+  // ---------- ZONA VIP: una página solo para VIP con todo lo de la IA junto ----------
+  const NOMDEP = { futbol: 'Fútbol', basquet: 'Básquet', beisbol: 'Béisbol', hockey: 'Hockey', americano: 'Fútbol americano' };
+  function abrirPartido(id) {
+    cerrarZona();
+    const t = document.querySelector('#tabs button[data-t="todos"]'); if (t) t.click();
+    setTimeout(() => { const b = document.querySelector(`#list [data-id="${CSS.escape(id)}"]`); if (b) b.click(); }, 80);
+  }
+  function cerrarZona() { const z = $('zvip'); if (z) z.hidden = true; document.body.classList.remove('zv-on'); nav.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.b === 'partidos')); }
+  const nomPick = (g, k) => k === 'h' ? g.home : k === 'a' ? g.away : 'Empate';
+  const txtPick = (g, k) => k === 'd' ? 'Empate' : 'Gana ' + nomPick(g, k);
+  function tarjetaPick(g, extra) {
+    const ia = g.ia, k = ia.ganador, p = Math.round(ia.prob[k]);
+    const mejor = (ia.mercados || []).slice().sort((x, y) => y.prob - x.prob)[0];
+    const R = g.res || {}, vivo = R.estado === 'in', fin = R.estado === 'post';
+    let estado = '';
+    if (vivo || fin) {
+      const va = R.h > R.a ? 'h' : R.h < R.a ? 'a' : 'd';
+      estado = `<span class="zv-st ${va === k ? 'ok' : 'no'}">${R.h}-${R.a} · ${fin ? (va === k ? 'Acertado' : 'Fallado') : (va === k ? 'Va ganando el pick' : 'Va perdiendo el pick')}</span>`;
+    }
+    return `<button class="zv-c" data-id="${esc(g.id)}">
+      <span class="zv-l">${esc(NOMDEP[g.sport] || '')} · ${esc(g.league || '')} · ${esc(g.time || '')}</span>
+      <span class="zv-t">${esc(g.home)} <i>vs</i> ${esc(g.away)}</span>
+      <span class="zv-r"><span class="zv-pk">${esc(txtPick(g, k))}</span><b class="zv-p">${p}%</b></span>
+      ${mejor ? `<span class="zv-m">Mercado: ${esc(mejor.nombre || mejor.tipo)} <b>${Math.round(mejor.prob)}%</b></span>` : ''}
+      ${ia.marcador ? `<span class="zv-m">Marcador probable: <b>${esc(ia.marcador)}</b> · Confianza ${esc(ia.confianza)}</span>` : ''}
+      ${extra || ''}${estado}
+      ${ia.razon ? `<span class="zv-rz">${esc(ia.razon)}</span>` : ''}</button>`;
+  }
+  let zvTab = 'seguros';
+  function pintarZona() {
+    const z = $('zvip'), d = datos(); if (!z || !d) return;
+    const con = (d.games || []).filter(g => g.ia && g.ia.prob && g.ia.ganador);
+    const pre = con.filter(g => !g.res || g.res.estado === 'pre');
+    const vivos = con.filter(g => g.res && g.res.estado === 'in');
+    const fuerza = g => g.ia.prob[g.ia.ganador];
+    const seguros = pre.slice().sort((a, b) => fuerza(b) - fuerza(a)).slice(0, 10);
+    const valor = pre.map(g => ({ g, dif: g.p && g.p[g.ia.ganador] != null ? fuerza(g) - g.p[g.ia.ganador] : null })).filter(x => x.dif != null && x.dif >= 4).sort((a, b) => b.dif - a.dif);
+    const merc = con.filter(g => !g.res || g.res.estado !== 'post').flatMap(g => (g.ia.mercados || []).map(m => ({ g, m }))).filter(x => x.m.prob >= 68).sort((a, b) => b.m.prob - a.m.prob).slice(0, 12);
+    const comb = seguros.filter(g => fuerza(g) >= 60).slice(0, 3), pc = comb.reduce((s, g) => s * fuerza(g) / 100, 1);
+    const hechos = con.filter(g => g.res && g.res.estado === 'post'), ac = hechos.filter(g => { const R = g.res, va = R.h > R.a ? 'h' : R.h < R.a ? 'a' : 'd'; return va === g.ia.ganador; }).length;
+    const tabs = [['seguros', 'Más seguros', seguros.length], ['vivo', 'En vivo', vivos.length], ['valor', 'Valor', valor.length], ['mercados', 'Mercados', merc.length], ['combinada', 'Combinada', comb.length ? 1 : 0], ['todos', 'Todos', con.length]];
+    let cuerpo = '';
+    if (zvTab === 'seguros') cuerpo = seguros.length ? `<p class="zv-i">Los partidos donde la IA tiene más confianza hoy, del más seguro al menos seguro.</p>${seguros.map((g, i) => tarjetaPick(g, `<span class="zv-n">#${i + 1}</span>`)).join('')}` : '<p class="zv-i">Todavía no hay pronósticos para hoy. Se publican cada mañana a las 8:17.</p>';
+    if (zvTab === 'vivo') cuerpo = vivos.length ? `<p class="zv-i">Partidos jugándose ahora con el pick de la IA. Tócalo para ver los mercados en vivo y la proyección.</p>${vivos.map(g => tarjetaPick(g)).join('')}` : '<p class="zv-i">No hay partidos con pronóstico jugándose en este momento.</p>';
+    if (zvTab === 'valor') cuerpo = valor.length ? `<p class="zv-i">La IA le da a este resultado más chances que las casas de apuestas. Ahí es donde los profesionales buscan "valor".</p>${valor.map(({ g, dif }) => tarjetaPick(g, `<span class="zv-m">Casas: <b>${Math.round(g.p[g.ia.ganador])}%</b> · IA: <b>${Math.round(fuerza(g))}%</b> · <b class="zv-v">+${dif.toFixed(1)} puntos</b></span>`)).join('')}` : '<p class="zv-i">Hoy la IA y las casas están de acuerdo: no hay diferencias grandes.</p>';
+    if (zvTab === 'mercados') cuerpo = merc.length ? `<p class="zv-i">Goles, córners, tarjetas, totales y hándicap con más de 68% según la IA.</p>${merc.map(({ g, m }) => `<button class="zv-c" data-id="${esc(g.id)}"><span class="zv-l">${esc(NOMDEP[g.sport] || '')} · ${esc(g.time || '')}</span><span class="zv-t">${esc(g.home)} <i>vs</i> ${esc(g.away)}</span><span class="zv-r"><span class="zv-pk">${esc(m.nombre || m.tipo)}</span><b class="zv-p">${Math.round(m.prob)}%</b></span></button>`).join('')}` : '<p class="zv-i">Todavía no hay mercados con probabilidad alta hoy.</p>';
+    if (zvTab === 'combinada') cuerpo = comb.length >= 2 ? `<p class="zv-i">Los ${comb.length} picks más seguros juntos. Para ganar la combinada tienen que salir todos.</p>${comb.map(g => tarjetaPick(g)).join('')}<div class="zv-cb">Probabilidad de que salgan todos: <b>${Math.round(pc * 100)}%</b><small>Cada pick que agregas baja la probabilidad total. Juega con responsabilidad.</small></div>` : '<p class="zv-i">Hoy no hay suficientes picks seguros (60% o más) para armar una combinada.</p>';
+    if (zvTab === 'todos') cuerpo = con.length ? `<p class="zv-i">Todos los partidos que analizó la IA hoy.</p>${con.slice().sort((a, b) => fuerza(b) - fuerza(a)).map(g => tarjetaPick(g)).join('')}` : '<p class="zv-i">Todavía no hay pronósticos para hoy.</p>';
+    z.innerHTML = `<div class="zv-h"><button class="zv-x" aria-label="Cerrar">‹ Volver</button>
+        <h1><svg viewBox="0 0 24 24"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 10H5z"/></svg>Zona <span>VIP</span></h1>
+        <p>Todo lo que analiza la IA de ScoreMind, en un solo lugar.</p>
+        <div class="zv-k"><span><b>${con.length}</b>analizados</span><span><b>${vivos.length}</b>en vivo</span><span><b>${hechos.length ? ac + '/' + hechos.length : '—'}</b>aciertos hoy</span></div></div>
+      <div class="zv-tabs">${tabs.map(([k, n, c]) => `<button data-zt="${k}" aria-pressed="${k === zvTab}">${n}${c ? ` <small>${c}</small>` : ''}</button>`).join('')}</div>
+      <div class="zv-b">${cuerpo}</div>`;
+  }
+  function zonaVip() {
+    let z = $('zvip');
+    if (!z) {
+      z = document.createElement('section'); z.id = 'zvip'; z.className = 'zvip'; document.body.appendChild(z);
+      z.addEventListener('click', e => {
+        if (e.target.closest('.zv-x')) return cerrarZona();
+        const t = e.target.closest('[data-zt]'); if (t) { zvTab = t.dataset.zt; pintarZona(); z.scrollTo({ top: 0 }); return; }
+        const c = e.target.closest('.zv-c'); if (c) abrirPartido(c.dataset.id);
+      });
+    }
+    cerrarFichas(); pintarZona(); z.hidden = false; z.scrollTop = 0; document.body.classList.add('zv-on'); marcar('vip');
+  }
+  setInterval(() => { const z = $('zvip'); if (z && !z.hidden) pintarZona(); }, 30000);
 
   // ---------- Cartel "IA veredicto de hoy" ----------
   function cartel() {

@@ -246,10 +246,13 @@ def partidos_de_hoy():
                 if filtro and filtro not in liga.lower():
                     continue
                 vistos.add(eid)
+                nota = None
+                if gm.get("doubleHeader") in ("Y", "S") and gm.get("gameNumber"):  # doble cartelera: dos juegos el mismo día
+                    nota = f"Doble cartelera · Juego {gm['gameNumber']}" + (" (empieza al terminar el juego 1)" if int(gm["gameNumber"]) >= 2 else "")
                 rec = lambda t: (f"{t['leagueRecord']['wins']}-{t['leagueRecord']['losses']}"  # noqa: E731
                                  if t.get("leagueRecord") else None)
                 juegos.append({
-                    "eid": eid, "sport": "beisbol", "league": nombre_liga_mlb(liga), "ruta": "mlbapi", "fuente": "mlbapi",
+                    "eid": eid, "sport": "beisbol", "league": nombre_liga_mlb(liga), "nota": nota, "ruta": "mlbapi", "fuente": "mlbapi",
                     "inicio": inicio.isoformat(), "time": inicio.strftime("%H:%M"),
                     "home": th["team"]["name"], "away": ta["team"]["name"],
                     "logo": {"h": f"https://www.mlbstatic.com/team-logos/{th['team']['id']}.svg",
