@@ -124,10 +124,12 @@ header{border-radius:0 0 26px 26px;box-shadow:0 14px 40px rgba(4,16,46,.45);posi
 #team .th{border-radius:0 0 26px 26px;box-shadow:0 14px 40px rgba(4,16,46,.45)}
 `;
   (document.body || document.head).appendChild(css); // al final, para que gane sobre los estilos de la página
-  const tema = document.createElement('link'); tema.rel = 'stylesheet'; tema.href = 'tema.css?v=1';
+  const tema = document.createElement('link'); tema.rel = 'stylesheet'; tema.href = 'tema.css?v=2';
   (document.body || document.head).appendChild(tema); // tema Cyber Stadium Volt: siempre lo último
-  const volt = document.createElement('script'); volt.src = 'volt.js?v=1'; volt.defer = true;
+  const volt = document.createElement('script'); volt.src = 'volt.js?v=2'; volt.defer = true;
   (document.body || document.head).appendChild(volt);
+  const proyv = document.createElement('script'); proyv.src = 'proyeccion.js?v=1'; proyv.defer = true;
+  (document.body || document.head).appendChild(proyv);
 
   // ---------- Columnas por deporte ----------
   const COLS = {

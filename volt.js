@@ -53,7 +53,7 @@
     if (!n && !vivos) return;
     const b = document.createElement('button');
     b.className = 'vbn';
-    b.innerHTML = `<span class="vbi">🚀</span><span><b>IA VEREDICTO DE HOY</b><small>${n} partido${n === 1 ? '' : 's'} analizado${n === 1 ? '' : 's'}${vivos ? ` · <em>● ${vivos} en vivo</em>` : ''}</small></span><i>›</i>`;
+    b.innerHTML = `<span class="vbi"><svg viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></span><span><b>IA VEREDICTO DE HOY</b><small>${n} partido${n === 1 ? '' : 's'} analizado${n === 1 ? '' : 's'}${vivos ? ` · <em>● ${vivos} en vivo</em>` : ''}</small></span><i>›</i>`;
     b.onclick = () => { const t = L.querySelector('.top'); if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
     L.prepend(b);
   }
