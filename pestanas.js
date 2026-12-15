@@ -402,3 +402,146 @@
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', armar); else armar();
 })();
+
+// ===== Sesión recordada: si ya entraste antes, no se muestra la pantalla de "Iniciar sesión" al volver =====
+(function () {
+  const html = document.documentElement;
+  const enlazar = () => {
+    if (!window.SMAuth) return setTimeout(enlazar, 50);
+    SMAuth.onChange(() => {
+      const u = SMAuth.st.user;
+      if (!SMAuth.st.demo) { try { u ? localStorage.setItem('sm-ses', '1') : localStorage.removeItem('sm-ses') } catch (e) {} }
+      if (!u) html.classList.remove('ses');
+    });
+  };
+  enlazar();
+})();
+
+// ===== Botón atrás: retrocede paso a paso (cierra lo último que abriste) en vez de salir de la app =====
+(function () {
+  const $ = id => document.getElementById(id);
+  const vis = el => el && !el.hidden && getComputedStyle(el).display !== 'none';
+  // Capas de abajo hacia arriba. Cada una: ¿está abierta? y cómo cerrarla.
+  const CAPAS = [
+    { abierta: () => !!(window.SMHoy && window.SMD && SMD().D && SMD().D.date && SMD().D.date !== SMHoy()), cerrar: () => window.SMDia && SMDia(SMHoy()) },
+    { abierta: () => { const b = document.querySelector('#tabs button[aria-pressed="true"],#tabs button.on,#tabs button[aria-selected="true"]'); return !!(b && b.dataset.t && b.dataset.t !== 'todos'); },
+      cerrar: () => { const b = document.querySelector('#tabs button[data-t="todos"]'); if (b) b.click(); } },
+    { abierta: () => vis($('zvip')), cerrar: () => { const b = document.querySelector('.bnav button[data-b="partidos"]'); if (b) b.click(); else $('zvip').hidden = true; } },
+    { abierta: () => vis($('vipP')), cerrar: () => { const b = $('vipx'); if (b) b.click(); else $('vipP').hidden = true; } },
+    { abierta: () => !!($('sheet') && $('sheet').classList.contains('on')), cerrar: () => { const b = $('back'); if (b) b.click(); } },
+    { abierta: () => !!($('team') && $('team').classList.contains('on')), cerrar: () => { if (window.SMT && SMT.cerrar) SMT.cerrar(); } },
+    { abierta: () => vis($('smac')), cerrar: () => { $('smac').hidden = true; } },
+    { abierta: () => vis($('um')), cerrar: () => { $('um').hidden = true; } }
+  ];
+  const nivel = () => CAPAS.filter(c => { try { return c.abierta(); } catch (e) { return false; } }).length;
+  let dentro = 0, ignorar = 0, pend = false;
+  function revisar() {
+    pend = false;
+    if (ignorar) return;
+    const n = nivel();
+    if (n > dentro) { for (let i = dentro; i < n; i++) history.pushState({ sm: i + 1 }, ''); dentro = n; }
+    else if (n < dentro) { ignorar = 1; const k = dentro - n; dentro = n; history.go(-k); }
+  }
+  const pedir = () => { if (!pend) { pend = true; requestAnimationFrame(revisar); } };
+  addEventListener('popstate', () => {
+    if (ignorar) { ignorar = 0; setTimeout(pedir, 30); return; }
+    if (dentro > 0) dentro--;
+    const abiertas = CAPAS.filter(c => { try { return c.abierta(); } catch (e) { return false; } });
+    const top = abiertas[abiertas.length - 1];
+    if (top) { try { top.cerrar(); } catch (e) {} }
+    setTimeout(pedir, 60);
+  });
+  const iniciar = () => {
+    new MutationObserver(pedir).observe(document.body, { attributes: true, attributeFilter: ['class', 'hidden', 'aria-pressed', 'aria-selected'], subtree: true, childList: true });
+    document.addEventListener('click', () => setTimeout(pedir, 120), true);
+    pedir();
+  };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', iniciar); else iniciar();
+})();
+
+// ===== Registro de aciertos de la IA (solo visible para tu cuenta) =====
+(function () {
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const MIOS = ['sebastianyustiz9@gmail.com'];
+  const puedeVer = () => { const a = window.SMAuth; if (!a || !a.st.user) return false; const e = (a.st.user.email || '').toLowerCase(); return (a.esAdmin && a.esAdmin()) || MIOS.includes(e); };
+  const NOMT = { goles: 'Goles (Más/Menos)', puntos: 'Puntos (Más/Menos)', corners: 'Córners', tarjetas: 'Tarjetas', ambos: 'Ambos marcan', handicap: 'Hándicap' };
+  const tipoDe = t => { t = String(t || ''); for (const k of Object.keys(NOMT)) if (t.startsWith(k)) return k; return 'otro'; };
+  const fecha = d => d.toLocaleDateString('en-CA', { timeZone: 'America/Santiago' });
+  let dias = null, cargando = false;
+
+  async function cargar(n) {
+    const hoy = new Date(), fs = [];
+    for (let i = 1; i <= n; i++) fs.push(fecha(new Date(hoy - i * 864e5)));
+    const r = await Promise.all(fs.map(f => fetch('dias/' + f + '.json', { cache: 'no-cache' }).then(x => x.ok ? x.json() : null).catch(() => null)));
+    const out = r.filter(Boolean);
+    const s = window.SMD && SMD(), D = s && s.D;
+    if (D && D.games && (!window.SMHoy || D.date === SMHoy())) out.unshift(D);
+    return out;
+  }
+  function sumar(c, ok) { if (ok === true) c.b++; if (ok === true || ok === false) c.t++; }
+  const pct = c => c.t ? Math.round(c.b * 100 / c.t) + '%' : '—';
+  const fila = (nom, c) => `<div class="acf"><span>${esc(nom)}</span><b class="${c.t && c.b / c.t >= .55 ? 'bien' : c.t ? 'mal' : ''}">${pct(c)}</b><small>${c.b}/${c.t}</small></div>`;
+
+  function pintar() {
+    const box = $('smacb'); if (!box) return;
+    if (!dias) { box.innerHTML = '<p class="acv">Cargando historial…</p>'; return; }
+    const G = { t: 0, b: 0 }, M = { t: 0, b: 0 }, alta = { t: 0, b: 0 }, media = { t: 0, b: 0 }, porT = {}, porL = {}, porD = [], ult = [];
+    for (const d of dias) {
+      const dd = { t: 0, b: 0 };
+      for (const g of d.games || []) {
+        const c = g.check, ia = g.ia; if (!c || !ia) continue;
+        sumar(G, c.ganador); sumar(dd, c.ganador);
+        sumar(ia.confianza === 'alta' ? alta : media, c.ganador);
+        const L = porL[g.league] || (porL[g.league] = { t: 0, b: 0 }); sumar(L, c.ganador);
+        (ia.mercados || []).forEach((m, i) => { const v = (c.mercados || [])[i]; sumar(M, v); const k = tipoDe(m.tipo); sumar(porT[k] || (porT[k] = { t: 0, b: 0 }), v); });
+        if (c.ganador === true || c.ganador === false) ult.push({ d: d.date, g, ok: c.ganador });
+      }
+      if (dd.t) porD.push([d.label || d.date, dd]);
+    }
+    const ligas = Object.entries(porL).filter(([, c]) => c.t >= 2).sort((a, b) => b[1].t - a[1].t).slice(0, 15);
+    box.innerHTML = `
+      <div class="acg"><div><small>Ganador acertado</small><b>${pct(G)}</b><span>${G.b} de ${G.t}</span></div><div><small>Mercados acertados</small><b>${pct(M)}</b><span>${M.b} de ${M.t}</span></div></div>
+      <h4>Por confianza</h4>${fila('Confianza alta', alta)}${fila('Confianza media/baja', media)}
+      <h4>Por mercado</h4>${Object.entries(porT).map(([k, c]) => fila(NOMT[k] || 'Otros', c)).join('') || '<p class="acv">Aún no hay mercados calificados.</p>'}
+      <h4>Por día</h4>${porD.map(([n, c]) => fila(n, c)).join('') || '<p class="acv">Aún no hay días cerrados.</p>'}
+      <h4>Por liga (mín. 2 partidos)</h4>${ligas.map(([n, c]) => fila(n, c)).join('') || '<p class="acv">Faltan partidos.</p>'}
+      <h4>Últimos resultados</h4>${ult.slice(0, 30).map(x => `<div class="acu"><i>${x.ok ? '✓' : '✗'}</i><span>${esc(x.g.home)} ${x.g.res ? x.g.res.h + '-' + x.g.res.a : ''} ${esc(x.g.away)}<small>Pick: ${esc(x.g.ia.ganador === 'h' ? x.g.home : x.g.ia.ganador === 'a' ? x.g.away : 'Empate')} · ${Math.round(x.g.ia.prob[x.g.ia.ganador])}%</small></span></div>`).join('')}
+      <p class="acv">Se cuentan solo partidos terminados. Con pocos partidos el porcentaje cambia mucho; mira la tendencia después de 100 o más.</p>`;
+  }
+  async function abrir() {
+    let p = $('smac');
+    if (!p) {
+      p = document.createElement('section'); p.id = 'smac'; p.className = 'smac'; p.hidden = true;
+      p.innerHTML = '<div class="ach"><button id="smacx">← Volver</button><b>Aciertos de la IA</b><span>Solo tú lo ves</span></div><div id="smacb"></div>';
+      document.body.appendChild(p);
+      $('smacx').addEventListener('click', () => { p.hidden = true; });
+    }
+    p.hidden = false; p.scrollTop = 0; if ($('um')) $('um').hidden = true;
+    pintar();
+    if (!dias && !cargando) { cargando = true; try { dias = await cargar(30); } catch (e) { dias = []; } cargando = false; pintar(); }
+  }
+  function boton() {
+    const um = $('um'); if (!um) return;
+    let b = $('smacbtn');
+    if (!b) { b = document.createElement('button'); b.id = 'smacbtn'; b.type = 'button'; b.className = 'acbtn'; b.textContent = '📊 Aciertos de la IA'; b.addEventListener('click', e => { e.stopPropagation(); abrir(); }); um.appendChild(b); }
+    b.hidden = !puedeVer();
+  }
+  const css = document.createElement('style');
+  css.textContent = `
+.acbtn{display:block;width:100%;margin-top:10px;background:rgba(172,206,66,.12);border:1px solid rgba(172,206,66,.4);color:#acce42;border-radius:10px;padding:9px;font:700 14px Inter,system-ui,sans-serif;cursor:pointer}
+.smac{position:fixed;inset:0;z-index:40;overflow-y:auto;background:#06101f;color:#eef4ff;padding:0 16px calc(40px + env(safe-area-inset-bottom));font-family:Inter,system-ui,sans-serif}
+.smac[hidden]{display:none}
+.smac .ach{position:sticky;top:0;background:#06101f;display:flex;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid rgba(120,170,255,.15);margin-bottom:12px}
+.smac .ach button{background:none;border:0;color:#acce42;font:700 15px inherit;cursor:pointer;padding:0}.smac .ach b{font-size:17px}.smac .ach span{margin-left:auto;color:#93a4c3;font-size:12px}
+.smac h4{margin:18px 0 6px;font-size:14px;color:#93a4c3;text-transform:uppercase;letter-spacing:.5px}
+.acg{display:grid;grid-template-columns:1fr 1fr;gap:10px}.acg div{background:#0f1c33;border:1px solid rgba(120,170,255,.15);border-radius:14px;padding:12px}
+.acg small{display:block;color:#93a4c3;font-size:12px}.acg b{display:block;font-size:30px;color:#acce42;margin:4px 0 2px}.acg span{color:#93a4c3;font-size:12px}
+.acf{display:grid;grid-template-columns:1fr auto 54px;gap:10px;align-items:center;padding:8px 2px;border-bottom:1px solid rgba(120,170,255,.08);font-size:14px}
+.acf b.bien{color:#acce42}.acf b.mal{color:#ff8a7a}.acf small{color:#93a4c3;text-align:right}
+.acu{display:flex;gap:10px;padding:8px 2px;border-bottom:1px solid rgba(120,170,255,.08);font-size:14px}.acu i{font-style:normal;font-weight:800;width:16px}
+.acu small{display:block;color:#93a4c3;font-size:12px;margin-top:2px}.acv{color:#93a4c3;font-size:13px;line-height:1.4}`;
+  document.head.appendChild(css);
+  const iniciar = () => { const e = () => { if (window.SMAuth) { SMAuth.onChange(boton); boton(); } else setTimeout(e, 60); }; e(); };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', iniciar); else iniciar();
+})();
