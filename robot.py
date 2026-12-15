@@ -21,29 +21,81 @@ TZ = ZoneInfo("America/Santiago")
 ESPN = "https://site.api.espn.com/apis/site/v2/sports"
 GEMINI_KEY = os.environ.get("GEMINI_API_KEY", "").strip()
 GEMINI_MODEL = (os.environ.get("GEMINI_MODEL") or "gemini-3.1-flash-lite").strip()
-MAX_IA = int(os.environ.get("MAX_IA") or 25)  # máximo de análisis con IA por día (límite gratis)
+MAX_IA = int(os.environ.get("MAX_IA") or 60)  # máximo de análisis con IA por pasada (2 pasadas al día; límite gratis)
 PAUSA_IA = float(os.environ.get("PAUSA_IA") or 7)  # segundos entre llamadas a la IA
 
 # (deporte_app, ruta_espn, nombre visible). Agrega o quita ligas aquí.
 LIGAS = [
-    # ---- Fútbol ----
+    # ---- Fútbol ---- (el orden es la prioridad para los análisis de IA cuando hay muchos partidos)
+    # Copas internacionales de clubes
     ("futbol", "soccer/uefa.champions", "Champions League"),
     ("futbol", "soccer/uefa.europa", "Europa League"),
+    ("futbol", "soccer/uefa.europa.conf", "Conference League"),
     ("futbol", "soccer/conmebol.libertadores", "Copa Libertadores"),
+    ("futbol", "soccer/conmebol.sudamericana", "Copa Sudamericana"),
+    ("futbol", "soccer/concacaf.champions", "Concacaf Champions Cup"),
+    # Selecciones
+    ("futbol", "soccer/fifa.world", "Mundial"),
+    ("futbol", "soccer/uefa.nations", "Liga de Naciones UEFA"),
+    ("futbol", "soccer/fifa.worldq.conmebol", "Eliminatorias Sudamericanas"),
+    ("futbol", "soccer/fifa.worldq.uefa", "Eliminatorias Europa"),
+    ("futbol", "soccer/fifa.worldq.concacaf", "Eliminatorias Concacaf"),
+    ("futbol", "soccer/conmebol.america", "Copa América"),
+    ("futbol", "soccer/uefa.euro", "Eurocopa"),
+    ("futbol", "soccer/fifa.friendly", "Amistosos internacionales"),
+    # Las 5 grandes de Europa y sus copas
     ("futbol", "soccer/eng.1", "Premier League"),
     ("futbol", "soccer/esp.1", "La Liga"),
     ("futbol", "soccer/ita.1", "Serie A"),
     ("futbol", "soccer/ger.1", "Bundesliga"),
     ("futbol", "soccer/fra.1", "Ligue 1"),
     ("futbol", "soccer/esp.copa_del_rey", "Copa del Rey"),
+    ("futbol", "soccer/eng.fa", "FA Cup (Inglaterra)"),
     ("futbol", "soccer/eng.league_cup", "Copa de la Liga (Inglaterra)"),
-    ("futbol", "soccer/por.1", "Liga de Portugal"),
-    ("futbol", "soccer/ned.1", "Eredivisie"),
+    ("futbol", "soccer/ita.coppa_italia", "Copa Italia"),
+    ("futbol", "soccer/ger.dfb_pokal", "Copa de Alemania"),
+    ("futbol", "soccer/fra.coupe_de_france", "Copa de Francia"),
+    # Latinoamérica y Norteamérica
     ("futbol", "soccer/mex.1", "Liga MX"),
     ("futbol", "soccer/arg.1", "Liga Argentina"),
     ("futbol", "soccer/bra.1", "Brasileirão"),
     ("futbol", "soccer/chi.1", "Primera División de Chile"),
+    ("futbol", "soccer/col.1", "Liga Colombiana"),
+    ("futbol", "soccer/uru.1", "Liga Uruguaya"),
+    ("futbol", "soccer/per.1", "Liga Peruana"),
+    ("futbol", "soccer/ecu.1", "Liga Ecuatoriana"),
+    ("futbol", "soccer/par.1", "Liga Paraguaya"),
+    ("futbol", "soccer/ven.1", "Liga Venezolana"),
+    ("futbol", "soccer/bol.1", "Liga Boliviana"),
     ("futbol", "soccer/usa.1", "MLS"),
+    ("futbol", "soccer/bra.2", "Brasileirão Serie B"),
+    ("futbol", "soccer/arg.copa", "Copa Argentina"),
+    ("futbol", "soccer/bra.copa_do_brazil", "Copa de Brasil"),
+    # Resto de Europa
+    ("futbol", "soccer/por.1", "Liga de Portugal"),
+    ("futbol", "soccer/ned.1", "Eredivisie"),
+    ("futbol", "soccer/bel.1", "Liga de Bélgica"),
+    ("futbol", "soccer/tur.1", "Superliga de Turquía"),
+    ("futbol", "soccer/sco.1", "Premiership de Escocia"),
+    ("futbol", "soccer/gre.1", "Superliga de Grecia"),
+    ("futbol", "soccer/aut.1", "Bundesliga de Austria"),
+    ("futbol", "soccer/sui.1", "Superliga de Suiza"),
+    ("futbol", "soccer/den.1", "Superliga de Dinamarca"),
+    ("futbol", "soccer/nor.1", "Eliteserien (Noruega)"),
+    ("futbol", "soccer/swe.1", "Allsvenskan (Suecia)"),
+    ("futbol", "soccer/eng.2", "Championship (Inglaterra)"),
+    ("futbol", "soccer/esp.2", "Segunda División de España"),
+    ("futbol", "soccer/ita.2", "Serie B de Italia"),
+    ("futbol", "soccer/ger.2", "2. Bundesliga"),
+    ("futbol", "soccer/fra.2", "Ligue 2"),
+    ("futbol", "soccer/eng.3", "League One (Inglaterra)"),
+    # Asia y Oceanía
+    ("futbol", "soccer/ksa.1", "Liga de Arabia Saudita"),
+    ("futbol", "soccer/jpn.1", "J1 League (Japón)"),
+    ("futbol", "soccer/aus.1", "A-League (Australia)"),
+    ("futbol", "soccer/afc.champions", "Champions de Asia"),
+    # Femenino
+    ("futbol", "soccer/uefa.wchampions", "Champions Femenina"),
     ("futbol", "soccer/eng.w.1", "Superliga Femenina (Inglaterra)"),
     ("futbol", "soccer/usa.nwsl", "NWSL (Femenino EE.UU.)"),
     # ---- Básquet ----
@@ -99,6 +151,8 @@ def get_json(url, intentos=3):
             with urllib.request.urlopen(req, timeout=25) as r:
                 return json.loads(r.read().decode("utf-8"))
         except Exception as e:  # noqa: BLE001
+            if getattr(e, "code", None) in (400, 404):  # liga sin datos: no insistir
+                return None
             if i == intentos - 1:
                 print(f"  ! no se pudo leer {url}: {e}")
                 return None
@@ -937,7 +991,8 @@ def main():
                 g["vivo"] = v["vivo"]
 
     pendientes = [g for g in juegos if not g.get("ia") and datetime.fromisoformat(g["inicio"]) > ahora]
-    pendientes.sort(key=lambda g: (g["p"] is None, -len(g.get("injuries") or [])))
+    orden_liga = {nombre: i for i, (_, _, nombre) in enumerate(LIGAS)}
+    pendientes.sort(key=lambda g: (g["p"] is None, orden_liga.get(g.get("league"), 50), -len(g.get("injuries") or [])))
     hechos = fallos = 0
     for g in pendientes if GEMINI_KEY else []:
         if hechos >= MAX_IA:
