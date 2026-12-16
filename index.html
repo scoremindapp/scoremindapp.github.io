@@ -76,6 +76,8 @@ header h1{font-size:clamp(30px,7vw,42px);font-weight:800}
 .bin code{background:#04102e;padding:2px 8px;border-radius:6px;font-size:16px;color:#ffd23f}
 .vipP .x{min-height:44px;border-radius:12px;border:1px solid #1a2b52;background:none;color:#c9d8f5;font-weight:700}
 .vipP .legal{font-size:12px;color:#8fa3c7;margin:0}
+.twb{display:block;text-align:center;background:linear-gradient(135deg,#3375bb,#0500ff);color:#fff;font-weight:800;padding:14px;border-radius:12px;text-decoration:none;font-size:16px}.bnp{background:#1a1a0a;border:1px solid #f0b90b;border-radius:12px;padding:10px 12px;font-size:13px}.bnp b{color:#f0b90b}.bnp ol{margin:6px 0 0;padding-left:18px;display:grid;gap:4px}.bnp li b{color:inherit}
+.lk2{background:none;border:0;color:#3cc8ff;text-decoration:underline;font-size:13px;padding:0;justify-self:center}
 .cp{background:#0a1530;border:2px solid #3cc8ff;border-radius:16px;padding:16px;display:grid;gap:10px}
 .cp[hidden]{display:none}
 .cm2{display:flex;gap:8px;align-items:center;background:#04102e;border-radius:12px;padding:10px 12px}
@@ -215,7 +217,15 @@ main{padding:8px 0 30px}
       <b>Paga exactamente este monto en USDT</b>
       <div class="cm2"><span id="cpm"></span><button id="cpmc" type="button">Copiar</button></div>
       <p class="warn">Red: <b id="cpr"></b>. Envía el monto <b>exacto</b> (con los decimales): así sabemos que el pago es tuyo.</p>
+      <a class="twb" id="cptw" href="#" target="_blank" rel="noopener">📲 Pagar con Trust Wallet (todo listo)</a>
+      <p class="muted2" style="margin-top:-4px">Se abre Trust Wallet con la dirección, USDT (TRC20) y el monto exacto ya puestos: solo revisa y toca <b>Enviar</b>. También puedes escanear este QR con la cámara de otro teléfono.</p>
       <div id="cpq" class="qr"></div>
+      <button class="lk2" id="cpqt" type="button">¿Pagas con Binance u otra app? Ver QR solo con la dirección</button>
+      <div class="bnp"><b>Pagar con Binance</b><ol>
+        <li>Toca arriba <b>"¿Pagas con Binance u otra app?"</b> para ver el QR de la dirección.</li>
+        <li>Abre Binance → <b>Billetera</b> → <b>Retirar</b> → <b>USDT</b> → toca el ícono de <b>escanear</b> y escanea el QR. Elige la red <b>TRON (TRC20)</b>.</li>
+        <li>Toca <b>Copiar</b> en el monto de arriba y pégalo en <b>Importe</b>. Binance cobra una comisión al retirar: revisa que en <b>"Recibirás"</b> quede el monto <b>exacto</b>; si no, súmale la comisión al importe.</li>
+        <li>Toca <b>Retirar</b> y confirma. Tu VIP se activa solo en 1 a 3 minutos.</li></ol></div>
       <div class="cm2 dir"><span id="cpd"></span><button id="cpdc" type="button">Copiar</button></div>
       <p id="cps" class="cps">Esperando tu pago…</p>
       <p class="muted2">Apenas llegue el pago tu VIP se activa solo, normalmente en 1 a 3 minutos. Esta orden vence en <b id="cpt"></b>.</p>
@@ -566,13 +576,15 @@ async function pagarUSDT(plan){
   cerrarCp();$('vipm').className='am';$('vipm').textContent='Creando tu orden de pago…';
   try{const o=await SMAuth.criptoOrden(plan);cpOrden=o;$('vipm').textContent='';
     $('cpm').textContent=o.monto.toFixed(4)+' USDT';$('cpr').textContent=o.red;$('cpd').textContent=o.direccion;
-    $('cpq').innerHTML='';if(window.QRCode&&!o.demo)new QRCode($('cpq'),{text:o.direccion,width:180,height:180});
+    const tw='https://link.trustwallet.com/send?asset=c195_tTR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t&address='+encodeURIComponent(o.direccion)+'&amount='+o.monto.toFixed(4);$('cptw').href=tw;cpQR(tw);$('cpqt').dataset.m='tw';$('cpqt').textContent='¿Pagas con Binance u otra app? Ver QR solo con la dirección';
     $('cps').className='cps';$('cps').textContent='Esperando tu pago…';$('cpdemo').hidden=!o.demo;$('cp').hidden=false;
     const tick=async(n)=>{const s=Math.max(0,Math.round((o.expira-Date.now())/1000));$('cpt').textContent=Math.floor(s/60)+' min';
       if(!o.demo&&n%15==0){try{const e=await SMAuth.criptoEstado(o.orden);if(e.estado=='pagada'){clearInterval(cpTimer);$('cps').className='cps ok';$('cps').textContent='¡Pago recibido! Tu VIP ya está activo.'}else if(e.estado=='vencida'){clearInterval(cpTimer);$('cps').textContent='La orden venció. Crea una nueva.'}}catch(x){}}};
     let n=0;tick(n);cpTimer=setInterval(()=>tick(++n),1000);$('cp').scrollIntoView({behavior:'smooth'})}
   catch(x){$('vipm').textContent=x.message}
 }
+function cpQR(t){$('cpq').innerHTML='';if(window.QRCode&&cpOrden&&!cpOrden.demo)new QRCode($('cpq'),{text:t,width:180,height:180})}
+$('cpqt').addEventListener('click',()=>{if(!cpOrden)return;const b=$('cpqt');if(b.dataset.m=='tw'){cpQR(cpOrden.direccion);b.dataset.m='dir';b.textContent='Volver al QR de Trust Wallet (con monto)'}else{cpQR($('cptw').href);b.dataset.m='tw';b.textContent='¿Pagas con Binance u otra app? Ver QR solo con la dirección'}});
 $('cpmc').addEventListener('click',()=>{if(cpOrden)navigator.clipboard.writeText(cpOrden.monto.toFixed(4)).then(()=>{$('cpmc').textContent='Copiado'},()=>{})});
 $('cpdc').addEventListener('click',()=>{if(cpOrden)navigator.clipboard.writeText(cpOrden.direccion).then(()=>{$('cpdc').textContent='Copiado'},()=>{})});
 $('cptxb').addEventListener('click',async()=>{if(!cpOrden)return;if(cpOrden.demo){$('cptxm').textContent='En modo demostración usa "Simular pago".';return}$('cptxm').textContent='Verificando en la red…';
