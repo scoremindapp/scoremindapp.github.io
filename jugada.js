@@ -51,3 +51,58 @@
   const iniciar = () => new MutationObserver(tick).observe(document.body, { childList: true, subtree: true });
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', iniciar); else iniciar();
 })();
+
+// ===== Soporte técnico (todos los usuarios) y espacios para anuncios (solo usuarios sin VIP) =====
+(function () {
+  const $ = id => document.getElementById(id);
+  const SOPORTE = 'asyteocompanyyustiz@gmail.com';
+  // Cuando tengas el código de Adsterra se pone aquí: { key: 'xxxx', w: 320, h: 50, src: 'https://.../invoke.js' }
+  const ADS = window.SM_ADS || null;
+
+  function soporte() {
+    const um = $('um'); if (!um || $('smsop')) return;
+    const b = document.createElement('a'); b.id = 'smsop'; b.className = 'smsop'; b.textContent = '✉️ Contactar soporte técnico';
+    b.addEventListener('click', () => {
+      const u = window.SMAuth && SMAuth.st.user, vip = window.SMAuth && SMAuth.esVip && SMAuth.esVip();
+      const cuerpo = `Hola, necesito ayuda con ScoreMind.\n\nCuéntanos qué pasó:\n\n\n---\nCuenta: ${u ? u.email : 'sin sesión'}\nPlan: ${vip ? 'VIP' : 'Gratis'}\nTeléfono/navegador: ${navigator.userAgent.slice(0, 120)}`;
+      b.href = `mailto:${SOPORTE}?subject=${encodeURIComponent('Soporte ScoreMind')}&body=${encodeURIComponent(cuerpo)}`;
+    });
+    const uo = $('uo'); if (uo && uo.parentNode === um) um.insertBefore(b, uo.nextSibling); else um.appendChild(b);
+  }
+
+  const esVip = () => !!(window.SMAuth && SMAuth.esVip && SMAuth.esVip());
+  function slot() {
+    const d = document.createElement('div'); d.className = 'adsm';
+    if (ADS && ADS.key) {
+      const f = document.createElement('iframe');
+      f.width = ADS.w; f.height = ADS.h; f.setAttribute('scrolling', 'no'); f.style.border = '0';
+      f.srcdoc = `<body style="margin:0"><script>atOptions={'key':'${ADS.key}','format':'iframe','height':${ADS.h},'width':${ADS.w},'params':{}};<\/script><script src="${ADS.src}"><\/script></body>`;
+      d.innerHTML = '<small>Publicidad</small>'; d.appendChild(f);
+    } else if (window.SM_PRUEBA) {
+      d.innerHTML = '<small>Publicidad</small><div class="adph">Aquí va un anuncio · 320 × 50</div>';
+    } else return null;
+    return d;
+  }
+  function anuncios() {
+    const vip = esVip();
+    document.querySelectorAll('.adsm').forEach(a => { if (vip) a.remove(); });
+    if (vip) return;
+    const list = $('list');
+    if (list && !list.querySelector(':scope > .adsm')) {
+      const bloques = list.querySelectorAll(':scope > .lgb');
+      [1, 4, 8].forEach(i => { const b = bloques[i]; if (b) { const s = slot(); if (s) b.after(s); } });
+    }
+    const pp = document.querySelector('.fpp[data-p="partido"]');
+    if (pp && !pp.hidden && !pp.querySelector('.adsm')) { const s = slot(); if (s) pp.appendChild(s); }
+  }
+
+  const css = document.createElement('style');
+  css.textContent = `.smsop{display:block;width:100%;margin-top:10px;text-align:center;background:rgba(63,163,185,.12);border:1px solid rgba(63,163,185,.45);color:#7fd3e6;border-radius:10px;padding:9px;font:700 14px Inter,system-ui,sans-serif;cursor:pointer;text-decoration:none}
+.adsm{margin:14px auto;text-align:center;max-width:340px}.adsm small{display:block;color:#5d6f91;font-size:10.5px;letter-spacing:.6px;text-transform:uppercase;margin-bottom:4px}
+.adsm iframe{display:block;margin:0 auto;max-width:100%}.adph{height:50px;border:1px dashed rgba(147,164,195,.5);border-radius:8px;display:flex;align-items:center;justify-content:center;color:#93a4c3;font-size:13px;background:rgba(255,255,255,.03)}`;
+  document.head.appendChild(css);
+  let pend = false;
+  const tick = () => { if (pend) return; pend = true; setTimeout(() => { pend = false; soporte(); anuncios(); }, 120); };
+  const iniciar = () => { new MutationObserver(tick).observe(document.body, { childList: true, subtree: true }); tick(); };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', iniciar); else iniciar();
+})();
