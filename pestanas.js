@@ -2,6 +2,7 @@
 // Solo reordena lo que ya existe (mismos ids), así el resto del código sigue funcionando igual.
 (function () {
   const $ = id => document.getElementById(id);
+  const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
   function armar() {
     const sheet = $('sheet');
@@ -34,7 +35,8 @@
     P.vivo.el.append(vacio, $('lv'));            // proyeccion.js agrega #proy justo después de #lv
 
     // --- Predicción IA: veredicto, análisis y probabilidades del modelo ---
-    P.ia.el.append($('ver'), secDe('ai'), $('mk'));
+    const pkBox = document.createElement('div'); pkBox.id = 'fppick';
+    P.ia.el.append(pkBox, $('ver'), secDe('ai'), $('mk'));
 
     // --- Noticias: lesionados y novedades ---
     P.noticias.el.append(secDe('inj'));
@@ -63,7 +65,13 @@
     }
 
     // Datos del partido arriba de la pestaña Partido.
+    function pintarPick() {
+      const s = window.SMD && SMD(), g = s && s.cur, pk = g && g.ia && window.SMPick ? SMPick(g) : null;
+      const k = pk && g.ia.ganador, html = pk ? `<section class="sec fppk"><small>🎯 Pick recomendado por la IA</small><div><b>${esc(pk.nombre)}</b><span>${Math.round(pk.prob)}%</span></div>${pk.tipo !== 'ganador' ? `<p>Partido parejo: el ganador más probable (${esc(k === 'd' ? 'empate' : k === 'h' ? g.home : g.away)}, ${Math.round(g.ia.prob[k])}%) no es seguro, así que la IA recomienda la opción con más probabilidad de acierto.</p>` : '<p>Favorito claro: la IA va directo a quién gana.</p>'}</section>` : '';
+      if (pkBox.dataset.h !== html) { pkBox.dataset.h = html; pkBox.innerHTML = html; }
+    }
     function pintarInfo() {
+      pintarPick();
       const s = window.SMD && SMD(), g = s && s.cur; if (!g) { info.innerHTML = ''; return; }
       const r = g.res || {}, est = r.estado === 'in' ? 'En juego' : r.estado === 'post' ? 'Terminado' : r.estado === 'susp' ? (r.detalle || 'Pospuesto') : 'Por jugar';
       const filas = [
@@ -725,6 +733,10 @@
 .obso i{display:inline-block;width:11px;height:11px;border-radius:50%;border:1.5px solid #5d6f91}
 .omu{display:flex;gap:8px;margin:8px 0 2px}.omu span{flex:1;background:#0f1c33;border:1px solid rgba(120,170,255,.12);border-radius:10px;padding:7px 9px;min-width:0}
 .omu small{display:block;color:#93a4c3;font-size:11px}.omu b{display:block;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fppk{border:1px solid rgba(172,206,66,.45)!important;background:linear-gradient(135deg,rgba(172,206,66,.10),rgba(63,163,185,.06))!important}
+.fppk small{display:block;color:#acce42;font-weight:700;font-size:12px;letter-spacing:.3px;text-transform:uppercase}
+.fppk div{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:6px 0 4px}.fppk b{font-size:18px}.fppk span{font:800 26px 'Barlow Condensed',Inter,sans-serif;color:#acce42}
+.fppk p{margin:0;color:#93a4c3;font-size:13px;line-height:1.4}
 .fpp>*+*{margin-top:14px}
 .fpd{display:grid;grid-template-columns:auto 1fr;gap:8px 16px;margin:6px 0 0}
 .fpd dt{color:#93a4c3}.fpd dd{margin:0;font-weight:700;text-align:right}
@@ -817,12 +829,12 @@
   function pintar() {
     const box = $('smacb'); if (!box) return;
     if (!dias) { box.innerHTML = '<p class="acv">Cargando historial…</p>'; return; }
-    const G = { t: 0, b: 0 }, M = { t: 0, b: 0 }, alta = { t: 0, b: 0 }, media = { t: 0, b: 0 }, porT = {}, porL = {}, porD = [], ult = [];
+    const PK = { t: 0, b: 0 }, G = { t: 0, b: 0 }, M = { t: 0, b: 0 }, alta = { t: 0, b: 0 }, media = { t: 0, b: 0 }, porT = {}, porL = {}, porD = [], ult = [];
     for (const d of dias) {
       const dd = { t: 0, b: 0 };
       for (const g of d.games || []) {
         const c = g.check, ia = g.ia; if (!c || !ia) continue;
-        sumar(G, c.ganador); sumar(dd, c.ganador);
+        sumar(G, c.ganador); sumar(dd, c.ganador); sumar(PK, c.pick);
         sumar(ia.confianza === 'alta' ? alta : media, c.ganador);
         const L = porL[g.league] || (porL[g.league] = { t: 0, b: 0 }); sumar(L, c.ganador);
         (ia.mercados || []).forEach((m, i) => { const v = (c.mercados || [])[i]; sumar(M, v); const k = tipoDe(m.tipo); sumar(porT[k] || (porT[k] = { t: 0, b: 0 }), v); });
@@ -833,6 +845,7 @@
     const ligas = Object.entries(porL).filter(([, c]) => c.t >= 2).sort((a, b) => b[1].t - a[1].t).slice(0, 15);
     box.innerHTML = `
       <div class="acg"><div><small>Ganador acertado</small><b>${pct(G)}</b><span>${G.b} de ${G.t}</span></div><div><small>Mercados acertados</small><b>${pct(M)}</b><span>${M.b} de ${M.t}</span></div></div>
+      ${PK.t ? '<h4>Pick recomendado (el de la Zona VIP)</h4>' + fila('Pick recomendado', PK) : ''}
       <h4>Por confianza</h4>${fila('Confianza alta', alta)}${fila('Confianza media/baja', media)}
       <h4>Por mercado</h4>${Object.entries(porT).map(([k, c]) => fila(NOMT[k] || 'Otros', c)).join('') || '<p class="acv">Aún no hay mercados calificados.</p>'}
       <h4>Por día</h4>${porD.map(([n, c]) => fila(n, c)).join('') || '<p class="acv">Aún no hay días cerrados.</p>'}
