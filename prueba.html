@@ -339,7 +339,7 @@ main{padding:8px 0 30px}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
 <script src="firebase-config.js"></script>
 <script src="auth.js"></script>
-<script src="tablas.js"></script>
+<script src="tablas.js?v=2"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -721,7 +721,7 @@ if('serviceWorker' in navigator&&location.protocol=='https:'&&!/claude/.test(loc
 if(window.claude&&claude.use)claude.use('sample').then(s=>{sample=s;if(cur)$('go').hidden=!s}).catch(()=>{});
 }
 </script>
-<script src="pestanas.js?v=7"></script>
+<script src="pestanas.js?v=8"></script>
 <script>
 // DEMO: solo en la página de prueba con ?demo. Datos inventados para ver cómo se ve la Zona VIP nueva.
 if (/demo/.test(location.search)) addEventListener('load', () => setTimeout(function demo() {
@@ -767,6 +767,6 @@ if (/demo/.test(location.search)) addEventListener('load', () => setTimeout(func
   document.body.appendChild(aviso);
 }, 1500));
 </script>
-<script src="prueba.js?v=1"></script>
+<script src="prueba.js?v=2"></script>
 </body>
 </html>
