@@ -737,11 +737,11 @@ if (/demo/.test(location.search)) addEventListener('load', () => setTimeout(func
     { id: 'demo2', eid: 'demo2', sport: 'futbol', league: 'LaLiga (DEMO)', time: '18:30', home: 'Real Madrid', away: 'Getafe', p: { h: 73, d: 17, a: 10 }, res: { estado: 'pre' },
       ia: { prob: { h: 74, d: 16, a: 10 }, ganador: 'h', confianza: 'alta', marcador: '2-0', razon: 'Real Madrid es mucho más fuerte y juega en casa.', analisis: 'Predicción\nGana Real Madrid (74%).',
         mercados: [{ tipo: 'goles_mas', linea: 1.5, prob: 79, nombre: 'Más de 1,5 goles' }],
-        opciones: [op('doble_1x', 'Real Madrid o empate', 90), op('gana_y_mas', 'Gana Real Madrid y más de 1,5 goles', 64, { equipo: 'h', linea: 1.5 }), op('equipo_mas', 'Real Madrid anota más de 1,5 goles', 66, { equipo: 'h', linea: 1.5 })] } },
+        opciones: [op('doble_1x', 'Real Madrid o empate', 90), op('gana_y_mas', 'Gana Real Madrid y más de 1,5 goles', 64, { equipo: 'h', linea: 1.5 }), op('equipo_mas', 'Real Madrid anota más de 1,5 goles', 66, { equipo: 'h', linea: 1.5 }), op('handicap', 'Real Madrid hándicap -1,5', 58, { equipo: 'h', linea: -1.5 })] } },
     { id: 'demo3', eid: 'demo3', sport: 'basquet', league: 'NBA (DEMO)', time: '21:30', home: 'Lakers', away: 'Celtics', p: { h: 52, a: 48 }, res: { estado: 'pre' },
-      ia: { prob: { h: 53, a: 47 }, ganador: 'h', confianza: 'media', marcador: '114-111', razon: 'Muy parejo, Lakers con ventaja de local.', analisis: 'Predicción\nJugada recomendada: Lakers +9,5 (82%).\nPosible ganador: Lakers (53%).',
+      ia: { prob: { h: 53, a: 47 }, ganador: 'h', confianza: 'media', marcador: '114-111', razon: 'Muy parejo, Lakers con ventaja de local.', analisis: 'Predicción\nJugada recomendada: Celtics hándicap +9,5 (75%).\nPosible ganador: Lakers (53%).',
         mercados: [{ tipo: 'puntos_mas', linea: 218.5, prob: 64, nombre: 'Más de 218,5 puntos' }],
-        opciones: [op('handicap', 'Lakers +9,5', 82, { equipo: 'h', linea: 9.5 }), op('puntos_menos', 'Menos de 236,5 puntos', 75.6, { linea: 236.5 }), op('handicap', 'Celtics +9,5', 74.8, { equipo: 'a', linea: 9.5 }), op('puntos_mas', 'Más de 212,5 puntos', 73.9, { linea: 212.5 })] } },
+        opciones: [op('puntos_menos', 'Menos de 236,5 puntos', 75.6, { linea: 236.5 }), op('handicap', 'Celtics hándicap +9,5', 74.8, { equipo: 'a', linea: 9.5 }), op('puntos_mas', 'Más de 212,5 puntos', 73.9, { linea: 212.5 })] } },
     { id: 'demo4', eid: 'demo4', sport: 'beisbol', league: 'LVBP (DEMO)', time: '19:00', home: 'Caribes', away: 'Leones', p: { h: 55, a: 45 }, res: { estado: 'pre' },
       ia: { prob: { h: 54, a: 46 }, ganador: 'h', confianza: 'media', marcador: '5-4', razon: 'Caribes con mejor abridor.', analisis: 'Predicción\nJugada recomendada: Caribes anota más de 2,5 carreras (84%).\nPosible ganador: Caribes (54%).',
         mercados: [],
@@ -776,6 +776,6 @@ demo1:{tipo:'head-to-head',evs:[
 {date:'2024-02-04T18:00:00Z',c:[{id:'1',n:'Valencia',lado:'home',gol:'0',gana:false},{id:'2',n:'Sevilla',lado:'away',gol:'0',gana:false}]}]},
 demo3:{tipo:'season',evs:[
 {date:'2026-11-20T01:00:00Z',c:[{id:'13',n:'Los Angeles Lakers',lado:'home',gol:'112',gana:true},{id:'2',n:'Boston Celtics',lado:'away',gol:'108',gana:false}]}]}};</script>
-<script src="prueba.js?v=6"></script>
+<script src="prueba.js?v=7"></script>
 </body>
 </html>
