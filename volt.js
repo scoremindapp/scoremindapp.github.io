@@ -119,7 +119,7 @@
       <span class="zv-l">${esc(NOMDEP[g.sport] || '')} · ${esc(g.league || '')} · ${esc(g.time || '')}</span>
       <span class="zv-t">${esc(g.home)} <i>vs</i> ${esc(g.away)}</span>
       <span class="zv-r"><span class="zv-pk">🎯 ${esc(pk.nombre)}</span><b class="zv-p">${Math.round(pk.prob)}%</b></span>
-      ${pk.tipo !== 'ganador' ? `<span class="zv-m">Partido parejo: quién gana sería ${esc(txtPick(g, k))} (${p}%), por eso la IA va a lo seguro</span>` : ''}
+      ${pk.tipo !== 'ganador' ? `<span class="zv-m">🏆 Posible ganador: <b>${esc(k === 'd' ? 'Empate' : nomPick(g, k))}</b> ${p}%</span>` : ''}
       ${mejor ? `<span class="zv-m">Mercado: ${esc(mejor.nombre || mejor.tipo)} <b>${Math.round(mejor.prob)}%</b></span>` : ''}
       ${ia.marcador ? `<span class="zv-m">Marcador probable: <b>${esc(ia.marcador)}</b> · Confianza ${esc(ia.confianza)}</span>` : ''}
       ${extra || ''}${estado}
