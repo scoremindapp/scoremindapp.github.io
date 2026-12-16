@@ -163,7 +163,9 @@
     const seguros = pre.slice().sort((a, b) => fuerza(b) - fuerza(a)).slice(0, 10);
     const valor = pre.map(g => ({ g, dif: g.p && g.p[g.ia.ganador] != null ? fuerzaG(g) - g.p[g.ia.ganador] : null })).filter(x => x.dif != null && x.dif >= 4).sort((a, b) => b.dif - a.dif);
     const merc = con.filter(g => !g.res || g.res.estado !== 'post').flatMap(g => (g.ia.mercados || []).concat(g.ia.opciones || []).map(m => ({ g, m }))).filter(x => x.m.prob >= 68 && x.m.prob <= 92).sort((a, b) => b.m.prob - a.m.prob).slice(0, 20);
-    const comb = seguros.filter(g => fuerza(g) >= 70).slice(0, 4), pc = comb.reduce((s, g) => s * fuerza(g) / 100, 1);
+    let comb = seguros.filter(g => fuerza(g) >= 70).slice(0, 4);
+    if (comb.length < 2) comb = seguros.slice(0, 3);   // siempre hay combinada: si no hay 2 de 70%+, van los 3 más seguros
+    const pc = comb.reduce((s, g) => s * fuerza(g) / 100, 1);
     const hechos = con.filter(g => g.res && g.res.estado === 'post'), ac = hechos.filter(g => resPick(g, pickDe(g)) === true).length;
     const tabs = [['seguros', 'Más seguros', seguros.length], ['vivo', 'En vivo', vivos.length], ['valor', 'Valor', valor.length], ['mercados', 'Mercados', merc.length], ['combinada', 'Combinada', comb.length ? 1 : 0], ['todos', 'Todos', con.length]];
     let cuerpo = '';
