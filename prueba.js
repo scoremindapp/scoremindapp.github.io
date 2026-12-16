@@ -78,9 +78,9 @@ window.SM_PRUEBA = true;   // activa en volt.js los cambios que están en prueba
       const f = document.createElement('iframe');
       f.width = ADS.w; f.height = ADS.h; f.setAttribute('scrolling', 'no'); f.style.border = '0';
       f.src = 'anuncio.html?v=1';
-      d.innerHTML = '<small>Publicidad</small>'; d.appendChild(f);
+      d.appendChild(f);
     } else if (window.SM_PRUEBA) {
-      d.innerHTML = '<small>Publicidad</small><div class="adph">Aquí va un anuncio · 320 × 50</div>';
+      d.innerHTML = '<div class="adph">Aquí va un anuncio · 320 × 50</div>';
     } else return null;
     return d;
   }
