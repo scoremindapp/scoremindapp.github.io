@@ -1182,7 +1182,9 @@ def pedir_ia(g, fecha_txt):
         'Cómo llegan / Bajas y descanso / Claves del partido / Predicción. Usa los números de los datos. En Predicción, si el '
         'favorito no supera 60% (partido parejo), NO recomiendes el ganador como apuesta principal: recomienda la opción '
         'más segura (doble oportunidad o un mercado de alta probabilidad como más de 1.5 goles o corners) y explica por qué; '
-        'y en la línea siguiente escribe siempre "Posible ganador: (equipo) (porcentaje)". Si el favorito es claro, recomienda que gana. '
+        'y en la línea siguiente escribe siempre "Posible ganador: (equipo) (porcentaje)". Si el favorito es claro, recomienda que gana y en la línea siguiente escribe "Pick con mejor pago: (jugada) (porcentaje)" '
+        'con una jugada del favorito que pague más que ganar directo (ej. hándicap -1.5, gana y más de 1.5 goles, o el favorito anota más de 1.5 goles; '
+        'en hándicap el favorito SIEMPRE con signo menos). '
         'Máximo 230 palabras."}\n'
         "Confianza alta solo si el favorito supera 65% y la información lo respalda."
     )
