@@ -58,7 +58,7 @@ window.SM_PRUEBA = true;   // activa en volt.js los cambios que están en prueba
   const $ = id => document.getElementById(id);
   const SOPORTE = 'asyteocompanyyustiz@gmail.com';
   // Cuando tengas el código de Adsterra se pone aquí: { key: 'xxxx', w: 320, h: 50, src: 'https://.../invoke.js' }
-  const ADS = window.SM_ADS || null;
+  const ADS = window.SM_ADS || { key: '79531f0bdfb4e8350ffe01a9da445ebc', w: 320, h: 50, src: 'https://bauval.org/22/79531f0bdfb4e8350ffe01a9da445ebc' };
 
   function soporte() {
     const um = $('um'); if (!um || $('smsop')) return;
