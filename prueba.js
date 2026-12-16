@@ -190,3 +190,44 @@ window.SM_PRUEBA = true;   // activa en volt.js los cambios que están en prueba
   const iniciar = () => { new MutationObserver(tick).observe(document.body, { childList: true, subtree: true }); tick(); };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', iniciar); else iniciar();
 })();
+
+// ===== Pick con mejor pago (favoritos muy claros: ganar directo paga poco) — EN PRUEBA =====
+(() => {
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  // Busca entre las "otras formas" una jugada que gane el favorito con más exigencia (paga más que ganar directo)
+  function pickValor(g) {
+    const ia = g && g.ia; if (!ia || !ia.prob) return null;
+    const fav = ia.ganador; if (fav !== 'h' && fav !== 'a') return null;
+    if ((ia.prob[fav] || 0) < 70) return null;                       // solo cuando el favorito es muy claro
+    const ops = (ia.opciones || []).concat(ia.mercados || []).filter(o => o && o.nombre && o.prob != null && o.equipo === fav && (
+      o.tipo === 'gana_y_mas' || (o.tipo === 'handicap' && o.linea < 0) || (o.tipo === 'equipo_mas' && o.linea >= 1.5)));
+    const buenos = ops.filter(o => o.prob >= 55 && o.prob <= 88);   // probable, pero que pague más que ganar directo
+    if (!buenos.length) return null;
+    const orden = { handicap: 0, gana_y_mas: 1, equipo_mas: 2 };
+    buenos.sort((a, b) => b.prob - a.prob || orden[a.tipo] - orden[b.tipo]);
+    return buenos[0];
+  }
+  window.SMPickValor = pickValor;
+
+  function pintar() {
+    const box = document.getElementById('fppick'); const st = window.SMD && window.SMD(); const g = st && st.cur;
+    if (!box || !g) return;
+    const sec = box.querySelector('.fppk'); if (!sec) return;
+    const v = pickValor(g), id = v ? g.eid + '|' + v.nombre : '';
+    const ya = sec.querySelector('.fpval');
+    if (ya && ya.dataset.k === id) return;
+    if (ya) ya.remove();
+    if (!v) return;
+    const d = document.createElement('div'); d.className = 'fpval'; d.dataset.k = id;
+    d.innerHTML = `<small>💰 Pick con mejor pago</small><div><b>${esc(v.nombre)}</b><span>${Math.round(v.prob)}%</span></div><p>Ganar directo paga muy poco cuando el favorito es tan claro. Esta jugada paga más y la IA la ve probable.</p>`;
+    const ref = sec.querySelector('p'); if (ref) ref.after(d); else sec.appendChild(d);
+  }
+  const css = document.createElement('style');
+  css.textContent = `.fppk .fpval{border-top:1px solid rgba(120,170,255,.12);margin-top:8px;padding-top:8px}
+.fppk .fpval small{color:#ffd54a;letter-spacing:.04em}.fppk .fpval div{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.fppk .fpval b{font-size:16px}.fppk .fpval span{font:800 22px "Barlow Condensed",Inter;color:#ffd54a}.fppk .fpval p{margin:4px 0 0;font-size:12px;color:var(--mut)}`;
+  document.head.appendChild(css);
+  let t = null; const tick = () => { clearTimeout(t); t = setTimeout(pintar, 120); };
+  const ini = () => { new MutationObserver(tick).observe(document.body, { childList: true, subtree: true }); tick(); };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ini); else ini();
+})();
