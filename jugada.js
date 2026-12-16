@@ -1,0 +1,53 @@
+// ScoreMind · Veredicto con jugada segura (partidos parejos) y combinada gratis de los regalos para usuarios básicos.
+(function () {
+  const $ = id => document.getElementById(id);
+  const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const nom = (g, k) => k === 'h' ? g.home : k === 'a' ? g.away : 'Empate';
+
+  // 1) Cuadro "Veredicto IA" de arriba: en partidos parejos muestra la jugada segura y debajo el posible ganador.
+  function veredicto() {
+    const el = $('gauge'); if (!el || el.hidden) return;
+    const s = window.SMD && SMD(), g = s && s.cur; if (!g || !g.ia || !g.ia.prob || !window.SMPick) return;
+    const pk = SMPick(g); if (!pk || pk.tipo === 'ganador') return;
+    const k = g.ia.ganador, firma = g.id + '|' + pk.nombre;
+    if (el.dataset.pk === firma && el.querySelector('.gpg')) return;
+    el.dataset.pk = firma;
+    const v = Math.round(pk.prob), C = 2 * Math.PI * 52;
+    const arco = el.querySelector('.g1'); if (arco) arco.setAttribute('stroke-dasharray', `${(C * v / 100).toFixed(1)} ${C.toFixed(1)}`);
+    const gt = el.querySelector('.gt'); if (gt) gt.innerHTML = `<b>${v}%</b><small>JUGADA SEGURA</small>`;
+    const gv = el.querySelector('.gv');
+    if (gv) gv.innerHTML = `<small>VEREDICTO IA</small><b>🎯 ${esc(pk.nombre)}</b><span class="gpg">🏆 Posible ganador: <b>${esc(nom(g, k))}</b> ${Math.round(g.ia.prob[k])}%</span>`;
+  }
+
+  // 2) Top Seguros (usuarios básicos): los 2 regalos del día juntos en una combinada gratis de 2 jugadas.
+  function comboGratis() {
+    const z = $('zvip'); if (!z || z.hidden || !window.SMPick) return;
+    const vip = !!(window.SMAuth && SMAuth.esVip && SMAuth.esVip());
+    const h = [...z.querySelectorAll('h2.zv-s')].find(x => /Regalos del día/.test(x.textContent));
+    if (vip || !h || z.querySelector('.zv-cg')) return;
+    const D = window.SMD && SMD().D, regs = ((D && D.games) || []).filter(g => g.regalo && g.ia && g.ia.prob);
+    if (regs.length < 2) return;
+    const picks = regs.slice(0, 2).map(g => ({ g, pk: SMPick(g) })).filter(x => x.pk);
+    if (picks.length < 2) return;
+    const tot = picks.reduce((s, x) => s * x.pk.prob / 100, 1);
+    const box = document.createElement('div'); box.className = 'zv-cg';
+    box.innerHTML = `<h2 class="zv-s">🎁 Combinada gratis del día</h2><p class="zv-i">Las 2 jugadas regaladas de hoy juntas. Para ganarla tienen que salir las dos.</p>
+      ${picks.map(({ g, pk }) => `<div class="zv-cgi"><span class="zv-l">${esc(g.league || '')} · ${esc(g.time || '')}</span><b>${esc(g.home)} vs ${esc(g.away)}</b>
+        <div><span>🎯 ${esc(pk.nombre)}</span><b>${Math.round(pk.prob)}%</b></div>${pk.tipo !== 'ganador' ? `<small>🏆 Posible ganador: ${esc(nom(g, g.ia.ganador))} ${Math.round(g.ia.prob[g.ia.ganador])}%</small>` : ''}</div>`).join('')}
+      <div class="zv-cb">Probabilidad de que salgan las dos: <b>${Math.round(tot * 100)}%</b><small>Juega con responsabilidad.</small></div>
+      <button class="zv-cta" data-vip="1">Hazte VIP para la combinada completa del día</button>`;
+    h.parentNode.insertBefore(box, h);
+  }
+
+  const css = document.createElement('style');
+  css.textContent = `#gauge .gv .gpg{display:block;margin-top:6px;font-size:13px;font-weight:500;color:#c3d0ea}#gauge .gv .gpg b{font-size:14px;display:inline;color:#fff}
+.zv-cg{margin-bottom:6px}.zv-cgi{border:1px solid rgba(172,206,66,.35);border-radius:14px;padding:11px 13px;margin:8px 0;background:rgba(172,206,66,.06)}
+.zv-cgi>b{display:block;font-size:15px;margin:2px 0 6px}.zv-cgi div{display:flex;justify-content:space-between;gap:10px;font-weight:700}.zv-cgi div b{color:#acce42;font-size:18px}
+.zv-cgi small{display:block;color:#93a4c3;margin-top:4px;font-size:12.5px}`;
+  document.head.appendChild(css);
+
+  let pend = false;
+  const tick = () => { if (pend) return; pend = true; requestAnimationFrame(() => { pend = false; veredicto(); comboGratis(); }); };
+  const iniciar = () => new MutationObserver(tick).observe(document.body, { childList: true, subtree: true });
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', iniciar); else iniciar();
+})();
