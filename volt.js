@@ -50,8 +50,16 @@
   const NOMDEP = { futbol: 'Fútbol', basquet: 'Básquet', beisbol: 'Béisbol', hockey: 'Hockey', americano: 'Fútbol americano' };
   function abrirPartido(id) {
     cerrarZona();
-    const t = document.querySelector('#tabs button[data-t="todos"]'); if (t) t.click();
-    setTimeout(() => { const b = document.querySelector(`#list [data-id="${CSS.escape(id)}"]`); if (b) b.click(); }, 80);
+    // los partidos terminados están en la pestaña "Finalizados"; los demás en "Todos"
+    const busca = () => document.querySelector(`#list [data-id="${CSS.escape(id)}"]`);
+    const ir = t => { const x = document.querySelector(`#tabs button[data-t="${t}"]`); if (x) x.click(); return !!x; };
+    const D = window.SMD && window.SMD().D, g = D && (D.games || []).find(x => String(x.id) === String(id));
+    const fin = !!(g && g.res && g.res.estado === 'post');
+    if (!ir(fin ? 'fin' : 'todos')) ir('todos');
+    setTimeout(() => {
+      const b = busca(); if (b) return b.click();
+      if (ir(fin ? 'todos' : 'fin')) setTimeout(() => { const b2 = busca(); if (b2) b2.click(); }, 80);   // por si acaso, lo busca en la otra
+    }, 80);
   }
   function cerrarZona() { const z = $('zvip'); if (z) z.hidden = true; document.body.classList.remove('zv-on'); nav.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.b === 'partidos')); }
   const nomPick = (g, k) => k === 'h' ? g.home : k === 'a' ? g.away : 'Empate';
