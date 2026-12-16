@@ -56,19 +56,53 @@
   function cerrarZona() { const z = $('zvip'); if (z) z.hidden = true; document.body.classList.remove('zv-on'); nav.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.b === 'partidos')); }
   const nomPick = (g, k) => k === 'h' ? g.home : k === 'a' ? g.away : 'Empate';
   const txtPick = (g, k) => k === 'd' ? 'Empate' : 'Gana ' + nomPick(g, k);
+  // Pick recomendado: si el favorito es claro (70%+) quién gana; si el partido es parejo, la opción más segura
+  // (doble oportunidad o el mercado más probable: más de 1,5 goles, córners, ambos marcan...).
+  function pickDe(g) {
+    const ia = g.ia; if (!ia || !ia.prob || !ia.ganador) return null;
+    if (ia.pick && ia.pick.nombre) return ia.pick;
+    const pr = ia.prob, gan = ia.ganador;
+    const cand = [{ tipo: 'ganador', lado: gan, prob: pr[gan], nombre: txtPick(g, gan) }];
+    if (pr.d != null) { const l = pr.h >= pr.a ? 'h' : 'a'; cand.push({ tipo: 'doble', lado: l, prob: Math.round((pr[l] + pr.d) * 10) / 10, nombre: nomPick(g, l) + ' o empate (doble oportunidad)' }); }
+    for (const m of ia.mercados || []) cand.push({ tipo: m.tipo, linea: m.linea, equipo: m.equipo, nombre: m.nombre || m.tipo, prob: m.prob });
+    if (pr[gan] >= 70) return cand[0];
+    const b = cand.filter(c => c.prob <= 95);
+    let mejor = b.length ? b.reduce((x, y) => (y.prob > x.prob ? y : x)) : cand[0];
+    if (mejor !== cand[0] && cand[0].prob >= mejor.prob - 3) mejor = cand[0];
+    return mejor;
+  }
+  window.SMPick = pickDe;
+  function resPick(g, pk) {   // true acertado, false fallado, null todavía no se sabe
+    const R = g.res || {}; if (!pk || (R.estado !== 'in' && R.estado !== 'post')) return null;
+    const fin = R.estado === 'post', h = R.h, a = R.a, t = pk.tipo || '';
+    if (fin && g.check && g.check.pick != null) return g.check.pick;
+    const tot = (v, l, mas) => v == null ? null : mas ? (v > l ? true : fin ? false : null) : (v > l ? false : fin ? true : null);
+    if (t === 'ganador') { if (!fin) return null; const va = h > a ? 'h' : h < a ? 'a' : 'd'; return va === pk.lado; }
+    if (t === 'doble') { const ok = pk.lado === 'h' ? h >= a : a >= h; return fin ? ok : null; }
+    if (/^(goles|puntos)/.test(t)) return tot(h + a, pk.linea, /_mas$/.test(t));
+    if (/^corners/.test(t)) return tot(R.corners, pk.linea, /_mas$/.test(t));
+    if (/^tarjetas/.test(t)) return tot(R.tarjetas, pk.linea, /_mas$/.test(t));
+    if (t === 'ambos_marcan_si') return h > 0 && a > 0 ? true : fin ? false : null;
+    if (t === 'ambos_marcan_no') return h > 0 && a > 0 ? false : fin ? true : null;
+    if (t === 'handicap' && fin) { const [m, o] = pk.equipo === 'a' ? [a, h] : [h, a]; return m + pk.linea === o ? null : m + pk.linea > o; }
+    return null;
+  }
   function tarjetaPick(g, extra) {
     const ia = g.ia, k = ia.ganador, p = Math.round(ia.prob[k]);
-    const mejor = (ia.mercados || []).slice().sort((x, y) => y.prob - x.prob)[0];
+    const pk = pickDe(g) || { tipo: 'ganador', lado: k, prob: ia.prob[k], nombre: txtPick(g, k) };
+    const mejor = (ia.mercados || []).filter(m => !(m.tipo === pk.tipo && m.linea === pk.linea)).sort((x, y) => y.prob - x.prob)[0];
     const R = g.res || {}, vivo = R.estado === 'in', fin = R.estado === 'post';
     let estado = '';
     if (vivo || fin) {
-      const va = R.h > R.a ? 'h' : R.h < R.a ? 'a' : 'd';
-      estado = `<span class="zv-st ${va === k ? 'ok' : 'no'}">${R.h}-${R.a} · ${fin ? (va === k ? 'Acertado' : 'Fallado') : (va === k ? 'Va ganando el pick' : 'Va perdiendo el pick')}</span>`;
+      const va = R.h > R.a ? 'h' : R.h < R.a ? 'a' : 'd', rp = resPick(g, pk);
+      if (pk.tipo === 'ganador' && vivo) estado = `<span class="zv-st ${va === k ? 'ok' : 'no'}">${R.h}-${R.a} · ${va === k ? 'Va ganando el pick' : 'Va perdiendo el pick'}</span>`;
+      else estado = `<span class="zv-st ${rp === true ? 'ok' : rp === false ? 'no' : ''}">${R.h}-${R.a} · ${rp === true ? (fin ? 'Acertado' : '¡Ya se cumplió!') : rp === false ? 'Fallado' : 'En juego'}</span>`;
     }
     return `<button class="zv-c" data-id="${esc(g.id)}">
       <span class="zv-l">${esc(NOMDEP[g.sport] || '')} · ${esc(g.league || '')} · ${esc(g.time || '')}</span>
       <span class="zv-t">${esc(g.home)} <i>vs</i> ${esc(g.away)}</span>
-      <span class="zv-r"><span class="zv-pk">${esc(txtPick(g, k))}</span><b class="zv-p">${p}%</b></span>
+      <span class="zv-r"><span class="zv-pk">🎯 ${esc(pk.nombre)}</span><b class="zv-p">${Math.round(pk.prob)}%</b></span>
+      ${pk.tipo !== 'ganador' ? `<span class="zv-m">Partido parejo: quién gana sería ${esc(txtPick(g, k))} (${p}%), por eso la IA va a lo seguro</span>` : ''}
       ${mejor ? `<span class="zv-m">Mercado: ${esc(mejor.nombre || mejor.tipo)} <b>${Math.round(mejor.prob)}%</b></span>` : ''}
       ${ia.marcador ? `<span class="zv-m">Marcador probable: <b>${esc(ia.marcador)}</b> · Confianza ${esc(ia.confianza)}</span>` : ''}
       ${extra || ''}${estado}
@@ -81,7 +115,7 @@
     const vip = !!(window.SMAuth && SMAuth.esVip && SMAuth.esVip());
     const conIA = (d.games || []).filter(g => (g.ia && g.ia.prob) || g.tiene_ia);
     const abiertos = conIA.filter(g => g.ia && g.ia.prob && g.ia.ganador);
-    const fuerza = g => g.ia ? g.ia.prob[g.ia.ganador] : Math.max(...Object.values(g.pb || g.p || { x: 0 }));
+    const fuerza = g => g.ia && g.ia.prob ? (pickDe(g) || {}).prob || g.ia.prob[g.ia.ganador] : Math.max(...Object.values(g.pb || g.p || { x: 0 }));
     const regalos = (d.games || []).filter(g => g.regalo && g.ia);
     const ordenados = (vip ? abiertos : conIA).filter(g => !g.res || g.res.estado !== 'post').slice().sort((a, b) => fuerza(b) - fuerza(a)).slice(0, 10);
     let cuerpo = '';
@@ -108,19 +142,19 @@
     const con = (d.games || []).filter(g => g.ia && g.ia.prob && g.ia.ganador);
     const pre = con.filter(g => !g.res || g.res.estado === 'pre');
     const vivos = con.filter(g => g.res && g.res.estado === 'in');
-    const fuerza = g => g.ia.prob[g.ia.ganador];
+    const fuerzaG = g => g.ia.prob[g.ia.ganador], fuerza = g => (pickDe(g) || {}).prob || fuerzaG(g);
     const seguros = pre.slice().sort((a, b) => fuerza(b) - fuerza(a)).slice(0, 10);
-    const valor = pre.map(g => ({ g, dif: g.p && g.p[g.ia.ganador] != null ? fuerza(g) - g.p[g.ia.ganador] : null })).filter(x => x.dif != null && x.dif >= 4).sort((a, b) => b.dif - a.dif);
+    const valor = pre.map(g => ({ g, dif: g.p && g.p[g.ia.ganador] != null ? fuerzaG(g) - g.p[g.ia.ganador] : null })).filter(x => x.dif != null && x.dif >= 4).sort((a, b) => b.dif - a.dif);
     const merc = con.filter(g => !g.res || g.res.estado !== 'post').flatMap(g => (g.ia.mercados || []).map(m => ({ g, m }))).filter(x => x.m.prob >= 68).sort((a, b) => b.m.prob - a.m.prob).slice(0, 12);
-    const comb = seguros.filter(g => fuerza(g) >= 60).slice(0, 3), pc = comb.reduce((s, g) => s * fuerza(g) / 100, 1);
-    const hechos = con.filter(g => g.res && g.res.estado === 'post'), ac = hechos.filter(g => { const R = g.res, va = R.h > R.a ? 'h' : R.h < R.a ? 'a' : 'd'; return va === g.ia.ganador; }).length;
+    const comb = seguros.filter(g => fuerza(g) >= 70).slice(0, 4), pc = comb.reduce((s, g) => s * fuerza(g) / 100, 1);
+    const hechos = con.filter(g => g.res && g.res.estado === 'post'), ac = hechos.filter(g => resPick(g, pickDe(g)) === true).length;
     const tabs = [['seguros', 'Más seguros', seguros.length], ['vivo', 'En vivo', vivos.length], ['valor', 'Valor', valor.length], ['mercados', 'Mercados', merc.length], ['combinada', 'Combinada', comb.length ? 1 : 0], ['todos', 'Todos', con.length]];
     let cuerpo = '';
     if (zvTab === 'seguros') cuerpo = seguros.length ? `<p class="zv-i">Los partidos donde la IA tiene más confianza hoy, del más seguro al menos seguro.</p>${seguros.map((g, i) => tarjetaPick(g, `<span class="zv-n">#${i + 1}</span>`)).join('')}` : '<p class="zv-i">Todavía no hay pronósticos para hoy. Se publican cada mañana a las 8:17.</p>';
     if (zvTab === 'vivo') cuerpo = vivos.length ? `<p class="zv-i">Partidos jugándose ahora con el pick de la IA. Tócalo para ver los mercados en vivo y la proyección.</p>${vivos.map(g => tarjetaPick(g)).join('')}` : '<p class="zv-i">No hay partidos con pronóstico jugándose en este momento.</p>';
-    if (zvTab === 'valor') cuerpo = valor.length ? `<p class="zv-i">La IA le da a este resultado más chances que las casas de apuestas. Ahí es donde los profesionales buscan "valor".</p>${valor.map(({ g, dif }) => tarjetaPick(g, `<span class="zv-m">Casas: <b>${Math.round(g.p[g.ia.ganador])}%</b> · IA: <b>${Math.round(fuerza(g))}%</b> · <b class="zv-v">+${dif.toFixed(1)} puntos</b></span>`)).join('')}` : '<p class="zv-i">Hoy la IA y las casas están de acuerdo: no hay diferencias grandes.</p>';
+    if (zvTab === 'valor') cuerpo = valor.length ? `<p class="zv-i">La IA le da a este resultado más chances que las casas de apuestas. Ahí es donde los profesionales buscan "valor".</p>${valor.map(({ g, dif }) => tarjetaPick(g, `<span class="zv-m">Casas: <b>${Math.round(g.p[g.ia.ganador])}%</b> · IA: <b>${Math.round(fuerzaG(g))}%</b> · <b class="zv-v">+${dif.toFixed(1)} puntos</b></span>`)).join('')}` : '<p class="zv-i">Hoy la IA y las casas están de acuerdo: no hay diferencias grandes.</p>';
     if (zvTab === 'mercados') cuerpo = merc.length ? `<p class="zv-i">Goles, córners, tarjetas, totales y hándicap con más de 68% según la IA.</p>${merc.map(({ g, m }) => `<button class="zv-c" data-id="${esc(g.id)}"><span class="zv-l">${esc(NOMDEP[g.sport] || '')} · ${esc(g.time || '')}</span><span class="zv-t">${esc(g.home)} <i>vs</i> ${esc(g.away)}</span><span class="zv-r"><span class="zv-pk">${esc(m.nombre || m.tipo)}</span><b class="zv-p">${Math.round(m.prob)}%</b></span></button>`).join('')}` : '<p class="zv-i">Todavía no hay mercados con probabilidad alta hoy.</p>';
-    if (zvTab === 'combinada') cuerpo = comb.length >= 2 ? `<p class="zv-i">Los ${comb.length} picks más seguros juntos. Para ganar la combinada tienen que salir todos.</p>${comb.map(g => tarjetaPick(g)).join('')}<div class="zv-cb">Probabilidad de que salgan todos: <b>${Math.round(pc * 100)}%</b><small>Cada pick que agregas baja la probabilidad total. Juega con responsabilidad.</small></div>` : '<p class="zv-i">Hoy no hay suficientes picks seguros (60% o más) para armar una combinada.</p>';
+    if (zvTab === 'combinada') cuerpo = comb.length >= 2 ? `<p class="zv-i">Los ${comb.length} picks más seguros del día juntos. No siempre es quién gana: en los partidos parejos la IA elige lo más seguro (doble oportunidad, goles, córners, ambos marcan). Para ganar la combinada tienen que salir todos.</p>${comb.map(g => tarjetaPick(g)).join('')}<div class="zv-cb">Probabilidad de que salgan todos: <b>${Math.round(pc * 100)}%</b><small>Cada pick que agregas baja la probabilidad total. Juega con responsabilidad.</small></div>` : '<p class="zv-i">Hoy no hay suficientes picks seguros (60% o más) para armar una combinada.</p>';
     if (zvTab === 'todos') cuerpo = con.length ? `<p class="zv-i">Todos los partidos que analizó la IA hoy.</p>${con.slice().sort((a, b) => fuerza(b) - fuerza(a)).map(g => tarjetaPick(g)).join('')}` : '<p class="zv-i">Todavía no hay pronósticos para hoy.</p>';
     z.innerHTML = `<div class="zv-h"><button class="zv-x" aria-label="Cerrar">‹ Volver</button>
         <h1><svg viewBox="0 0 24 24"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 10H5z"/></svg>Zona <span>VIP</span></h1>
