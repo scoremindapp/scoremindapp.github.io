@@ -565,7 +565,7 @@ function cerrarCp(){clearInterval(cpTimer);cpTimer=null;cpOrden=null;$('cp').hid
 async function pagarUSDT(plan){
   cerrarCp();$('vipm').className='am';$('vipm').textContent='Creando tu orden de pago…';
   try{const o=await SMAuth.criptoOrden(plan);cpOrden=o;$('vipm').textContent='';
-    $('cpm').textContent=o.monto.toFixed(2)+' USDT';$('cpr').textContent=o.red;$('cpd').textContent=o.direccion;
+    $('cpm').textContent=o.monto.toFixed(4)+' USDT';$('cpr').textContent=o.red;$('cpd').textContent=o.direccion;
     $('cpq').innerHTML='';if(window.QRCode&&!o.demo)new QRCode($('cpq'),{text:o.direccion,width:180,height:180});
     $('cps').className='cps';$('cps').textContent='Esperando tu pago…';$('cpdemo').hidden=!o.demo;$('cp').hidden=false;
     const tick=async(n)=>{const s=Math.max(0,Math.round((o.expira-Date.now())/1000));$('cpt').textContent=Math.floor(s/60)+' min';
@@ -573,7 +573,7 @@ async function pagarUSDT(plan){
     let n=0;tick(n);cpTimer=setInterval(()=>tick(++n),1000);$('cp').scrollIntoView({behavior:'smooth'})}
   catch(x){$('vipm').textContent=x.message}
 }
-$('cpmc').addEventListener('click',()=>{if(cpOrden)navigator.clipboard.writeText(cpOrden.monto.toFixed(2)).then(()=>{$('cpmc').textContent='Copiado'},()=>{})});
+$('cpmc').addEventListener('click',()=>{if(cpOrden)navigator.clipboard.writeText(cpOrden.monto.toFixed(4)).then(()=>{$('cpmc').textContent='Copiado'},()=>{})});
 $('cpdc').addEventListener('click',()=>{if(cpOrden)navigator.clipboard.writeText(cpOrden.direccion).then(()=>{$('cpdc').textContent='Copiado'},()=>{})});
 $('cptxb').addEventListener('click',async()=>{if(!cpOrden)return;if(cpOrden.demo){$('cptxm').textContent='En modo demostración usa "Simular pago".';return}$('cptxm').textContent='Verificando en la red…';
   try{const r=await SMAuth.criptoConfirmar(cpOrden.orden,$('cptx').value.trim());if(r.estado=='pagada'){clearInterval(cpTimer);$('cptxm').textContent='';$('cps').className='cps ok';$('cps').textContent='¡Pago verificado! Tu VIP ya está activo.'}}catch(x){$('cptxm').textContent=x.message}});
