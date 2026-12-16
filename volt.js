@@ -64,29 +64,46 @@
     const pr = ia.prob, gan = ia.ganador;
     const cand = [{ tipo: 'ganador', lado: gan, prob: pr[gan], nombre: txtPick(g, gan) }];
     if (pr.d != null) { const l = pr.h >= pr.a ? 'h' : 'a'; cand.push({ tipo: 'doble', lado: l, prob: Math.round((pr[l] + pr.d) * 10) / 10, nombre: nomPick(g, l) + ' o empate (doble oportunidad)' }); }
-    for (const m of ia.mercados || []) cand.push({ tipo: m.tipo, linea: m.linea, equipo: m.equipo, nombre: m.nombre || m.tipo, prob: m.prob });
+    for (const m of (ia.mercados || []).concat(ia.opciones || [])) cand.push({ tipo: m.tipo, linea: m.linea, equipo: m.equipo, nombre: m.nombre || m.tipo, prob: m.prob });
     if (pr[gan] >= 70) return cand[0];
-    const b = cand.filter(c => c.prob <= 95);
+    const b = cand.filter(c => c.prob <= 92);
     let mejor = b.length ? b.reduce((x, y) => (y.prob > x.prob ? y : x)) : cand[0];
     if (mejor !== cand[0] && cand[0].prob >= mejor.prob - 3) mejor = cand[0];
     return mejor;
   }
   window.SMPick = pickDe;
-  function resPick(g, pk) {   // true acertado, false fallado, null todavía no se sabe
-    const R = g.res || {}; if (!pk || (R.estado !== 'in' && R.estado !== 'post')) return null;
-    const fin = R.estado === 'post', h = R.h, a = R.a, t = pk.tipo || '';
-    if (fin && g.check && g.check.pick != null) return g.check.pick;
-    const tot = (v, l, mas) => v == null ? null : mas ? (v > l ? true : fin ? false : null) : (v > l ? false : fin ? true : null);
-    if (t === 'ganador') { if (!fin) return null; const va = h > a ? 'h' : h < a ? 'a' : 'd'; return va === pk.lado; }
-    if (t === 'doble') { const ok = pk.lado === 'h' ? h >= a : a >= h; return fin ? ok : null; }
-    if (/^(goles|puntos)/.test(t)) return tot(h + a, pk.linea, /_mas$/.test(t));
-    if (/^corners/.test(t)) return tot(R.corners, pk.linea, /_mas$/.test(t));
-    if (/^tarjetas/.test(t)) return tot(R.tarjetas, pk.linea, /_mas$/.test(t));
+  function evaluar(pk, R) {   // ¿se cumplió? true / false / null (todavía no se sabe o devuelto). Igual que el robot.
+    if (!pk || (R.estado !== 'in' && R.estado !== 'post')) return null;
+    const fin = R.estado === 'post', h = R.h, a = R.a, t = pk.tipo || '', l = pk.linea || 0, tot = h + a;
+    const [mio, otro] = pk.equipo === 'a' ? [a, h] : [h, a];
+    const total = (v, mas) => v == null ? null : mas ? (v > l ? true : fin ? false : null) : (v > l ? false : fin ? true : null);
+    if (t === 'goles_mas' || t === 'puntos_mas') return total(tot, true);
+    if (t === 'goles_menos' || t === 'puntos_menos') return total(tot, false);
+    if (t === 'corners_mas') return total(R.corners, true);
+    if (t === 'corners_menos') return total(R.corners, false);
+    if (t === 'tarjetas_mas') return total(R.tarjetas, true);
+    if (t === 'tarjetas_menos') return total(R.tarjetas, false);
     if (t === 'ambos_marcan_si') return h > 0 && a > 0 ? true : fin ? false : null;
     if (t === 'ambos_marcan_no') return h > 0 && a > 0 ? false : fin ? true : null;
-    if (t === 'handicap' && fin) { const [m, o] = pk.equipo === 'a' ? [a, h] : [h, a]; return m + pk.linea === o ? null : m + pk.linea > o; }
+    if (t === 'equipo_mas') return mio > l ? true : fin ? false : null;
+    if (!fin) return null;
+    if (t === 'ganador') return (h > a ? 'h' : a > h ? 'a' : 'd') === pk.lado;
+    if (t === 'doble') return pk.lado === 'h' ? h >= a : a >= h;
+    if (t === 'doble_1x') return h >= a;
+    if (t === 'doble_x2') return a >= h;
+    if (t === 'doble_12') return h !== a;
+    if (t === 'dnb') return h === a ? null : mio > otro;
+    if (t === 'gana_y_mas') return mio > otro && tot > l;
+    if (t === 'handicap') return mio + l === otro ? null : mio + l > otro;
     return null;
   }
+  window.SMEvaluar = evaluar;
+  function resPick(g, pk) {
+    const R = g.res || {};
+    if (R.estado === 'post' && g.check && g.check.pick != null) return g.check.pick;
+    return evaluar(pk, R);
+  }
+
   function tarjetaPick(g, extra) {
     const ia = g.ia, k = ia.ganador, p = Math.round(ia.prob[k]);
     const pk = pickDe(g) || { tipo: 'ganador', lado: k, prob: ia.prob[k], nombre: txtPick(g, k) };
@@ -145,7 +162,7 @@
     const fuerzaG = g => g.ia.prob[g.ia.ganador], fuerza = g => (pickDe(g) || {}).prob || fuerzaG(g);
     const seguros = pre.slice().sort((a, b) => fuerza(b) - fuerza(a)).slice(0, 10);
     const valor = pre.map(g => ({ g, dif: g.p && g.p[g.ia.ganador] != null ? fuerzaG(g) - g.p[g.ia.ganador] : null })).filter(x => x.dif != null && x.dif >= 4).sort((a, b) => b.dif - a.dif);
-    const merc = con.filter(g => !g.res || g.res.estado !== 'post').flatMap(g => (g.ia.mercados || []).map(m => ({ g, m }))).filter(x => x.m.prob >= 68).sort((a, b) => b.m.prob - a.m.prob).slice(0, 12);
+    const merc = con.filter(g => !g.res || g.res.estado !== 'post').flatMap(g => (g.ia.mercados || []).concat(g.ia.opciones || []).map(m => ({ g, m }))).filter(x => x.m.prob >= 68 && x.m.prob <= 92).sort((a, b) => b.m.prob - a.m.prob).slice(0, 20);
     const comb = seguros.filter(g => fuerza(g) >= 70).slice(0, 4), pc = comb.reduce((s, g) => s * fuerza(g) / 100, 1);
     const hechos = con.filter(g => g.res && g.res.estado === 'post'), ac = hechos.filter(g => resPick(g, pickDe(g)) === true).length;
     const tabs = [['seguros', 'Más seguros', seguros.length], ['vivo', 'En vivo', vivos.length], ['valor', 'Valor', valor.length], ['mercados', 'Mercados', merc.length], ['combinada', 'Combinada', comb.length ? 1 : 0], ['todos', 'Todos', con.length]];
