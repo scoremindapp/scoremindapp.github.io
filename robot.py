@@ -541,6 +541,17 @@ def calificar(g):
         else:
             v = None
         out["mercados"].append(v)
+    pk = ia.get("pick")
+    if pk:
+        if pk.get("tipo") == "ganador":
+            out["pick"] = out["ganador"]
+        elif pk.get("tipo") == "doble":
+            ok = (h >= a) if pk.get("lado") == "h" else (a >= h)
+            out["pick"] = ok if fin else None
+        else:
+            idx = next((i for i, m in enumerate(ia.get("mercados") or [])
+                        if m.get("tipo") == pk.get("tipo") and m.get("linea") == pk.get("linea") and m.get("equipo") == pk.get("equipo")), None)
+            out["pick"] = out["mercados"][idx] if idx is not None else None
     g["check"] = out
 
 
@@ -706,7 +717,7 @@ def comentario_vivo(g, data):
 
 def resumen_dia(data):
     """Cuenta aciertos de la IA de un día terminado."""
-    c = {"ganador": [0, 0], "marcador": [0, 0], "mercados": [0, 0], "alta": [0, 0]}
+    c = {"ganador": [0, 0], "marcador": [0, 0], "mercados": [0, 0], "alta": [0, 0], "pick": [0, 0]}
     for g in data.get("games") or []:
         ch = g.get("check")
         if not ch or (g.get("res") or {}).get("estado") != "post":
@@ -722,6 +733,9 @@ def resumen_dia(data):
             if v is not None:
                 c["mercados"][0] += v
                 c["mercados"][1] += 1
+        if ch.get("pick") is not None:
+            c["pick"][0] += ch["pick"]
+            c["pick"][1] += 1
     return {"date": data.get("date"), **c}
 
 
@@ -779,6 +793,7 @@ def cifrar_vip(data):
             continue
         if g.get("eid") == reg["analisis"] and "ia" in paquete:   # regalo: análisis + 2 mercados (el resto queda para VIP)
             g["ia"] = dict(paquete["ia"], mercados=dos_mercados(paquete["ia"]))
+            g["ia"].pop("pick", None)
             g["analysis"] = visible_analisis
             g["regalo"] = "analisis"
         if g.get("eid") == reg["pick"] and "ia" in paquete:   # regalo: solo quién gana (lo demás queda para VIP)
@@ -824,16 +839,38 @@ def guardar(ruta, obj):
 
 
 def record(hist):
-    tot = {"ganador": [0, 0], "marcador": [0, 0], "mercados": [0, 0], "alta": [0, 0]}
+    tot = {"ganador": [0, 0], "marcador": [0, 0], "mercados": [0, 0], "alta": [0, 0], "pick": [0, 0]}
     for d in hist[-30:]:
         for k in tot:
-            tot[k][0] += d[k][0]
-            tot[k][1] += d[k][1]
+            tot[k][0] += d.get(k, [0, 0])[0]
+            tot[k][1] += d.get(k, [0, 0])[1]
     return {"dias": len(hist[-30:]), **tot}
 
 
 # Rango normal de la línea de total (goles / carreras / puntos) por deporte
 ESCALA = {"futbol": (0.5, 6.5), "beisbol": (4.5, 16.5), "hockey": (3.5, 8.5), "basquet": (120.5, 260.5), "americano": (25.5, 70.5)}
+
+
+def elegir_pick(ia, g):
+    """El pick recomendado: si el favorito es claro (70%+), quién gana. Si el partido es parejo,
+    la opción más segura: doble oportunidad o el mercado con más probabilidad (ej. más de 1,5 goles)."""
+    pr, gan = ia["prob"], ia["ganador"]
+    nom = {"h": g.get("home"), "a": g.get("away")}
+    cand = [{"tipo": "ganador", "lado": gan, "prob": pr[gan], "nombre": ("Empate" if gan == "d" else f"Gana {nom[gan]}")}]
+    if "d" in pr:
+        lado = "h" if pr["h"] >= pr["a"] else "a"
+        cand.append({"tipo": "doble", "lado": lado, "prob": round(pr[lado] + pr["d"], 1),
+                     "nombre": f"{nom[lado]} o empate (doble oportunidad)"})
+    for m in ia.get("mercados") or []:
+        c = {k: m[k] for k in ("tipo", "linea", "equipo", "nombre", "prob") if k in m}
+        cand.append(c)
+    if pr[gan] >= 70:
+        return cand[0]
+    buenos = [c for c in cand if c["prob"] <= 95]
+    mejor = max(buenos, key=lambda c: c["prob"]) if buenos else cand[0]
+    if mejor is not cand[0] and cand[0]["prob"] >= mejor["prob"] - 3:
+        return cand[0]
+    return mejor
 
 
 def validar(texto, g):
@@ -866,7 +903,7 @@ def validar(texto, g):
         conf = "media"
     merc = []
     validos = TIPOS_F if g.get("sport") == "futbol" else TIPOS_O
-    for m in (r.get("mercados") or [])[:4]:
+    for m in (r.get("mercados") or [])[:5]:
         try:
             tipo = str(m["tipo"])
             if tipo not in validos:
@@ -893,12 +930,14 @@ def validar(texto, g):
             marc = ""  # marcador fuera de escala para este deporte
     except ValueError:
         pass
-    return {
+    out = {
         "prob": pr, "ganador": gan, "confianza": conf,
         "marcador": marc, "mercados": merc,
         "razon": str(r.get("razon") or "")[:240],
         "analisis": str(r.get("analisis") or "").replace("*", "").strip(),
     }
+    out["pick"] = elegir_pick(out, g)
+    return out
 
 
 def pedir_ia(g, fecha_txt):
@@ -929,11 +968,16 @@ def pedir_ia(g, fecha_txt):
         ' "marcador": "marcador o puntaje estimado, ej 2-1 o 112-105",\n'
         ' "mercados": [{"tipo": uno de ' + json.dumps(TIPOS_F if empate else TIPOS_O) + ', "linea": número '
         '(ej 2.5 goles, 8.5 corners, 4.5 tarjetas amarillas, 215.5 puntos, -5.5 hándicap), "equipo": "h" o "a" '
-        '(solo para handicap), "prob": número 0-100}] (2 a 4 mercados con mayor probabilidad. Usa corners o '
-        'tarjetas solo si conoces bien el estilo de los equipos),\n'
+        '(solo para handicap), "prob": número 0-100}] (3 a 5 mercados con mayor probabilidad. Incluye SIEMPRE al '
+        'menos uno seguro de línea baja con probabilidad alta (ej. más de 1.5 o 0.5 goles, más de 7.5 corners, '
+        'más de 2.5 tarjetas, o un total bajo en otros deportes). Usa corners o tarjetas solo si conoces bien el '
+        'estilo de los equipos),\n'
         ' "razon": "una frase de por qué gana ese equipo",\n'
         ' "analisis": "texto en español latino, sin markdown ni asteriscos, con estos títulos en líneas propias: '
-        'Cómo llegan / Bajas y descanso / Claves del partido / Predicción. Usa los números de los datos. Máximo 230 palabras."}\n'
+        'Cómo llegan / Bajas y descanso / Claves del partido / Predicción. Usa los números de los datos. En Predicción, si el '
+        'favorito no supera 60% (partido parejo), NO recomiendes el ganador como apuesta principal: recomienda la opción '
+        'más segura (doble oportunidad o un mercado de alta probabilidad como más de 1.5 goles o corners) y explica por qué. '
+        'Máximo 230 palabras."}\n'
         "Confianza alta solo si el favorito supera 65% y la información lo respalda."
     )
     t = gemini(prompt, 0.4)
