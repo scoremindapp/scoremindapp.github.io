@@ -57,7 +57,7 @@
   const $ = id => document.getElementById(id);
   const SOPORTE = 'asyteocompanyyustiz@gmail.com';
   // Cuando tengas el código de Adsterra se pone aquí: { key: 'xxxx', w: 320, h: 50, src: 'https://.../invoke.js' }
-  const ADS = window.SM_ADS || null;
+  const ADS = window.SM_ADS || { key: '79531f0bdfb4e8350ffe01a9da445ebc', w: 320, h: 50 };
 
   function soporte() {
     const um = $('um'); if (!um || $('smsop')) return;
@@ -76,10 +76,10 @@
     if (ADS && ADS.key) {
       const f = document.createElement('iframe');
       f.width = ADS.w; f.height = ADS.h; f.setAttribute('scrolling', 'no'); f.style.border = '0';
-      f.srcdoc = `<body style="margin:0"><script>atOptions={'key':'${ADS.key}','format':'iframe','height':${ADS.h},'width':${ADS.w},'params':{}};<\/script><script src="${ADS.src}"><\/script></body>`;
-      d.innerHTML = '<small>Publicidad</small>'; d.appendChild(f);
+      f.src = 'anuncio.html?v=1';
+      d.appendChild(f);
     } else if (window.SM_PRUEBA) {
-      d.innerHTML = '<small>Publicidad</small><div class="adph">Aquí va un anuncio · 320 × 50</div>';
+      d.innerHTML = '<div class="adph">Aquí va un anuncio · 320 × 50</div>';
     } else return null;
     return d;
   }
@@ -90,7 +90,7 @@
     const list = $('list');
     if (list && !list.querySelector(':scope > .adsm')) {
       const bloques = list.querySelectorAll(':scope > .lgb');
-      [1, 4, 8].forEach(i => { const b = bloques[i]; if (b) { const s = slot(); if (s) b.after(s); } });
+      bloques.forEach(b => { const s = slot(); if (s) b.after(s); });   // un anuncio debajo de cada liga
     }
     const pp = document.querySelector('.fpp[data-p="partido"]');
     if (pp && !pp.hidden && !pp.querySelector('.adsm')) { const s = slot(); if (s) pp.appendChild(s); }
