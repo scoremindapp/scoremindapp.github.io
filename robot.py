@@ -543,15 +543,9 @@ def calificar(g):
         out["mercados"].append(v)
     pk = ia.get("pick")
     if pk:
-        if pk.get("tipo") == "ganador":
-            out["pick"] = out["ganador"]
-        elif pk.get("tipo") == "doble":
-            ok = (h >= a) if pk.get("lado") == "h" else (a >= h)
-            out["pick"] = ok if fin else None
-        else:
-            idx = next((i for i, m in enumerate(ia.get("mercados") or [])
-                        if m.get("tipo") == pk.get("tipo") and m.get("linea") == pk.get("linea") and m.get("equipo") == pk.get("equipo")), None)
-            out["pick"] = out["mercados"][idx] if idx is not None else None
+        out["pick"] = evaluar(pk, h, a, fin, r)
+    if ia.get("opciones"):
+        out["opciones"] = [evaluar(o, h, a, fin, r) for o in ia["opciones"]]
     g["check"] = out
 
 
@@ -794,6 +788,7 @@ def cifrar_vip(data):
         if g.get("eid") == reg["analisis"] and "ia" in paquete:   # regalo: análisis + 2 mercados (el resto queda para VIP)
             g["ia"] = dict(paquete["ia"], mercados=dos_mercados(paquete["ia"]))
             g["ia"].pop("pick", None)
+            g["ia"].pop("opciones", None)
             g["analysis"] = visible_analisis
             g["regalo"] = "analisis"
         if g.get("eid") == reg["pick"] and "ia" in paquete:   # regalo: solo quién gana (lo demás queda para VIP)
@@ -851,6 +846,141 @@ def record(hist):
 ESCALA = {"futbol": (0.5, 6.5), "beisbol": (4.5, 16.5), "hockey": (3.5, 8.5), "basquet": (120.5, 260.5), "americano": (25.5, 70.5)}
 
 
+# ---------- Muchas formas de jugar un partido (como en las casas de apuestas), calculadas con matemáticas ----------
+def _nd(x):
+    import math
+    return 0.5 * (1 + math.erf(x / math.sqrt(2)))
+
+
+def _matriz_goles(lh, la, n=11, rho=0.0):
+    import math
+    pois = lambda k, l: math.exp(-l) * l ** k / math.factorial(k)
+    m = [[pois(i, lh) * pois(j, la) for j in range(n)] for i in range(n)]
+    if rho:
+        m[0][0] *= 1 - lh * la * rho; m[0][1] *= 1 + lh * rho; m[1][0] *= 1 + la * rho; m[1][1] *= 1 - rho
+    t = sum(map(sum, m))
+    return [[v / t for v in f] for f in m]
+
+
+def opciones(g, ia):
+    """Calcula la probabilidad de muchos mercados distintos: doble oportunidad, empate no apuesta, goles por equipo,
+    gana y más de X, hándicap, totales... Con el modelo matemático (Poisson / normal) ajustado a la probabilidad final."""
+    dep, mo, pr = g.get("sport"), g.get("modelo") or {}, ia["prob"]
+    H, A = g.get("home"), g.get("away")
+    nom = {"h": H, "a": A}
+    out = []
+
+    def add(tipo, nombre, prob, **extra):
+        if prob is None:
+            return
+        p = round(100 * prob, 1) if prob <= 1 else round(prob, 1)
+        if 55 <= p <= 97:
+            out.append(dict(tipo=tipo, nombre=nombre, prob=p, **extra))
+
+    if "d" in pr:  # resultado con empate (fútbol)
+        ph, pd, pa = pr["h"] / 100, pr["d"] / 100, pr["a"] / 100
+        add("doble_1x", f"{H} o empate", ph + pd)
+        add("doble_x2", f"{A} o empate", pa + pd)
+        add("doble_12", "No hay empate (gana cualquiera)", ph + pa)
+        if ph + pa > 0:
+            add("dnb", f"{H} (empate no apuesta)", ph / (ph + pa), equipo="h")
+            add("dnb", f"{A} (empate no apuesta)", pa / (ph + pa), equipo="a")
+    esp = mo.get("esperado") or {}
+    if dep in ("futbol", "hockey", "beisbol") and esp.get("h") and esp.get("a"):
+        lh, la = float(esp["h"]), float(esp["a"])
+        n = 21 if dep == "beisbol" else 11
+        m = _matriz_goles(lh, la, n, -0.10 if dep == "futbol" else 0.0)
+        rng = range(n)
+        P = lambda f: sum(m[i][j] for i in rng for j in rng if f(i, j))
+        # ajuste: que quién gana coincida con la probabilidad final de la IA
+        mh, ma = P(lambda i, j: i > j), P(lambda i, j: i < j)
+        fh = (pr["h"] / 100) / mh if mh > 0 and "d" in pr else 1
+        fa = (pr["a"] / 100) / ma if ma > 0 and "d" in pr else 1
+        u = {"futbol": "goles", "hockey": "goles", "beisbol": "carreras"}[dep]
+        if dep == "futbol":
+            for l in (0.5, 1.5, 2.5, 3.5):
+                add("goles_mas", f"Más de {num(l)} goles", P(lambda i, j, l=l: i + j > l), linea=l)
+            for l in (1.5, 2.5, 3.5, 4.5):
+                add("goles_menos", f"Menos de {num(l)} goles", P(lambda i, j, l=l: i + j < l), linea=l)
+            add("ambos_marcan_si", "Ambos marcan: sí", P(lambda i, j: i > 0 and j > 0), linea=0)
+            add("ambos_marcan_no", "Ambos marcan: no", P(lambda i, j: i == 0 or j == 0), linea=0)
+            for k, f in (("h", fh), ("a", fa)):
+                gana = (lambda i, j: i > j) if k == "h" else (lambda i, j: j > i)
+                for l in (1.5, 2.5):
+                    add("gana_y_mas", f"Gana {nom[k]} y más de {num(l)} goles", min(0.99, f * P(lambda i, j, l=l, gana=gana: gana(i, j) and i + j > l)), equipo=k, linea=l)
+        else:
+            tot = lh + la
+            for l in sorted({round(tot) - 1.5, round(tot) - 0.5, round(tot) + 0.5, round(tot) + 1.5}):
+                if l > 0:
+                    add("puntos_mas", f"Más de {num(l)} {u}", P(lambda i, j, l=l: i + j > l), linea=l)
+                    add("puntos_menos", f"Menos de {num(l)} {u}", P(lambda i, j, l=l: i + j < l), linea=l)
+            # línea de 1,5 (run line / puck line)
+            dog = "a" if pr["h"] >= pr["a"] else "h"
+            add("handicap", f"{nom[dog]} +1,5", P(lambda i, j: (j + 1.5 > i) if dog == "a" else (i + 1.5 > j)), equipo=dog, linea=1.5)
+        for k, idx in (("h", 0), ("a", 1)):
+            for l in (0.5, 1.5) if dep != "beisbol" else (2.5, 3.5):
+                f = (lambda i, j, l=l: i > l) if k == "h" else (lambda i, j, l=l: j > l)
+                add("equipo_mas", f"{nom[k]} anota más de {num(l)} {u}", P(f), equipo=k, linea=l)
+        if dep == "futbol":
+            fav = "h" if pr["h"] >= pr["a"] else "a"
+            dog = "a" if fav == "h" else "h"
+            add("handicap", f"{nom[dog]} +1,5 (hándicap)", P(lambda i, j: (j + 1.5 > i) if dog == "a" else (i + 1.5 > j)), equipo=dog, linea=1.5)
+    elif dep in ("basquet", "americano") and mo.get("margen_local") is not None:
+        sd_m, sd_t = (12.0, 18.0) if dep == "basquet" else (13.5, 10.0)
+        mg = float(mo["margen_local"])
+        for l in (2.5, 5.5, 9.5):
+            add("handicap", f"{H} +{num(l)}", _nd((mg + l) / sd_m), equipo="h", linea=l)
+            add("handicap", f"{A} +{num(l)}", _nd((-mg + l) / sd_m), equipo="a", linea=l)
+        te = mo.get("total_esperado")
+        if te:
+            base = round(te) + 0.5
+            for d in (-12, -6, 6, 12) if dep == "basquet" else (-7, -3, 3, 7):
+                l = base + d
+                add("puntos_mas", f"Más de {num(l)} puntos", 1 - _nd((l - te) / sd_t), linea=l)
+                add("puntos_menos", f"Menos de {num(l)} puntos", _nd((l - te) / sd_t), linea=l)
+    out.sort(key=lambda o: -o["prob"])
+    vistos, res = set(), []
+    for o in out:
+        k = (o["tipo"], o.get("equipo"), o.get("linea"))
+        if k not in vistos:
+            vistos.add(k)
+            res.append(o)
+    return res[:14]
+
+
+def evaluar(m, h, a, fin, r):
+    """¿Se cumplió este mercado? True, False o None (todavía no se sabe / devuelto)."""
+    t, l, eq = m.get("tipo", ""), m.get("linea") or 0, m.get("equipo")
+    tot = h + a
+    def total(v, mas):
+        if v is None:
+            return None
+        if mas:
+            return True if v > l else (False if fin else None)
+        return False if v > l else (True if fin else None)
+    mio, otro = (h, a) if eq != "a" else (a, h)
+    if t in ("goles_mas", "puntos_mas"): return total(tot, True)
+    if t in ("goles_menos", "puntos_menos"): return total(tot, False)
+    if t == "corners_mas": return total(r.get("corners"), True)
+    if t == "corners_menos": return total(r.get("corners"), False)
+    if t == "tarjetas_mas": return total(r.get("tarjetas"), True)
+    if t == "tarjetas_menos": return total(r.get("tarjetas"), False)
+    if t == "ambos_marcan_si": return True if (h > 0 and a > 0) else (False if fin else None)
+    if t == "ambos_marcan_no": return False if (h > 0 and a > 0) else (True if fin else None)
+    if t == "equipo_mas": return True if mio > l else (False if fin else None)
+    if not fin:
+        return None
+    if t == "ganador": return ("h" if h > a else "a" if a > h else "d") == m.get("lado")
+    if t == "doble": return (h >= a) if m.get("lado") == "h" else (a >= h)
+    if t == "doble_1x": return h >= a
+    if t == "doble_x2": return a >= h
+    if t == "doble_12": return h != a
+    if t == "dnb": return None if h == a else mio > otro
+    if t == "gana_y_mas": return mio > otro and tot > l
+    if t == "handicap": return None if mio + l == otro else mio + l > otro
+    return None
+
+
 def elegir_pick(ia, g):
     """El pick recomendado: si el favorito es claro (70%+), quién gana. Si el partido es parejo,
     la opción más segura: doble oportunidad o el mercado con más probabilidad (ej. más de 1,5 goles)."""
@@ -861,12 +991,12 @@ def elegir_pick(ia, g):
         lado = "h" if pr["h"] >= pr["a"] else "a"
         cand.append({"tipo": "doble", "lado": lado, "prob": round(pr[lado] + pr["d"], 1),
                      "nombre": f"{nom[lado]} o empate (doble oportunidad)"})
-    for m in ia.get("mercados") or []:
+    for m in (ia.get("mercados") or []) + (ia.get("opciones") or []):
         c = {k: m[k] for k in ("tipo", "linea", "equipo", "nombre", "prob") if k in m}
         cand.append(c)
     if pr[gan] >= 70:
         return cand[0]
-    buenos = [c for c in cand if c["prob"] <= 95]
+    buenos = [c for c in cand if c["prob"] <= 92]
     mejor = max(buenos, key=lambda c: c["prob"]) if buenos else cand[0]
     if mejor is not cand[0] and cand[0]["prob"] >= mejor["prob"] - 3:
         return cand[0]
@@ -936,6 +1066,11 @@ def validar(texto, g):
         "razon": str(r.get("razon") or "")[:240],
         "analisis": str(r.get("analisis") or "").replace("*", "").strip(),
     }
+    try:
+        out["opciones"] = opciones(g, out)
+    except Exception as e:  # noqa: BLE001
+        print(f"  ! opciones falló en {g.get('home')}: {e}")
+        out["opciones"] = []
     out["pick"] = elegir_pick(out, g)
     return out
 
