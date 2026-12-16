@@ -1048,6 +1048,26 @@ def elegir_pick(ia, g):
     return mejor
 
 
+def reparar_lineas(g, ia):
+    """Predicción ya hecha hoy y partido sin empezar: recalcula las opciones con las líneas de la casa y
+    quita los hándicaps con el signo al revés (el favorito siempre con -, el otro con +). No llama a la IA."""
+    pr = ia.get("prob") or {}
+    fav = "h" if pr.get("h", 0) >= pr.get("a", 0) else "a"
+    merc = []
+    for m in ia.get("mercados") or []:
+        if m.get("tipo") == "handicap":
+            if (m.get("equipo") == fav) != (float(m.get("linea") or 0) < 0):
+                continue
+            m["nombre"] = nombre_mercado(m, g)
+        merc.append(m)
+    ia["mercados"] = merc
+    try:
+        ia["opciones"] = opciones(g, ia)
+    except Exception as e:  # noqa: BLE001
+        print(f"  ! opciones: {e}")
+    ia["pick"] = elegir_pick(ia, g)
+
+
 def validar(texto, g):
     """Revisa la respuesta de la IA y la deja ordenada. Si viene mal, devuelve None."""
     t = texto.strip()
@@ -1219,6 +1239,12 @@ def main():
             g["ia"], g["analysis"] = v["ia"], v.get("analysis")
             if v.get("vivo"):
                 g["vivo"] = v["vivo"]
+            if datetime.fromisoformat(g["inicio"]) > ahora:  # aún no empieza: corrige las líneas de hándicap
+                g["modelo"] = v.get("modelo") or g.get("modelo")
+                try:
+                    reparar_lineas(g, g["ia"])
+                except Exception as e:  # noqa: BLE001
+                    print(f"  ! no se pudieron revisar las líneas de {g['home']} vs {g['away']}: {e}")
 
     pendientes = [g for g in juegos if not g.get("ia") and datetime.fromisoformat(g["inicio"]) > ahora]
     orden_liga = {nombre: i for i, (_, _, nombre) in enumerate(LIGAS)}
