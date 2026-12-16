@@ -36,6 +36,7 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
       <label id="fn" hidden>Nombre<input id="an" autocomplete="name"></label>
       <label>Correo<input id="ae" type="email" autocomplete="email" inputmode="email"></label>
       <label>Contraseña<input id="ap" type="password" autocomplete="current-password" minlength="6"></label>
+      <label class="tyc"><input type="checkbox" id="atyc"><span>Tengo 18 años o más y acepto los <a href="terminos.html" target="_blank" rel="noopener">Términos y condiciones</a> y la <a href="terminos.html#privacidad" target="_blank" rel="noopener">Política de privacidad</a>.</span></label>
       <button class="go" id="as" type="submit">Entrar</button>
     </form>
     <button class="gg" id="ag" type="button">Continuar con Google</button>
@@ -115,6 +116,9 @@ body.bloq{overflow:hidden}
 .ab .go{background:linear-gradient(90deg,#1d6dff,#3cc8ff);color:#04102e;font-weight:800}
 .gg{min-height:48px;border-radius:12px;border:1px solid #1a2b52;background:#fff;color:#1f1f1f;font-weight:700}
 .lk{border:0;background:none;color:#3cc8ff;min-height:44px;font-weight:600}
+#af label.tyc{display:flex;gap:10px;align-items:flex-start;font-size:13px;line-height:1.4;color:#c9d8f5;cursor:pointer}
+#af label.tyc input{min-height:0;width:22px;height:22px;flex:none;margin:0;accent-color:#3cc8ff}
+#af label.tyc a{color:#3cc8ff}#af label.tyc.err{color:#ff8a8a}
 .am{margin:0;color:#ff8a8a;font-size:14px;min-height:1em}.am.ok{color:#35d08f}
 .dm{font-size:13px;color:#c9d8f5;background:#0a1530;border-radius:10px;padding:8px 10px;margin:0}.dm[hidden]{display:none}
 .fv{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;justify-content:center}
@@ -349,7 +353,7 @@ main{padding:8px 0 30px}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
 <script src="firebase-config.js"></script>
 <script src="auth.js"></script>
-<script src="tablas.js?v=2"></script>
+<script src="tablas.js?v=3"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -650,7 +654,7 @@ function list(){
 }
 function openG(id,refresh){
   const g=D.games.find(x=>x.id==id);if(!g)return;cur=g;
-  $('smeta').textContent=`${g.league} · hoy ${g.time} (hora de Chile)`;
+  $('smeta').textContent=`${g.league} · ${g.time} (tu hora)`;
   $('sht').textContent=g.home;$('sha').textContent=g.away;$('lgh').innerHTML=LG(g,'h');$('lga').innerHTML=LG(g,'a');
   const p=g.p,h=p?p.h/100:0,d=p&&p.d?p.d/100:0,a=p?p.a/100:0;
   const seg=(c,v,t)=>v?`<div class="${c}" style="width:${v*100}%">${v>.1?esc(t)+' '+pc(v):''}</div>`:'';
@@ -713,7 +717,10 @@ $('go').addEventListener('click',async()=>{
   b.disabled=false;
 });
 
-fetch('data.json',{cache:'no-store'}).then(r=>r.json()).then(j=>{D=j;prep();vivo();setInterval(vivo,45000);$('dl').textContent='Análisis IA · '+j.label+' · '+j.games.length+' partidos';$('src').textContent=j.source+' Mercados de goles calculados con modelo de Poisson a partir de esas probabilidades. Son estimaciones, no certezas.';tabs();list()}).catch(()=>{$('dl').textContent='No se pudieron cargar los partidos.'});
+// Cada usuario ve la hora de los partidos en SU hora (Chile, Venezuela, México, España...), según su teléfono
+function horaLocal(d){for(const g of d.games||[])if(g.inicio){const t=new Date(g.inicio);if(!isNaN(t))g.time=t.toLocaleTimeString('es',{hour:'2-digit',minute:'2-digit',hour12:false})}
+  d.source=String(d.source||'').replace(/\s*Horario de Chile\.?/,' (hora de Chile). Los partidos se muestran en tu hora local.')}
+fetch('data.json',{cache:'no-store'}).then(r=>r.json()).then(j=>{D=j;horaLocal(D);prep();vivo();setInterval(vivo,45000);$('dl').textContent='Análisis IA · '+j.label+' · '+j.games.length+' partidos';$('src').textContent=j.source+' Mercados de goles calculados con modelo de Poisson a partir de esas probabilidades. Son estimaciones, no certezas.';tabs();list()}).catch(()=>{$('dl').textContent='No se pudieron cargar los partidos.'});
 // Cambiar de día (como 365Scores): toda la app pasa a mostrar los partidos y resultados del día elegido
 let HOYD=null;
 window.SMDia=async f=>{
@@ -735,5 +742,32 @@ if(window.claude&&claude.use)claude.use('sample').then(s=>{sample=s;if(cur)$('go
 </script>
 <script src="pestanas.js?v=8"></script>
 <script src="jugada.js?v=5"></script>
+<script>
+/* Términos y condiciones: hay que aceptarlos CADA VEZ que se inicia sesión o se crea la cuenta (correo o Google) */
+(()=>{const c=document.getElementById('atyc'),au=document.getElementById('auth');if(!c||!au)return;
+const lab=c.closest('label'),registro=()=>{const f=document.getElementById('fn');return !!(f&&!f.hidden)};
+const visible=()=>!au.hidden&&!document.documentElement.classList.contains('ses');
+let antes=visible();c.checked=false;
+const revisar=()=>{const v=visible();if(v&&!antes){c.checked=false;lab.classList.remove('err')}antes=v};   // al cerrar sesión vuelve a salir sin marcar
+new MutationObserver(revisar).observe(document.documentElement,{attributes:true,subtree:true,attributeFilter:['class','hidden','style']});
+const msg=t=>{const m=document.getElementById('am');if(m){m.classList.remove('ok');m.textContent=t}};
+const ok=()=>{if(c.checked){try{sessionStorage.setItem('sm-tyc-pend',JSON.stringify({via:registro()?'crear_cuenta':'iniciar_sesion',fecha:new Date().toISOString()}))}catch(e){}return true}
+  lab.classList.add('err');msg('Para continuar tienes que aceptar los Términos y condiciones.');c.focus();return false};
+c.addEventListener('change',()=>{lab.classList.remove('err');if(c.checked)msg('')});
+document.addEventListener('submit',e=>{if(e.target&&e.target.id==='af'&&!ok()){e.preventDefault();e.stopImmediatePropagation()}},true);
+document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#ag')&&!ok()){e.preventDefault();e.stopImmediatePropagation()}},true);
+})();
+/* Deja registrado en Firebase (ficha del usuario) que aceptó los términos: versión, fecha y si fue al crear la cuenta o al iniciar sesión */
+(()=>{const VERSION='2026-12-16';let hecho=false;
+const guardar=fb=>{fb.auth().onAuthStateChanged(u=>{if(!u)return;let p=null;try{p=JSON.parse(sessionStorage.getItem('sm-tyc-pend')||'null')}catch(e){}if(!p)return;
+  const ref=fb.firestore().collection('usuarios').doc(u.uid),FV=fb.firestore.FieldValue;
+  const off=ref.onSnapshot(d=>{if(!d.exists)return;off();   // espera a que la ficha exista (cuenta nueva) para no pisarla
+    const datos={tyc_version:VERSION,tyc_ultima_aceptacion:FV.serverTimestamp(),tyc_ultima_via:p.via,tyc_veces:FV.increment(1)};
+    if(p.via==='crear_cuenta'||!d.data().tyc_primera_aceptacion)datos.tyc_primera_aceptacion=FV.serverTimestamp();
+    ref.set(datos,{merge:true}).then(()=>{try{sessionStorage.removeItem('sm-tyc-pend')}catch(e){}}).catch(()=>{});
+  },()=>{})})};
+const esperar=()=>{const fb=window.firebase;if(fb&&fb.apps&&fb.apps.length&&fb.firestore){if(!hecho){hecho=true;guardar(fb)}}else setTimeout(esperar,500)};
+esperar();})();
+</script>
 </body>
 </html>
