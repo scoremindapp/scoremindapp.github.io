@@ -34,6 +34,8 @@ LIGAS = [
     ("futbol", "soccer/conmebol.libertadores", "Copa Libertadores"),
     ("futbol", "soccer/conmebol.sudamericana", "Copa Sudamericana"),
     ("futbol", "soccer/concacaf.champions", "Concacaf Champions Cup"),
+    ("futbol", "soccer/fifa.intercontinental_cup", "Copa Intercontinental"),
+    ("futbol", "soccer/fifa.cwc", "Mundial de Clubes"),
     # Selecciones
     ("futbol", "soccer/fifa.world", "Mundial"),
     ("futbol", "soccer/uefa.nations", "Liga de Naciones UEFA"),
