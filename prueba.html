@@ -76,7 +76,8 @@ header h1{font-size:clamp(30px,7vw,42px);font-weight:800}
 .bin code{background:#04102e;padding:2px 8px;border-radius:6px;font-size:16px;color:#ffd23f}
 .vipP .x{min-height:44px;border-radius:12px;border:1px solid #1a2b52;background:none;color:#c9d8f5;font-weight:700}
 .vipP .legal{font-size:12px;color:#8fa3c7;margin:0}
-.twb{display:block;text-align:center;background:linear-gradient(135deg,#3375bb,#0500ff);color:#fff;font-weight:800;padding:14px;border-radius:12px;text-decoration:none;font-size:16px}.lk2{background:none;border:0;color:#3cc8ff;text-decoration:underline;font-size:13px;padding:0;justify-self:center}
+.twb{display:block;text-align:center;background:linear-gradient(135deg,#3375bb,#0500ff);color:#fff;font-weight:800;padding:14px;border-radius:12px;text-decoration:none;font-size:16px}.bnp{background:#1a1a0a;border:1px solid #f0b90b;border-radius:12px;padding:10px 12px;font-size:13px}.bnp b{color:#f0b90b}.bnp ol{margin:6px 0 0;padding-left:18px;display:grid;gap:4px}.bnp li b{color:inherit}
+.lk2{background:none;border:0;color:#3cc8ff;text-decoration:underline;font-size:13px;padding:0;justify-self:center}
 .cp{background:#0a1530;border:2px solid #3cc8ff;border-radius:16px;padding:16px;display:grid;gap:10px}
 .cp[hidden]{display:none}
 .cm2{display:flex;gap:8px;align-items:center;background:#04102e;border-radius:12px;padding:10px 12px}
@@ -220,6 +221,11 @@ main{padding:8px 0 30px}
       <p class="muted2" style="margin-top:-4px">Se abre Trust Wallet con la dirección, USDT (TRC20) y el monto exacto ya puestos: solo revisa y toca <b>Enviar</b>. También puedes escanear este QR con la cámara de otro teléfono.</p>
       <div id="cpq" class="qr"></div>
       <button class="lk2" id="cpqt" type="button">¿Pagas con Binance u otra app? Ver QR solo con la dirección</button>
+      <div class="bnp"><b>Pagar con Binance</b><ol>
+        <li>Toca arriba <b>"¿Pagas con Binance u otra app?"</b> para ver el QR de la dirección.</li>
+        <li>Abre Binance → <b>Billetera</b> → <b>Retirar</b> → <b>USDT</b> → toca el ícono de <b>escanear</b> y escanea el QR. Elige la red <b>TRON (TRC20)</b>.</li>
+        <li>Toca <b>Copiar</b> en el monto de arriba y pégalo en <b>Importe</b>. Binance cobra una comisión al retirar: revisa que en <b>"Recibirás"</b> quede el monto <b>exacto</b>; si no, súmale la comisión al importe.</li>
+        <li>Toca <b>Retirar</b> y confirma. Tu VIP se activa solo en 1 a 3 minutos.</li></ol></div>
       <div class="cm2 dir"><span id="cpd"></span><button id="cpdc" type="button">Copiar</button></div>
       <p id="cps" class="cps">Esperando tu pago…</p>
       <p class="muted2">Apenas llegue el pago tu VIP se activa solo, normalmente en 1 a 3 minutos. Esta orden vence en <b id="cpt"></b>.</p>
