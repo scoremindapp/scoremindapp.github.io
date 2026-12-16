@@ -895,6 +895,29 @@ def _matriz_goles(lh, la, n=11, rho=0.0):
     return [[v / t for v in f] for f in m]
 
 
+def _estimar_goles(dep, pr, total=None):
+    """Cuando no hay modelo de goles: busca los goles esperados de cada equipo que reproducen la probabilidad de
+    ganar de la IA, usando el total de la casa de apuestas (o uno típico del deporte)."""
+    try:
+        T = float(total) - 0.2 if total else {"futbol": 2.7, "hockey": 6.0, "beisbol": 8.5}[dep]
+        ph = pr["h"] / 100
+        n = 21 if dep == "beisbol" else 11
+        mejor = None
+        for k in range(5, 96):
+            s = k / 100
+            m = _matriz_goles(T * s, T * (1 - s), n, -0.10 if dep == "futbol" else 0.0)
+            gh = sum(m[i][j] for i in range(n) for j in range(n) if i > j)
+            ga = sum(m[i][j] for i in range(n) for j in range(n) if i < j)
+            obj = gh if "d" in pr else gh / (gh + ga)
+            err = abs(obj - ph)
+            if mejor is None or err < mejor[0]:
+                mejor = (err, s)
+        s = mejor[1]
+        return {"h": round(T * s, 2), "a": round(T * (1 - s), 2)}
+    except Exception:  # noqa: BLE001
+        return {}
+
+
 def opciones(g, ia):
     """Calcula la probabilidad de muchos mercados distintos: doble oportunidad, empate no apuesta, goles por equipo,
     gana y más de X, hándicap, totales... Con el modelo matemático (Poisson / normal) ajustado a la probabilidad final."""
@@ -920,6 +943,8 @@ def opciones(g, ia):
             add("dnb", f"{H} (empate no apuesta)", ph / (ph + pa), equipo="h")
             add("dnb", f"{A} (empate no apuesta)", pa / (ph + pa), equipo="a")
     esp = mo.get("esperado") or {}
+    if dep in ("futbol", "hockey", "beisbol") and not (esp.get("h") and esp.get("a")):
+        esp = _estimar_goles(dep, pr, (g.get("casa") or {}).get("total"))  # sin modelo: se estima con la prob. y el total de la casa
     if dep in ("futbol", "hockey", "beisbol") and esp.get("h") and esp.get("a"):
         lh, la = float(esp["h"]), float(esp["a"])
         n = 21 if dep == "beisbol" else 11
