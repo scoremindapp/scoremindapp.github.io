@@ -1,4 +1,5 @@
 // ScoreMind · SOLO PÁGINA DE PRUEBA (prueba.html). Cambios para revisar antes de pasarlos a la app real.
+window.SM_PRUEBA = true;   // activa en volt.js los cambios que están en prueba
 (function () {
   const $ = id => document.getElementById(id);
   const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
