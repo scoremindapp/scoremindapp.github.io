@@ -787,13 +787,12 @@ def cifrar_vip(data):
             continue
         if g.get("eid") == reg["analisis"] and "ia" in paquete:   # regalo: análisis + 2 mercados (el resto queda para VIP)
             g["ia"] = dict(paquete["ia"], mercados=dos_mercados(paquete["ia"]))
-            g["ia"].pop("pick", None)
-            g["ia"].pop("opciones", None)
+            g["ia"].pop("opciones", None)   # el pick seguro sí va (para la combinada gratis)
             g["analysis"] = visible_analisis
             g["regalo"] = "analisis"
         if g.get("eid") == reg["pick"] and "ia" in paquete:   # regalo: solo quién gana (lo demás queda para VIP)
             ia = paquete["ia"]
-            g["ia"] = {"prob": ia.get("prob"), "ganador": ia.get("ganador"), "confianza": ia.get("confianza"), "mercados": [], "marcador": "", "razon": ""}
+            g["ia"] = {"prob": ia.get("prob"), "ganador": ia.get("ganador"), "confianza": ia.get("confianza"), "mercados": [], "marcador": "", "razon": "", "pick": ia.get("pick")}
             g["regalo"] = "pick"
         g["tiene_ia"] = "ia" in paquete
         if "ia" in paquete and not g.get("p"):
