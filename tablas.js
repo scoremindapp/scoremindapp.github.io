@@ -374,7 +374,7 @@ header{border-radius:0 0 26px 26px;box-shadow:0 14px 40px rgba(4,16,46,.45);posi
   }
 
   // ---------- Calendario del equipo ----------
-  const TZ = 'America/Santiago';
+  const TZ = undefined; // la hora del teléfono de cada usuario (su país)
   const fecha = (iso, fin) => new Date(iso).toLocaleDateString('es-CL', { weekday: 'short', day: 'numeric', month: 'short', timeZone: TZ }).replace('.', '');
   const hora = iso => new Date(iso).toLocaleTimeString('es-CL', { hour: '2-digit', minute: '2-digit', timeZone: TZ });
   const num = v => v == null ? null : typeof v === 'object' ? (v.displayValue ?? v.value) : v;
