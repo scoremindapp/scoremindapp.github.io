@@ -73,7 +73,7 @@
     }
     function pintarPick() {
       const s = window.SMD && SMD(), g = s && s.cur, pk = g && g.ia && window.SMPick ? SMPick(g) : null;
-      const k = pk && g.ia.ganador, html = pk ? `<section class="sec fppk"><small>🎯 Pick recomendado por la IA</small><div><b>${esc(pk.nombre)}</b><span>${Math.round(pk.prob)}%</span></div>${pk.tipo !== 'ganador' ? `<p>Partido parejo: el ganador más probable (${esc(k === 'd' ? 'empate' : k === 'h' ? g.home : g.away)}, ${Math.round(g.ia.prob[k])}%) no es seguro, así que la IA recomienda la opción con más probabilidad de acierto.</p>` : '<p>Favorito claro: la IA va directo a quién gana.</p>'}${otras(g, pk)}</section>` : '';
+      const k = pk && g.ia.ganador, html = pk ? `<section class="sec fppk"><small>🎯 Pick recomendado por la IA</small><div><b>${esc(pk.nombre)}</b><span>${Math.round(pk.prob)}%</span></div>${pk.tipo !== 'ganador' ? `<div class="fpgan"><small>🏆 Posible ganador</small><b>${esc(k === 'd' ? 'Empate' : k === 'h' ? g.home : g.away)}</b><span>${Math.round(g.ia.prob[k])}%</span></div><p>Partido parejo: el ganador no es seguro, por eso la jugada recomendada es la de más probabilidad de acierto.</p>` : '<p>Favorito claro: la IA va directo a quién gana.</p>'}${otras(g, pk)}</section>` : '';
       if (pkBox.dataset.h !== html) { pkBox.dataset.h = html; pkBox.innerHTML = html; }
     }
     function pintarInfo() {
@@ -743,6 +743,7 @@
 .fppk small{display:block;color:#acce42;font-weight:700;font-size:12px;letter-spacing:.3px;text-transform:uppercase}
 .fppk div{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:6px 0 4px}.fppk b{font-size:18px}.fppk span{font:800 26px 'Barlow Condensed',Inter,sans-serif;color:#acce42}
 .fppk p{margin:0;color:#93a4c3;font-size:13px;line-height:1.4}
+.fppk .fpgan{border-top:1px solid rgba(120,170,255,.12);padding-top:8px}.fppk .fpgan small{text-transform:none;color:#93a4c3;letter-spacing:0}.fppk .fpgan b{font-size:16px}.fppk .fpgan span{font-size:20px;color:#eef4ff}
 .fppk .fpot{margin:12px 0 4px;font-size:12px;color:#93a4c3;text-transform:uppercase;letter-spacing:.4px}
 .fppk .fpop{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-top:1px solid rgba(120,170,255,.10);font-size:14px;margin:0}
 .fppk .fpop b{font:700 15px Inter,sans-serif;color:#eef4ff}
