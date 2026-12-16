@@ -91,7 +91,7 @@ window.SM_PRUEBA = true;   // activa en volt.js los cambios que están en prueba
     const list = $('list');
     if (list && !list.querySelector(':scope > .adsm')) {
       const bloques = list.querySelectorAll(':scope > .lgb');
-      [1, 4, 8].forEach(i => { const b = bloques[i]; if (b) { const s = slot(); if (s) b.after(s); } });
+      bloques.forEach(b => { const s = slot(); if (s) b.after(s); });   // un anuncio debajo de cada liga
     }
     const pp = document.querySelector('.fpp[data-p="partido"]');
     if (pp && !pp.hidden && !pp.querySelector('.adsm')) { const s = slot(); if (s) pp.appendChild(s); }
