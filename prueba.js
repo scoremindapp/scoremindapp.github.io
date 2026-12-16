@@ -128,7 +128,7 @@ window.SM_PRUEBA = true;   // activa en volt.js los cambios que están en prueba
           if (ser) {
             const evs = ser.events.filter(e => (e.statusType || {}).completed || e.status === 'post')
               .sort((a, b) => new Date(b.date) - new Date(a.date)).slice(0, 5)
-              .map(e => ({ date: e.date, c: (e.competitors || []).map(c => ({ id: (c.team || {}).id, n: corto((c.team || {}).displayName, (c.team || {}).abbreviation), lado: c.homeAway, gol: c.score, gana: !!c.winner })) }));
+              .map(e => ({ date: e.date, c: (e.competitors || []).map(c => ({ id: (c.team || {}).id, n: (c.team || {}).shortDisplayName || (c.team || {}).displayName, full: (c.team || {}).displayName, lado: c.homeAway, gol: c.score, gana: !!c.winner })) }));
             out = { tipo: ser.type, evs };
           }
         }
@@ -141,13 +141,13 @@ window.SM_PRUEBA = true;   // activa en volt.js los cambios que están en prueba
 
   function html(g, d) {
     if (!d || !d.evs.length) return '';
-    const tot = {}, nom = {}; let emp = 0;
+    const tot = {}, nom = {}, full = {}; let emp = 0;
     for (const e of d.evs) {
-      for (const c of e.c) { nom[c.id] = nom[c.id] || c.n; tot[c.id] = tot[c.id] || 0; }
+      for (const c of e.c) { nom[c.id] = nom[c.id] || c.n; full[c.id] = full[c.id] || c.full || c.n; tot[c.id] = tot[c.id] || 0; }
       const w = e.c.find(c => c.gana);
       if (w) tot[w.id]++; else emp++;
     }
-    const ids = Object.keys(tot).slice(0, 2).sort((x, y) => (nom[y] === g.home) - (nom[x] === g.home));
+    const ids = Object.keys(tot).slice(0, 2).sort((x, y) => (full[y] === g.home) - (full[x] === g.home));
     const filas = d.evs.map(e => {
       const L = e.c.find(c => c.lado === 'home') || e.c[0], V = e.c.find(c => c.lado === 'away') || e.c[1] || {};
       const w = e.c.find(c => c.gana);
