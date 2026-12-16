@@ -818,7 +818,7 @@
   const $ = id => document.getElementById(id);
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const MIOS = ['sebastianyustiz9@gmail.com'];
-  const puedeVer = () => { const a = window.SMAuth; if (!a || !a.st.user) return false; const e = (a.st.user.email || '').toLowerCase(); return (a.esAdmin && a.esAdmin()) || MIOS.includes(e); };
+  const puedeVer = () => { const a = window.SMAuth; if (!a || !a.st.user) return false; const e = (a.st.user.email || '').toLowerCase(); return !!(a.esAdmin && a.esAdmin()); };
   const NOMT = { goles: 'Goles (Más/Menos)', puntos: 'Puntos (Más/Menos)', corners: 'Córners', tarjetas: 'Tarjetas', ambos: 'Ambos marcan', handicap: 'Hándicap' };
   const tipoDe = t => { t = String(t || ''); for (const k of Object.keys(NOMT)) if (t.startsWith(k)) return k; return 'otro'; };
   const fecha = d => d.toLocaleDateString('en-CA', { timeZone: 'America/Santiago' });
@@ -884,6 +884,7 @@
   }
   const css = document.createElement('style');
   css.textContent = `
+.acbtn[hidden]{display:none!important}
 .acbtn{display:block;width:100%;margin-top:10px;background:rgba(172,206,66,.12);border:1px solid rgba(172,206,66,.4);color:#acce42;border-radius:10px;padding:9px;font:700 14px Inter,system-ui,sans-serif;cursor:pointer}
 .smac{position:fixed;inset:0;z-index:40;overflow-y:auto;background:#06101f;color:#eef4ff;padding:0 16px calc(40px + env(safe-area-inset-bottom));font-family:Inter,system-ui,sans-serif}
 .smac[hidden]{display:none}
