@@ -65,9 +65,15 @@
     }
 
     // Datos del partido arriba de la pestaña Partido.
+    function otras(g, pk) {   // otras formas de jugar el partido, calculadas con el modelo matemático
+      const ops = ((g.ia && g.ia.opciones) || []).filter(o => o.nombre !== pk.nombre && o.prob <= 92).slice(0, 6);
+      if (!ops.length) return '';
+      const R = g.res || {}, ev = o => window.SMEvaluar ? SMEvaluar(o, R) : null;
+      return `<h4 class="fpot">Otras formas de jugarlo</h4>${ops.map(o => { const v = ev(o); return `<div class="fpop"><span>${v === true ? '✅ ' : v === false ? '❌ ' : ''}${esc(o.nombre)}</span><b>${Math.round(o.prob)}%</b></div>`; }).join('')}`;
+    }
     function pintarPick() {
       const s = window.SMD && SMD(), g = s && s.cur, pk = g && g.ia && window.SMPick ? SMPick(g) : null;
-      const k = pk && g.ia.ganador, html = pk ? `<section class="sec fppk"><small>🎯 Pick recomendado por la IA</small><div><b>${esc(pk.nombre)}</b><span>${Math.round(pk.prob)}%</span></div>${pk.tipo !== 'ganador' ? `<p>Partido parejo: el ganador más probable (${esc(k === 'd' ? 'empate' : k === 'h' ? g.home : g.away)}, ${Math.round(g.ia.prob[k])}%) no es seguro, así que la IA recomienda la opción con más probabilidad de acierto.</p>` : '<p>Favorito claro: la IA va directo a quién gana.</p>'}</section>` : '';
+      const k = pk && g.ia.ganador, html = pk ? `<section class="sec fppk"><small>🎯 Pick recomendado por la IA</small><div><b>${esc(pk.nombre)}</b><span>${Math.round(pk.prob)}%</span></div>${pk.tipo !== 'ganador' ? `<p>Partido parejo: el ganador más probable (${esc(k === 'd' ? 'empate' : k === 'h' ? g.home : g.away)}, ${Math.round(g.ia.prob[k])}%) no es seguro, así que la IA recomienda la opción con más probabilidad de acierto.</p>` : '<p>Favorito claro: la IA va directo a quién gana.</p>'}${otras(g, pk)}</section>` : '';
       if (pkBox.dataset.h !== html) { pkBox.dataset.h = html; pkBox.innerHTML = html; }
     }
     function pintarInfo() {
@@ -737,6 +743,10 @@
 .fppk small{display:block;color:#acce42;font-weight:700;font-size:12px;letter-spacing:.3px;text-transform:uppercase}
 .fppk div{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:6px 0 4px}.fppk b{font-size:18px}.fppk span{font:800 26px 'Barlow Condensed',Inter,sans-serif;color:#acce42}
 .fppk p{margin:0;color:#93a4c3;font-size:13px;line-height:1.4}
+.fppk .fpot{margin:12px 0 4px;font-size:12px;color:#93a4c3;text-transform:uppercase;letter-spacing:.4px}
+.fppk .fpop{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-top:1px solid rgba(120,170,255,.10);font-size:14px;margin:0}
+.fppk .fpop b{font:700 15px Inter,sans-serif;color:#eef4ff}
+.fppk .fpop span{font:500 14px Inter,sans-serif;color:#eef4ff}
 .fpp>*+*{margin-top:14px}
 .fpd{display:grid;grid-template-columns:auto 1fr;gap:8px 16px;margin:6px 0 0}
 .fpd dt{color:#93a4c3}.fpd dd{margin:0;font-weight:700;text-align:right}
