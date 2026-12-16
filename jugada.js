@@ -106,3 +106,131 @@
   const iniciar = () => { new MutationObserver(tick).observe(document.body, { childList: true, subtree: true }); tick(); };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', iniciar); else iniciar();
 })();
+
+// ===== Últimos enfrentamientos entre los dos equipos (pestaña Partido) =====
+(() => {
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const CACHE = {}, PEND = {};
+  const fecha = d => { try { return new Date(d).toLocaleDateString('es-CL', { day: '2-digit', month: '2-digit', year: '2-digit' }); } catch (e) { return ''; } };
+  const corto = (n, ab) => (n && n.length > 16 && ab) ? ab : n;
+
+  async function traer(g) {
+    if (CACHE[g.eid] !== undefined) return CACHE[g.eid];
+    if (PEND[g.eid]) return PEND[g.eid];
+    PEND[g.eid] = (async () => {
+      let out = null;
+      try {
+        if (window.SM_H2H_DEMO && window.SM_H2H_DEMO[g.eid]) { out = window.SM_H2H_DEMO[g.eid]; }
+        else if (g.ruta && g.eid && !/^(tsdb|mlbapi)$/.test(g.ruta)) {
+          const s = await (await fetch(`https://site.api.espn.com/apis/site/v2/sports/${g.ruta}/summary?event=${encodeURIComponent(g.eid)}`)).json();
+          const ser = (s.seasonseries || []).find(x => (x.events || []).length) || null;
+          if (ser) {
+            const evs = ser.events.filter(e => (e.statusType || {}).completed || e.status === 'post')
+              .sort((a, b) => new Date(b.date) - new Date(a.date)).slice(0, 5)
+              .map(e => ({ date: e.date, c: (e.competitors || []).map(c => ({ id: (c.team || {}).id, n: (c.team || {}).shortDisplayName || (c.team || {}).displayName, full: (c.team || {}).displayName, lado: c.homeAway, gol: c.score, gana: !!c.winner })) }));
+            out = { tipo: ser.type, evs };
+          }
+        }
+      } catch (e) { out = null; }
+      CACHE[g.eid] = out; delete PEND[g.eid];
+      return out;
+    })();
+    return PEND[g.eid];
+  }
+
+  function html(g, d) {
+    if (!d || !d.evs.length) return '';
+    const tot = {}, nom = {}, full = {}; let emp = 0;
+    for (const e of d.evs) {
+      for (const c of e.c) { nom[c.id] = nom[c.id] || c.n; full[c.id] = full[c.id] || c.full || c.n; tot[c.id] = tot[c.id] || 0; }
+      const w = e.c.find(c => c.gana);
+      if (w) tot[w.id]++; else emp++;
+    }
+    const ids = Object.keys(tot).slice(0, 2).sort((x, y) => (full[y] === g.home) - (full[x] === g.home));
+    const filas = d.evs.map(e => {
+      const L = e.c.find(c => c.lado === 'home') || e.c[0], V = e.c.find(c => c.lado === 'away') || e.c[1] || {};
+      const w = e.c.find(c => c.gana);
+      const res = w ? `<span class="h2w">Ganó ${esc(w.n)}</span>` : '<span class="h2e">Empate</span>';
+      return `<div class="h2r"><small>${esc(fecha(e.date))}</small><span class="h2m"><span>${esc(L.n)}</span><b>${esc(L.gol ?? '-')} - ${esc(V.gol ?? '-')}</b><span>${esc(V.n)}</span></span>${res}</div>`;
+    }).join('');
+    const tit = d.tipo === 'head-to-head' ? `Últimos ${d.evs.length} partidos entre los dos` : 'Partidos entre los dos esta temporada';
+    const res = ids.length === 2 ? `<div class="h2t"><span><b>${tot[ids[0]]}</b>${esc(nom[ids[0]])}</span><span><b>${emp}</b>Empates</span><span><b>${tot[ids[1]]}</b>${esc(nom[ids[1]])}</span></div>` : '';
+    return `<section class="sec h2h"><h3>Cara a cara</h3><p class="muted" style="margin:0 0 8px">${tit}. El más reciente arriba.</p>${res}${filas}</section>`;
+  }
+
+  let ultimo = null, ocupado = false;
+  async function pintar() {
+    const st = window.SMD && window.SMD(); const g = st && st.cur;
+    const forma = document.getElementById('fpforma'); if (!forma || !g) return;
+    let box = document.getElementById('fph2h');
+    if (!box) { box = document.createElement('div'); box.id = 'fph2h'; forma.after(box); ultimo = null; }
+    else if (box.previousElementSibling !== forma) forma.after(box);
+    if (ultimo === g.eid || ocupado) return;
+    ocupado = true; const eid = g.eid; box.innerHTML = '';
+    const d = await traer(g);
+    ocupado = false;
+    const g2 = (window.SMD() || {}).cur;
+    if (!g2 || g2.eid !== eid) { ultimo = null; return pintar(); }
+    box.innerHTML = html(g, d); ultimo = eid;
+  }
+
+  const css = document.createElement('style');
+  css.textContent = `.h2h .h2t{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;text-align:center;margin-bottom:10px}
+.h2h .h2t span{display:flex;flex-direction:column;font-size:12px;color:var(--mut)}.h2h .h2t b{font:800 24px "Barlow Condensed",Inter;color:var(--ink)}
+.h2h .h2r{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:8px;padding:8px 0;border-top:1px solid var(--line);font-size:13px}
+.h2h .h2r small{color:var(--mut);font-size:11px}.h2h .h2m{display:grid;grid-template-columns:1fr auto 1fr;gap:6px;align-items:center}
+.h2h .h2m span:first-child{text-align:right}.h2h .h2m b{font-weight:800;white-space:nowrap}
+.h2h .h2w{font-size:11px;font-weight:700;color:#3fbf8a;text-align:right;max-width:90px}.h2h .h2e{font-size:11px;font-weight:700;color:var(--mut)}
+#tabs .finb{opacity:.85}`;
+  document.head.appendChild(css);
+
+  let t = null;
+  const tick = () => { clearTimeout(t); t = setTimeout(pintar, 150); };
+  const iniciar = () => { new MutationObserver(tick).observe(document.body, { childList: true, subtree: true }); tick(); };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', iniciar); else iniciar();
+})();
+
+// ===== Pick con mejor pago (favoritos muy claros: ganar directo paga poco) =====
+(() => {
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  // Busca entre las "otras formas" una jugada que gane el favorito con más exigencia (paga más que ganar directo)
+  function pickValor(g) {
+    const ia = g && g.ia; if (!ia || !ia.prob) return [];
+    const fav = ia.ganador; if (fav !== 'h' && fav !== 'a') return [];
+    if ((ia.prob[fav] || 0) < 70) return [];                       // solo cuando el favorito es muy claro
+    const sirve = o => o && o.nombre && o.prob != null && o.prob >= 55 && o.prob <= 88 && (
+      (o.equipo === fav && (o.tipo === 'gana_y_mas' || (o.tipo === 'handicap' && o.linea < 0) || (o.tipo === 'equipo_mas' && o.linea >= 1.5))) ||
+      ((o.tipo === 'goles_mas' || o.tipo === 'puntos_mas') && o.linea >= 1.5));
+    const orden = { handicap: 0, gana_y_mas: 1, equipo_mas: 2, goles_mas: 3, puntos_mas: 3 };
+    const vistos = new Set(), out = [];
+    (ia.opciones || []).concat(ia.mercados || []).filter(sirve)
+      .sort((a, b) => b.prob - a.prob || orden[a.tipo] - orden[b.tipo])
+      .forEach(o => { if (out.length < 3 && !vistos.has(o.tipo) && !out.some(x => x.nombre === o.nombre)) { vistos.add(o.tipo); out.push(o); } });
+    return out;
+  }
+  window.SMPickValor = pickValor;
+
+  function pintar() {
+    const box = document.getElementById('fppick'); const st = window.SMD && window.SMD(); const g = st && st.cur;
+    if (!box || !g) return;
+    const sec = box.querySelector('.fppk'); if (!sec) return;
+    const v = pickValor(g), id = v.length ? g.eid + '|' + v.map(o => o.nombre).join('|') : '';
+    const ya = sec.querySelector('.fpval');
+    if (ya && ya.dataset.k === id) return;
+    if (ya) ya.remove();
+    if (!v.length) return;
+    const d = document.createElement('div'); d.className = 'fpval'; d.dataset.k = id;
+    d.innerHTML = `<small>💰 Picks con mejor pago</small>${v.map(o => `<div><b>${esc(o.nombre)}</b><span>${Math.round(o.prob)}%</span></div>`).join('')}<p>Ganar directo paga muy poco cuando el favorito es tan claro. Estas jugadas pagan más y la IA las ve probables.</p>`;
+    const ref = sec.querySelector('p'); if (ref) ref.after(d); else sec.appendChild(d);
+  }
+  const css = document.createElement('style');
+  css.textContent = `.fppk div.fpval{display:block!important;border-top:1px solid rgba(120,170,255,.12);margin:10px 0 0!important;padding-top:10px}
+.fppk .fpval small{display:block;margin-bottom:4px}.fppk .fpval>div+div{border-top:1px dashed rgba(255,213,74,.18)}
+.fppk .fpval>div{margin:0!important}.fppk .fpval>div b{flex:1;min-width:0}.fppk .fpval>div span{flex:none}
+.fppk .fpval small{color:#ffd54a;letter-spacing:.04em}.fppk .fpval div{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:4px 0}
+.fppk .fpval b{font-size:16px}.fppk .fpval span{font:800 22px "Barlow Condensed",Inter;color:#ffd54a}.fppk .fpval p{margin:4px 0 0;font-size:12px;color:var(--mut)}`;
+  document.head.appendChild(css);
+  let t = null; const tick = () => { clearTimeout(t); t = setTimeout(pintar, 120); };
+  const ini = () => { new MutationObserver(tick).observe(document.body, { childList: true, subtree: true }); tick(); };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ini); else ini();
+})();
