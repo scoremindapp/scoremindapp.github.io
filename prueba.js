@@ -225,7 +225,9 @@ window.SM_PRUEBA = true;   // activa en volt.js los cambios que están en prueba
     const ref = sec.querySelector('p'); if (ref) ref.after(d); else sec.appendChild(d);
   }
   const css = document.createElement('style');
-  css.textContent = `.fppk .fpval{border-top:1px solid rgba(120,170,255,.12);margin-top:8px;padding-top:8px}
+  css.textContent = `.fppk div.fpval{display:block!important;border-top:1px solid rgba(120,170,255,.12);margin:10px 0 0!important;padding-top:10px}
+.fppk .fpval small{display:block;margin-bottom:4px}.fppk .fpval>div+div{border-top:1px dashed rgba(255,213,74,.18)}
+.fppk .fpval>div{margin:0!important}.fppk .fpval>div b{flex:1;min-width:0}.fppk .fpval>div span{flex:none}
 .fppk .fpval small{color:#ffd54a;letter-spacing:.04em}.fppk .fpval div{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:4px 0}
 .fppk .fpval b{font-size:16px}.fppk .fpval span{font:800 22px "Barlow Condensed",Inter;color:#ffd54a}.fppk .fpval p{margin:4px 0 0;font-size:12px;color:var(--mut)}`;
   document.head.appendChild(css);
