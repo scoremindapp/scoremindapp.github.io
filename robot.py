@@ -9,6 +9,7 @@ Corre solo todos los días en GitHub Actions. Costo: $0.
 """
 import json
 import os
+import re
 import sys
 import time
 import urllib.request
@@ -188,13 +189,44 @@ def probs_desde_cuotas(comp):
     return out
 
 
+def _detalle_casa(odds):
+    """ESPN pone en "details" el hándicap (ej. 'BOS -12.5') en básquet/fútbol americano, pero la cuota americana
+    del favorito (ej. 'PSG -1000') en fútbol, hockey y béisbol. Devuelve (sigla, número) o None."""
+    m = re.match(r"^\s*(\S+)\s+([+-]?\d+(?:\.\d+)?)\s*$", str(odds.get("details") or ""))
+    return (m.group(1), float(m.group(2))) if m else None
+
+
+def casa_lineas(comp):
+    """Líneas reales de la casa de apuestas: quién da hándicap y cuánto, y el total. Para mostrar lo mismo que la casa."""
+    odds = (comp.get("odds") or [None])[0]
+    if not odds:
+        return None
+    out = {}
+    d = _detalle_casa(odds)
+    if d and abs(d[1]) < 60 and d[1] != 0:  # es un hándicap de verdad, no una cuota
+        sig = {c["homeAway"]: (c.get("team") or {}).get("abbreviation") for c in comp.get("competitors", [])}
+        lado = "h" if d[0] == sig.get("home") else "a" if d[0] == sig.get("away") else None
+        if lado:
+            out["fav"] = lado if d[1] < 0 else ("a" if lado == "h" else "h")
+            out["linea"] = abs(d[1])
+    try:
+        out["total"] = float(odds["overUnder"])
+    except (KeyError, TypeError, ValueError):
+        pass
+    return out or None
+
+
 def linea_cuotas(comp):
     odds = (comp.get("odds") or [None])[0]
     if not odds:
         return None
     partes = []
     if odds.get("details"):
-        partes.append(f"Hándicap: {odds['details']}")
+        d = _detalle_casa(odds)
+        if d and abs(d[1]) >= 60:
+            partes.append(f"Cuota del favorito (americana, NO es hándicap): {odds['details']}")
+        else:
+            partes.append(f"Hándicap: {odds['details']} (el favorito da puntos con signo menos)")
     if odds.get("overUnder") is not None:
         partes.append(f"Total: {odds['overUnder']}")
     prov = (odds.get("provider") or {}).get("name")
@@ -282,7 +314,7 @@ def partidos_de_hoy():
                     "tid": {"h": eq["home"]["team"].get("id"), "a": eq["away"]["team"].get("id")},
                     "rec": {"h": rec(eq["home"]), "a": rec(eq["away"])},
                     "estado": ((ev.get("status") or {}).get("type") or {}).get("description", ""),
-                    "p": probs_desde_cuotas(comp), "cuotas": linea_cuotas(comp),
+                    "p": probs_desde_cuotas(comp), "cuotas": linea_cuotas(comp), "casa": casa_lineas(comp),
                 })
     for sid, filtro in LIGAS_MLBAPI:
         print(f"Buscando béisbol (MLB API, sportId {sid})…")
@@ -487,7 +519,7 @@ def nombre_mercado(m, g):
     t, l = m["tipo"], m["linea"]
     if t == "handicap":
         eq = g["home"] if m.get("equipo") == "h" else g["away"]
-        return f"{eq} {'+' if l > 0 else ''}{num(l)}"
+        return f"{eq} hándicap {'+' if l > 0 else ''}{num(l)}"
     if t == "ambos_marcan_si":
         return "Ambos marcan: sí"
     if t == "ambos_marcan_no":
@@ -875,7 +907,8 @@ def opciones(g, ia):
         if prob is None:
             return
         p = round(100 * prob, 1) if prob <= 1 else round(prob, 1)
-        if 55 <= p <= 97:
+        extra = {k: v for k, v in extra.items() if v is not None}
+        if 55 <= p <= 97 or (extra.get("casa") and 40 <= p <= 97):  # la línea de la casa se muestra siempre
             out.append(dict(tipo=tipo, nombre=nombre, prob=p, **extra))
 
     if "d" in pr:  # resultado con empate (fútbol)
@@ -917,7 +950,8 @@ def opciones(g, ia):
                     add("puntos_menos", f"Menos de {num(l)} {u}", P(lambda i, j, l=l: i + j < l), linea=l)
             # línea de 1,5 (run line / puck line)
             dog = "a" if pr["h"] >= pr["a"] else "h"
-            add("handicap", f"{nom[dog]} +1,5", P(lambda i, j: (j + 1.5 > i) if dog == "a" else (i + 1.5 > j)), equipo=dog, linea=1.5)
+            add("handicap", f"{nom[dog]} hándicap +1,5", P(lambda i, j: (j + 1.5 > i) if dog == "a" else (i + 1.5 > j)), equipo=dog, linea=1.5)
+            add("handicap", f"{nom['a' if dog == 'h' else 'h']} hándicap -1,5", P(lambda i, j: (i - 1.5 > j) if dog == "a" else (j - 1.5 > i)), equipo="a" if dog == "h" else "h", linea=-1.5)
         for k, idx in (("h", 0), ("a", 1)):
             for l in (0.5, 1.5) if dep != "beisbol" else (2.5, 3.5):
                 f = (lambda i, j, l=l: i > l) if k == "h" else (lambda i, j, l=l: j > l)
@@ -925,18 +959,28 @@ def opciones(g, ia):
         if dep == "futbol":
             fav = "h" if pr["h"] >= pr["a"] else "a"
             dog = "a" if fav == "h" else "h"
-            add("handicap", f"{nom[dog]} +1,5 (hándicap)", P(lambda i, j: (j + 1.5 > i) if dog == "a" else (i + 1.5 > j)), equipo=dog, linea=1.5)
+            add("handicap", f"{nom[dog]} hándicap +1,5", P(lambda i, j: (j + 1.5 > i) if dog == "a" else (i + 1.5 > j)), equipo=dog, linea=1.5)
     elif dep in ("basquet", "americano") and mo.get("margen_local") is not None:
         sd_m, sd_t = (12.0, 18.0) if dep == "basquet" else (13.5, 10.0)
         mg = float(mo["margen_local"])
-        for l in (2.5, 5.5, 9.5):
-            add("handicap", f"{H} +{num(l)}", _nd((mg + l) / sd_m), equipo="h", linea=l)
-            add("handicap", f"{A} +{num(l)}", _nd((-mg + l) / sd_m), equipo="a", linea=l)
+        # como en las casas de apuestas: el favorito DA puntos (-X) y el otro RECIBE puntos (+X)
+        fav = "h" if mg >= 0 else "a"
+        dog = "a" if fav == "h" else "h"
+        am = abs(mg)
+        lf, ld = ((1.5, 3.5, 5.5, 7.5, 9.5), (2.5, 5.5, 9.5, 13.5)) if dep == "basquet" else ((1.5, 3.5, 6.5), (3.5, 6.5, 10.5, 13.5))
+        casa = g.get("casa") or {}
+        lc = casa.get("linea") if casa.get("fav") == fav else None  # la línea principal de la casa de apuestas
+        if lc:
+            lf, ld = tuple(sorted(set(lf) | {lc})), tuple(sorted(set(ld) | {lc}))
+        for l in lf:
+            add("handicap", f"{nom[fav]} hándicap -{num(l)}" + (" (línea de la casa)" if l == lc else ""), _nd((am - l) / sd_m), equipo=fav, linea=-l, casa=(l == lc) or None)
+        for l in ld:
+            add("handicap", f"{nom[dog]} hándicap +{num(l)}" + (" (línea de la casa)" if l == lc else ""), _nd((l - am) / sd_m), equipo=dog, linea=l, casa=(l == lc) or None)
         te = mo.get("total_esperado")
         if te:
             base = round(te) + 0.5
-            for d in (-12, -6, 6, 12) if dep == "basquet" else (-7, -3, 3, 7):
-                l = base + d
+            tc = (g.get("casa") or {}).get("total")  # total de la casa de apuestas
+            for l in sorted({base + d for d in ((-12, -6, 6, 12) if dep == "basquet" else (-7, -3, 3, 7))} | ({tc} if tc else set())):
                 add("puntos_mas", f"Más de {num(l)} puntos", 1 - _nd((l - te) / sd_t), linea=l)
                 add("puntos_menos", f"Menos de {num(l)} puntos", _nd((l - te) / sd_t), linea=l)
     out.sort(key=lambda o: -o["prob"])
@@ -1049,6 +1093,10 @@ def validar(texto, g):
                 continue  # línea absurda para este deporte (ej. 168,5 carreras en béisbol)
             mm = {"tipo": tipo, "linea": linea, "prob": max(0.0, min(100.0, float(m["prob"])))}
             if tipo == "handicap":
+                # como en las casas de apuestas: el favorito siempre con línea negativa (-5.5) y el otro con positiva (+5.5)
+                fav = "h" if pr.get("h", 0) >= pr.get("a", 0) else "a"
+                if (eq == fav) != (linea < 0):
+                    continue
                 mm["equipo"] = eq
             mm["nombre"] = nombre_mercado(mm, g)
             merc.append(mm)
@@ -1104,7 +1152,8 @@ def pedir_ia(g, fecha_txt):
         ' "marcador": "marcador o puntaje estimado, ej 2-1 o 112-105",\n'
         ' "mercados": [{"tipo": uno de ' + json.dumps(TIPOS_F if empate else TIPOS_O) + ', "linea": número '
         '(ej 2.5 goles, 8.5 corners, 4.5 tarjetas amarillas, 215.5 puntos, -5.5 hándicap), "equipo": "h" o "a" '
-        '(solo para handicap), "prob": número 0-100}] (3 a 5 mercados con mayor probabilidad. Incluye SIEMPRE al '
+        '(solo para handicap; como en las casas de apuestas, el favorito SIEMPRE con línea negativa, ej. -5.5, y el otro equipo '
+        'con línea positiva, ej. +5.5), "prob": número 0-100}] (3 a 5 mercados con mayor probabilidad. Incluye SIEMPRE al '
         'menos uno seguro de línea baja con probabilidad alta (ej. más de 1.5 o 0.5 goles, más de 7.5 corners, '
         'más de 2.5 tarjetas, o un total bajo en otros deportes). Usa corners o tarjetas solo si conoces bien el '
         'estilo de los equipos),\n'
