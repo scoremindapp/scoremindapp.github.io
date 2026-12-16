@@ -721,6 +721,43 @@ if('serviceWorker' in navigator&&location.protocol=='https:'&&!/claude/.test(loc
 if(window.claude&&claude.use)claude.use('sample').then(s=>{sample=s;if(cur)$('go').hidden=!s}).catch(()=>{});
 }
 </script>
-<script src="pestanas.js?v=5"></script>
+<script src="pestanas.js?v=7"></script>
+<script>
+// DEMO: solo en la página de prueba con ?demo. Datos inventados para ver cómo se ve la Zona VIP nueva.
+if (/demo/.test(location.search)) addEventListener('load', () => setTimeout(function demo() {
+  const S = window.SMD && SMD(); if (!S || !S.D || !window.list) return setTimeout(demo, 400);
+  const hoy = S.D.date;
+  const op = (tipo, nombre, prob, x) => Object.assign({ tipo, nombre, prob }, x || {});
+  const J = [
+    { id: 'demo1', eid: 'demo1', sport: 'futbol', league: 'LaLiga (DEMO)', time: '16:00', home: 'Sevilla', away: 'Valencia', p: { h: 44, d: 29, a: 27 }, res: { estado: 'pre' },
+      ia: { prob: { h: 45, d: 28, a: 27 }, ganador: 'h', confianza: 'media', marcador: '1-1', razon: 'Partido muy parejo, los dos llegan en buena forma.',
+        analisis: 'Cómo llegan\nSevilla ganó 2 de sus últimos 5; Valencia 2 de 5.\nPredicción\nJugada recomendada: más de 1,5 goles (74%).\nPosible ganador: Sevilla (45%).',
+        mercados: [{ tipo: 'goles_mas', linea: 2.5, prob: 52, nombre: 'Más de 2,5 goles' }, { tipo: 'corners_mas', linea: 8.5, prob: 61, nombre: 'Más de 8,5 corners' }],
+        opciones: [op('goles_mas', 'Más de 1,5 goles', 74.5, { linea: 1.5 }), op('handicap', 'Valencia +1,5 (hándicap)', 76.8, { equipo: 'a', linea: 1.5 }), op('doble_1x', 'Sevilla o empate', 73), op('equipo_mas', 'Sevilla anota más de 0,5 goles', 77.7, { equipo: 'h', linea: 0.5 }), op('goles_menos', 'Menos de 3,5 goles', 73.6, { linea: 3.5 }), op('ambos_marcan_si', 'Ambos marcan: sí', 56)] } },
+    { id: 'demo2', eid: 'demo2', sport: 'futbol', league: 'LaLiga (DEMO)', time: '18:30', home: 'Real Madrid', away: 'Getafe', p: { h: 73, d: 17, a: 10 }, res: { estado: 'pre' },
+      ia: { prob: { h: 74, d: 16, a: 10 }, ganador: 'h', confianza: 'alta', marcador: '2-0', razon: 'Real Madrid es mucho más fuerte y juega en casa.', analisis: 'Predicción\nGana Real Madrid (74%).',
+        mercados: [{ tipo: 'goles_mas', linea: 1.5, prob: 79, nombre: 'Más de 1,5 goles' }],
+        opciones: [op('doble_1x', 'Real Madrid o empate', 90), op('gana_y_mas', 'Gana Real Madrid y más de 1,5 goles', 64, { equipo: 'h', linea: 1.5 }), op('equipo_mas', 'Real Madrid anota más de 1,5 goles', 66, { equipo: 'h', linea: 1.5 })] } },
+    { id: 'demo3', eid: 'demo3', sport: 'basquet', league: 'NBA (DEMO)', time: '21:30', home: 'Lakers', away: 'Celtics', p: { h: 52, a: 48 }, res: { estado: 'pre' },
+      ia: { prob: { h: 53, a: 47 }, ganador: 'h', confianza: 'media', marcador: '114-111', razon: 'Muy parejo, Lakers con ventaja de local.', analisis: 'Predicción\nJugada recomendada: Lakers +9,5 (82%).\nPosible ganador: Lakers (53%).',
+        mercados: [{ tipo: 'puntos_mas', linea: 218.5, prob: 64, nombre: 'Más de 218,5 puntos' }],
+        opciones: [op('handicap', 'Lakers +9,5', 82, { equipo: 'h', linea: 9.5 }), op('puntos_menos', 'Menos de 236,5 puntos', 75.6, { linea: 236.5 }), op('handicap', 'Celtics +9,5', 74.8, { equipo: 'a', linea: 9.5 }), op('puntos_mas', 'Más de 212,5 puntos', 73.9, { linea: 212.5 })] } },
+    { id: 'demo4', eid: 'demo4', sport: 'beisbol', league: 'LVBP (DEMO)', time: '19:00', home: 'Caribes', away: 'Leones', p: { h: 55, a: 45 }, res: { estado: 'pre' },
+      ia: { prob: { h: 54, a: 46 }, ganador: 'h', confianza: 'media', marcador: '5-4', razon: 'Caribes con mejor abridor.', analisis: 'Predicción\nJugada recomendada: Caribes anota más de 2,5 carreras (84%).\nPosible ganador: Caribes (54%).',
+        mercados: [],
+        opciones: [op('equipo_mas', 'Caribes anota más de 2,5 carreras', 83.7, { equipo: 'h', linea: 2.5 }), op('equipo_mas', 'Leones anota más de 2,5 carreras', 79, { equipo: 'a', linea: 2.5 }), op('puntos_menos', 'Menos de 10,5 carreras', 72.9, { linea: 10.5 }), op('handicap', 'Leones +1,5', 64.8, { equipo: 'a', linea: 1.5 })] } },
+    { id: 'demo5', eid: 'demo5', sport: 'futbol', league: 'Premier (DEMO, ya terminó)', time: '12:00', home: 'Arsenal', away: 'Chelsea', p: { h: 47, d: 27, a: 26 }, res: { estado: 'post', h: 1, a: 1, corners: 10 },
+      ia: { prob: { h: 46, d: 28, a: 26 }, ganador: 'h', confianza: 'media', marcador: '1-1', razon: 'Clásico parejo.', analisis: 'Predicción\nJugada recomendada: Arsenal o empate (74%).\nPosible ganador: Arsenal (46%).',
+        mercados: [], opciones: [op('doble_1x', 'Arsenal o empate', 74), op('goles_mas', 'Más de 1,5 goles', 72, { linea: 1.5 }), op('ambos_marcan_si', 'Ambos marcan: sí', 58)] } },
+  ];
+  if (window.SMAuth) SMAuth.esVip = () => true;   // solo en esta demo, para ver la Zona VIP
+  S.D.games = J.concat((S.D.games || []).filter(g => !/^demo/.test(g.id)));
+  list();
+  const aviso = document.createElement('div');
+  aviso.textContent = 'PÁGINA DE PRUEBA · partidos DEMO inventados para ver el diseño';
+  aviso.style.cssText = 'position:fixed;top:0;left:0;right:0;z-index:99;background:#ffd23f;color:#06101f;font:700 12px Inter,sans-serif;text-align:center;padding:4px';
+  document.body.appendChild(aviso);
+}, 1500));
+</script>
 </body>
 </html>
