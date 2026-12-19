@@ -24,7 +24,7 @@ ESPN = "https://site.api.espn.com/apis/site/v2/sports"
 GEMINI_KEY = os.environ.get("GEMINI_API_KEY", "").strip()
 GEMINI_MODEL = (os.environ.get("GEMINI_MODEL") or "gemini-3.1-flash-lite").strip()
 MAX_IA = int(os.environ.get("MAX_IA") or 60)  # máximo de análisis con IA por pasada (2 pasadas al día; límite gratis)
-PAUSA_IA = float(os.environ.get("PAUSA_IA") or 7)  # segundos entre llamadas a la IA
+PAUSA_IA = float(os.environ.get("PAUSA_IA") or 4)  # segundos entre llamadas a la IA
 
 # (deporte_app, ruta_espn, nombre visible). Agrega o quita ligas aquí.
 LIGAS = [
