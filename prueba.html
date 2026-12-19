@@ -720,7 +720,7 @@ $('go').addEventListener('click',async()=>{
 // Cada usuario ve la hora de los partidos en SU hora (Chile, Venezuela, México, España...), según su teléfono
 function horaLocal(d){for(const g of d.games||[])if(g.inicio){const t=new Date(g.inicio);if(!isNaN(t))g.time=t.toLocaleTimeString('es',{hour:'2-digit',minute:'2-digit',hour12:false})}
   d.source=String(d.source||'').replace(/\s*Horario de Chile\.?/,' (hora de Chile). Los partidos se muestran en tu hora local.')}
-fetch('data.json',{cache:'no-store'}).then(r=>r.json()).then(j=>{D=j;horaLocal(D);prep();vivo();setInterval(vivo,45000);$('dl').textContent='Análisis IA · '+j.label+' · '+j.games.length+' partidos';$('src').textContent=j.source+' Mercados de goles calculados con modelo de Poisson a partir de esas probabilidades. Son estimaciones, no certezas.';tabs();list()}).catch(()=>{$('dl').textContent='No se pudieron cargar los partidos.'});
+fetch('data.json',{cache:'no-store'}).then(r=>r.json()).then(j=>{D=j;horaLocal(D);prep();vivo();setInterval(vivo,90000);$('dl').textContent='Análisis IA · '+j.label+' · '+j.games.length+' partidos';$('src').textContent=j.source+' Mercados de goles calculados con modelo de Poisson a partir de esas probabilidades. Son estimaciones, no certezas.';tabs();list()}).catch(()=>{$('dl').textContent='No se pudieron cargar los partidos.'});
 // Cambiar de día (como 365Scores): toda la app pasa a mostrar los partidos y resultados del día elegido
 let HOYD=null;
 window.SMDia=async f=>{
@@ -796,6 +796,7 @@ demo1:{tipo:'head-to-head',evs:[
 demo3:{tipo:'season',evs:[
 {date:'2026-11-20T01:00:00Z',c:[{id:'13',n:'Los Angeles Lakers',lado:'home',gol:'112',gana:true},{id:'2',n:'Boston Celtics',lado:'away',gol:'108',gana:false}]}]}};</script>
 <script src="prueba.js?v=9"></script>
+<script src="envivo.js?v=1"></script>
 <script>
 /* Términos y condiciones: hay que aceptarlos CADA VEZ que se inicia sesión o se crea la cuenta (correo o Google) */
 (()=>{const c=document.getElementById('atyc'),au=document.getElementById('auth');if(!c||!au)return;
