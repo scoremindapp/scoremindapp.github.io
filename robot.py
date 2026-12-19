@@ -675,6 +675,8 @@ def actualizar_resultados(juegos):
         calificar(g)
 
 
+LIMITE_VIVO = float(os.environ.get("LIMITE_VIVO") or 6)    # minutos máximos de IA en la pasada en vivo
+LIMITE_DIARIO = float(os.environ.get("LIMITE_DIARIO") or 20)  # minutos máximos de IA en la pasada diaria (el límite de GitHub es 30)
 MAX_VIVO = int(os.environ.get("MAX_VIVO") or 12)  # comentarios de IA en vivo por día (cuota gratis)
 
 
@@ -682,38 +684,60 @@ MODELOS_IA = [m for m in dict.fromkeys([GEMINI_MODEL, "gemini-flash-lite-latest"
 _modelo_ok = None
 
 
+_agotados = set()   # modelos sin cuota hoy: no se vuelven a llamar en esta pasada
+INICIO = time.time()
+
+
+def minutos():
+    return (time.time() - INICIO) / 60
+
+
+def ia_disponible():
+    return bool(GEMINI_KEY) and any(m not in _agotados for m in MODELOS_IA)
+
+
 def gemini(prompt, temperatura=0.4):
-    """Llama a Gemini y devuelve el texto. Prueba varios modelos si uno ya no existe."""
+    """Llama a Gemini y devuelve el texto. Si un modelo se quedó sin cuota, pasa al siguiente sin esperar;
+    si todos están sin cuota, devuelve None al instante (así el robot nunca se queda pegado)."""
     global _modelo_ok
     body = json.dumps({"contents": [{"parts": [{"text": prompt}]}],
                        "generationConfig": {"responseMimeType": "application/json", "temperature": temperatura}}).encode("utf-8")
-    modelos = [_modelo_ok] if _modelo_ok else MODELOS_IA
+    modelos = ([_modelo_ok] if _modelo_ok and _modelo_ok not in _agotados else []) + [m for m in MODELOS_IA if m != _modelo_ok]
     for m in modelos:
-        for i in range(3):
+        if m in _agotados:
+            continue
+        for i in range(2):  # máximo 2 intentos por modelo
             url = f"https://generativelanguage.googleapis.com/v1beta/models/{m}:generateContent"
             req = urllib.request.Request(url, data=body, headers={"Content-Type": "application/json", "x-goog-api-key": GEMINI_KEY})
             try:
-                with urllib.request.urlopen(req, timeout=90) as r:
+                with urllib.request.urlopen(req, timeout=45) as r:
                     res = json.loads(r.read().decode("utf-8"))
                 _modelo_ok = m
                 return res["candidates"][0]["content"]["parts"][0]["text"]
             except urllib.error.HTTPError as e:
-                detalle = e.read().decode("utf-8", "ignore")[:300]
-                print(f"  ! IA ({m}) respondió {e.code}: {detalle}")
-                if e.code in (429, 500, 503):
-                    time.sleep(10 * (i + 1))
+                detalle = e.read().decode("utf-8", "ignore")[:400]
+                print(f"  ! IA ({m}) respondió {e.code}: {detalle[:200]}")
+                if e.code == 429 and ("PerDay" in detalle or "per day" in detalle.lower() or "quota" in detalle.lower() and i == 1):
+                    _agotados.add(m)  # sin cuota por hoy: siguiente modelo
+                    print(f"  ! {m} sin cuota por hoy, se prueba otro modelo")
+                    break
+                if e.code in (429, 500, 503) and i == 0:
+                    time.sleep(8)
                     continue
-                break  # 400/403/404: probar el siguiente modelo
+                if e.code in (400, 403, 404):
+                    _agotados.add(m)  # modelo que no existe o no está permitido
+                break
             except Exception as e:  # noqa: BLE001
                 print(f"  ! error IA ({m}): {e}")
-                time.sleep(5)
+                if i == 0:
+                    time.sleep(3)
     return None
 
 
 def comentario_vivo(g, data):
     """Cada 30 min como máximo, la IA comenta un partido en juego y dice qué es más probable que pase."""
     r, ia = g.get("res") or {}, g.get("ia")
-    if not GEMINI_KEY or r.get("estado") != "in" or not ia:
+    if not ia_disponible() or r.get("estado") != "in" or not ia or minutos() > LIMITE_VIVO:
         return
     if data.get("vivo_usados", 0) >= MAX_VIVO:
         return
@@ -1276,6 +1300,19 @@ def main():
     previo = descifrar_vip(leer("data.json", {}))
     hist = leer("historial.json", [])
 
+    if "--resultados" in sys.argv and previo.get("date") and previo["date"] != hoy:
+        if ahora.hour < 6:  # de madrugada: termina los partidos de ayer que seguían en vivo
+            if previo.get("games"):
+                actualizar_resultados(previo["games"])
+                previo["live_updated"] = ahora.strftime("%H:%M")
+                guardar("data.json", cifrar_vip(previo))
+            print("Resultados de ayer actualizados.")
+            return
+        print("Día nuevo: se cargan los partidos de hoy (los análisis los hace la pasada diaria).")
+        sys.argv.remove("--resultados")
+        global MAX_IA
+        MAX_IA = 0  # rápido: sin IA, solo los partidos de hoy
+
     if "--resultados" in sys.argv:  # modo en vivo: solo actualiza marcadores y aciertos
         if previo.get("games") and previo.get("date") == hoy:
             actualizar_resultados(previo["games"])
@@ -1323,12 +1360,18 @@ def main():
     pendientes = [g for g in juegos if not g.get("ia") and datetime.fromisoformat(g["inicio"]) > ahora]
     orden_liga = {nombre: i for i, (_, _, nombre) in enumerate(LIGAS)}
     pendientes.sort(key=lambda g: (g["p"] is None, orden_liga.get(g.get("league"), 50), -len(g.get("injuries") or [])))
-    hechos = fallos = 0
+    hechos = fallos = seguidos = 0
     for g in pendientes if GEMINI_KEY else []:
         if hechos >= MAX_IA:
             break
-        if fallos >= 3 and hechos == 0:
-            print("  ! La IA no responde (revisa la clave GEMINI_API_KEY). Se guardan los partidos sin análisis.")
+        if not ia_disponible():
+            print("  ! La IA no tiene cuota por hoy. Se guardan los partidos sin análisis.")
+            break
+        if seguidos >= 4:
+            print("  ! La IA falló 4 veces seguidas. Se guardan los partidos y se reintenta en la próxima pasada.")
+            break
+        if minutos() > LIMITE_DIARIO:
+            print(f"  ! Se acabó el tiempo ({LIMITE_DIARIO:g} min). Se guarda lo hecho; el resto en la próxima pasada.")
             break
         print(f"IA analizando {g['home']} vs {g['away']}…")
         experto.contexto(g, get_json)
@@ -1338,8 +1381,10 @@ def main():
             g["analysis"] = ia.pop("analisis")
             g["ia"] = ia
             hechos += 1
+            seguidos = 0
         else:
             fallos += 1
+            seguidos += 1
         time.sleep(PAUSA_IA)
 
     for g in juegos:
