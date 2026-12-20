@@ -77,8 +77,8 @@
        "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/241797.png",
        "num": "70",
        "pos": "G",
-       "sale": true,
-       "entra": true
+       "sale": false,
+       "entra": false
       },
       {
        "n": "Pedro Pereira",
@@ -86,8 +86,8 @@
        "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/224188.png",
        "num": "13",
        "pos": "RB",
-       "sale": true,
-       "entra": true
+       "sale": false,
+       "entra": false
       },
       {
        "n": "Thalisson Kelven",
@@ -95,8 +95,8 @@
        "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/250903.png",
        "num": "2",
        "pos": "LB",
-       "sale": true,
-       "entra": true
+       "sale": false,
+       "entra": false
       },
       {
        "n": "Ousmane Diabate",
@@ -104,35 +104,35 @@
        "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/275061.png",
        "num": "42",
        "pos": "LM",
-       "sale": true,
-       "entra": true
-      },
-      {
-       "n": "Metehan Baltaci",
-       "corto": "M. Baltaci",
-       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/345237.png",
-       "num": "90",
-       "pos": "CD-R",
-       "sale": true,
-       "entra": true
+       "sale": false,
+       "entra": false
       },
       {
        "n": "Arda Çelik",
        "corto": "A. Çelik",
        "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/387711.png",
        "num": "15",
-       "pos": "CD-L",
-       "sale": true,
-       "entra": true
+       "pos": "CD-R",
+       "sale": false,
+       "entra": false
       },
       {
-       "n": "Tiago Gouveia",
-       "corto": "T. Gouveia",
-       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/290081.png",
-       "num": "7",
+       "n": "Metehan Baltaci",
+       "corto": "M. Baltaci",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/345237.png",
+       "num": "90",
+       "pos": "CD-L",
+       "sale": false,
+       "entra": false
+      },
+      {
+       "n": "Adama Traoré",
+       "corto": "A. Traoré",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/231367.png",
+       "num": "14",
        "pos": "AM-R",
-       "sale": true,
-       "entra": true
+       "sale": false,
+       "entra": false
       },
       {
        "n": "Salih Ucan",
@@ -140,8 +140,8 @@
        "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/183152.png",
        "num": "48",
        "pos": "RM",
-       "sale": true,
-       "entra": true
+       "sale": false,
+       "entra": false
       },
       {
        "n": "Sekou Koita",
@@ -149,8 +149,8 @@
        "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/228556.png",
        "num": "20",
        "pos": "F",
-       "sale": true,
-       "entra": true
+       "sale": false,
+       "entra": false
       },
       {
        "n": "Franco Tongya",
@@ -158,17 +158,17 @@
        "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/297219.png",
        "num": "10",
        "pos": "AM",
-       "sale": true,
-       "entra": true
+       "sale": false,
+       "entra": false
       },
       {
-       "n": "Adama Traoré",
-       "corto": "A. Traoré",
-       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/231367.png",
-       "num": "14",
+       "n": "Tiago Gouveia",
+       "corto": "T. Gouveia",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/290081.png",
+       "num": "7",
        "pos": "AM-L",
-       "sale": true,
-       "entra": true
+       "sale": false,
+       "entra": false
       }
      ],
      "inicial": [
@@ -178,8 +178,8 @@
        "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/241797.png",
        "num": "70",
        "pos": "G",
-       "sale": true,
-       "entra": true
+       "sale": false,
+       "entra": false
       },
       {
        "n": "Pedro Pereira",
@@ -187,8 +187,8 @@
        "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/224188.png",
        "num": "13",
        "pos": "RB",
-       "sale": true,
-       "entra": true
+       "sale": false,
+       "entra": false
       },
       {
        "n": "Thalisson Kelven",
@@ -196,8 +196,8 @@
        "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/250903.png",
        "num": "2",
        "pos": "LB",
-       "sale": true,
-       "entra": true
+       "sale": false,
+       "entra": false
       },
       {
        "n": "Ousmane Diabate",
@@ -205,35 +205,35 @@
        "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/275061.png",
        "num": "42",
        "pos": "LM",
-       "sale": true,
-       "entra": true
-      },
-      {
-       "n": "Metehan Baltaci",
-       "corto": "M. Baltaci",
-       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/345237.png",
-       "num": "90",
-       "pos": "CD-R",
-       "sale": true,
-       "entra": true
+       "sale": false,
+       "entra": false
       },
       {
        "n": "Arda Çelik",
        "corto": "A. Çelik",
        "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/387711.png",
        "num": "15",
-       "pos": "CD-L",
-       "sale": true,
-       "entra": true
+       "pos": "CD-R",
+       "sale": false,
+       "entra": false
       },
       {
-       "n": "Tiago Gouveia",
-       "corto": "T. Gouveia",
-       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/290081.png",
-       "num": "7",
+       "n": "Metehan Baltaci",
+       "corto": "M. Baltaci",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/345237.png",
+       "num": "90",
+       "pos": "CD-L",
+       "sale": false,
+       "entra": false
+      },
+      {
+       "n": "Adama Traoré",
+       "corto": "A. Traoré",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/231367.png",
+       "num": "14",
        "pos": "AM-R",
-       "sale": true,
-       "entra": true
+       "sale": false,
+       "entra": false
       },
       {
        "n": "Salih Ucan",
@@ -241,8 +241,8 @@
        "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/183152.png",
        "num": "48",
        "pos": "RM",
-       "sale": true,
-       "entra": true
+       "sale": false,
+       "entra": false
       },
       {
        "n": "Sekou Koita",
@@ -250,8 +250,8 @@
        "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/228556.png",
        "num": "20",
        "pos": "F",
-       "sale": true,
-       "entra": true
+       "sale": false,
+       "entra": false
       },
       {
        "n": "Franco Tongya",
@@ -259,17 +259,17 @@
        "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/297219.png",
        "num": "10",
        "pos": "AM",
-       "sale": true,
-       "entra": true
+       "sale": false,
+       "entra": false
       },
       {
-       "n": "Adama Traoré",
-       "corto": "A. Traoré",
-       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/231367.png",
-       "num": "14",
+       "n": "Tiago Gouveia",
+       "corto": "T. Gouveia",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/290081.png",
+       "num": "7",
        "pos": "AM-L",
-       "sale": true,
-       "entra": true
+       "sale": false,
+       "entra": false
       }
      ],
      "suplentes": [
@@ -279,8 +279,8 @@
        "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/415388.png",
        "num": "45",
        "pos": "SUB",
-       "sale": true,
-       "entra": true,
+       "sale": false,
+       "entra": false,
        "en_cancha": false
       },
       {
@@ -289,8 +289,8 @@
        "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/240203.png",
        "num": "23",
        "pos": "SUB",
-       "sale": true,
-       "entra": true,
+       "sale": false,
+       "entra": false,
        "en_cancha": false
       },
       {
@@ -299,8 +299,8 @@
        "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/405540.png",
        "num": "83",
        "pos": "SUB",
-       "sale": true,
-       "entra": true,
+       "sale": false,
+       "entra": false,
        "en_cancha": false
       },
       {
@@ -309,8 +309,8 @@
        "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/173614.png",
        "num": "11",
        "pos": "SUB",
-       "sale": true,
-       "entra": true,
+       "sale": false,
+       "entra": false,
        "en_cancha": false
       },
       {
@@ -319,8 +319,8 @@
        "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/409145.png",
        "num": "3",
        "pos": "SUB",
-       "sale": true,
-       "entra": true,
+       "sale": false,
+       "entra": false,
        "en_cancha": false
       },
       {
@@ -329,8 +329,8 @@
        "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/287200.png",
        "num": "88",
        "pos": "SUB",
-       "sale": true,
-       "entra": true,
+       "sale": false,
+       "entra": false,
        "en_cancha": false
       },
       {
@@ -339,8 +339,8 @@
        "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/3126682.png",
        "num": "53",
        "pos": "SUB",
-       "sale": true,
-       "entra": true,
+       "sale": false,
+       "entra": false,
        "en_cancha": false
       },
       {
@@ -349,8 +349,8 @@
        "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/388090.png",
        "num": "12",
        "pos": "SUB",
-       "sale": true,
-       "entra": true,
+       "sale": false,
+       "entra": false,
        "en_cancha": false
       },
       {
@@ -359,8 +359,8 @@
        "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/257300.png",
        "num": "77",
        "pos": "SUB",
-       "sale": true,
-       "entra": true,
+       "sale": false,
+       "entra": false,
        "en_cancha": false
       },
       {
@@ -369,8 +369,8 @@
        "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/296162.png",
        "num": "9",
        "pos": "SUB",
-       "sale": true,
-       "entra": true,
+       "sale": false,
+       "entra": false,
        "en_cancha": false
       }
      ]
@@ -384,8 +384,8 @@
        "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/191997.png",
        "num": "1",
        "pos": "G",
-       "sale": true,
-       "entra": true
+       "sale": false,
+       "entra": false
       },
       {
        "n": "Gokhan Sazdagi",
@@ -393,8 +393,8 @@
        "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/292231.png",
        "num": "11",
        "pos": "RB",
-       "sale": true,
-       "entra": true
+       "sale": false,
+       "entra": false
       },
       {
        "n": "Andrei Borza",
@@ -402,8 +402,8 @@
        "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/335861.png",
        "num": "24",
        "pos": "LB",
-       "sale": true,
-       "entra": true
+       "sale": false,
+       "entra": false
       },
       {
        "n": "Markus Karlsbakk",
@@ -411,8 +411,8 @@
        "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/259179.png",
        "num": "8",
        "pos": "LM",
-       "sale": true,
-       "entra": true
+       "sale": false,
+       "entra": false
       },
       {
        "n": "Çaglar Söyüncü",
@@ -420,8 +420,8 @@
        "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/230757.png",
        "num": "2",
        "pos": "CD-R",
-       "sale": true,
-       "entra": true
+       "sale": false,
+       "entra": false
       },
       {
        "n": "Hrvoje Smolcic",
@@ -429,8 +429,8 @@
        "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/292170.png",
        "num": "6",
        "pos": "CD-L",
-       "sale": true,
-       "entra": true
+       "sale": false,
+       "entra": false
       },
       {
        "n": "Goktan Gurpuz",
@@ -438,8 +438,8 @@
        "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/306932.png",
        "num": "21",
        "pos": "AM-R",
-       "sale": true,
-       "entra": true
+       "sale": false,
+       "entra": false
       },
       {
        "n": "Ylber Ramadani",
@@ -447,8 +447,8 @@
        "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/237455.png",
        "num": "20",
        "pos": "RM",
-       "sale": true,
-       "entra": true
+       "sale": false,
+       "entra": false
       },
       {
        "n": "Youssoufa Moukoko",
@@ -456,8 +456,8 @@
        "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/305554.png",
        "num": "14",
        "pos": "F",
-       "sale": true,
-       "entra": true
+       "sale": false,
+       "entra": false
       },
       {
        "n": "Mohammed Diomande",
@@ -465,8 +465,8 @@
        "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/303049.png",
        "num": "10",
        "pos": "AM",
-       "sale": true,
-       "entra": true
+       "sale": false,
+       "entra": false
       },
       {
        "n": "Alexandros Kyziridis",
@@ -474,8 +474,8 @@
        "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/298350.png",
        "num": "89",
        "pos": "AM-L",
-       "sale": true,
-       "entra": true
+       "sale": false,
+       "entra": false
       }
      ],
      "inicial": [
@@ -485,8 +485,8 @@
        "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/191997.png",
        "num": "1",
        "pos": "G",
-       "sale": true,
-       "entra": true
+       "sale": false,
+       "entra": false
       },
       {
        "n": "Gokhan Sazdagi",
@@ -494,8 +494,8 @@
        "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/292231.png",
        "num": "11",
        "pos": "RB",
-       "sale": true,
-       "entra": true
+       "sale": false,
+       "entra": false
       },
       {
        "n": "Andrei Borza",
@@ -503,8 +503,8 @@
        "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/335861.png",
        "num": "24",
        "pos": "LB",
-       "sale": true,
-       "entra": true
+       "sale": false,
+       "entra": false
       },
       {
        "n": "Markus Karlsbakk",
@@ -512,8 +512,8 @@
        "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/259179.png",
        "num": "8",
        "pos": "LM",
-       "sale": true,
-       "entra": true
+       "sale": false,
+       "entra": false
       },
       {
        "n": "Çaglar Söyüncü",
@@ -521,8 +521,8 @@
        "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/230757.png",
        "num": "2",
        "pos": "CD-R",
-       "sale": true,
-       "entra": true
+       "sale": false,
+       "entra": false
       },
       {
        "n": "Hrvoje Smolcic",
@@ -530,8 +530,8 @@
        "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/292170.png",
        "num": "6",
        "pos": "CD-L",
-       "sale": true,
-       "entra": true
+       "sale": false,
+       "entra": false
       },
       {
        "n": "Goktan Gurpuz",
@@ -539,8 +539,8 @@
        "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/306932.png",
        "num": "21",
        "pos": "AM-R",
-       "sale": true,
-       "entra": true
+       "sale": false,
+       "entra": false
       },
       {
        "n": "Ylber Ramadani",
@@ -548,8 +548,8 @@
        "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/237455.png",
        "num": "20",
        "pos": "RM",
-       "sale": true,
-       "entra": true
+       "sale": false,
+       "entra": false
       },
       {
        "n": "Youssoufa Moukoko",
@@ -557,8 +557,8 @@
        "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/305554.png",
        "num": "14",
        "pos": "F",
-       "sale": true,
-       "entra": true
+       "sale": false,
+       "entra": false
       },
       {
        "n": "Mohammed Diomande",
@@ -566,8 +566,8 @@
        "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/303049.png",
        "num": "10",
        "pos": "AM",
-       "sale": true,
-       "entra": true
+       "sale": false,
+       "entra": false
       },
       {
        "n": "Alexandros Kyziridis",
@@ -575,8 +575,8 @@
        "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/298350.png",
        "num": "89",
        "pos": "AM-L",
-       "sale": true,
-       "entra": true
+       "sale": false,
+       "entra": false
       }
      ],
      "suplentes": [
@@ -586,8 +586,8 @@
        "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/306510.png",
        "num": "5",
        "pos": "SUB",
-       "sale": true,
-       "entra": true,
+       "sale": false,
+       "entra": false,
        "en_cancha": false
       },
       {
@@ -596,8 +596,8 @@
        "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/266015.png",
        "num": "22",
        "pos": "SUB",
-       "sale": true,
-       "entra": true,
+       "sale": false,
+       "entra": false,
        "en_cancha": false
       },
       {
@@ -606,8 +606,8 @@
        "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/287209.png",
        "num": "88",
        "pos": "SUB",
-       "sale": true,
-       "entra": true,
+       "sale": false,
+       "entra": false,
        "en_cancha": false
       },
       {
@@ -616,8 +616,8 @@
        "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/249073.png",
        "num": "30",
        "pos": "SUB",
-       "sale": true,
-       "entra": true,
+       "sale": false,
+       "entra": false,
        "en_cancha": false
       },
       {
@@ -626,8 +626,8 @@
        "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/231175.png",
        "num": "28",
        "pos": "SUB",
-       "sale": true,
-       "entra": true,
+       "sale": false,
+       "entra": false,
        "en_cancha": false
       },
       {
@@ -636,8 +636,8 @@
        "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/414676.png",
        "num": "26",
        "pos": "SUB",
-       "sale": true,
-       "entra": true,
+       "sale": false,
+       "entra": false,
        "en_cancha": false
       },
       {
@@ -646,8 +646,8 @@
        "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/330710.png",
        "num": "18",
        "pos": "SUB",
-       "sale": true,
-       "entra": true,
+       "sale": false,
+       "entra": false,
        "en_cancha": false
       },
       {
@@ -656,8 +656,8 @@
        "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/205323.png",
        "num": "16",
        "pos": "SUB",
-       "sale": true,
-       "entra": true,
+       "sale": false,
+       "entra": false,
        "en_cancha": false
       },
       {
@@ -666,8 +666,8 @@
        "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/3106689.png",
        "num": "15",
        "pos": "SUB",
-       "sale": true,
-       "entra": true,
+       "sale": false,
+       "entra": false,
        "en_cancha": false
       },
       {
@@ -676,8 +676,8 @@
        "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/174979.png",
        "num": "9",
        "pos": "SUB",
-       "sale": true,
-       "entra": true,
+       "sale": false,
+       "entra": false,
        "en_cancha": false
       }
      ]
@@ -686,13 +686,13 @@
    "res": {
     "h": 0,
     "a": 0,
-    "estado": "pre",
-    "detalle": "12/20 - 5:30 AM EST",
-    "reloj": "",
-    "periodo": null,
+    "estado": "in",
+    "detalle": "11'",
+    "reloj": "11'",
+    "periodo": 1,
     "wp": null,
-    "corners": null,
-    "tarjetas": null
+    "corners": 0,
+    "tarjetas": 0
    }
   },
   {
@@ -6702,5 +6702,5 @@
    "libre": false
   }
  ],
- "live_updated": "07:32"
+ "live_updated": "07:42"
 }
