@@ -69,7 +69,7 @@
    "libre": false,
    "alin": {
     "h": {
-     "formacion": "4-2-3-1",
+     "formacion": "4-4-2",
      "titulares": [
       {
        "n": "Irfan Can Egribayat",
@@ -103,7 +103,7 @@
        "corto": "O. Diabate",
        "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/275061.png",
        "num": "42",
-       "pos": "LM",
+       "pos": "CM-R",
        "sale": false,
        "entra": false
       },
@@ -130,7 +130,7 @@
        "corto": "A. Traoré",
        "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/231367.png",
        "num": "14",
-       "pos": "AM-R",
+       "pos": "RM",
        "sale": false,
        "entra": false
       },
@@ -139,7 +139,7 @@
        "corto": "S. Ucan",
        "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/183152.png",
        "num": "48",
-       "pos": "RM",
+       "pos": "CM-L",
        "sale": false,
        "entra": false
       },
@@ -148,7 +148,7 @@
        "corto": "S. Koita",
        "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/228556.png",
        "num": "20",
-       "pos": "F",
+       "pos": "CF-L",
        "sale": false,
        "entra": false
       },
@@ -157,7 +157,7 @@
        "corto": "F. Tongya",
        "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/297219.png",
        "num": "10",
-       "pos": "AM",
+       "pos": "CF-R",
        "sale": false,
        "entra": false
       },
@@ -166,7 +166,7 @@
        "corto": "T. Gouveia",
        "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/290081.png",
        "num": "7",
-       "pos": "AM-L",
+       "pos": "LM",
        "sale": false,
        "entra": false
       }
@@ -204,7 +204,7 @@
        "corto": "O. Diabate",
        "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/275061.png",
        "num": "42",
-       "pos": "LM",
+       "pos": "CM-R",
        "sale": false,
        "entra": false
       },
@@ -231,7 +231,7 @@
        "corto": "A. Traoré",
        "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/231367.png",
        "num": "14",
-       "pos": "AM-R",
+       "pos": "RM",
        "sale": false,
        "entra": false
       },
@@ -240,7 +240,7 @@
        "corto": "S. Ucan",
        "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/183152.png",
        "num": "48",
-       "pos": "RM",
+       "pos": "CM-L",
        "sale": false,
        "entra": false
       },
@@ -249,7 +249,7 @@
        "corto": "S. Koita",
        "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/228556.png",
        "num": "20",
-       "pos": "F",
+       "pos": "CF-L",
        "sale": false,
        "entra": false
       },
@@ -258,7 +258,7 @@
        "corto": "F. Tongya",
        "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/297219.png",
        "num": "10",
-       "pos": "AM",
+       "pos": "CF-R",
        "sale": false,
        "entra": false
       },
@@ -267,7 +267,7 @@
        "corto": "T. Gouveia",
        "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/290081.png",
        "num": "7",
-       "pos": "AM-L",
+       "pos": "LM",
        "sale": false,
        "entra": false
       }
@@ -684,16 +684,32 @@
     }
    },
    "res": {
-    "h": 0,
+    "h": 1,
     "a": 0,
     "estado": "in",
-    "detalle": "11'",
-    "reloj": "11'",
+    "detalle": "21'",
+    "reloj": "21'",
     "periodo": 1,
     "wp": null,
-    "corners": 0,
-    "tarjetas": 0
-   }
+    "corners": 2,
+    "tarjetas": 1
+   },
+   "eventos": [
+    {
+     "min": "15'",
+     "tipo": "amarilla",
+     "eq": "h",
+     "j": "Thalisson Kelven",
+     "j2": null
+    },
+    {
+     "min": "19'",
+     "tipo": "gol",
+     "eq": "h",
+     "j": "Sekou Koita",
+     "j2": null
+    }
+   ]
   },
   {
    "eid": "tsdb-2571836",
@@ -1463,7 +1479,643 @@
     "Bologna": "EEGPG"
    },
    "injuries": [],
-   "libre": false
+   "libre": false,
+   "alin": {
+    "h": {
+     "formacion": "4-3-3",
+     "titulares": [
+      {
+       "n": "Viery",
+       "corto": "Viery",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/364156.png",
+       "num": "33",
+       "pos": "SUB",
+       "sale": true,
+       "entra": true
+      },
+      {
+       "n": "Marco Brescianini",
+       "corto": "M. Brescianini",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/276237.png",
+       "num": "4",
+       "pos": "SUB",
+       "sale": true,
+       "entra": true
+      },
+      {
+       "n": "Pedro Gonçalves",
+       "corto": "P. Gonçalves",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/262591.png",
+       "num": "28",
+       "pos": "SUB",
+       "sale": true,
+       "entra": true
+      },
+      {
+       "n": "Wilfried Gnonto",
+       "corto": "W. Gnonto",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/297784.png",
+       "num": "29",
+       "pos": "SUB",
+       "sale": true,
+       "entra": true
+      },
+      {
+       "n": "Christ Inao Oulaï",
+       "corto": "C. Inao Oulaï",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/386989.png",
+       "num": "42",
+       "pos": "SUB",
+       "sale": true,
+       "entra": true
+      },
+      {
+       "n": "Arthur Atta",
+       "corto": "A. Atta",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/356213.png",
+       "num": "14",
+       "pos": "SUB",
+       "sale": true,
+       "entra": true
+      },
+      {
+       "n": "Radu Dragusin",
+       "corto": "R. Dragusin",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/310216.png",
+       "num": "3",
+       "pos": "SUB",
+       "sale": true,
+       "entra": true
+      },
+      {
+       "n": "Dodô",
+       "corto": "Dodô",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/168453.png",
+       "num": "2",
+       "pos": "SUB",
+       "sale": true,
+       "entra": true
+      },
+      {
+       "n": "David de Gea",
+       "corto": "D. de Gea",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/108482.png",
+       "num": "43",
+       "pos": "SUB",
+       "sale": true,
+       "entra": true
+      },
+      {
+       "n": "Álex Jiménez",
+       "corto": "Á. Jiménez",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/367861.png",
+       "num": "20",
+       "pos": "SUB",
+       "sale": true,
+       "entra": true
+      },
+      {
+       "n": "Mateo Pellegrino",
+       "corto": "M. Pellegrino",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/312757.png",
+       "num": "32",
+       "pos": "SUB",
+       "sale": true,
+       "entra": true
+      }
+     ],
+     "inicial": [
+      {
+       "n": "Viery",
+       "corto": "Viery",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/364156.png",
+       "num": "33",
+       "pos": "SUB",
+       "sale": true,
+       "entra": true
+      },
+      {
+       "n": "Marco Brescianini",
+       "corto": "M. Brescianini",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/276237.png",
+       "num": "4",
+       "pos": "SUB",
+       "sale": true,
+       "entra": true
+      },
+      {
+       "n": "Pedro Gonçalves",
+       "corto": "P. Gonçalves",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/262591.png",
+       "num": "28",
+       "pos": "SUB",
+       "sale": true,
+       "entra": true
+      },
+      {
+       "n": "Wilfried Gnonto",
+       "corto": "W. Gnonto",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/297784.png",
+       "num": "29",
+       "pos": "SUB",
+       "sale": true,
+       "entra": true
+      },
+      {
+       "n": "Christ Inao Oulaï",
+       "corto": "C. Inao Oulaï",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/386989.png",
+       "num": "42",
+       "pos": "SUB",
+       "sale": true,
+       "entra": true
+      },
+      {
+       "n": "Arthur Atta",
+       "corto": "A. Atta",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/356213.png",
+       "num": "14",
+       "pos": "SUB",
+       "sale": true,
+       "entra": true
+      },
+      {
+       "n": "Radu Dragusin",
+       "corto": "R. Dragusin",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/310216.png",
+       "num": "3",
+       "pos": "SUB",
+       "sale": true,
+       "entra": true
+      },
+      {
+       "n": "Dodô",
+       "corto": "Dodô",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/168453.png",
+       "num": "2",
+       "pos": "SUB",
+       "sale": true,
+       "entra": true
+      },
+      {
+       "n": "David de Gea",
+       "corto": "D. de Gea",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/108482.png",
+       "num": "43",
+       "pos": "SUB",
+       "sale": true,
+       "entra": true
+      },
+      {
+       "n": "Álex Jiménez",
+       "corto": "Á. Jiménez",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/367861.png",
+       "num": "20",
+       "pos": "SUB",
+       "sale": true,
+       "entra": true
+      },
+      {
+       "n": "Mateo Pellegrino",
+       "corto": "M. Pellegrino",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/312757.png",
+       "num": "32",
+       "pos": "SUB",
+       "sale": true,
+       "entra": true
+      }
+     ],
+     "suplentes": [
+      {
+       "n": "Luca Ranieri",
+       "corto": "L. Ranieri",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/262481.png",
+       "num": "6",
+       "pos": "SUB",
+       "sale": true,
+       "entra": true,
+       "en_cancha": false
+      },
+      {
+       "n": "Franco Mastantuono",
+       "corto": "F. Mastantuono",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/376473.png",
+       "num": "30",
+       "pos": "SUB",
+       "sale": true,
+       "entra": true,
+       "en_cancha": false
+      },
+      {
+       "n": "Joao Victor",
+       "corto": "Joao Victor",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/139008.png",
+       "num": "17",
+       "pos": "SUB",
+       "sale": true,
+       "entra": true,
+       "en_cancha": false
+      },
+      {
+       "n": "Luca Lezzerini",
+       "corto": "L. Lezzerini",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/164581.png",
+       "num": "19",
+       "pos": "SUB",
+       "sale": true,
+       "entra": true,
+       "en_cancha": false
+      },
+      {
+       "n": "Brando Mazzeo",
+       "corto": "B. Mazzeo",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/3118047.png",
+       "num": "72",
+       "pos": "SUB",
+       "sale": true,
+       "entra": true,
+       "en_cancha": false
+      },
+      {
+       "n": "Alieu Njie",
+       "corto": "A. Njie",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/367743.png",
+       "num": "25",
+       "pos": "SUB",
+       "sale": true,
+       "entra": true,
+       "en_cancha": false
+      },
+      {
+       "n": "Nicolò Fagioli",
+       "corto": "N. Fagioli",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/276254.png",
+       "num": "44",
+       "pos": "SUB",
+       "sale": true,
+       "entra": true,
+       "en_cancha": false
+      },
+      {
+       "n": "Beto",
+       "corto": "Beto",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/289511.png",
+       "num": "23",
+       "pos": "SUB",
+       "sale": true,
+       "entra": true,
+       "en_cancha": false
+      },
+      {
+       "n": "Oliver Christensen",
+       "corto": "O. Christensen",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/249668.png",
+       "num": "53",
+       "pos": "SUB",
+       "sale": true,
+       "entra": true,
+       "en_cancha": false
+      },
+      {
+       "n": "Cher Ndour",
+       "corto": "C. Ndour",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/360061.png",
+       "num": "27",
+       "pos": "SUB",
+       "sale": true,
+       "entra": true,
+       "en_cancha": false
+      }
+     ]
+    },
+    "a": {
+     "formacion": "3-4-3",
+     "titulares": [
+      {
+       "n": "Lukasz Skorupski",
+       "corto": "L. Skorupski",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/179358.png",
+       "num": "1",
+       "pos": "SUB",
+       "sale": true,
+       "entra": true
+      },
+      {
+       "n": "Nadir Zortea",
+       "corto": "N. Zortea",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/291560.png",
+       "num": "20",
+       "pos": "SUB",
+       "sale": true,
+       "entra": true
+      },
+      {
+       "n": "Juan Miranda",
+       "corto": "J. Miranda",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/261616.png",
+       "num": "33",
+       "pos": "SUB",
+       "sale": true,
+       "entra": true
+      },
+      {
+       "n": "Matteo Darmian",
+       "corto": "M. Darmian",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/91873.png",
+       "num": "36",
+       "pos": "SUB",
+       "sale": true,
+       "entra": true
+      },
+      {
+       "n": "Nicolò Cambiaghi",
+       "corto": "N. Cambiaghi",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/287790.png",
+       "num": "28",
+       "pos": "SUB",
+       "sale": true,
+       "entra": true
+      },
+      {
+       "n": "Jens Odgaard",
+       "corto": "J. Odgaard",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/238407.png",
+       "num": "21",
+       "pos": "SUB",
+       "sale": true,
+       "entra": true
+      },
+      {
+       "n": "Nikola Moro",
+       "corto": "N. Moro",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/228333.png",
+       "num": "6",
+       "pos": "SUB",
+       "sale": true,
+       "entra": true
+      },
+      {
+       "n": "Oussama El Azzouzi",
+       "corto": "O. El Azzouzi",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/320947.png",
+       "num": "17",
+       "pos": "SUB",
+       "sale": true,
+       "entra": true
+      },
+      {
+       "n": "Nicoló Casale",
+       "corto": "N. Casale",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/250707.png",
+       "num": "16",
+       "pos": "SUB",
+       "sale": true,
+       "entra": true
+      },
+      {
+       "n": "Samuel Mbangula",
+       "corto": "S. Mbangula",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/355997.png",
+       "num": "11",
+       "pos": "SUB",
+       "sale": true,
+       "entra": true
+      },
+      {
+       "n": "Arthur Theate",
+       "corto": "A. Theate",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/304222.png",
+       "num": "3",
+       "pos": "SUB",
+       "sale": true,
+       "entra": true
+      }
+     ],
+     "inicial": [
+      {
+       "n": "Lukasz Skorupski",
+       "corto": "L. Skorupski",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/179358.png",
+       "num": "1",
+       "pos": "SUB",
+       "sale": true,
+       "entra": true
+      },
+      {
+       "n": "Nadir Zortea",
+       "corto": "N. Zortea",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/291560.png",
+       "num": "20",
+       "pos": "SUB",
+       "sale": true,
+       "entra": true
+      },
+      {
+       "n": "Juan Miranda",
+       "corto": "J. Miranda",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/261616.png",
+       "num": "33",
+       "pos": "SUB",
+       "sale": true,
+       "entra": true
+      },
+      {
+       "n": "Matteo Darmian",
+       "corto": "M. Darmian",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/91873.png",
+       "num": "36",
+       "pos": "SUB",
+       "sale": true,
+       "entra": true
+      },
+      {
+       "n": "Nicolò Cambiaghi",
+       "corto": "N. Cambiaghi",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/287790.png",
+       "num": "28",
+       "pos": "SUB",
+       "sale": true,
+       "entra": true
+      },
+      {
+       "n": "Jens Odgaard",
+       "corto": "J. Odgaard",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/238407.png",
+       "num": "21",
+       "pos": "SUB",
+       "sale": true,
+       "entra": true
+      },
+      {
+       "n": "Nikola Moro",
+       "corto": "N. Moro",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/228333.png",
+       "num": "6",
+       "pos": "SUB",
+       "sale": true,
+       "entra": true
+      },
+      {
+       "n": "Oussama El Azzouzi",
+       "corto": "O. El Azzouzi",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/320947.png",
+       "num": "17",
+       "pos": "SUB",
+       "sale": true,
+       "entra": true
+      },
+      {
+       "n": "Nicoló Casale",
+       "corto": "N. Casale",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/250707.png",
+       "num": "16",
+       "pos": "SUB",
+       "sale": true,
+       "entra": true
+      },
+      {
+       "n": "Samuel Mbangula",
+       "corto": "S. Mbangula",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/355997.png",
+       "num": "11",
+       "pos": "SUB",
+       "sale": true,
+       "entra": true
+      },
+      {
+       "n": "Arthur Theate",
+       "corto": "A. Theate",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/304222.png",
+       "num": "3",
+       "pos": "SUB",
+       "sale": true,
+       "entra": true
+      }
+     ],
+     "suplentes": [
+      {
+       "n": "Massimo Pessina",
+       "corto": "M. Pessina",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/388880.png",
+       "num": "25",
+       "pos": "SUB",
+       "sale": true,
+       "entra": true,
+       "en_cancha": false
+      },
+      {
+       "n": "Martin Vitík",
+       "corto": "M. Vitík",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/309110.png",
+       "num": "41",
+       "pos": "SUB",
+       "sale": true,
+       "entra": true,
+       "en_cancha": false
+      },
+      {
+       "n": "Torbjørn Heggem",
+       "corto": "T. Heggem",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/272867.png",
+       "num": "14",
+       "pos": "SUB",
+       "sale": true,
+       "entra": true,
+       "en_cancha": false
+      },
+      {
+       "n": "Lorenzo De Silvestri",
+       "corto": "L. De Silvestri",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/68070.png",
+       "num": "29",
+       "pos": "SUB",
+       "sale": true,
+       "entra": true,
+       "en_cancha": false
+      },
+      {
+       "n": "Luca Lo Monaco",
+       "corto": "L. Lo Monaco",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/5326829.png",
+       "num": "43",
+       "pos": "SUB",
+       "sale": true,
+       "entra": true,
+       "en_cancha": false
+      },
+      {
+       "n": "Federico Bernardeschi",
+       "corto": "F. Bernardeschi",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/180956.png",
+       "num": "10",
+       "pos": "SUB",
+       "sale": true,
+       "entra": true,
+       "en_cancha": false
+      },
+      {
+       "n": "Ukko Happonen",
+       "corto": "U. Happonen",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/410822.png",
+       "num": "72",
+       "pos": "SUB",
+       "sale": true,
+       "entra": true,
+       "en_cancha": false
+      },
+      {
+       "n": "Marco Libra",
+       "corto": "M. Libra",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/410325.png",
+       "num": "18",
+       "pos": "SUB",
+       "sale": true,
+       "entra": true,
+       "en_cancha": false
+      },
+      {
+       "n": "Mikel Amondarain",
+       "corto": "M. Amondarain",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/365160.png",
+       "num": "8",
+       "pos": "SUB",
+       "sale": true,
+       "entra": true,
+       "en_cancha": false
+      },
+      {
+       "n": "Eivind Helland",
+       "corto": "E. Helland",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/361818.png",
+       "num": "5",
+       "pos": "SUB",
+       "sale": true,
+       "entra": true,
+       "en_cancha": false
+      },
+      {
+       "n": "Roberto Piccoli",
+       "corto": "R. Piccoli",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/285438.png",
+       "num": "91",
+       "pos": "SUB",
+       "sale": true,
+       "entra": true,
+       "en_cancha": false
+      },
+      {
+       "n": "Kwesi Sorotu Badori",
+       "corto": "K. Badori",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/5334138.png",
+       "num": "34",
+       "pos": "SUB",
+       "sale": true,
+       "entra": true,
+       "en_cancha": false
+      }
+     ]
+    }
+   }
   },
   {
    "eid": "tsdb-2571838",
@@ -6702,5 +7354,5 @@
    "libre": false
   }
  ],
- "live_updated": "07:42"
+ "live_updated": "07:53"
 }
