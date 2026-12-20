@@ -766,7 +766,653 @@
     "ADO Den Haag": "PGPPE"
    },
    "injuries": [],
-   "libre": false
+   "libre": false,
+   "alin": {
+    "h": {
+     "formacion": "3-4-2-1",
+     "titulares": [
+      {
+       "n": "Gonzalo Crettaz",
+       "corto": "G. Crettaz",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/292223.png",
+       "num": "1",
+       "pos": "G",
+       "sale": true,
+       "entra": true
+      },
+      {
+       "n": "Adam Tahaui",
+       "corto": "A. Tahaui",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/388585.png",
+       "num": "19",
+       "pos": "M",
+       "sale": true,
+       "entra": true
+      },
+      {
+       "n": "Clement Bischoff",
+       "corto": "C. Bischoff",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/372851.png",
+       "num": "99",
+       "pos": "M",
+       "sale": true,
+       "entra": true
+      },
+      {
+       "n": "Deveron Fonville",
+       "corto": "D. Fonville",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/335203.png",
+       "num": "24",
+       "pos": "D",
+       "sale": true,
+       "entra": true
+      },
+      {
+       "n": "Ahmetcan Kaplan",
+       "corto": "A. Kaplan",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/306806.png",
+       "num": "22",
+       "pos": "D",
+       "sale": true,
+       "entra": true
+      },
+      {
+       "n": "Mitchel Bakker",
+       "corto": "M. Bakker",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/267573.png",
+       "num": "5",
+       "pos": "D",
+       "sale": true,
+       "entra": true
+      },
+      {
+       "n": "Jamiro Monteiro",
+       "corto": "J. Monteiro",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/227441.png",
+       "num": "35",
+       "pos": "M",
+       "sale": true,
+       "entra": true
+      },
+      {
+       "n": "Dennis Geiger",
+       "corto": "D. Geiger",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/221466.png",
+       "num": "18",
+       "pos": "M",
+       "sale": true,
+       "entra": true
+      },
+      {
+       "n": "Bryan Linssen",
+       "corto": "B. Linssen",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/122954.png",
+       "num": "30",
+       "pos": "F",
+       "sale": true,
+       "entra": true
+      },
+      {
+       "n": "Noé Lebreton",
+       "corto": "N. Lebreton",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/340685.png",
+       "num": "20",
+       "pos": "M",
+       "sale": true,
+       "entra": true
+      },
+      {
+       "n": "Dusan Tadic",
+       "corto": "D. Tadic",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/122575.png",
+       "num": "10",
+       "pos": "M",
+       "sale": true,
+       "entra": true
+      }
+     ],
+     "inicial": [
+      {
+       "n": "Gonzalo Crettaz",
+       "corto": "G. Crettaz",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/292223.png",
+       "num": "1",
+       "pos": "G",
+       "sale": true,
+       "entra": true
+      },
+      {
+       "n": "Adam Tahaui",
+       "corto": "A. Tahaui",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/388585.png",
+       "num": "19",
+       "pos": "M",
+       "sale": true,
+       "entra": true
+      },
+      {
+       "n": "Clement Bischoff",
+       "corto": "C. Bischoff",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/372851.png",
+       "num": "99",
+       "pos": "M",
+       "sale": true,
+       "entra": true
+      },
+      {
+       "n": "Deveron Fonville",
+       "corto": "D. Fonville",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/335203.png",
+       "num": "24",
+       "pos": "D",
+       "sale": true,
+       "entra": true
+      },
+      {
+       "n": "Ahmetcan Kaplan",
+       "corto": "A. Kaplan",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/306806.png",
+       "num": "22",
+       "pos": "D",
+       "sale": true,
+       "entra": true
+      },
+      {
+       "n": "Mitchel Bakker",
+       "corto": "M. Bakker",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/267573.png",
+       "num": "5",
+       "pos": "D",
+       "sale": true,
+       "entra": true
+      },
+      {
+       "n": "Jamiro Monteiro",
+       "corto": "J. Monteiro",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/227441.png",
+       "num": "35",
+       "pos": "M",
+       "sale": true,
+       "entra": true
+      },
+      {
+       "n": "Dennis Geiger",
+       "corto": "D. Geiger",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/221466.png",
+       "num": "18",
+       "pos": "M",
+       "sale": true,
+       "entra": true
+      },
+      {
+       "n": "Bryan Linssen",
+       "corto": "B. Linssen",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/122954.png",
+       "num": "30",
+       "pos": "F",
+       "sale": true,
+       "entra": true
+      },
+      {
+       "n": "Noé Lebreton",
+       "corto": "N. Lebreton",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/340685.png",
+       "num": "20",
+       "pos": "M",
+       "sale": true,
+       "entra": true
+      },
+      {
+       "n": "Dusan Tadic",
+       "corto": "D. Tadic",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/122575.png",
+       "num": "10",
+       "pos": "M",
+       "sale": true,
+       "entra": true
+      }
+     ],
+     "suplentes": [
+      {
+       "n": "Almugera Kabar",
+       "corto": "A. Kabar",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/372034.png",
+       "num": "66",
+       "pos": "SUB",
+       "sale": true,
+       "entra": true,
+       "en_cancha": false
+      },
+      {
+       "n": "Tobias Storm",
+       "corto": "T. Storm",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/345556.png",
+       "num": "21",
+       "pos": "SUB",
+       "sale": true,
+       "entra": true,
+       "en_cancha": false
+      },
+      {
+       "n": "Isak Hansen-Aarøen",
+       "corto": "I. Hansen-Aarøen",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/308227.png",
+       "num": "8",
+       "pos": "SUB",
+       "sale": true,
+       "entra": true,
+       "en_cancha": false
+      },
+      {
+       "n": "Joep Geneste",
+       "corto": "J. Geneste",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/392584.png",
+       "num": "38",
+       "pos": "SUB",
+       "sale": true,
+       "entra": true,
+       "en_cancha": false
+      },
+      {
+       "n": "Willum Thór Willumsson",
+       "corto": "W. Willumsson",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/285471.png",
+       "num": "11",
+       "pos": "SUB",
+       "sale": true,
+       "entra": true,
+       "en_cancha": false
+      },
+      {
+       "n": "Kevin Kers",
+       "corto": "K. Kers",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/363412.png",
+       "num": "34",
+       "pos": "SUB",
+       "sale": true,
+       "entra": true,
+       "en_cancha": false
+      },
+      {
+       "n": "Nikolas Polster",
+       "corto": "N. Polster",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/309090.png",
+       "num": "12",
+       "pos": "SUB",
+       "sale": true,
+       "entra": true,
+       "en_cancha": false
+      },
+      {
+       "n": "Kaj Sierhuis",
+       "corto": "K. Sierhuis",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/250529.png",
+       "num": "14",
+       "pos": "SUB",
+       "sale": true,
+       "entra": true,
+       "en_cancha": false
+      },
+      {
+       "n": "Yassin Moslih",
+       "corto": "Y. Moslih",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/409658.png",
+       "num": "42",
+       "pos": "SUB",
+       "sale": true,
+       "entra": true,
+       "en_cancha": false
+      },
+      {
+       "n": "Gabi Brás",
+       "corto": "G. Brás",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/364642.png",
+       "num": "73",
+       "pos": "SUB",
+       "sale": true,
+       "entra": true,
+       "en_cancha": false
+      },
+      {
+       "n": "Bashan Leeon Enoh",
+       "corto": "B. Enoh",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/5337614.png",
+       "num": "43",
+       "pos": "SUB",
+       "sale": true,
+       "entra": true,
+       "en_cancha": false
+      }
+     ]
+    },
+    "a": {
+     "formacion": "4-2-3-1",
+     "titulares": [
+      {
+       "n": "Kilian Nikiema",
+       "corto": "K. Nikiema",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/294425.png",
+       "num": "1",
+       "pos": "G",
+       "sale": true,
+       "entra": true
+      },
+      {
+       "n": "Othniël Raterink",
+       "corto": "O. Raterink",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/384126.png",
+       "num": "2",
+       "pos": "D",
+       "sale": true,
+       "entra": true
+      },
+      {
+       "n": "Milan Hokke",
+       "corto": "M. Hokke",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/338118.png",
+       "num": "15",
+       "pos": "D",
+       "sale": true,
+       "entra": true
+      },
+      {
+       "n": "Mylian Jimenez",
+       "corto": "M. Jimenez",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/317286.png",
+       "num": "14",
+       "pos": "M",
+       "sale": true,
+       "entra": true
+      },
+      {
+       "n": "Pascal Mulder",
+       "corto": "P. Mulder",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/330170.png",
+       "num": "3",
+       "pos": "D",
+       "sale": true,
+       "entra": true
+      },
+      {
+       "n": "Matteo Waem",
+       "corto": "M. Waem",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/306880.png",
+       "num": "4",
+       "pos": "D",
+       "sale": true,
+       "entra": true
+      },
+      {
+       "n": "Illaijh De Ruijter",
+       "corto": "I. De Ruijter",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/395146.png",
+       "num": "10",
+       "pos": "M",
+       "sale": true,
+       "entra": true
+      },
+      {
+       "n": "Juho Kilo",
+       "corto": "J. Kilo",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/338244.png",
+       "num": "25",
+       "pos": "M",
+       "sale": true,
+       "entra": true
+      },
+      {
+       "n": "Yannick Eduardo",
+       "corto": "Y. Eduardo",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/357092.png",
+       "num": "46",
+       "pos": "F",
+       "sale": true,
+       "entra": true
+      },
+      {
+       "n": "Evan Rottier",
+       "corto": "E. Rottier",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/304576.png",
+       "num": "11",
+       "pos": "M",
+       "sale": true,
+       "entra": true
+      },
+      {
+       "n": "Cameron Peupion",
+       "corto": "C. Peupion",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/297069.png",
+       "num": "21",
+       "pos": "M",
+       "sale": true,
+       "entra": true
+      }
+     ],
+     "inicial": [
+      {
+       "n": "Kilian Nikiema",
+       "corto": "K. Nikiema",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/294425.png",
+       "num": "1",
+       "pos": "G",
+       "sale": true,
+       "entra": true
+      },
+      {
+       "n": "Othniël Raterink",
+       "corto": "O. Raterink",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/384126.png",
+       "num": "2",
+       "pos": "D",
+       "sale": true,
+       "entra": true
+      },
+      {
+       "n": "Milan Hokke",
+       "corto": "M. Hokke",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/338118.png",
+       "num": "15",
+       "pos": "D",
+       "sale": true,
+       "entra": true
+      },
+      {
+       "n": "Mylian Jimenez",
+       "corto": "M. Jimenez",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/317286.png",
+       "num": "14",
+       "pos": "M",
+       "sale": true,
+       "entra": true
+      },
+      {
+       "n": "Pascal Mulder",
+       "corto": "P. Mulder",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/330170.png",
+       "num": "3",
+       "pos": "D",
+       "sale": true,
+       "entra": true
+      },
+      {
+       "n": "Matteo Waem",
+       "corto": "M. Waem",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/306880.png",
+       "num": "4",
+       "pos": "D",
+       "sale": true,
+       "entra": true
+      },
+      {
+       "n": "Illaijh De Ruijter",
+       "corto": "I. De Ruijter",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/395146.png",
+       "num": "10",
+       "pos": "M",
+       "sale": true,
+       "entra": true
+      },
+      {
+       "n": "Juho Kilo",
+       "corto": "J. Kilo",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/338244.png",
+       "num": "25",
+       "pos": "M",
+       "sale": true,
+       "entra": true
+      },
+      {
+       "n": "Yannick Eduardo",
+       "corto": "Y. Eduardo",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/357092.png",
+       "num": "46",
+       "pos": "F",
+       "sale": true,
+       "entra": true
+      },
+      {
+       "n": "Evan Rottier",
+       "corto": "E. Rottier",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/304576.png",
+       "num": "11",
+       "pos": "M",
+       "sale": true,
+       "entra": true
+      },
+      {
+       "n": "Cameron Peupion",
+       "corto": "C. Peupion",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/297069.png",
+       "num": "21",
+       "pos": "M",
+       "sale": true,
+       "entra": true
+      }
+     ],
+     "suplentes": [
+      {
+       "n": "Niclas Thiede",
+       "corto": "N. Thiede",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/274892.png",
+       "num": "23",
+       "pos": "SUB",
+       "sale": true,
+       "entra": true,
+       "en_cancha": false
+      },
+      {
+       "n": "Lasse Wilhelm",
+       "corto": "L. Wilhelm",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/377594.png",
+       "num": "22",
+       "pos": "SUB",
+       "sale": true,
+       "entra": true,
+       "en_cancha": false
+      },
+      {
+       "n": "Jan Zamburek",
+       "corto": "J. Zamburek",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/286352.png",
+       "num": "8",
+       "pos": "SUB",
+       "sale": true,
+       "entra": true,
+       "en_cancha": false
+      },
+      {
+       "n": "Matej Sin",
+       "corto": "M. Sin",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/382643.png",
+       "num": "33",
+       "pos": "SUB",
+       "sale": true,
+       "entra": true,
+       "en_cancha": false
+      },
+      {
+       "n": "Jonas Jensen-Abbew",
+       "corto": "J. Jensen-Abbew",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/317405.png",
+       "num": "5",
+       "pos": "SUB",
+       "sale": true,
+       "entra": true,
+       "en_cancha": false
+      },
+      {
+       "n": "Daryl van Mieghem",
+       "corto": "D. van Mieghem",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/164263.png",
+       "num": "7",
+       "pos": "SUB",
+       "sale": true,
+       "entra": true,
+       "en_cancha": false
+      },
+      {
+       "n": "Sem Eekhout",
+       "corto": "S. Eekhout",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/378247.png",
+       "num": "12",
+       "pos": "SUB",
+       "sale": true,
+       "entra": true,
+       "en_cancha": false
+      },
+      {
+       "n": "Nigel Thomas",
+       "corto": "N. Thomas",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/284787.png",
+       "num": "27",
+       "pos": "SUB",
+       "sale": true,
+       "entra": true,
+       "en_cancha": false
+      },
+      {
+       "n": "Dani Van Loenen",
+       "corto": "D. Van Loenen",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/416390.png",
+       "num": "32",
+       "pos": "SUB",
+       "sale": true,
+       "entra": true,
+       "en_cancha": false
+      },
+      {
+       "n": "Jesse Bal",
+       "corto": "J. Bal",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/373792.png",
+       "num": "9",
+       "pos": "SUB",
+       "sale": true,
+       "entra": true,
+       "en_cancha": false
+      },
+      {
+       "n": "Sekou Sylla",
+       "corto": "S. Sylla",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/281140.png",
+       "num": "18",
+       "pos": "SUB",
+       "sale": true,
+       "entra": true,
+       "en_cancha": false
+      },
+      {
+       "n": "Finn De Bruin",
+       "corto": "F. De Bruin",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/378488.png",
+       "num": "16",
+       "pos": "SUB",
+       "sale": true,
+       "entra": true,
+       "en_cancha": false
+      }
+     ]
+    }
+   }
   },
   {
    "eid": "401874836",
@@ -6045,5 +6691,5 @@
    "libre": false
   }
  ],
- "live_updated": "07:12"
+ "live_updated": "07:22"
 }
