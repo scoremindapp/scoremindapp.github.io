@@ -69,7 +69,7 @@
    "libre": false,
    "alin": {
     "h": {
-     "formacion": "4-1-4-1",
+     "formacion": "4-2-3-1",
      "titulares": [
       {
        "n": "Irfan Can Egribayat",
@@ -90,10 +90,10 @@
        "entra": true
       },
       {
-       "n": "Arda Çelik",
-       "corto": "A. Çelik",
-       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/387711.png",
-       "num": "15",
+       "n": "Thalisson Kelven",
+       "corto": "Thalisson Kelven",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/250903.png",
+       "num": "2",
        "pos": "LB",
        "sale": true,
        "entra": true
@@ -103,7 +103,7 @@
        "corto": "O. Diabate",
        "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/275061.png",
        "num": "42",
-       "pos": "DM",
+       "pos": "LM",
        "sale": true,
        "entra": true
       },
@@ -117,20 +117,20 @@
        "entra": true
       },
       {
-       "n": "Thalisson Kelven",
-       "corto": "Thalisson Kelven",
-       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/250903.png",
-       "num": "2",
+       "n": "Arda Çelik",
+       "corto": "A. Çelik",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/387711.png",
+       "num": "15",
        "pos": "CD-L",
        "sale": true,
        "entra": true
       },
       {
-       "n": "Adama Traoré",
-       "corto": "A. Traoré",
-       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/231367.png",
-       "num": "14",
-       "pos": "RM",
+       "n": "Tiago Gouveia",
+       "corto": "T. Gouveia",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/290081.png",
+       "num": "7",
+       "pos": "AM-R",
        "sale": true,
        "entra": true
       },
@@ -139,7 +139,7 @@
        "corto": "S. Ucan",
        "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/183152.png",
        "num": "48",
-       "pos": "CM-R",
+       "pos": "RM",
        "sale": true,
        "entra": true
       },
@@ -157,16 +157,16 @@
        "corto": "F. Tongya",
        "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/297219.png",
        "num": "10",
-       "pos": "CM-L",
+       "pos": "AM",
        "sale": true,
        "entra": true
       },
       {
-       "n": "Tiago Gouveia",
-       "corto": "T. Gouveia",
-       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/290081.png",
-       "num": "7",
-       "pos": "LM",
+       "n": "Adama Traoré",
+       "corto": "A. Traoré",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/231367.png",
+       "num": "14",
+       "pos": "AM-L",
        "sale": true,
        "entra": true
       }
@@ -191,10 +191,10 @@
        "entra": true
       },
       {
-       "n": "Arda Çelik",
-       "corto": "A. Çelik",
-       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/387711.png",
-       "num": "15",
+       "n": "Thalisson Kelven",
+       "corto": "Thalisson Kelven",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/250903.png",
+       "num": "2",
        "pos": "LB",
        "sale": true,
        "entra": true
@@ -204,7 +204,7 @@
        "corto": "O. Diabate",
        "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/275061.png",
        "num": "42",
-       "pos": "DM",
+       "pos": "LM",
        "sale": true,
        "entra": true
       },
@@ -218,20 +218,20 @@
        "entra": true
       },
       {
-       "n": "Thalisson Kelven",
-       "corto": "Thalisson Kelven",
-       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/250903.png",
-       "num": "2",
+       "n": "Arda Çelik",
+       "corto": "A. Çelik",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/387711.png",
+       "num": "15",
        "pos": "CD-L",
        "sale": true,
        "entra": true
       },
       {
-       "n": "Adama Traoré",
-       "corto": "A. Traoré",
-       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/231367.png",
-       "num": "14",
-       "pos": "RM",
+       "n": "Tiago Gouveia",
+       "corto": "T. Gouveia",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/290081.png",
+       "num": "7",
+       "pos": "AM-R",
        "sale": true,
        "entra": true
       },
@@ -240,7 +240,7 @@
        "corto": "S. Ucan",
        "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/183152.png",
        "num": "48",
-       "pos": "CM-R",
+       "pos": "RM",
        "sale": true,
        "entra": true
       },
@@ -258,16 +258,16 @@
        "corto": "F. Tongya",
        "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/297219.png",
        "num": "10",
-       "pos": "CM-L",
+       "pos": "AM",
        "sale": true,
        "entra": true
       },
       {
-       "n": "Tiago Gouveia",
-       "corto": "T. Gouveia",
-       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/290081.png",
-       "num": "7",
-       "pos": "LM",
+       "n": "Adama Traoré",
+       "corto": "A. Traoré",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/231367.png",
+       "num": "14",
+       "pos": "AM-L",
        "sale": true,
        "entra": true
       }
@@ -376,7 +376,7 @@
      ]
     },
     "a": {
-     "formacion": "4-4-2",
+     "formacion": "4-2-3-1",
      "titulares": [
       {
        "n": "Marcos Felipe",
@@ -406,11 +406,11 @@
        "entra": true
       },
       {
-       "n": "Ylber Ramadani",
-       "corto": "Y. Ramadani",
-       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/237455.png",
-       "num": "20",
-       "pos": "CM-R",
+       "n": "Markus Karlsbakk",
+       "corto": "M. Karlsbakk",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/259179.png",
+       "num": "8",
+       "pos": "LM",
        "sale": true,
        "entra": true
       },
@@ -437,25 +437,16 @@
        "corto": "G. Gurpuz",
        "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/306932.png",
        "num": "21",
+       "pos": "AM-R",
+       "sale": true,
+       "entra": true
+      },
+      {
+       "n": "Ylber Ramadani",
+       "corto": "Y. Ramadani",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/237455.png",
+       "num": "20",
        "pos": "RM",
-       "sale": true,
-       "entra": true
-      },
-      {
-       "n": "Mohammed Diomande",
-       "corto": "M. Diomande",
-       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/303049.png",
-       "num": "10",
-       "pos": "CM-L",
-       "sale": true,
-       "entra": true
-      },
-      {
-       "n": "Markus Karlsbakk",
-       "corto": "M. Karlsbakk",
-       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/259179.png",
-       "num": "8",
-       "pos": "CF-L",
        "sale": true,
        "entra": true
       },
@@ -464,7 +455,16 @@
        "corto": "Y. Moukoko",
        "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/305554.png",
        "num": "14",
-       "pos": "CF-R",
+       "pos": "F",
+       "sale": true,
+       "entra": true
+      },
+      {
+       "n": "Mohammed Diomande",
+       "corto": "M. Diomande",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/303049.png",
+       "num": "10",
+       "pos": "AM",
        "sale": true,
        "entra": true
       },
@@ -473,7 +473,7 @@
        "corto": "A. Kyziridis",
        "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/298350.png",
        "num": "89",
-       "pos": "LM",
+       "pos": "AM-L",
        "sale": true,
        "entra": true
       }
@@ -507,11 +507,11 @@
        "entra": true
       },
       {
-       "n": "Ylber Ramadani",
-       "corto": "Y. Ramadani",
-       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/237455.png",
-       "num": "20",
-       "pos": "CM-R",
+       "n": "Markus Karlsbakk",
+       "corto": "M. Karlsbakk",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/259179.png",
+       "num": "8",
+       "pos": "LM",
        "sale": true,
        "entra": true
       },
@@ -538,25 +538,16 @@
        "corto": "G. Gurpuz",
        "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/306932.png",
        "num": "21",
+       "pos": "AM-R",
+       "sale": true,
+       "entra": true
+      },
+      {
+       "n": "Ylber Ramadani",
+       "corto": "Y. Ramadani",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/237455.png",
+       "num": "20",
        "pos": "RM",
-       "sale": true,
-       "entra": true
-      },
-      {
-       "n": "Mohammed Diomande",
-       "corto": "M. Diomande",
-       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/303049.png",
-       "num": "10",
-       "pos": "CM-L",
-       "sale": true,
-       "entra": true
-      },
-      {
-       "n": "Markus Karlsbakk",
-       "corto": "M. Karlsbakk",
-       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/259179.png",
-       "num": "8",
-       "pos": "CF-L",
        "sale": true,
        "entra": true
       },
@@ -565,7 +556,16 @@
        "corto": "Y. Moukoko",
        "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/305554.png",
        "num": "14",
-       "pos": "CF-R",
+       "pos": "F",
+       "sale": true,
+       "entra": true
+      },
+      {
+       "n": "Mohammed Diomande",
+       "corto": "M. Diomande",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/303049.png",
+       "num": "10",
+       "pos": "AM",
        "sale": true,
        "entra": true
       },
@@ -574,7 +574,7 @@
        "corto": "A. Kyziridis",
        "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/298350.png",
        "num": "89",
-       "pos": "LM",
+       "pos": "AM-L",
        "sale": true,
        "entra": true
       }
@@ -682,6 +682,17 @@
       }
      ]
     }
+   },
+   "res": {
+    "h": 0,
+    "a": 0,
+    "estado": "pre",
+    "detalle": "12/20 - 5:30 AM EST",
+    "reloj": "",
+    "periodo": null,
+    "wp": null,
+    "corners": null,
+    "tarjetas": null
    }
   },
   {
@@ -6691,5 +6702,5 @@
    "libre": false
   }
  ],
- "live_updated": "07:22"
+ "live_updated": "07:32"
 }
