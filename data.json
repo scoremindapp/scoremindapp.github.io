@@ -64,11 +64,11 @@
    },
    "res": {
     "h": 41,
-    "a": 43,
+    "a": 49,
     "estado": "in",
-    "detalle": "0:00 - 2nd",
-    "reloj": "0:00",
-    "periodo": 2,
+    "detalle": "7:41 - 3rd",
+    "reloj": "7:41",
+    "periodo": 3,
     "wp": null,
     "corners": null,
     "tarjetas": null
@@ -1564,5 +1564,5 @@
    "libre": false
   }
  ],
- "live_updated": "07:03"
+ "live_updated": "07:12"
 }
