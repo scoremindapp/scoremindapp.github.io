@@ -63,11 +63,11 @@
     "a": "Adam Forde"
    },
    "res": {
-    "h": 14,
-    "a": 9,
+    "h": 18,
+    "a": 13,
     "estado": "in",
-    "detalle": "6:48 - 1st",
-    "reloj": "6:48",
+    "detalle": "2:40 - 1st",
+    "reloj": "2:40",
     "periodo": 1,
     "wp": null,
     "corners": null,
@@ -1564,5 +1564,5 @@
    "libre": false
   }
  ],
- "live_updated": "06:13"
+ "live_updated": "06:22"
 }
