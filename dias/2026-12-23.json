@@ -1,0 +1,6257 @@
+{
+ "date": "2026-12-23",
+ "label": "Miércoles 23 de diciembre",
+ "updated": "18:14",
+ "source": "Datos de ESPN y análisis de IA (gemini-3.1-flash-lite), actualizados hoy a las 18:14. Horario de Chile.",
+ "record": {
+  "dias": 9,
+  "ganador": [
+   326,
+   564
+  ],
+  "marcador": [
+   30,
+   564
+  ],
+  "mercados": [
+   905,
+   1531
+  ],
+  "alta": [
+   85,
+   124
+  ],
+  "pick": [
+   402,
+   507
+  ]
+ },
+ "vivo_usados": 12,
+ "games": [
+  {
+   "eid": "401875320",
+   "sport": "basquet",
+   "league": "NBL Australia",
+   "ruta": "basketball/nbl",
+   "inicio": "2026-12-23T06:00:00-03:00",
+   "time": "06:00",
+   "home": "Melbourne United",
+   "away": "Cairns Taipans",
+   "logo": {
+    "h": "https://a.espncdn.com/i/teamlogos/nbl/500/mel.png",
+    "a": "https://a.espncdn.com/i/teamlogos/nbl/500/cns.png"
+   },
+   "tid": {
+    "h": "5",
+    "a": "3"
+   },
+   "rec": {
+    "h": "13-8",
+    "a": "13-9"
+   },
+   "estado": "Final",
+   "p": null,
+   "cuotas": null,
+   "casa": null,
+   "form": {},
+   "injuries": [],
+   "dt": {
+    "h": "Keegan Crawford",
+    "a": "Adam Forde"
+   },
+   "res": {
+    "h": 91,
+    "a": 99,
+    "estado": "post",
+    "detalle": "Final",
+    "reloj": "",
+    "periodo": null,
+    "wp": null,
+    "corners": null,
+    "tarjetas": null
+   },
+   "libre": false
+  },
+  {
+   "eid": "tsdb-2565631",
+   "sport": "basquet",
+   "league": "EuroLiga",
+   "ruta": "tsdb",
+   "fuente": "tsdb",
+   "inicio": "2026-12-23T13:00:00-03:00",
+   "time": "13:00",
+   "home": "Dubai Basketball",
+   "away": "Panathinaikos BC",
+   "logo": {
+    "h": "https://r2.thesportsdb.com/images/media/team/badge/fgtnti1758215967.png",
+    "a": "https://r2.thesportsdb.com/images/media/team/badge/7cdjwz1767366987.png"
+   },
+   "rec": {},
+   "estado": "FT",
+   "p": null,
+   "cuotas": null,
+   "injuries": [],
+   "form": {},
+   "res": {
+    "h": 73,
+    "a": 70,
+    "estado": "post",
+    "detalle": "FT",
+    "corners": null,
+    "tarjetas": null
+   },
+   "check": {
+    "ganador": false,
+    "marcador": false,
+    "mercados": [
+     true,
+     false,
+     false
+    ],
+    "pick": false
+   },
+   "libre": false,
+   "tiene_ia": true,
+   "pb": {
+    "h": 32.0,
+    "a": 68.0
+   },
+   "ia": {
+    "prob": {
+     "h": 32.0,
+     "a": 68.0
+    },
+    "ganador": "a",
+    "confianza": "media",
+    "marcador": "82-89",
+    "mercados": [
+     {
+      "tipo": "puntos_menos",
+      "linea": 178.5,
+      "prob": 62.0,
+      "nombre": "Menos de 178,5 puntos"
+     },
+     {
+      "tipo": "handicap",
+      "linea": -6.5,
+      "prob": 58.0,
+      "equipo": "a",
+      "nombre": "Panathinaikos BC hándicap -6,5"
+     },
+     {
+      "tipo": "puntos_mas",
+      "linea": 165.5,
+      "prob": 65.0,
+      "nombre": "Más de 165,5 puntos"
+     }
+    ],
+    "razon": "Panathinaikos posee una profundidad de plantilla y una experiencia en EuroLiga muy superior a la del proyecto de Dubai, lo que debería imponerse en el marcador final.",
+    "opciones": [],
+    "pick": {
+     "tipo": "ganador",
+     "lado": "a",
+     "prob": 68.0,
+     "nombre": "Gana Panathinaikos BC"
+    }
+   },
+   "analysis": "Cómo llegan\nPanathinaikos se consolida como uno de los candidatos al título con una rotación de élite y un Net Rating positivo. Dubai Basketball, aunque ha mostrado destellos de competitividad como local, carece de la consistencia defensiva necesaria para frenar a un equipo de nivel top europeo.\n\nBajas y descanso\nAmbos equipos llegan con plantillas completas sin reportes de lesiones críticas. El descanso es equitativo, por lo que el factor físico no será determinante en esta ocasión.\n\nClaves del partido\nLa clave reside en la capacidad de Panathinaikos para controlar el ritmo y dominar el rebote defensivo. Dubai depende excesivamente de su acierto exterior, mientras que la visita tiene múltiples vías de anotación tanto en la pintura como en el perímetro.\n\nPredicción\nEl partido debería inclinarse hacia el equipo visitante por una diferencia de 7 a 9 puntos. Al no superar el 70% de probabilidad, se recomienda el hándicap alternativo para mayor seguridad.\nPosible ganador: visita (68%)\nPick con mejor pago: Panathinaikos -5.5 (62%)"
+  },
+  {
+   "eid": "401896717",
+   "sport": "futbol",
+   "league": "Superliga de Grecia",
+   "ruta": "soccer/gre.1",
+   "inicio": "2026-12-23T15:00:00-03:00",
+   "time": "15:00",
+   "home": "Olympiacos",
+   "away": "AEK Athens",
+   "logo": {
+    "h": "https://a.espncdn.com/i/teamlogos/soccer/500/435.png",
+    "a": "https://a.espncdn.com/i/teamlogos/soccer/500/887.png"
+   },
+   "tid": {
+    "h": "435",
+    "a": "887"
+   },
+   "rec": {
+    "h": "11-3-1",
+    "a": "10-4-1"
+   },
+   "estado": "Full Time",
+   "p": null,
+   "cuotas": null,
+   "casa": null,
+   "sede": {
+    "estadio": "Georgios Karaiskakis Stadium",
+    "ciudad": "Piraeus",
+    "pais": "Greece",
+    "interior": false
+   },
+   "form": {
+    "Olympiacos": "PGEGG",
+    "AEK Athens": "GEGGE"
+   },
+   "injuries": [],
+   "alin": {
+    "h": {
+     "formacion": "4-1-4-1",
+     "titulares": [
+      {
+       "n": "Stefan Ortega",
+       "corto": "S. Ortega",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/151855.png",
+       "num": "1",
+       "pos": "G",
+       "sale": false,
+       "entra": false
+      },
+      {
+       "n": "Marcus Holmgren Pedersen",
+       "corto": "M. Holmgren Pedersen",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/129285.png",
+       "num": "27",
+       "pos": "SUB",
+       "sale": false,
+       "entra": true,
+       "por": "Manolis Saliakas"
+      },
+      {
+       "n": "Bruno Onyemaechi",
+       "corto": "B. Onyemaechi",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/347628.png",
+       "num": "70",
+       "pos": "SUB",
+       "sale": false,
+       "entra": true,
+       "por": "Nayair Tiknizyan"
+      },
+      {
+       "n": "Santiago Hezze",
+       "corto": "S. Hezze",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/290539.png",
+       "num": "32",
+       "pos": "DM",
+       "sale": false,
+       "entra": false
+      },
+      {
+       "n": "Panagiotis Retsos",
+       "corto": "P. Retsos",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/233973.png",
+       "num": "45",
+       "pos": "CD-R",
+       "sale": false,
+       "entra": false
+      },
+      {
+       "n": "Lorenzo Pirola",
+       "corto": "L. Pirola",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/290069.png",
+       "num": "5",
+       "pos": "CD-L",
+       "sale": false,
+       "entra": false
+      },
+      {
+       "n": "Leon Bailey",
+       "corto": "L. Bailey",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/224809.png",
+       "num": "17",
+       "pos": "SUB",
+       "sale": false,
+       "entra": true,
+       "por": "Jota Silva"
+      },
+      {
+       "n": "Remo Freuler",
+       "corto": "R. Freuler",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/152600.png",
+       "num": "19",
+       "pos": "CM-R",
+       "sale": false,
+       "entra": false
+      },
+      {
+       "n": "Armando González",
+       "corto": "A. González",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/376110.png",
+       "num": "34",
+       "pos": "SUB",
+       "sale": false,
+       "entra": true,
+       "por": "Roman Yaremchuk"
+      },
+      {
+       "n": "Gustavo Sá",
+       "corto": "G. Sá",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/347406.png",
+       "num": "8",
+       "pos": "CM-L",
+       "sale": false,
+       "entra": false
+      },
+      {
+       "n": "Joel Roca",
+       "corto": "J. Roca",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/333232.png",
+       "num": "73",
+       "pos": "SUB",
+       "sale": false,
+       "entra": true,
+       "por": "Kostas Fortounis"
+      }
+     ],
+     "inicial": [
+      {
+       "n": "Stefan Ortega",
+       "corto": "S. Ortega",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/151855.png",
+       "num": "1",
+       "pos": "G",
+       "sale": false,
+       "entra": false
+      },
+      {
+       "n": "Manolis Saliakas",
+       "corto": "M. Saliakas",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/202696.png",
+       "num": "2",
+       "pos": "RB",
+       "sale": true,
+       "entra": false
+      },
+      {
+       "n": "Nayair Tiknizyan",
+       "corto": "N. Tiknizyan",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/266070.png",
+       "num": "71",
+       "pos": "LB",
+       "sale": true,
+       "entra": false
+      },
+      {
+       "n": "Santiago Hezze",
+       "corto": "S. Hezze",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/290539.png",
+       "num": "32",
+       "pos": "DM",
+       "sale": false,
+       "entra": false
+      },
+      {
+       "n": "Panagiotis Retsos",
+       "corto": "P. Retsos",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/233973.png",
+       "num": "45",
+       "pos": "CD-R",
+       "sale": false,
+       "entra": false
+      },
+      {
+       "n": "Lorenzo Pirola",
+       "corto": "L. Pirola",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/290069.png",
+       "num": "5",
+       "pos": "CD-L",
+       "sale": false,
+       "entra": false
+      },
+      {
+       "n": "Jota Silva",
+       "corto": "J. Silva",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/344692.png",
+       "num": "20",
+       "pos": "RM",
+       "sale": true,
+       "entra": false
+      },
+      {
+       "n": "Remo Freuler",
+       "corto": "R. Freuler",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/152600.png",
+       "num": "19",
+       "pos": "CM-R",
+       "sale": false,
+       "entra": false
+      },
+      {
+       "n": "Roman Yaremchuk",
+       "corto": "R. Yaremchuk",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/219543.png",
+       "num": "11",
+       "pos": "F",
+       "sale": true,
+       "entra": false
+      },
+      {
+       "n": "Gustavo Sá",
+       "corto": "G. Sá",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/347406.png",
+       "num": "8",
+       "pos": "CM-L",
+       "sale": false,
+       "entra": false
+      },
+      {
+       "n": "Kostas Fortounis",
+       "corto": "K. Fortounis",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/160020.png",
+       "num": "7",
+       "pos": "LM",
+       "sale": true,
+       "entra": false
+      }
+     ],
+     "suplentes": [
+      {
+       "n": "Marcus Holmgren Pedersen",
+       "corto": "M. Holmgren Pedersen",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/129285.png",
+       "num": "27",
+       "pos": "SUB",
+       "sale": false,
+       "entra": true,
+       "en_cancha": true
+      },
+      {
+       "n": "Joel Roca",
+       "corto": "J. Roca",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/333232.png",
+       "num": "73",
+       "pos": "SUB",
+       "sale": false,
+       "entra": true,
+       "en_cancha": true
+      },
+      {
+       "n": "David Carmo",
+       "corto": "D. Carmo",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/236301.png",
+       "num": "6",
+       "pos": "SUB",
+       "sale": false,
+       "entra": false,
+       "en_cancha": false
+      },
+      {
+       "n": "Gelson Martins",
+       "corto": "G. Martins",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/215319.png",
+       "num": "10",
+       "pos": "SUB",
+       "sale": false,
+       "entra": false,
+       "en_cancha": false
+      },
+      {
+       "n": "Lorenzo Scipioni",
+       "corto": "L. Scipioni",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/340198.png",
+       "num": "16",
+       "pos": "SUB",
+       "sale": false,
+       "entra": false,
+       "en_cancha": false
+      },
+      {
+       "n": "Armando González",
+       "corto": "A. González",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/376110.png",
+       "num": "34",
+       "pos": "SUB",
+       "sale": false,
+       "entra": true,
+       "en_cancha": true
+      },
+      {
+       "n": "Bruno Onyemaechi",
+       "corto": "B. Onyemaechi",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/347628.png",
+       "num": "70",
+       "pos": "SUB",
+       "sale": false,
+       "entra": true,
+       "en_cancha": true
+      },
+      {
+       "n": "Marius Mouandilmadji",
+       "corto": "M. Mouandilmadji",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/276831.png",
+       "num": "99",
+       "pos": "SUB",
+       "sale": false,
+       "entra": false,
+       "en_cancha": false
+      },
+      {
+       "n": "Leon Bailey",
+       "corto": "L. Bailey",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/224809.png",
+       "num": "17",
+       "pos": "SUB",
+       "sale": false,
+       "entra": true,
+       "en_cancha": true
+      },
+      {
+       "n": "Christos Filis",
+       "corto": "C. Filis",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/3102535.png",
+       "num": "77",
+       "pos": "SUB",
+       "sale": false,
+       "entra": false,
+       "en_cancha": false
+      },
+      {
+       "n": "Balsa Popovic",
+       "corto": "B. Popovic",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/379510.png",
+       "num": "31",
+       "pos": "SUB",
+       "sale": false,
+       "entra": false,
+       "en_cancha": false
+      },
+      {
+       "n": "Zinedin Smajlovic",
+       "corto": "Z. Smajlovic",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/365771.png",
+       "num": "4",
+       "pos": "SUB",
+       "sale": false,
+       "entra": false,
+       "en_cancha": false
+      }
+     ]
+    },
+    "a": {
+     "formacion": "4-4-2",
+     "titulares": [
+      {
+       "n": "Thomas Strakosha",
+       "corto": "T. Strakosha",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/180047.png",
+       "num": "1",
+       "pos": "G",
+       "sale": false,
+       "entra": false
+      },
+      {
+       "n": "Lazaros Rota",
+       "corto": "L. Rota",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/302487.png",
+       "num": "12",
+       "pos": "RB",
+       "sale": false,
+       "entra": false
+      },
+      {
+       "n": "Stavros Pilios",
+       "corto": "S. Pilios",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/285427.png",
+       "num": "3",
+       "pos": "LB",
+       "sale": false,
+       "entra": false
+      },
+      {
+       "n": "Razvan Marin",
+       "corto": "R. Marin",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/239738.png",
+       "num": "18",
+       "pos": "CM-R",
+       "sale": false,
+       "entra": false
+      },
+      {
+       "n": "Harold Moukoudi",
+       "corto": "H. Moukoudi",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/218951.png",
+       "num": "2",
+       "pos": "CD-R",
+       "sale": false,
+       "entra": false
+      },
+      {
+       "n": "Filipe Relvas",
+       "corto": "Filipe Relvas",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/324593.png",
+       "num": "44",
+       "pos": "CD-L",
+       "sale": false,
+       "entra": false
+      },
+      {
+       "n": "Dereck Kutesa",
+       "corto": "D. Kutesa",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/238490.png",
+       "num": "7",
+       "pos": "SUB",
+       "sale": false,
+       "entra": true,
+       "por": "Aboubakary Koita"
+      },
+      {
+       "n": "Barnabás Varga",
+       "corto": "B. Varga",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/246666.png",
+       "num": "19",
+       "pos": "SUB",
+       "sale": false,
+       "entra": true,
+       "por": "Milán Vitális"
+      },
+      {
+       "n": "Luka Jovic",
+       "corto": "L. Jovic",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/221332.png",
+       "num": "9",
+       "pos": "CF-L",
+       "sale": false,
+       "entra": false
+      },
+      {
+       "n": "João Mário",
+       "corto": "João Mário",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/169402.png",
+       "num": "23",
+       "pos": "SUB",
+       "sale": false,
+       "entra": true,
+       "por": "Zini"
+      },
+      {
+       "n": "Lovro Majer",
+       "corto": "L. Majer",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/237549.png",
+       "num": "14",
+       "pos": "SUB",
+       "sale": false,
+       "entra": true,
+       "por": "Mijat Gacinovic"
+      }
+     ],
+     "inicial": [
+      {
+       "n": "Thomas Strakosha",
+       "corto": "T. Strakosha",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/180047.png",
+       "num": "1",
+       "pos": "G",
+       "sale": false,
+       "entra": false
+      },
+      {
+       "n": "Lazaros Rota",
+       "corto": "L. Rota",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/302487.png",
+       "num": "12",
+       "pos": "RB",
+       "sale": false,
+       "entra": false
+      },
+      {
+       "n": "Stavros Pilios",
+       "corto": "S. Pilios",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/285427.png",
+       "num": "3",
+       "pos": "LB",
+       "sale": false,
+       "entra": false
+      },
+      {
+       "n": "Razvan Marin",
+       "corto": "R. Marin",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/239738.png",
+       "num": "18",
+       "pos": "CM-R",
+       "sale": false,
+       "entra": false
+      },
+      {
+       "n": "Harold Moukoudi",
+       "corto": "H. Moukoudi",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/218951.png",
+       "num": "2",
+       "pos": "CD-R",
+       "sale": false,
+       "entra": false
+      },
+      {
+       "n": "Filipe Relvas",
+       "corto": "Filipe Relvas",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/324593.png",
+       "num": "44",
+       "pos": "CD-L",
+       "sale": false,
+       "entra": false
+      },
+      {
+       "n": "Aboubakary Koita",
+       "corto": "A. Koita",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/260026.png",
+       "num": "11",
+       "pos": "RM",
+       "sale": true,
+       "entra": false
+      },
+      {
+       "n": "Milán Vitális",
+       "corto": "M. Vitális",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/364626.png",
+       "num": "27",
+       "pos": "CM-L",
+       "sale": true,
+       "entra": false
+      },
+      {
+       "n": "Luka Jovic",
+       "corto": "L. Jovic",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/221332.png",
+       "num": "9",
+       "pos": "CF-L",
+       "sale": false,
+       "entra": false
+      },
+      {
+       "n": "Zini",
+       "corto": "Zini",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/297754.png",
+       "num": "90",
+       "pos": "CF-R",
+       "sale": true,
+       "entra": false
+      },
+      {
+       "n": "Mijat Gacinovic",
+       "corto": "M. Gacinovic",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/192943.png",
+       "num": "8",
+       "pos": "LM",
+       "sale": true,
+       "entra": false
+      }
+     ],
+     "suplentes": [
+      {
+       "n": "Charalampos Lykogiannis",
+       "corto": "C. Lykogiannis",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/170670.png",
+       "num": "22",
+       "pos": "SUB",
+       "sale": false,
+       "entra": false,
+       "en_cancha": false
+      },
+      {
+       "n": "Christos Alexiou",
+       "corto": "C. Alexiou",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/387831.png",
+       "num": "5",
+       "pos": "SUB",
+       "sale": false,
+       "entra": false,
+       "en_cancha": false
+      },
+      {
+       "n": "Dereck Kutesa",
+       "corto": "D. Kutesa",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/238490.png",
+       "num": "7",
+       "pos": "SUB",
+       "sale": false,
+       "entra": true,
+       "en_cancha": true
+      },
+      {
+       "n": "Argyris Argyriou",
+       "corto": "A. Argyriou",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/3137951.png",
+       "num": "76",
+       "pos": "SUB",
+       "sale": false,
+       "entra": false,
+       "en_cancha": false
+      },
+      {
+       "n": "Martin Georgiev",
+       "corto": "M. Georgiev",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/391467.png",
+       "num": "15",
+       "pos": "SUB",
+       "sale": false,
+       "entra": false,
+       "en_cancha": false
+      },
+      {
+       "n": "Lovro Majer",
+       "corto": "L. Majer",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/237549.png",
+       "num": "14",
+       "pos": "SUB",
+       "sale": false,
+       "entra": true,
+       "en_cancha": true
+      },
+      {
+       "n": "Dimitrios Kaloskamis",
+       "corto": "D. Kaloskamis",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/366062.png",
+       "num": "17",
+       "pos": "SUB",
+       "sale": false,
+       "entra": false,
+       "en_cancha": false
+      },
+      {
+       "n": "Alberto Brignoli",
+       "corto": "A. Brignoli",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/175264.png",
+       "num": "91",
+       "pos": "SUB",
+       "sale": false,
+       "entra": false,
+       "en_cancha": false
+      },
+      {
+       "n": "João Mário",
+       "corto": "João Mário",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/169402.png",
+       "num": "23",
+       "pos": "SUB",
+       "sale": false,
+       "entra": true,
+       "en_cancha": true
+      },
+      {
+       "n": "Domagoj Vida",
+       "corto": "D. Vida",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/148110.png",
+       "num": "21",
+       "pos": "SUB",
+       "sale": false,
+       "entra": false,
+       "en_cancha": false
+      },
+      {
+       "n": "Barnabás Varga",
+       "corto": "B. Varga",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/246666.png",
+       "num": "19",
+       "pos": "SUB",
+       "sale": false,
+       "entra": true,
+       "en_cancha": true
+      },
+      {
+       "n": "Kaan Kairinen",
+       "corto": "K. Kairinen",
+       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/235669.png",
+       "num": "6",
+       "pos": "SUB",
+       "sale": false,
+       "entra": false,
+       "en_cancha": false
+      }
+     ]
+    }
+   },
+   "eventos": [
+    {
+     "min": "9'",
+     "tipo": "amarilla",
+     "eq": "h",
+     "j": "Nayair Tiknizyan",
+     "j2": null
+    },
+    {
+     "min": "11'",
+     "tipo": "cambio",
+     "eq": "h",
+     "j": "Joel Roca",
+     "j2": "Kostas Fortounis"
+    },
+    {
+     "min": "20'",
+     "tipo": "gol",
+     "eq": "h",
+     "j": "Joel Roca",
+     "j2": null
+    },
+    {
+     "min": "53'",
+     "tipo": "amarilla",
+     "eq": "h",
+     "j": "Santiago Hezze",
+     "j2": null
+    },
+    {
+     "min": "58'",
+     "tipo": "amarilla",
+     "eq": "a",
+     "j": "Filipe Relvas",
+     "j2": null
+    },
+    {
+     "min": "60'",
+     "tipo": "amarilla",
+     "eq": "a",
+     "j": "Milán Vitális",
+     "j2": null
+    },
+    {
+     "min": "65'",
+     "tipo": "cambio",
+     "eq": "a",
+     "j": "Lovro Majer",
+     "j2": "Mijat Gacinovic"
+    },
+    {
+     "min": "66'",
+     "tipo": "amarilla",
+     "eq": "h",
+     "j": "Manolis Saliakas",
+     "j2": null
+    },
+    {
+     "min": "72'",
+     "tipo": "cambio",
+     "eq": "h",
+     "j": "Bruno Onyemaechi",
+     "j2": "Nayair Tiknizyan"
+    },
+    {
+     "min": "73'",
+     "tipo": "cambio",
+     "eq": "h",
+     "j": "Armando González",
+     "j2": "Roman Yaremchuk"
+    },
+    {
+     "min": "74'",
+     "tipo": "cambio",
+     "eq": "a",
+     "j": "Barnabás Varga",
+     "j2": "Milán Vitális"
+    },
+    {
+     "min": "76'",
+     "tipo": "amarilla",
+     "eq": "a",
+     "j": "Stavros Pilios",
+     "j2": null
+    },
+    {
+     "min": "81'",
+     "tipo": "cambio",
+     "eq": "a",
+     "j": "João Mário",
+     "j2": "Zini"
+    },
+    {
+     "min": "82'",
+     "tipo": "cambio",
+     "eq": "a",
+     "j": "Dereck Kutesa",
+     "j2": "Aboubakary Koita"
+    },
+    {
+     "min": "87'",
+     "tipo": "cambio",
+     "eq": "h",
+     "j": "Leon Bailey",
+     "j2": "Jota Silva"
+    },
+    {
+     "min": "87'",
+     "tipo": "cambio",
+     "eq": "h",
+     "j": "Marcus Holmgren Pedersen",
+     "j2": "Manolis Saliakas"
+    },
+    {
+     "min": "90'+1'",
+     "tipo": "amarilla",
+     "eq": "h",
+     "j": "Gustavo Sá",
+     "j2": null
+    },
+    {
+     "min": "90'+2'",
+     "tipo": "amarilla",
+     "eq": "a",
+     "j": "João Mário",
+     "j2": null
+    },
+    {
+     "min": "90'+7'",
+     "tipo": "gol",
+     "eq": "a",
+     "j": "Lazaros Rota",
+     "j2": null
+    },
+    {
+     "min": "90'+11'",
+     "tipo": "amarilla",
+     "eq": "a",
+     "j": "Lazaros Rota",
+     "j2": null
+    }
+   ],
+   "res": {
+    "h": 1,
+    "a": 1,
+    "estado": "post",
+    "detalle": "FT",
+    "reloj": "",
+    "periodo": null,
+    "wp": null,
+    "corners": 9,
+    "tarjetas": 9
+   },
+   "check": {
+    "ganador": false,
+    "marcador": true,
+    "mercados": [
+     true,
+     false,
+     true
+    ],
+    "pick": true,
+    "opciones": [
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     false,
+     true,
+     true,
+     false,
+     true,
+     true,
+     null
+    ]
+   },
+   "libre": false,
+   "tiene_ia": true,
+   "pb": {
+    "h": 36.5,
+    "d": 34.5,
+    "a": 29.0
+   },
+   "ia": {
+    "prob": {
+     "h": 36.5,
+     "d": 34.5,
+     "a": 29.0
+    },
+    "ganador": "h",
+    "confianza": "baja",
+    "marcador": "1-1",
+    "mercados": [
+     {
+      "tipo": "goles_menos",
+      "linea": 2.5,
+      "prob": 70.0,
+      "nombre": "Menos de 2,5 goles"
+     },
+     {
+      "tipo": "ambos_marcan_no",
+      "linea": 0,
+      "prob": 52.0,
+      "nombre": "Ambos marcan: no"
+     },
+     {
+      "tipo": "handicap",
+      "linea": 0.5,
+      "prob": 63.5,
+      "equipo": "a",
+      "nombre": "AEK Athens hándicap +0,5"
+     }
+    ],
+    "razon": "La paridad estadística extrema entre ambos equipos y su solidez defensiva sugieren un encuentro cerrado donde el empate es el resultado más probable.",
+    "opciones": [
+     {
+      "tipo": "goles_menos",
+      "nombre": "Menos de 4,5 goles",
+      "prob": 95.8,
+      "linea": 4.5
+     },
+     {
+      "tipo": "goles_menos",
+      "nombre": "Menos de 3,5 goles",
+      "prob": 88.0,
+      "linea": 3.5
+     },
+     {
+      "tipo": "handicap",
+      "nombre": "AEK Athens hándicap +1,5",
+      "prob": 86.3,
+      "equipo": "a",
+      "linea": 1.5
+     },
+     {
+      "tipo": "goles_mas",
+      "nombre": "Más de 0,5 goles",
+      "prob": 83.2,
+      "linea": 0.5
+     },
+     {
+      "tipo": "goles_menos",
+      "nombre": "Menos de 2,5 goles",
+      "prob": 71.2,
+      "linea": 2.5
+     },
+     {
+      "tipo": "doble_1x",
+      "nombre": "Olympiacos o empate",
+      "prob": 71.0
+     },
+     {
+      "tipo": "doble_12",
+      "nombre": "No hay empate (gana cualquiera)",
+      "prob": 65.5
+     },
+     {
+      "tipo": "doble_x2",
+      "nombre": "AEK Athens o empate",
+      "prob": 63.5
+     },
+     {
+      "tipo": "equipo_mas",
+      "nombre": "Olympiacos anota más de 0,5 goles",
+      "prob": 62.5,
+      "equipo": "h",
+      "linea": 0.5
+     },
+     {
+      "tipo": "ambos_marcan_no",
+      "nombre": "Ambos marcan: no",
+      "prob": 61.8,
+      "linea": 0
+     },
+     {
+      "tipo": "equipo_mas",
+      "nombre": "AEK Athens anota más de 0,5 goles",
+      "prob": 58.9,
+      "equipo": "a",
+      "linea": 0.5
+     },
+     {
+      "tipo": "goles_mas",
+      "nombre": "Más de 1,5 goles",
+      "prob": 57.1,
+      "linea": 1.5
+     },
+     {
+      "tipo": "dnb",
+      "nombre": "Olympiacos (empate no apuesta)",
+      "prob": 55.7,
+      "equipo": "h"
+     }
+    ],
+    "pick": {
+     "tipo": "goles_menos",
+     "linea": 3.5,
+     "nombre": "Menos de 3,5 goles",
+     "prob": 88.0
+    }
+   },
+   "analysis": "Cómo llegan\nOlympiacos y AEK llegan con rendimientos casi idénticos, con 35 y 33 puntos respectivamente. Olympiacos promedia 2.14 goles a favor y 0.57 en contra, mientras que AEK registra 2.43 a favor y 0.57 en contra. Ambos equipos muestran una gran solidez defensiva que limita las oportunidades de gol.\n\nBajas y descanso\nAmbos equipos llegan con 3 días de descanso y sin reportes de bajas críticas, lo que permite que ambos planteles presenten su mejor versión táctica para este enfrentamiento directo en la parte alta de la tabla.\n\nClaves del partido\nEl clima con 68% de probabilidad de lluvia ligera y el estilo conservador de ambos equipos ante un rival directo sugiere un partido de pocos goles. El modelo matemático proyecta un marcador de 0-0, reflejando la alta probabilidad de un empate táctico donde el riesgo será mínimo.\n\nPredicción\nDado que el favorito no supera el 60% de probabilidad, no es recomendable apostar al ganador directo. La opción más segura es el mercado de menos de 2.5 goles, dada la eficiencia defensiva de ambos clubes. Posible ganador: Empate (34.5%)",
+   "vivo": {
+    "ts": "2026-12-23T16:52:56.471971-03:00",
+    "hora": "16:52",
+    "momento": "90'+3'",
+    "marcador": "1-0",
+    "texto": "Olympiacos sostiene una victoria sufrida por la mínima en los descuentos. El AEK presiona desesperadamente buscando el empate, lo que ha generado un partido muy cortado con ocho tarjetas. Con el tiempo casi cumplido, lo más probable es que el marcador no se mueva. La intensidad defensiva local prevalecerá para sellar los tres puntos en este cierre agónico de la Superliga.",
+    "proximo": "nadie"
+   }
+  },
+  {
+   "eid": "tsdb-2565632",
+   "sport": "basquet",
+   "league": "EuroLiga",
+   "ruta": "tsdb",
+   "fuente": "tsdb",
+   "inicio": "2026-12-23T15:00:00-03:00",
+   "time": "15:00",
+   "home": "BC Žalgiris",
+   "away": "Valencia Basket",
+   "logo": {
+    "h": "https://r2.thesportsdb.com/images/media/team/badge/dn7ouv1703960565.png",
+    "a": "https://r2.thesportsdb.com/images/media/team/badge/9qyc231536398868.png"
+   },
+   "rec": {},
+   "estado": "FT",
+   "p": null,
+   "cuotas": null,
+   "injuries": [],
+   "form": {},
+   "res": {
+    "h": 89,
+    "a": 96,
+    "estado": "post",
+    "detalle": "FT",
+    "corners": null,
+    "tarjetas": null
+   },
+   "check": {
+    "ganador": false,
+    "marcador": false,
+    "mercados": [
+     false,
+     false,
+     true
+    ],
+    "pick": true
+   },
+   "libre": false,
+   "tiene_ia": true,
+   "pb": {
+    "h": 58.0,
+    "a": 42.0
+   },
+   "ia": {
+    "prob": {
+     "h": 58.0,
+     "a": 42.0
+    },
+    "ganador": "h",
+    "confianza": "baja",
+    "marcador": "81-77",
+    "mercados": [
+     {
+      "tipo": "puntos_menos",
+      "linea": 165.5,
+      "prob": 62.0,
+      "nombre": "Menos de 165,5 puntos"
+     },
+     {
+      "tipo": "handicap",
+      "linea": -2.5,
+      "prob": 51.0,
+      "equipo": "h",
+      "nombre": "BC Žalgiris hándicap -2,5"
+     },
+     {
+      "tipo": "puntos_mas",
+      "linea": 155.5,
+      "prob": 68.0,
+      "nombre": "Más de 155,5 puntos"
+     }
+    ],
+    "razon": "Zalgiris mantiene una fortaleza defensiva superior en Kaunas, compensando la mayor capacidad ofensiva de Valencia con un ritmo de juego más controlado.",
+    "opciones": [],
+    "pick": {
+     "tipo": "puntos_mas",
+     "linea": 155.5,
+     "nombre": "Más de 155,5 puntos",
+     "prob": 68.0
+    }
+   },
+   "analysis": "Cómo llegan\nZalgiris llega con un rendimiento sólido en el Zalgirio Arena, basando su juego en una defensa física que permite pocos puntos fáciles. Valencia Basket muestra una ofensiva más dinámica pero con irregularidades defensivas fuera de casa, lo que equilibra la balanza.\n\nBajas y descanso\nAmbos equipos llegan con una carga de partidos similar en el calendario de Euroliga, sin bajas de estrellas confirmadas que alteren drásticamente el Net Rating proyectado para este enfrentamiento.\n\nClaves del partido\nLa clave será el control del rebote defensivo de Zalgiris y la capacidad de Valencia para imponer un ritmo alto de anotación. Si el partido se mantiene bajo los 160 puntos, la ventaja favorece al local por su estilo de juego pausado y eficiente.\n\nPredicción\nEl partido es sumamente parejo, con una diferencia de fuerza real menor a 3 puntos. No existe una ventaja clara para recomendar una apuesta directa al ganador. La opción más segura es el total de puntos bajo, dado que ambos equipos tienden a ajustar sus defensas en partidos de alta tensión. Posible ganador: BC Zalgiris 58 por ciento."
+  },
+  {
+   "eid": "401874412",
+   "sport": "americano",
+   "league": "NCAA Football",
+   "ruta": "football/college-football",
+   "inicio": "2026-12-23T16:00:00-03:00",
+   "time": "16:00",
+   "home": "Jacksonville State Gamecocks",
+   "away": "Louisiana Ragin' Cajuns",
+   "logo": {
+    "h": "https://a.espncdn.com/i/teamlogos/ncaa/500/55.png",
+    "a": "https://a.espncdn.com/i/teamlogos/ncaa/500/309.png"
+   },
+   "tid": {
+    "h": "55",
+    "a": "309"
+   },
+   "rec": {
+    "h": "10-3",
+    "a": "9-3"
+   },
+   "estado": "In Progress",
+   "p": null,
+   "cuotas": null,
+   "casa": null,
+   "sede": {
+    "estadio": "Caesars Superdome",
+    "ciudad": "New Orleans",
+    "pais": "USA",
+    "interior": false
+   },
+   "form": {},
+   "injuries": [],
+   "dt": {
+    "h": "Charles Kelly",
+    "a": "Michael Desormeaux"
+   },
+   "res": {
+    "h": 25,
+    "a": 31,
+    "estado": "post",
+    "detalle": "Final",
+    "reloj": "",
+    "periodo": null,
+    "wp": 0.0,
+    "corners": null,
+    "tarjetas": null
+   },
+   "check": {
+    "ganador": true,
+    "marcador": false,
+    "mercados": [
+     true,
+     false,
+     false
+    ],
+    "pick": false
+   },
+   "libre": false,
+   "tiene_ia": true,
+   "pb": {
+    "h": 48.0,
+    "a": 52.0
+   },
+   "ia": {
+    "prob": {
+     "h": 48.0,
+     "a": 52.0
+    },
+    "ganador": "a",
+    "confianza": "baja",
+    "marcador": "27-24",
+    "mercados": [
+     {
+      "tipo": "puntos_mas",
+      "linea": 43.5,
+      "prob": 62.0,
+      "nombre": "Más de 43,5 puntos"
+     },
+     {
+      "tipo": "handicap",
+      "linea": 3.5,
+      "prob": 58.0,
+      "equipo": "h",
+      "nombre": "Jacksonville State Gamecocks hándicap +3,5"
+     },
+     {
+      "tipo": "puntos_menos",
+      "linea": 52.5,
+      "prob": 65.0,
+      "nombre": "Menos de 52,5 puntos"
+     }
+    ],
+    "razon": "Louisiana muestra una racha de cuatro victorias consecutivas y una mayor solidez competitiva en una conferencia superior, compensando la localía de Jacksonville State.",
+    "opciones": [],
+    "pick": {
+     "tipo": "puntos_menos",
+     "linea": 52.5,
+     "nombre": "Menos de 52,5 puntos",
+     "prob": 65.0
+    }
+   },
+   "analysis": "Cómo llegan\nJacksonville State llega con un récord de 10-3, destacando su invicto de 6-0 en casa, aunque su nivel de competencia en Conference USA es inferior al de su rival. Louisiana, con marca de 9-3, cierra la temporada con una racha de cuatro victorias consecutivas, demostrando una forma reciente superior.\n\nBajas y descanso\nNo se reportan bajas críticas para ninguno de los dos programas. Ambos equipos llegan con tiempo de descanso estándar para un bowl game, lo que elimina la fatiga como factor diferencial.\n\nClaves del partido\nEl factor localía de Jacksonville State (+1.5 puntos) es contrarrestado por la mayor jerarquía de Louisiana en la Sun Belt. El clima con viento de 22.3 km/h y 39% de probabilidad de lluvia sugiere un juego controlado, favoreciendo ligeramente las defensas y limitando el juego aéreo profundo.\n\nPredicción\nEl partido es extremadamente parejo, con una diferencia de probabilidad menor al 5%. No hay un favorito claro que supere el 60%, por lo que la recomendación principal es buscar el hándicap positivo para el local o el total de puntos bajo, dado el clima y la naturaleza de los bowls. Posible ganador: Louisiana (52%). Pick con mejor pago: Jacksonville State +3.5 (58%).",
+   "vivo": {
+    "ts": "2026-12-23T18:42:55.843976-03:00",
+    "hora": "18:42",
+    "momento": "10:14 - 4th",
+    "marcador": "18-31",
+    "texto": "Los Ragin' Cajuns dominan con una ventaja de dos posesiones a falta de diez minutos. Jacksonville State necesita anotar rápido para mantenerse con vida, pero la defensa de Louisiana se ha mostrado sólida. Con una probabilidad de victoria local de apenas el 3%, la tendencia indica que Louisiana controlará el reloj y sellará su triunfo, superando el total de puntos proyectado inicialmente.",
+    "proximo": "a"
+   }
+  },
+  {
+   "eid": "tsdb-2565633",
+   "sport": "basquet",
+   "league": "EuroLiga",
+   "ruta": "tsdb",
+   "fuente": "tsdb",
+   "inicio": "2026-12-23T16:00:00-03:00",
+   "time": "16:00",
+   "home": "KK Crvena zvezda",
+   "away": "Baskonia",
+   "logo": {
+    "h": "https://r2.thesportsdb.com/images/media/team/badge/5tlez31767366440.png",
+    "a": "https://r2.thesportsdb.com/images/media/team/badge/p4x3o61767366090.png"
+   },
+   "rec": {},
+   "estado": "NS",
+   "p": null,
+   "cuotas": null,
+   "injuries": [],
+   "form": {},
+   "res": {
+    "h": 82,
+    "a": 73,
+    "estado": "post",
+    "detalle": "FT",
+    "corners": null,
+    "tarjetas": null
+   },
+   "check": {
+    "ganador": true,
+    "marcador": false,
+    "mercados": [
+     true,
+     false,
+     false
+    ],
+    "pick": false
+   },
+   "libre": false,
+   "tiene_ia": true,
+   "pb": {
+    "h": 58.0,
+    "a": 42.0
+   },
+   "ia": {
+    "prob": {
+     "h": 58.0,
+     "a": 42.0
+    },
+    "ganador": "h",
+    "confianza": "baja",
+    "marcador": "81-78",
+    "mercados": [
+     {
+      "tipo": "puntos_menos",
+      "linea": 165.5,
+      "prob": 62.0,
+      "nombre": "Menos de 165,5 puntos"
+     },
+     {
+      "tipo": "handicap",
+      "linea": 4.5,
+      "prob": 58.0,
+      "equipo": "a",
+      "nombre": "Baskonia hándicap +4,5"
+     },
+     {
+      "tipo": "puntos_mas",
+      "linea": 155.5,
+      "prob": 65.0,
+      "nombre": "Más de 155,5 puntos"
+     }
+    ],
+    "razon": "Crvena zvezda mantiene una ventaja competitiva en el Stark Arena gracias a su intensidad defensiva y el apoyo local, compensando la mayor profundidad de rotación del Baskonia.",
+    "opciones": [],
+    "pick": {
+     "tipo": "puntos_mas",
+     "linea": 155.5,
+     "nombre": "Más de 155,5 puntos",
+     "prob": 65.0
+    }
+   },
+   "analysis": "Cómo llegan\nCrvena zvezda muestra un rendimiento sólido en casa, basando su juego en una defensa física que limita el ritmo del rival. Baskonia llega con un estilo más dinámico y ofensivo, pero con inconsistencias marcadas al jugar fuera de Vitoria.\n\nBajas y descanso\nAmbos equipos gestionan plantillas largas pero con fatiga acumulada por el calendario de Euroliga. No se reportan bajas críticas de estrellas que alteren drásticamente la línea de 3 puntos de ventaja por localía.\n\nClaves del partido\nEl control del rebote defensivo por parte de los interiores serbios será vital para frenar las segundas oportunidades de Baskonia. La eficiencia en el tiro exterior del equipo visitante determinará si pueden cubrir el hándicap positivo.\n\nPredicción\nEl partido se proyecta como un duelo cerrado donde la localía es el factor diferenciador principal. Debido a la paridad en el nivel de juego, se recomienda optar por el hándicap a favor de la visita o el total de puntos bajo, evitando el ganador directo como apuesta principal. Posible ganador: KK Crvena zvezda (58%)."
+  },
+  {
+   "eid": "401874413",
+   "sport": "americano",
+   "league": "NCAA Football",
+   "ruta": "football/college-football",
+   "inicio": "2026-12-23T19:30:00-03:00",
+   "time": "19:30",
+   "home": "Air Force Falcons",
+   "away": "UTSA Roadrunners",
+   "logo": {
+    "h": "https://a.espncdn.com/i/teamlogos/ncaa/500/2005.png",
+    "a": "https://a.espncdn.com/i/teamlogos/ncaa/500/2636.png"
+   },
+   "tid": {
+    "h": "2005",
+    "a": "2636"
+   },
+   "rec": {
+    "h": "9-3",
+    "a": "11-2"
+   },
+   "estado": "Scheduled",
+   "p": {
+    "h": 50.0,
+    "a": 50.0
+   },
+   "cuotas": "Hándicap: AF -9.5 (el favorito da puntos con signo menos) · Total: 53.5 (Draft Kings)",
+   "casa": {
+    "total": 53.5
+   },
+   "sede": {
+    "estadio": "Amon G. Carter Stadium",
+    "ciudad": "Fort Worth",
+    "pais": "USA",
+    "interior": false
+   },
+   "form": {
+    "Air Force Falcons": "GGGGP",
+    "UTSA Roadrunners": "PGGGG"
+   },
+   "injuries": [],
+   "dt": {
+    "h": "Troy Calhoun",
+    "a": "Jeff Traylor"
+   },
+   "modelo": null,
+   "libre": false,
+   "tiene_ia": true,
+   "res": {
+    "h": 31,
+    "a": 7,
+    "estado": "post",
+    "detalle": "Final",
+    "reloj": "",
+    "periodo": null,
+    "wp": 1.0,
+    "corners": null,
+    "tarjetas": null
+   },
+   "check": {
+    "ganador": true,
+    "marcador": false,
+    "mercados": [
+     true,
+     false
+    ],
+    "pick": true
+   },
+   "ia": {
+    "prob": {
+     "h": 62.0,
+     "a": 38.0
+    },
+    "ganador": "h",
+    "confianza": "media",
+    "marcador": "31-24",
+    "mercados": [
+     {
+      "tipo": "puntos_menos",
+      "linea": 54.5,
+      "prob": 58.0,
+      "nombre": "Menos de 54,5 puntos"
+     },
+     {
+      "tipo": "handicap",
+      "linea": 10.5,
+      "prob": 60.0,
+      "equipo": "a",
+      "nombre": "UTSA Roadrunners hándicap +10,5"
+     }
+    ],
+    "razon": "Air Force posee una ventaja táctica en su sistema de juego terrestre y mayor solidez defensiva frente a un UTSA que, aunque viene en racha, enfrenta un nivel de competencia superior en Mountain West.",
+    "opciones": [],
+    "pick": {
+     "tipo": "ganador",
+     "lado": "h",
+     "prob": 62.0,
+     "nombre": "Gana Air Force Falcons"
+    }
+   },
+   "analysis": "Cómo llegan\nAir Force llega con un sólido récord de 9-3, destacando su fortaleza como local con un 6-1. UTSA presenta un 11-2 y una racha de 4 victorias consecutivas, aunque su nivel de oposición ha sido menor en su conferencia.\n\nBajas y descanso\nNo se reportan bajas críticas para ninguno de los dos equipos, lo que permite que ambos desplieguen sus esquemas tácticos completos. El descanso ha sido suficiente para ambos programas tras el cierre de temporada regular.\n\nClaves del partido\nEl control del reloj por parte de Air Force mediante su ataque terrestre será determinante. El viento de 26 km/h podría dificultar el juego aéreo de UTSA, favoreciendo el estilo de juego de los Falcons. La diferencia de 10 puntos impuesta por el mercado parece excesiva considerando la capacidad competitiva de UTSA.\n\nPredicción\nEl partido será más cerrado de lo que sugiere el hándicap de 10 puntos, favoreciendo un desarrollo de juego terrestre y posesiones largas. Se recomienda cubrir con el hándicap positivo de UTSA +10.5 debido a la paridad estadística.\nPosible ganador: Air Force Falcons (62%)",
+   "vivo": {
+    "ts": "2026-12-23T20:13:14.510797-03:00",
+    "hora": "20:13",
+    "momento": "15:00 - 2nd",
+    "marcador": "10-0",
+    "texto": "Air Force domina el encuentro 10-0 iniciando el segundo cuarto. La ofensiva terrestre de los Falcons está imponiendo condiciones y su probabilidad de victoria sube al 85%. UTSA necesita ajustar urgentemente su defensa para no quedar fuera de combate. Se espera un juego de pocos puntos, manteniendo la tendencia del 'under' y una victoria sólida para Air Force, quienes controlan el reloj y el ritmo del partido.",
+    "proximo": "h"
+   }
+  },
+  {
+   "eid": "mlb-871987",
+   "sport": "beisbol",
+   "league": "LBPRC Puerto Rico",
+   "nota": null,
+   "ruta": "mlbapi",
+   "fuente": "mlbapi",
+   "inicio": "2026-12-23T20:21:00-03:00",
+   "time": "20:21",
+   "home": "Cangrejeros de Santurce",
+   "away": "Criollos de Caguas",
+   "logo": {
+    "h": "https://www.mlbstatic.com/team-logos/685.svg",
+    "a": "https://www.mlbstatic.com/team-logos/686.svg"
+   },
+   "rec": {
+    "h": "13-22",
+    "a": "20-15"
+   },
+   "estado": "Scheduled",
+   "abridores": {
+    "h": null,
+    "a": null
+   },
+   "abridores_id": {
+    "h": null,
+    "a": null
+   },
+   "temporada": "2026",
+   "mlb_sid": 17,
+   "venue_id": 2535,
+   "p": null,
+   "cuotas": null,
+   "injuries": [],
+   "form": {},
+   "modelo": {
+    "prob": {
+     "h": 45.1,
+     "a": 54.9
+    },
+    "esperado": {
+     "h": 4.91,
+     "a": 5.57
+    },
+    "marcador": "4-5",
+    "total_esperado": 10.5,
+    "fuente": "modelo matemático (sin cuotas)",
+    "prob_modelo_puro": {
+     "h": 45.1,
+     "a": 54.9
+    }
+   },
+   "libre": false,
+   "tiene_ia": true,
+   "pb": {
+    "h": 44.0,
+    "a": 56.0
+   },
+   "res": {
+    "h": 5,
+    "a": 3,
+    "estado": "post",
+    "detalle": "Final",
+    "corners": null,
+    "tarjetas": null
+   },
+   "check": {
+    "ganador": false,
+    "marcador": false,
+    "mercados": [
+     false,
+     true,
+     true
+    ],
+    "pick": true,
+    "opciones": [
+     true,
+     false,
+     true,
+     true,
+     false
+    ]
+   },
+   "ia": {
+    "prob": {
+     "h": 44.0,
+     "a": 56.0
+    },
+    "ganador": "a",
+    "confianza": "baja",
+    "marcador": "4-6",
+    "mercados": [
+     {
+      "tipo": "puntos_mas",
+      "linea": 8.5,
+      "prob": 62.0,
+      "nombre": "Más de 8,5 carreras"
+     },
+     {
+      "tipo": "handicap",
+      "linea": 1.5,
+      "prob": 58.0,
+      "equipo": "h",
+      "nombre": "Cangrejeros de Santurce hándicap +1,5"
+     },
+     {
+      "tipo": "puntos_menos",
+      "linea": 12.5,
+      "prob": 70.0,
+      "nombre": "Menos de 12,5 carreras"
+     }
+    ],
+    "razon": "Criollos de Caguas mantiene una superioridad estadística clara con una diferencia de carreras de +0.94 frente al -1.0 de Santurce, reflejando mayor consistencia ofensiva y defensiva.",
+    "opciones": [
+     {
+      "tipo": "equipo_mas",
+      "nombre": "Cangrejeros de Santurce anota más de 3,5 carreras",
+      "prob": 72.2,
+      "equipo": "h",
+      "linea": 3.5
+     },
+     {
+      "tipo": "equipo_mas",
+      "nombre": "Criollos de Caguas anota más de 4,5 carreras",
+      "prob": 65.3,
+      "equipo": "a",
+      "linea": 4.5
+     },
+     {
+      "tipo": "puntos_menos",
+      "nombre": "Menos de 11,5 carreras",
+      "prob": 64.1,
+      "linea": 11.5
+     },
+     {
+      "tipo": "handicap",
+      "nombre": "Cangrejeros de Santurce hándicap +1,5",
+      "prob": 60.5,
+      "equipo": "h",
+      "linea": 1.5
+     },
+     {
+      "tipo": "puntos_mas",
+      "nombre": "Más de 9,5 carreras",
+      "prob": 60.1,
+      "linea": 9.5
+     }
+    ],
+    "pick": {
+     "tipo": "equipo_mas",
+     "linea": 3.5,
+     "equipo": "h",
+     "nombre": "Cangrejeros de Santurce anota más de 3,5 carreras",
+     "prob": 72.2
+    }
+   },
+   "analysis": "Cómo llegan\nCangrejeros de Santurce llega con una racha de 3 victorias, aunque su récord de 13-22 y su diferencial negativo de -1.0 por juego exponen fragilidades defensivas. Criollos de Caguas, con 20-15, es el tercer mejor equipo, destacando por anotar 5.51 carreras por juego.\n\nBajas y descanso\nNo se reportan bajas críticas. El descanso es estándar para ambos en esta etapa de la temporada, sin factores de fatiga extrema que alteren la rotación de pitcheo.\n\nClaves del partido\nLa capacidad de Caguas para limitar al rival a 4.57 carreras por juego será determinante ante una ofensiva de Santurce que permite casi 6 carreras por encuentro. El pitcheo de los Criollos es más sólido y debería controlar el ritmo, a pesar de la localía de Santurce.\n\nPredicción\nEl partido es competitivo y la ventaja de Caguas no alcanza el umbral de confianza alta debido a la volatilidad del béisbol invernal. Recomendamos el mercado de más de 8.5 carreras totales, dado que ambos equipos promedian ofensivas capaces de superar esa cifra combinada. Posible ganador: Criollos de Caguas (56%).",
+   "vivo": {
+    "ts": "2026-12-23T20:23:02.940536-03:00",
+    "hora": "20:23",
+    "momento": "Alta 1ª",
+    "marcador": "0-0",
+    "texto": "Arranca el duelo en el estadio. Los Cangrejeros de Santurce reciben a los Criollos de Caguas en un inicio de partido muy cerrado. Con el marcador 0-0 en la primera entrada, la tendencia sugiere un juego de pocas anotaciones inicialmente, pero con los Criollos como favoritos para llevarse la victoria. Se espera un encuentro competitivo donde las carreras llegarán conforme avance el pitcheo.",
+    "proximo": "a"
+   }
+  },
+  {
+   "eid": "mlb-871982",
+   "sport": "beisbol",
+   "league": "LBPRC Puerto Rico",
+   "nota": null,
+   "ruta": "mlbapi",
+   "fuente": "mlbapi",
+   "inicio": "2026-12-23T20:21:00-03:00",
+   "time": "20:21",
+   "home": "Gigantes de Carolina",
+   "away": "Leones de Ponce",
+   "logo": {
+    "h": "https://www.mlbstatic.com/team-logos/687.svg",
+    "a": "https://www.mlbstatic.com/team-logos/689.svg"
+   },
+   "rec": {
+    "h": "23-12",
+    "a": "21-14"
+   },
+   "estado": "Scheduled",
+   "abridores": {
+    "h": null,
+    "a": null
+   },
+   "abridores_id": {
+    "h": null,
+    "a": null
+   },
+   "temporada": "2026",
+   "mlb_sid": 17,
+   "venue_id": 3122,
+   "p": null,
+   "cuotas": null,
+   "injuries": [],
+   "form": {},
+   "modelo": {
+    "prob": {
+     "h": 51.9,
+     "a": 48.1
+    },
+    "esperado": {
+     "h": 5.65,
+     "a": 5.43
+    },
+    "marcador": "5-5",
+    "total_esperado": 11.1,
+    "fuente": "modelo matemático (sin cuotas)",
+    "prob_modelo_puro": {
+     "h": 51.9,
+     "a": 48.1
+    }
+   },
+   "libre": false,
+   "tiene_ia": true,
+   "pb": {
+    "h": 52.5,
+    "a": 47.5
+   },
+   "res": {
+    "h": 13,
+    "a": 12,
+    "estado": "post",
+    "detalle": "Final",
+    "corners": null,
+    "tarjetas": null
+   },
+   "check": {
+    "ganador": true,
+    "marcador": false,
+    "mercados": [
+     true,
+     true,
+     true
+    ],
+    "pick": false,
+    "opciones": [
+     false,
+     true,
+     true,
+     true,
+     false,
+     true
+    ]
+   },
+   "ia": {
+    "prob": {
+     "h": 52.5,
+     "a": 47.5
+    },
+    "ganador": "h",
+    "confianza": "baja",
+    "marcador": "6-5",
+    "mercados": [
+     {
+      "tipo": "puntos_mas",
+      "linea": 9.5,
+      "prob": 62.0,
+      "nombre": "Más de 9,5 carreras"
+     },
+     {
+      "tipo": "handicap",
+      "linea": 1.5,
+      "prob": 65.0,
+      "equipo": "a",
+      "nombre": "Leones de Ponce hándicap +1,5"
+     },
+     {
+      "tipo": "puntos_mas",
+      "linea": 10.5,
+      "prob": 51.0,
+      "nombre": "Más de 10,5 carreras"
+     }
+    ],
+    "razon": "Carolina mantiene una ligera ventaja estadística en casa y consistencia ofensiva, aunque la paridad en el diferencial de carreras hace que el encuentro sea extremadamente cerrado.",
+    "opciones": [
+     {
+      "tipo": "puntos_menos",
+      "nombre": "Menos de 12,5 carreras",
+      "prob": 68.0,
+      "linea": 12.5
+     },
+     {
+      "tipo": "equipo_mas",
+      "nombre": "Gigantes de Carolina anota más de 4,5 carreras",
+      "prob": 66.5,
+      "equipo": "h",
+      "linea": 4.5
+     },
+     {
+      "tipo": "handicap",
+      "nombre": "Leones de Ponce hándicap +1,5",
+      "prob": 65.2,
+      "equipo": "a",
+      "linea": 1.5
+     },
+     {
+      "tipo": "equipo_mas",
+      "nombre": "Leones de Ponce anota más de 4,5 carreras",
+      "prob": 63.1,
+      "equipo": "a",
+      "linea": 4.5
+     },
+     {
+      "tipo": "puntos_menos",
+      "nombre": "Menos de 11,5 carreras",
+      "prob": 57.0,
+      "linea": 11.5
+     },
+     {
+      "tipo": "puntos_mas",
+      "nombre": "Más de 10,5 carreras",
+      "prob": 55.0,
+      "linea": 10.5
+     }
+    ],
+    "pick": {
+     "tipo": "puntos_menos",
+     "linea": 12.5,
+     "nombre": "Menos de 12,5 carreras",
+     "prob": 68.0
+    }
+   },
+   "analysis": "Cómo llegan\nGigantes de Carolina lidera la tabla con un récord de 23-12 y un promedio de 6.23 carreras anotadas. Leones de Ponce llega segundo con 21-14 y una ofensiva ligeramente superior de 6.4 carreras por juego, aunque con un diferencial de 1.66 frente al 1.43 de Carolina.\n\nBajas y descanso\nNo se reportan bajas críticas. Ambos equipos mantienen sus rotaciones activas en esta etapa de la temporada, lo que sugiere que el rendimiento se mantendrá cercano a sus promedios de temporada.\n\nClaves del partido\nEl factor determinante es la capacidad de Carolina para capitalizar su localía, donde han ganado 10 de 16 juegos. Sin embargo, la ofensiva de Ponce es muy peligrosa y promedia más carreras por juego, lo que garantiza un duelo de alto puntaje. El bullpen será vital para cerrar un marcador que se proyecta muy ajustado.\n\nPredicción\nEl partido es sumamente parejo y no existe una ventaja clara que supere el 60 por ciento. Se recomienda evitar el ganador directo y optar por el total de carreras, ya que ambos equipos superan las 6 carreras anotadas por juego, haciendo que el total de 9.5 sea una opción sólida. Posible ganador: Gigantes de Carolina (52.5 por ciento)."
+  },
+  {
+   "eid": "mlb-871990",
+   "sport": "beisbol",
+   "league": "LBPRC Puerto Rico",
+   "nota": null,
+   "ruta": "mlbapi",
+   "fuente": "mlbapi",
+   "inicio": "2026-12-23T20:21:00-03:00",
+   "time": "20:21",
+   "home": "Indios de Mayaguez",
+   "away": "Senadores de San Juan",
+   "logo": {
+    "h": "https://www.mlbstatic.com/team-logos/688.svg",
+    "a": "https://www.mlbstatic.com/team-logos/4087.svg"
+   },
+   "rec": {
+    "h": "19-16",
+    "a": "9-26"
+   },
+   "estado": "Scheduled",
+   "abridores": {
+    "h": null,
+    "a": null
+   },
+   "abridores_id": {
+    "h": null,
+    "a": null
+   },
+   "temporada": "2026",
+   "mlb_sid": 17,
+   "venue_id": 3750,
+   "p": null,
+   "cuotas": null,
+   "injuries": [],
+   "form": {},
+   "modelo": {
+    "prob": {
+     "h": 62.1,
+     "a": 37.9
+    },
+    "esperado": {
+     "h": 5.87,
+     "a": 4.34
+    },
+    "marcador": "5-4",
+    "total_esperado": 10.2,
+    "fuente": "modelo matemático (sin cuotas)",
+    "prob_modelo_puro": {
+     "h": 62.1,
+     "a": 37.9
+    }
+   },
+   "libre": false,
+   "tiene_ia": true,
+   "pb": {
+    "h": 63.5,
+    "a": 36.5
+   },
+   "res": {
+    "h": 9,
+    "a": 0,
+    "estado": "post",
+    "detalle": "Final",
+    "corners": null,
+    "tarjetas": null
+   },
+   "check": {
+    "ganador": true,
+    "marcador": false,
+    "mercados": [
+     true,
+     true,
+     true
+    ],
+    "pick": true,
+    "opciones": [
+     true,
+     true,
+     false,
+     false,
+     true
+    ]
+   },
+   "ia": {
+    "prob": {
+     "h": 63.5,
+     "a": 36.5
+    },
+    "ganador": "h",
+    "confianza": "media",
+    "marcador": "6-4",
+    "mercados": [
+     {
+      "tipo": "puntos_mas",
+      "linea": 8.5,
+      "prob": 68.0,
+      "nombre": "Más de 8,5 carreras"
+     },
+     {
+      "tipo": "handicap",
+      "linea": -1.5,
+      "prob": 52.0,
+      "equipo": "h",
+      "nombre": "Indios de Mayaguez hándicap -1,5"
+     },
+     {
+      "tipo": "puntos_menos",
+      "linea": 11.5,
+      "prob": 65.0,
+      "nombre": "Menos de 11,5 carreras"
+     }
+    ],
+    "razon": "Los Indios poseen una ventaja de 2.45 carreras por juego en su diferencial respecto a los Senadores, quienes tienen el peor pitcheo de la liga con 6.54 carreras permitidas.",
+    "opciones": [
+     {
+      "tipo": "equipo_mas",
+      "nombre": "Indios de Mayaguez anota más de 4,5 carreras",
+      "prob": 69.7,
+      "equipo": "h",
+      "linea": 4.5
+     },
+     {
+      "tipo": "puntos_menos",
+      "nombre": "Menos de 11,5 carreras",
+      "prob": 67.3,
+      "linea": 11.5
+     },
+     {
+      "tipo": "equipo_mas",
+      "nombre": "Senadores de San Juan anota más de 3,5 carreras",
+      "prob": 63.0,
+      "equipo": "a",
+      "linea": 3.5
+     },
+     {
+      "tipo": "puntos_mas",
+      "nombre": "Más de 9,5 carreras",
+      "prob": 56.8,
+      "linea": 9.5
+     },
+     {
+      "tipo": "puntos_menos",
+      "nombre": "Menos de 10,5 carreras",
+      "prob": 55.7,
+      "linea": 10.5
+     }
+    ],
+    "pick": {
+     "tipo": "equipo_mas",
+     "linea": 4.5,
+     "equipo": "h",
+     "nombre": "Indios de Mayaguez anota más de 4,5 carreras",
+     "prob": 69.7
+    }
+   },
+   "analysis": "Cómo llegan\nLos Indios de Mayaguez llegan con un récord de 19-16, mostrando solidez en casa con 10-6 y un diferencial de carreras de -0.29. Por el contrario, los Senadores de San Juan atraviesan una crisis profunda con un récord de 9-26 y un diferencial negativo de -2.74, siendo el equipo más débil del torneo.\n\nBajas y descanso\nNo se reportan bajas críticas que alteren la estructura del juego, pero la disparidad en la profundidad del roster y el rendimiento del bullpen favorece claramente a Mayaguez, que ha mantenido una racha competitiva de 6-4 en sus últimos 10 encuentros.\n\nClaves del partido\nLa clave reside en la incapacidad de San Juan para contener ofensivas rivales, permitiendo 6.54 carreras por juego. Mayaguez, anotando 4.86, debería superar fácilmente su promedio ante un pitcheo visitante que no encuentra estabilidad.\n\nPredicción\nEl modelo matemático proyecta un marcador de 5-4, validando la superioridad local. Dado que el favorito no supera el umbral del 65% para confianza alta, la apuesta más segura es el total de carreras superior a 8.5, aprovechando la fragilidad defensiva de la visita.\nPosible ganador: local (63.5%)"
+  },
+  {
+   "eid": "401910172",
+   "sport": "basquet",
+   "league": "NBA",
+   "ruta": "basketball/nba",
+   "inicio": "2026-12-23T21:00:00-03:00",
+   "time": "21:00",
+   "home": "Atlanta Hawks",
+   "away": "Detroit Pistons",
+   "logo": {
+    "h": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/atl.png",
+    "a": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/det.png"
+   },
+   "tid": {
+    "h": "1",
+    "a": "8"
+   },
+   "rec": {
+    "h": "17-11",
+    "a": "17-12"
+   },
+   "estado": "Scheduled",
+   "p": {
+    "h": 54.2,
+    "a": 45.8
+   },
+   "cuotas": "Hándicap: ATL -2.5 (el favorito da puntos con signo menos) · Total: 219.5 (Draft Kings)",
+   "casa": {
+    "fav": "h",
+    "linea": 2.5,
+    "total": 219.5
+   },
+   "sede": {
+    "estadio": "State Farm Arena",
+    "ciudad": "Atlanta",
+    "pais": null,
+    "interior": false
+   },
+   "form": {
+    "Atlanta Hawks": "GPGGP",
+    "Detroit Pistons": "PPGPG"
+   },
+   "injuries": [
+    "Atlanta Hawks: Aaron Wiggins: Out - Achilles",
+    "Atlanta Hawks: Mouhamed Gueye: Out - Foot",
+    "Atlanta Hawks: CJ McCollum: Out - Calf",
+    "Atlanta Hawks: Jalen Johnson: Out - Ankle (JUGADOR CLAVE)",
+    "Atlanta Hawks: Asa Newell: Out - Toe",
+    "Detroit Pistons: Jalen Duren: Out - Hamstring",
+    "Detroit Pistons: Cade Cunningham: Out - Knee",
+    "Detroit Pistons: Taurean Prince: Out - Knee"
+   ],
+   "dt": {
+    "h": "Quin Snyder",
+    "a": "J.B. Bickerstaff"
+   },
+   "modelo": {
+    "prob": {
+     "h": 55.5,
+     "a": 44.5
+    },
+    "margen_local": 4.0,
+    "total_esperado": 222.4,
+    "fuente": "mercado 65% + modelo 35%",
+    "prob_modelo_puro": {
+     "h": 63.0,
+     "a": 37.0
+    }
+   },
+   "libre": false,
+   "tiene_ia": true,
+   "res": {
+    "h": 129,
+    "a": 102,
+    "estado": "post",
+    "detalle": "Final",
+    "reloj": "",
+    "periodo": null,
+    "wp": 1.0,
+    "corners": null,
+    "tarjetas": null
+   },
+   "check": {
+    "ganador": true,
+    "marcador": false,
+    "mercados": [
+     false,
+     false,
+     true
+    ],
+    "pick": true,
+    "opciones": [
+     true,
+     true,
+     false,
+     true,
+     false,
+     true,
+     true,
+     false,
+     false
+    ]
+   },
+   "ia": {
+    "prob": {
+     "h": 53.0,
+     "a": 47.0
+    },
+    "ganador": "h",
+    "confianza": "baja",
+    "marcador": "112-110",
+    "mercados": [
+     {
+      "tipo": "puntos_menos",
+      "linea": 219.5,
+      "prob": 56.0,
+      "nombre": "Menos de 219,5 puntos"
+     },
+     {
+      "tipo": "handicap",
+      "linea": 1.5,
+      "prob": 54.0,
+      "equipo": "a",
+      "nombre": "Detroit Pistons hándicap +1,5"
+     },
+     {
+      "tipo": "puntos_mas",
+      "linea": 208.5,
+      "prob": 62.0,
+      "nombre": "Más de 208,5 puntos"
+     }
+    ],
+    "razon": "Atlanta aprovecha la localia y el cansancio de Detroit, a pesar de sus importantes bajas.",
+    "opciones": [
+     {
+      "tipo": "puntos_mas",
+      "nombre": "Más de 209,5 puntos",
+      "prob": 76.3,
+      "linea": 209.5
+     },
+     {
+      "tipo": "puntos_mas",
+      "nombre": "Más de 214,5 puntos",
+      "prob": 67.0,
+      "linea": 214.5
+     },
+     {
+      "tipo": "puntos_menos",
+      "nombre": "Menos de 229,5 puntos",
+      "prob": 65.3,
+      "linea": 229.5
+     },
+     {
+      "tipo": "handicap",
+      "nombre": "Atlanta Hawks hándicap -0,5",
+      "prob": 61.5,
+      "equipo": "h",
+      "linea": -0.5
+     },
+     {
+      "tipo": "handicap",
+      "nombre": "Detroit Pistons hándicap +6,5",
+      "prob": 58.3,
+      "equipo": "a",
+      "linea": 6.5
+     },
+     {
+      "tipo": "puntos_mas",
+      "nombre": "Más de 219,5 puntos (línea de la casa)",
+      "prob": 56.4,
+      "linea": 219.5,
+      "casa": true
+     },
+     {
+      "tipo": "handicap",
+      "nombre": "Atlanta Hawks hándicap -2,5 (línea de la casa)",
+      "prob": 55.0,
+      "equipo": "h",
+      "linea": -2.5,
+      "casa": true
+     },
+     {
+      "tipo": "handicap",
+      "nombre": "Detroit Pistons hándicap +2,5 (línea de la casa)",
+      "prob": 45.0,
+      "equipo": "a",
+      "linea": 2.5,
+      "casa": true
+     },
+     {
+      "tipo": "puntos_menos",
+      "nombre": "Menos de 219,5 puntos (línea de la casa)",
+      "prob": 43.6,
+      "linea": 219.5,
+      "casa": true
+     }
+    ],
+    "pick": {
+     "tipo": "puntos_mas",
+     "linea": 209.5,
+     "nombre": "Más de 209,5 puntos",
+     "prob": 76.3
+    }
+   },
+   "analysis": "Cómo llegan\nAtlanta Hawks esta cuarto con record de 17-11 y diferencia de 1.93 puntos. Detroit Pistons esta quinto con 17-12 y mejor diferencia de 3.97 puntos por partido.\nBajas y descanso\nAtlanta no tiene a Jalen Johnson ni a CJ McCollum. Detroit sufre la baja de Jalen Duren y Cade Cunningham, ademas de jugar su segunda noche consecutiva en back-to-back con cero dias de descanso.\nClaves del partido\nEl cansancio de Detroit por jugar ayer es un factor critico, aunque su diferencia de puntos esta temporada es superior a la de Atlanta. Los Hawks descansaron dos dias.\nPredicción\nAl ser un duelo muy parejo con probabilidades cercanas al cincuenta por ciento, el margen es estrecho. La mejor opcion por valor es ir con los puntos de la visita o un total moderado.\nPosible ganador: Atlanta Hawks (53 por ciento)"
+  },
+  {
+   "eid": "401910173",
+   "sport": "basquet",
+   "league": "NBA",
+   "ruta": "basketball/nba",
+   "inicio": "2026-12-23T21:00:00-03:00",
+   "time": "21:00",
+   "home": "Orlando Magic",
+   "away": "Charlotte Hornets",
+   "logo": {
+    "h": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/orl.png",
+    "a": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/cha.png"
+   },
+   "tid": {
+    "h": "19",
+    "a": "30"
+   },
+   "rec": {
+    "h": "15-13",
+    "a": "10-18"
+   },
+   "estado": "Scheduled",
+   "p": {
+    "h": 63.1,
+    "a": 36.9
+   },
+   "cuotas": "Hándicap: ORL -3.5 (el favorito da puntos con signo menos) · Total: 208.5 (Draft Kings)",
+   "casa": {
+    "fav": "h",
+    "linea": 3.5,
+    "total": 208.5
+   },
+   "sede": {
+    "estadio": "Kia Center",
+    "ciudad": "Orlando",
+    "pais": null,
+    "interior": false
+   },
+   "form": {
+    "Orlando Magic": "GPGPG",
+    "Charlotte Hornets": "GGGPG"
+   },
+   "injuries": [
+    "Orlando Magic: Jase Richardson: Out - Concussion",
+    "Orlando Magic: Franz Wagner: Out - Ankle (JUGADOR CLAVE)",
+    "Orlando Magic: Paolo Banchero: Out - Ankle",
+    "Orlando Magic: Goga Bitadze: Out - Pectoral",
+    "Orlando Magic: Noah Penda: Out - Hamstring",
+    "Charlotte Hornets: Moussa Diabate: Out - Concussion (JUGADOR CLAVE)",
+    "Charlotte Hornets: Kon Knueppel: Out - Hamstring"
+   ],
+   "dt": {
+    "h": "Sean Sweeney",
+    "a": "Charles Lee"
+   },
+   "modelo": {
+    "prob": {
+     "h": 64.4,
+     "a": 35.6
+    },
+    "margen_local": 5.2,
+    "total_esperado": 215.2,
+    "fuente": "mercado 65% + modelo 35%",
+    "prob_modelo_puro": {
+     "h": 66.8,
+     "a": 33.2
+    }
+   },
+   "libre": false,
+   "tiene_ia": true,
+   "res": {
+    "h": 114,
+    "a": 129,
+    "estado": "post",
+    "detalle": "Final",
+    "reloj": "",
+    "periodo": null,
+    "wp": 0.0,
+    "corners": null,
+    "tarjetas": null
+   },
+   "check": {
+    "ganador": false,
+    "marcador": false,
+    "mercados": [
+     false,
+     false,
+     true
+    ],
+    "pick": true,
+    "opciones": [
+     true,
+     true,
+     true,
+     false,
+     true,
+     false,
+     false,
+     true
+    ]
+   },
+   "ia": {
+    "prob": {
+     "h": 61.5,
+     "a": 38.5
+    },
+    "ganador": "h",
+    "confianza": "media",
+    "marcador": "108-103",
+    "mercados": [
+     {
+      "tipo": "puntos_menos",
+      "linea": 208.5,
+      "prob": 58.0,
+      "nombre": "Menos de 208,5 puntos"
+     },
+     {
+      "tipo": "handicap",
+      "linea": -3.5,
+      "prob": 52.0,
+      "equipo": "h",
+      "nombre": "Orlando Magic hándicap -3,5"
+     },
+     {
+      "tipo": "puntos_mas",
+      "linea": 198.5,
+      "prob": 70.0,
+      "nombre": "Más de 198,5 puntos"
+     }
+    ],
+    "razon": "Orlando Magic mantiene una sólida localía a pesar de sus bajas y Charlotte Hornets sufre jugando fuera de casa con un registro de 2-9.",
+    "opciones": [
+     {
+      "tipo": "puntos_mas",
+      "nombre": "Más de 198,5 puntos",
+      "prob": 82.3,
+      "linea": 198.5
+     },
+     {
+      "tipo": "puntos_mas",
+      "nombre": "Más de 203,5 puntos",
+      "prob": 74.2,
+      "linea": 203.5
+     },
+     {
+      "tipo": "puntos_mas",
+      "nombre": "Más de 208,5 puntos (línea de la casa)",
+      "prob": 64.5,
+      "linea": 208.5,
+      "casa": true
+     },
+     {
+      "tipo": "handicap",
+      "nombre": "Orlando Magic hándicap -1,5",
+      "prob": 62.1,
+      "equipo": "h",
+      "linea": -1.5
+     },
+     {
+      "tipo": "handicap",
+      "nombre": "Charlotte Hornets hándicap +7,5",
+      "prob": 57.6,
+      "equipo": "a",
+      "linea": 7.5
+     },
+     {
+      "tipo": "puntos_menos",
+      "nombre": "Menos de 218,5 puntos",
+      "prob": 57.3,
+      "linea": 218.5
+     },
+     {
+      "tipo": "handicap",
+      "nombre": "Orlando Magic hándicap -3,5 (línea de la casa)",
+      "prob": 55.6,
+      "equipo": "h",
+      "linea": -3.5,
+      "casa": true
+     },
+     {
+      "tipo": "handicap",
+      "nombre": "Charlotte Hornets hándicap +3,5 (línea de la casa)",
+      "prob": 44.4,
+      "equipo": "a",
+      "linea": 3.5,
+      "casa": true
+     }
+    ],
+    "pick": {
+     "tipo": "puntos_mas",
+     "linea": 198.5,
+     "nombre": "Más de 198,5 puntos",
+     "prob": 82.3
+    }
+   },
+   "analysis": "Cómo llegan\nOrlando Magic sexto en el este con record de 15-13 recibe a Charlotte Hornets catorceavo con 10-18. Orlando anota 109.43 puntos y recibe 108.54 por juego.\nBajas y descanso\nOrlando sufre ausencias importantes como Paolo Banchero y Franz Wagner. Charlotte no cuenta con Moussa Diabate. Ambos equipos llegan con dos días de descanso y tres partidos en la última semana.\nClaves del partido\nLos Hornets muestran un pobre desempeño como visitantes con 2-9, mientras que los Magic a pesar de las bajas ofensivas compensan con una defensa que concede 108.54 puntos por encuentro.\nPredicción\nAunque Orlando es favorito con 61.5 por ciento, las bajas de Banchero y Wagner reducen nuestra confianza a media. La mejor alternativa es buscar un marcador contenido dado el perfil defensivo de ambos equipos.\nPosible ganador: Orlando Magic (61.5 por ciento)"
+  },
+  {
+   "eid": "401910174",
+   "sport": "basquet",
+   "league": "NBA",
+   "ruta": "basketball/nba",
+   "inicio": "2026-12-23T21:00:00-03:00",
+   "time": "21:00",
+   "home": "Washington Wizards",
+   "away": "Cleveland Cavaliers",
+   "logo": {
+    "h": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/wsh.png",
+    "a": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/cle.png"
+   },
+   "tid": {
+    "h": "27",
+    "a": "5"
+   },
+   "rec": {
+    "h": "11-19",
+    "a": "13-17"
+   },
+   "estado": "Scheduled",
+   "p": {
+    "h": 31.6,
+    "a": 68.4
+   },
+   "cuotas": "Hándicap: CLE -8.5 (el favorito da puntos con signo menos) · Total: 225.5 (Draft Kings)",
+   "casa": {
+    "fav": "a",
+    "linea": 8.5,
+    "total": 225.5
+   },
+   "sede": {
+    "estadio": "Capital One Arena",
+    "ciudad": "Washington",
+    "pais": null,
+    "interior": false
+   },
+   "form": {
+    "Washington Wizards": "PPGPG",
+    "Cleveland Cavaliers": "PGPGG"
+   },
+   "injuries": [
+    "Washington Wizards: Anthony Davis: Day-To-Day - Back (JUGADOR CLAVE)",
+    "Washington Wizards: Tristan Vukcevic: Out - Hip",
+    "Washington Wizards: Justin Champagnie: Out - Foot",
+    "Washington Wizards: Jamir Watkins: Out - Knee",
+    "Cleveland Cavaliers: Jaylon Tyson: Out - Ankle",
+    "Cleveland Cavaliers: Peyton Watson: Day-To-Day - Back",
+    "Cleveland Cavaliers: Nae'Qwan Tomlin: Out - Back"
+   ],
+   "dt": {
+    "h": "Adam Caporn",
+    "a": "Kenny Atkinson"
+   },
+   "modelo": {
+    "prob": {
+     "h": 38.3,
+     "a": 61.7
+    },
+    "margen_local": -2.0,
+    "total_esperado": 227.8,
+    "fuente": "mercado 65% + modelo 35%",
+    "prob_modelo_puro": {
+     "h": 43.5,
+     "a": 56.5
+    }
+   },
+   "libre": false,
+   "tiene_ia": true,
+   "res": {
+    "h": 112,
+    "a": 125,
+    "estado": "post",
+    "detalle": "Final",
+    "reloj": "",
+    "periodo": null,
+    "wp": 0.0,
+    "corners": null,
+    "tarjetas": null
+   },
+   "check": {
+    "ganador": true,
+    "marcador": false,
+    "mercados": [
+     false,
+     true,
+     true
+    ],
+    "pick": false,
+    "opciones": [
+     false,
+     false,
+     true,
+     false,
+     false,
+     true,
+     false,
+     true,
+     false
+    ]
+   },
+   "ia": {
+    "prob": {
+     "h": 36.0,
+     "a": 64.0
+    },
+    "ganador": "a",
+    "confianza": "media",
+    "marcador": "110-117",
+    "mercados": [
+     {
+      "tipo": "puntos_menos",
+      "linea": 227.5,
+      "prob": 55.0,
+      "nombre": "Menos de 227,5 puntos"
+     },
+     {
+      "tipo": "handicap",
+      "linea": -7.5,
+      "prob": 52.0,
+      "equipo": "a",
+      "nombre": "Cleveland Cavaliers hándicap -7,5"
+     },
+     {
+      "tipo": "puntos_mas",
+      "linea": 215.5,
+      "prob": 68.0,
+      "nombre": "Más de 215,5 puntos"
+     }
+    ],
+    "razon": "Cleveland cuenta con una ventaja significativa de descanso y una mayor eficiencia ofensiva frente a unos Wizards que juegan en noches consecutivas.",
+    "opciones": [
+     {
+      "tipo": "handicap",
+      "nombre": "Washington Wizards hándicap +12,5",
+      "prob": 80.9,
+      "equipo": "h",
+      "linea": 12.5
+     },
+     {
+      "tipo": "handicap",
+      "nombre": "Washington Wizards hándicap +10,5",
+      "prob": 76.1,
+      "equipo": "h",
+      "linea": 10.5
+     },
+     {
+      "tipo": "puntos_mas",
+      "nombre": "Más de 215,5 puntos",
+      "prob": 75.3,
+      "linea": 215.5
+     },
+     {
+      "tipo": "handicap",
+      "nombre": "Washington Wizards hándicap +8,5 (línea de la casa)",
+      "prob": 70.6,
+      "equipo": "h",
+      "linea": 8.5,
+      "casa": true
+     },
+     {
+      "tipo": "puntos_menos",
+      "nombre": "Menos de 235,5 puntos",
+      "prob": 66.6,
+      "linea": 235.5
+     },
+     {
+      "tipo": "puntos_mas",
+      "nombre": "Más de 220,5 puntos",
+      "prob": 65.7,
+      "linea": 220.5
+     },
+     {
+      "tipo": "puntos_menos",
+      "nombre": "Menos de 230,5 puntos",
+      "prob": 56.0,
+      "linea": 230.5
+     },
+     {
+      "tipo": "puntos_mas",
+      "nombre": "Más de 225,5 puntos (línea de la casa)",
+      "prob": 55.1,
+      "linea": 225.5,
+      "casa": true
+     },
+     {
+      "tipo": "puntos_menos",
+      "nombre": "Menos de 225,5 puntos (línea de la casa)",
+      "prob": 44.9,
+      "linea": 225.5,
+      "casa": true
+     }
+    ],
+    "pick": {
+     "tipo": "handicap",
+     "linea": 12.5,
+     "equipo": "h",
+     "nombre": "Washington Wizards hándicap +12,5",
+     "prob": 80.9
+    }
+   },
+   "analysis": "Cómo llegan\nCleveland llega con dos días de descanso y una racha de dos victorias, manteniendo un diferencial de -2.0 puntos. Washington, por el contrario, jugó anoche y arrastra un diferencial negativo de -5.93 por partido, reflejando su inconsistencia defensiva al permitir 114.73 puntos por encuentro.\n\nBajas y descanso\nEl factor determinante es el calendario: Washington disputa su tercer partido en siete días y viene de jugar ayer, lo que históricamente reduce su rendimiento defensivo. Cleveland no presenta bajas críticas, mientras que Washington tiene ausencias en su rotación profunda que limitan su capacidad de respuesta ante un equipo más fresco.\n\nClaves del partido\nLa ventaja de frescura de los Cavaliers les permitirá imponer un ritmo más alto. Washington promedia 108.8 puntos a favor, pero su fatiga acumulada sugiere que sufrirán para contener el ataque de Cleveland, que promedia 115.0 puntos. La defensa de los Wizards, que permite 114.73 puntos, será el punto de quiebre.\n\nPredicción\nCleveland debería cubrir la línea de -7.5 dada la disparidad en el descanso y la calidad de plantilla. El total de 227.5 puntos parece ajustado, inclinándose ligeramente hacia el under por el cansancio de los locales.\nPosible ganador: visita (64.0%)\nPick con mejor pago: Cleveland -7.5 (52.0%)"
+  },
+  {
+   "eid": "401910175",
+   "sport": "basquet",
+   "league": "NBA",
+   "ruta": "basketball/nba",
+   "inicio": "2026-12-23T21:30:00-03:00",
+   "time": "21:30",
+   "home": "Boston Celtics",
+   "away": "Portland Trail Blazers",
+   "logo": {
+    "h": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/bos.png",
+    "a": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/por.png"
+   },
+   "tid": {
+    "h": "2",
+    "a": "22"
+   },
+   "rec": {
+    "h": "21-8",
+    "a": "17-12"
+   },
+   "estado": "Scheduled",
+   "p": {
+    "h": 76.8,
+    "a": 23.2
+   },
+   "cuotas": "Hándicap: BOS -10.5 (el favorito da puntos con signo menos) · Total: 215.5 (Draft Kings)",
+   "casa": {
+    "fav": "h",
+    "linea": 10.5,
+    "total": 215.5
+   },
+   "sede": {
+    "estadio": "TD Garden",
+    "ciudad": "Boston",
+    "pais": null,
+    "interior": false
+   },
+   "form": {
+    "Boston Celtics": "GGGGG",
+    "Portland Trail Blazers": "PPGGP"
+   },
+   "injuries": [
+    "Boston Celtics: Amari Williams: Out - Teeth",
+    "Boston Celtics: Neemias Queta: Day-To-Day - Knee (JUGADOR CLAVE)",
+    "Portland Trail Blazers: Ja Morant: Out - Nose",
+    "Portland Trail Blazers: Robert Williams III: Day-To-Day - Knee",
+    "Portland Trail Blazers: Damian Lillard: Out - Calf",
+    "Portland Trail Blazers: Vit Krejci: Out - Ankle",
+    "Portland Trail Blazers: Shaedon Sharpe: Out - Knee"
+   ],
+   "dt": {
+    "h": "Joe Mazzulla",
+    "a": "Micah Nori"
+   },
+   "modelo": {
+    "prob": {
+     "h": 73.9,
+     "a": 26.1
+    },
+    "margen_local": 5.8,
+    "total_esperado": 221.0,
+    "fuente": "mercado 65% + modelo 35%",
+    "prob_modelo_puro": {
+     "h": 68.6,
+     "a": 31.4
+    }
+   },
+   "libre": false,
+   "tiene_ia": true,
+   "res": {
+    "h": 107,
+    "a": 104,
+    "estado": "post",
+    "detalle": "Final/OT",
+    "reloj": "",
+    "periodo": null,
+    "wp": 1.0,
+    "corners": null,
+    "tarjetas": null
+   },
+   "check": {
+    "ganador": true,
+    "marcador": false,
+    "mercados": [
+     false,
+     false,
+     true
+    ],
+    "pick": true,
+    "opciones": [
+     true,
+     true,
+     true,
+     true,
+     true,
+     false,
+     true
+    ]
+   },
+   "ia": {
+    "prob": {
+     "h": 78.5,
+     "a": 21.5
+    },
+    "ganador": "h",
+    "confianza": "alta",
+    "marcador": "119-108",
+    "mercados": [
+     {
+      "tipo": "handicap",
+      "linea": -9.5,
+      "prob": 62.0,
+      "equipo": "h",
+      "nombre": "Boston Celtics hándicap -9,5"
+     },
+     {
+      "tipo": "puntos_mas",
+      "linea": 215.5,
+      "prob": 68.0,
+      "nombre": "Más de 215,5 puntos"
+     },
+     {
+      "tipo": "puntos_menos",
+      "linea": 225.5,
+      "prob": 65.0,
+      "nombre": "Menos de 225,5 puntos"
+     }
+    ],
+    "razon": "Boston es el equipo más dominante de la liga con una racha de 9 victorias y una diferencia de puntos de +9.31, mientras que Portland llega con múltiples bajas críticas que anulan su capacidad competitiva.",
+    "opciones": [
+     {
+      "tipo": "puntos_mas",
+      "nombre": "Más de 205,5 puntos",
+      "prob": 80.5,
+      "linea": 205.5
+     },
+     {
+      "tipo": "handicap",
+      "nombre": "Portland Trail Blazers hándicap +14,5",
+      "prob": 76.6,
+      "equipo": "a",
+      "linea": 14.5
+     },
+     {
+      "tipo": "puntos_mas",
+      "nombre": "Más de 210,5 puntos",
+      "prob": 72.0,
+      "linea": 210.5
+     },
+     {
+      "tipo": "handicap",
+      "nombre": "Portland Trail Blazers hándicap +12,5",
+      "prob": 71.2,
+      "equipo": "a",
+      "linea": 12.5
+     },
+     {
+      "tipo": "handicap",
+      "nombre": "Portland Trail Blazers hándicap +10,5 (línea de la casa)",
+      "prob": 65.2,
+      "equipo": "a",
+      "linea": 10.5,
+      "casa": true
+     },
+     {
+      "tipo": "puntos_mas",
+      "nombre": "Más de 215,5 puntos (línea de la casa)",
+      "prob": 62.0,
+      "linea": 215.5,
+      "casa": true
+     },
+     {
+      "tipo": "puntos_menos",
+      "nombre": "Menos de 225,5 puntos",
+      "prob": 59.9,
+      "linea": 225.5
+     }
+    ],
+    "pick": {
+     "tipo": "ganador",
+     "lado": "h",
+     "prob": 78.5,
+     "nombre": "Gana Boston Celtics"
+    }
+   },
+   "analysis": "Cómo llegan / Boston Celtics lidera la Conferencia Este con un récord de 21-8 y una racha de 9 victorias consecutivas, manteniendo un diferencial de +9.31 puntos por partido. Portland, con 17-12, muestra una inconsistencia marcada con 4-6 en sus últimos 10 encuentros.\n\nBajas y descanso / Ambos equipos llegan con 2 días de descanso, pero la situación de las plantillas es dispar. Portland sufre la baja confirmada de su estrella Damian Lillard, además de Shaedon Sharpe, lo que reduce drásticamente su techo ofensivo. Boston solo reporta a Neemias Queta como duda, manteniendo su núcleo intacto.\n\nClaves del partido / La diferencia de eficiencia es abismal. Boston promedia 113.83 puntos a favor y solo 104.52 en contra. Sin Lillard, Portland carece de la capacidad para seguir el ritmo de anotación de los Celtics, quienes además son muy fuertes en casa con un 11-2.\n\nPredicción / Boston debería cubrir el hándicap de -9.5 puntos dado el desequilibrio en el talento disponible. El total de 215.5 puntos parece accesible para el ataque local, incluso si Portland tiene dificultades para anotar.\nPick con mejor pago: Boston Celtics -9.5 (62%)"
+  },
+  {
+   "eid": "401910176",
+   "sport": "basquet",
+   "league": "NBA",
+   "ruta": "basketball/nba",
+   "inicio": "2026-12-23T21:30:00-03:00",
+   "time": "21:30",
+   "home": "Brooklyn Nets",
+   "away": "San Antonio Spurs",
+   "logo": {
+    "h": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/bkn.png",
+    "a": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/sa.png"
+   },
+   "tid": {
+    "h": "17",
+    "a": "24"
+   },
+   "rec": {
+    "h": "11-18",
+    "a": "25-6"
+   },
+   "estado": "Scheduled",
+   "p": {
+    "h": 16.8,
+    "a": 83.2
+   },
+   "cuotas": "Hándicap: SA -11.5 (el favorito da puntos con signo menos) · Total: 215.5 (Draft Kings)",
+   "casa": {
+    "fav": "a",
+    "linea": 11.5,
+    "total": 215.5
+   },
+   "sede": {
+    "estadio": "Barclays Center",
+    "ciudad": "Brooklyn",
+    "pais": null,
+    "interior": false
+   },
+   "form": {
+    "Brooklyn Nets": "GPPGG",
+    "San Antonio Spurs": "GGPGG"
+   },
+   "injuries": [
+    "Brooklyn Nets: Nolan Traore: Out - Hamstring",
+    "San Antonio Spurs: Maliq Brown: Day-To-Day - Lower Leg",
+    "San Antonio Spurs: Jayden Quaintance: Out - Knee",
+    "San Antonio Spurs: De'Aaron Fox: Out - Hamstring",
+    "San Antonio Spurs: Keldon Johnson: Out - Hamstring"
+   ],
+   "dt": {
+    "h": "Jordi Fernandez",
+    "a": "Mitch Johnson"
+   },
+   "modelo": {
+    "prob": {
+     "h": 21.8,
+     "a": 78.2
+    },
+    "margen_local": -4.7,
+    "total_esperado": 223.9,
+    "fuente": "mercado 65% + modelo 35%",
+    "prob_modelo_puro": {
+     "h": 34.7,
+     "a": 65.3
+    }
+   },
+   "libre": false,
+   "tiene_ia": true,
+   "res": {
+    "h": 90,
+    "a": 94,
+    "estado": "post",
+    "detalle": "Final",
+    "reloj": "",
+    "periodo": null,
+    "wp": 0.0,
+    "corners": null,
+    "tarjetas": null
+   },
+   "check": {
+    "ganador": true,
+    "marcador": false,
+    "mercados": [
+     true,
+     false,
+     false
+    ],
+    "pick": true,
+    "opciones": [
+     false,
+     true,
+     false,
+     true,
+     true,
+     false,
+     false
+    ]
+   },
+   "ia": {
+    "prob": {
+     "h": 22.0,
+     "a": 78.0
+    },
+    "ganador": "a",
+    "confianza": "alta",
+    "marcador": "108-121",
+    "mercados": [
+     {
+      "tipo": "puntos_menos",
+      "linea": 220.5,
+      "prob": 62.0,
+      "nombre": "Menos de 220,5 puntos"
+     },
+     {
+      "tipo": "handicap",
+      "linea": -11.5,
+      "prob": 60.0,
+      "equipo": "a",
+      "nombre": "San Antonio Spurs hándicap -11,5"
+     },
+     {
+      "tipo": "puntos_mas",
+      "linea": 212.5,
+      "prob": 65.0,
+      "nombre": "Más de 212,5 puntos"
+     }
+    ],
+    "razon": "San Antonio domina con un diferencial de +10.1 puntos por partido frente al -4.34 de Brooklyn, reflejando una superioridad estadística clara a pesar de las bajas.",
+    "opciones": [
+     {
+      "tipo": "puntos_mas",
+      "nombre": "Más de 205,5 puntos",
+      "prob": 84.7,
+      "linea": 205.5
+     },
+     {
+      "tipo": "handicap",
+      "nombre": "Brooklyn Nets hándicap +15,5",
+      "prob": 81.6,
+      "equipo": "h",
+      "linea": 15.5
+     },
+     {
+      "tipo": "puntos_mas",
+      "nombre": "Más de 210,5 puntos",
+      "prob": 77.2,
+      "linea": 210.5
+     },
+     {
+      "tipo": "handicap",
+      "nombre": "Brooklyn Nets hándicap +13,5",
+      "prob": 76.8,
+      "equipo": "h",
+      "linea": 13.5
+     },
+     {
+      "tipo": "handicap",
+      "nombre": "Brooklyn Nets hándicap +11,5 (línea de la casa)",
+      "prob": 71.5,
+      "equipo": "h",
+      "linea": 11.5,
+      "casa": true
+     },
+     {
+      "tipo": "puntos_mas",
+      "nombre": "Más de 215,5 puntos (línea de la casa)",
+      "prob": 68.0,
+      "linea": 215.5,
+      "casa": true
+     },
+     {
+      "tipo": "puntos_mas",
+      "nombre": "Más de 220,5 puntos",
+      "prob": 57.5,
+      "linea": 220.5
+     }
+    ],
+    "pick": {
+     "tipo": "ganador",
+     "lado": "a",
+     "prob": 78.0,
+     "nombre": "Gana San Antonio Spurs"
+    }
+   },
+   "analysis": "Cómo llegan\nSan Antonio lidera la Conferencia Oeste con un balance de 25-6 y una eficiencia ofensiva superior, promediando 116.26 puntos por partido. Brooklyn, por su parte, ocupa la posición 12 del Este con un récord negativo de 11-18 y una defensa que permite 114.86 puntos por noche.\n\nBajas y descanso\nSan Antonio enfrenta bajas sensibles como De'Aaron Fox y Keldon Johnson, lo cual limita su rotación. Brooklyn cuenta con Day'Ron Sharpe en duda, factor que debilita su pintura. Ambos equipos llegan con un día de descanso, lo que garantiza condiciones físicas óptimas para el ritmo de juego.\n\nClaves del partido\nLa diferencia de 14.4 puntos en el diferencial neto es el factor determinante. San Antonio es un equipo de élite en la carretera con 13-2, mientras que Brooklyn sufre en casa con 4-10. La capacidad de los Spurs para mantener su eficiencia defensiva será clave para cubrir el hándicap de 11.5 puntos.\n\nPredicción\nLa superioridad de San Antonio es evidente en todas las métricas de eficiencia. Aunque las bajas de los Spurs podrían ajustar el marcador, su profundidad y consistencia deberían ser suficientes para ganar con holgura. Posible ganador: visita (78%). Pick con mejor pago: San Antonio -11.5 (60%)."
+  },
+  {
+   "eid": "401910177",
+   "sport": "basquet",
+   "league": "NBA",
+   "ruta": "basketball/nba",
+   "inicio": "2026-12-23T21:30:00-03:00",
+   "time": "21:30",
+   "home": "Miami Heat",
+   "away": "Chicago Bulls",
+   "logo": {
+    "h": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/mia.png",
+    "a": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/chi.png"
+   },
+   "tid": {
+    "h": "14",
+    "a": "4"
+   },
+   "rec": {
+    "h": "20-9",
+    "a": "12-17"
+   },
+   "estado": "Scheduled",
+   "p": {
+    "h": 75.8,
+    "a": 24.2
+   },
+   "cuotas": "Hándicap: MIA -8.5 (el favorito da puntos con signo menos) · Total: 236.5 (Draft Kings)",
+   "casa": {
+    "fav": "h",
+    "linea": 8.5,
+    "total": 236.5
+   },
+   "sede": {
+    "estadio": "Kaseya Center",
+    "ciudad": "Miami",
+    "pais": null,
+    "interior": false
+   },
+   "form": {
+    "Miami Heat": "GPGGG",
+    "Chicago Bulls": "PGGPP"
+   },
+   "injuries": [
+    "Chicago Bulls: Patrick Williams: Day-To-Day - Hamstring",
+    "Chicago Bulls: Caleb Wilson: Out - Hand",
+    "Chicago Bulls: Noa Essengue: Day-To-Day - Hip",
+    "Chicago Bulls: Jalen Smith: Out - Calf (JUGADOR CLAVE)"
+   ],
+   "dt": {
+    "h": "Erik Spoelstra",
+    "a": "Tiago Splitter"
+   },
+   "modelo": {
+    "prob": {
+     "h": 73.6,
+     "a": 26.4
+    },
+    "margen_local": 6.1,
+    "total_esperado": 234.4,
+    "fuente": "mercado 65% + modelo 35%",
+    "prob_modelo_puro": {
+     "h": 69.4,
+     "a": 30.6
+    }
+   },
+   "libre": false,
+   "tiene_ia": true,
+   "res": {
+    "h": 110,
+    "a": 143,
+    "estado": "post",
+    "detalle": "Final",
+    "reloj": "",
+    "periodo": null,
+    "wp": 0.001,
+    "corners": null,
+    "tarjetas": null
+   },
+   "check": {
+    "ganador": false,
+    "marcador": false,
+    "mercados": [
+     false,
+     false,
+     true
+    ],
+    "pick": false,
+    "opciones": [
+     false,
+     true,
+     true,
+     false,
+     true,
+     true,
+     true,
+     false,
+     false,
+     true,
+     false
+    ]
+   },
+   "ia": {
+    "prob": {
+     "h": 74.5,
+     "a": 25.5
+    },
+    "ganador": "h",
+    "confianza": "alta",
+    "marcador": "121-113",
+    "mercados": [
+     {
+      "tipo": "puntos_menos",
+      "linea": 237.5,
+      "prob": 62.0,
+      "nombre": "Menos de 237,5 puntos"
+     },
+     {
+      "tipo": "handicap",
+      "linea": -8.5,
+      "prob": 54.0,
+      "equipo": "h",
+      "nombre": "Miami Heat hándicap -8,5"
+     },
+     {
+      "tipo": "puntos_mas",
+      "linea": 225.5,
+      "prob": 70.0,
+      "nombre": "Más de 225,5 puntos"
+     }
+    ],
+    "razon": "Miami mantiene una solidez defensiva superior en casa y Chicago pierde a su mejor jugador interior, Jalen Smith, lo que facilita el dominio de Miami en la pintura.",
+    "opciones": [
+     {
+      "tipo": "puntos_menos",
+      "nombre": "Menos de 246,5 puntos",
+      "prob": 74.9,
+      "linea": 246.5
+     },
+     {
+      "tipo": "handicap",
+      "nombre": "Chicago Bulls hándicap +12,5",
+      "prob": 70.3,
+      "equipo": "a",
+      "linea": 12.5
+     },
+     {
+      "tipo": "puntos_mas",
+      "nombre": "Más de 226,5 puntos",
+      "prob": 67.0,
+      "linea": 226.5
+     },
+     {
+      "tipo": "puntos_menos",
+      "nombre": "Menos de 241,5 puntos",
+      "prob": 65.3,
+      "linea": 241.5
+     },
+     {
+      "tipo": "handicap",
+      "nombre": "Chicago Bulls hándicap +10,5",
+      "prob": 64.3,
+      "equipo": "a",
+      "linea": 10.5
+     },
+     {
+      "tipo": "handicap",
+      "nombre": "Chicago Bulls hándicap +8,5 (línea de la casa)",
+      "prob": 57.9,
+      "equipo": "a",
+      "linea": 8.5,
+      "casa": true
+     },
+     {
+      "tipo": "puntos_mas",
+      "nombre": "Más de 231,5 puntos",
+      "prob": 56.4,
+      "linea": 231.5
+     },
+     {
+      "tipo": "handicap",
+      "nombre": "Miami Heat hándicap -4,5",
+      "prob": 55.3,
+      "equipo": "h",
+      "linea": -4.5
+     },
+     {
+      "tipo": "puntos_menos",
+      "nombre": "Menos de 236,5 puntos (línea de la casa)",
+      "prob": 54.6,
+      "linea": 236.5,
+      "casa": true
+     },
+     {
+      "tipo": "puntos_mas",
+      "nombre": "Más de 236,5 puntos (línea de la casa)",
+      "prob": 45.4,
+      "linea": 236.5,
+      "casa": true
+     },
+     {
+      "tipo": "handicap",
+      "nombre": "Miami Heat hándicap -8,5 (línea de la casa)",
+      "prob": 42.1,
+      "equipo": "h",
+      "linea": -8.5,
+      "casa": true
+     }
+    ],
+    "pick": {
+     "tipo": "ganador",
+     "lado": "h",
+     "prob": 74.5,
+     "nombre": "Gana Miami Heat"
+    }
+   },
+   "analysis": "Cómo llegan\nMiami Heat llega con una racha de 3 victorias y un sólido récord de 13-3 en casa, promediando 118.79 puntos a favor. Chicago Bulls, con marca de 12-17, muestra inconsistencia con 5-5 en sus últimos 10 juegos y una defensa que permite 119.17 puntos por partido.\n\nBajas y descanso\nAmbos equipos llegan con 2 días de descanso, lo que elimina la fatiga como factor. La baja de Jalen Smith en Chicago es crítica, ya que es un jugador clave en su rotación, mientras que Miami no reporta bajas de impacto, manteniendo su núcleo intacto.\n\nClaves del partido\nLa diferencia de 7.17 puntos por partido entre ambos equipos refleja la brecha de calidad. Miami aprovecha su localía para controlar el ritmo, mientras que Chicago sufrirá para contener el ataque de Miami sin su pívot titular, lo que debería traducirse en una ventaja constante para los locales.\n\nPredicción\nMiami es superior en ejecución y profundidad. El modelo sugiere un margen de 6.1 puntos, pero la ausencia de Smith inclina la balanza hacia una victoria cómoda de los locales. Pick con mejor pago: Miami Heat Hándicap -6.5 (62%). Posible ganador: Miami Heat (74.5%)."
+  },
+  {
+   "eid": "401910178",
+   "sport": "basquet",
+   "league": "NBA",
+   "ruta": "basketball/nba",
+   "inicio": "2026-12-23T21:30:00-03:00",
+   "time": "21:30",
+   "home": "New York Knicks",
+   "away": "Utah Jazz",
+   "logo": {
+    "h": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/ny.png",
+    "a": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/utah.png"
+   },
+   "tid": {
+    "h": "18",
+    "a": "26"
+   },
+   "rec": {
+    "h": "15-14",
+    "a": "7-23"
+   },
+   "estado": "Scheduled",
+   "p": {
+    "h": 70.6,
+    "a": 29.4
+   },
+   "cuotas": "Hándicap: NY -6.5 (el favorito da puntos con signo menos) · Total: 224.5 (Draft Kings)",
+   "casa": {
+    "fav": "h",
+    "linea": 6.5,
+    "total": 224.5
+   },
+   "sede": {
+    "estadio": "Madison Square Garden",
+    "ciudad": "New York",
+    "pais": null,
+    "interior": false
+   },
+   "form": {
+    "New York Knicks": "PGGPP",
+    "Utah Jazz": "PPPPP"
+   },
+   "injuries": [
+    "New York Knicks: Miles McBride: Out - Groin",
+    "New York Knicks: Landry Shamet: Out - Calf",
+    "New York Knicks: Jalen Brunson: Day-To-Day - Wrist (JUGADOR CLAVE)",
+    "New York Knicks: Mohamed Diawara: Out - Calf",
+    "New York Knicks: Jordan Clarkson: Out - Foot",
+    "Utah Jazz: Josh Green: Out - Ankle",
+    "Utah Jazz: Darryn Peterson: Out - Groin"
+   ],
+   "dt": {
+    "h": "Mike Brown",
+    "a": "Will Hardy"
+   },
+   "modelo": {
+    "prob": {
+     "h": 71.1,
+     "a": 28.9
+    },
+    "margen_local": 7.0,
+    "total_esperado": 221.9,
+    "fuente": "mercado 65% + modelo 35%",
+    "prob_modelo_puro": {
+     "h": 72.1,
+     "a": 27.9
+    }
+   },
+   "libre": false,
+   "tiene_ia": true,
+   "res": {
+    "h": 114,
+    "a": 127,
+    "estado": "post",
+    "detalle": "Final",
+    "reloj": "",
+    "periodo": null,
+    "wp": 0.0,
+    "corners": null,
+    "tarjetas": null
+   },
+   "check": {
+    "ganador": false,
+    "marcador": false,
+    "mercados": [
+     false,
+     false,
+     true
+    ],
+    "pick": false,
+    "opciones": [
+     false,
+     false,
+     true,
+     false,
+     true,
+     false,
+     false,
+     true,
+     true,
+     false,
+     true,
+     true
+    ]
+   },
+   "ia": {
+    "prob": {
+     "h": 68.0,
+     "a": 32.0
+    },
+    "ganador": "h",
+    "confianza": "media",
+    "marcador": "115-108",
+    "mercados": [
+     {
+      "tipo": "puntos_menos",
+      "linea": 223.5,
+      "prob": 58.0,
+      "nombre": "Menos de 223,5 puntos"
+     },
+     {
+      "tipo": "handicap",
+      "linea": -7.5,
+      "prob": 52.0,
+      "equipo": "h",
+      "nombre": "New York Knicks hándicap -7,5"
+     },
+     {
+      "tipo": "puntos_mas",
+      "linea": 213.5,
+      "prob": 65.0,
+      "nombre": "Más de 213,5 puntos"
+     }
+    ],
+    "razon": "Los Knicks mantienen una ventaja de 9 puntos en diferencia por partido frente a un Jazz que sufre defensivamente fuera de casa.",
+    "opciones": [
+     {
+      "tipo": "puntos_menos",
+      "nombre": "Menos de 234,5 puntos",
+      "prob": 75.8,
+      "linea": 234.5
+     },
+     {
+      "tipo": "puntos_menos",
+      "nombre": "Menos de 229,5 puntos",
+      "prob": 66.4,
+      "linea": 229.5
+     },
+     {
+      "tipo": "puntos_mas",
+      "nombre": "Más de 214,5 puntos",
+      "prob": 66.0,
+      "linea": 214.5
+     },
+     {
+      "tipo": "handicap",
+      "nombre": "New York Knicks hándicap -2,5",
+      "prob": 64.6,
+      "equipo": "h",
+      "linea": -2.5
+     },
+     {
+      "tipo": "handicap",
+      "nombre": "Utah Jazz hándicap +10,5",
+      "prob": 61.5,
+      "equipo": "a",
+      "linea": 10.5
+     },
+     {
+      "tipo": "handicap",
+      "nombre": "New York Knicks hándicap -4,5",
+      "prob": 58.3,
+      "equipo": "h",
+      "linea": -4.5
+     },
+     {
+      "tipo": "puntos_menos",
+      "nombre": "Menos de 224,5 puntos (línea de la casa)",
+      "prob": 55.7,
+      "linea": 224.5,
+      "casa": true
+     },
+     {
+      "tipo": "puntos_mas",
+      "nombre": "Más de 219,5 puntos",
+      "prob": 55.3,
+      "linea": 219.5
+     },
+     {
+      "tipo": "handicap",
+      "nombre": "Utah Jazz hándicap +8,5",
+      "prob": 55.0,
+      "equipo": "a",
+      "linea": 8.5
+     },
+     {
+      "tipo": "handicap",
+      "nombre": "New York Knicks hándicap -6,5 (línea de la casa)",
+      "prob": 51.7,
+      "equipo": "h",
+      "linea": -6.5,
+      "casa": true
+     },
+     {
+      "tipo": "handicap",
+      "nombre": "Utah Jazz hándicap +6,5 (línea de la casa)",
+      "prob": 48.3,
+      "equipo": "a",
+      "linea": 6.5,
+      "casa": true
+     },
+     {
+      "tipo": "puntos_mas",
+      "nombre": "Más de 224,5 puntos (línea de la casa)",
+      "prob": 44.3,
+      "linea": 224.5,
+      "casa": true
+     }
+    ],
+    "pick": {
+     "tipo": "puntos_menos",
+     "linea": 234.5,
+     "nombre": "Menos de 234,5 puntos",
+     "prob": 75.8
+    }
+   },
+   "analysis": "Cómo llegan\nLos Knicks llegan con un récord de 15-14 y una diferencia de puntos positiva de 2.45, aunque con una racha de dos derrotas. Utah es uno de los peores equipos de la liga con 7-23 y una diferencia negativa de -6.6 puntos por partido, además de acumular cinco derrotas consecutivas.\n\nBajas y descanso\nAmbos equipos llegan con buen descanso tras 2 y 3 días respectivamente. La incertidumbre principal es Jalen Brunson, quien está listado como duda por una molestia en la muñeca; su ausencia reduciría drásticamente la eficiencia ofensiva de Nueva York.\n\nClaves del partido\nLa defensa de los Knicks, que permite 106.59 puntos, debería controlar a un Utah que promedia 110.83 pero que sufre mucho en la carretera (4-11). La ventaja de localía de los Knicks y la incapacidad de Utah para cerrar partidos son determinantes.\n\nPredicción\nAunque los Knicks son superiores, la posible baja de Brunson sugiere cautela. El mercado de puntos totales bajo 223.5 es la opción más sólida dado el ritmo de juego proyectado. Posible ganador: New York Knicks (68%).\nPick con mejor pago: Knicks -7.5 (52%)."
+  },
+  {
+   "eid": "401910179",
+   "sport": "basquet",
+   "league": "NBA",
+   "ruta": "basketball/nba",
+   "inicio": "2026-12-23T21:30:00-03:00",
+   "time": "21:30",
+   "home": "Philadelphia 76ers",
+   "away": "Houston Rockets",
+   "logo": {
+    "h": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/phi.png",
+    "a": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/hou.png"
+   },
+   "tid": {
+    "h": "20",
+    "a": "10"
+   },
+   "rec": {
+    "h": "19-10",
+    "a": "21-8"
+   },
+   "estado": "Scheduled",
+   "p": {
+    "h": 31.3,
+    "a": 68.7
+   },
+   "cuotas": "Hándicap: HOU -5.5 (el favorito da puntos con signo menos) · Total: 224.5 (Draft Kings)",
+   "casa": {
+    "fav": "a",
+    "linea": 5.5,
+    "total": 224.5
+   },
+   "sede": {
+    "estadio": "Xfinity Mobile Arena",
+    "ciudad": "Philadelphia",
+    "pais": null,
+    "interior": false
+   },
+   "form": {
+    "Philadelphia 76ers": "PPPGP",
+    "Houston Rockets": "PPGGP"
+   },
+   "injuries": [
+    "Philadelphia 76ers: Rayan Rupert: Day-To-Day - Personal",
+    "Philadelphia 76ers: LeBron James: Out - Back (JUGADOR CLAVE)",
+    "Philadelphia 76ers: Joel Embiid: Out - Ankle (JUGADOR CLAVE)",
+    "Philadelphia 76ers: Ariel Hukporti: Out - Achilles",
+    "Houston Rockets: Marcus Smart: Day-To-Day - Back",
+    "Houston Rockets: Tari Eason: Day-To-Day - Toe",
+    "Houston Rockets: Jabari Smith Jr.: Out - Ankle"
+   ],
+   "dt": {
+    "h": "Nick Nurse",
+    "a": "Ime Udoka"
+   },
+   "modelo": {
+    "prob": {
+     "h": 35.1,
+     "a": 64.9
+    },
+    "margen_local": -2.4,
+    "total_esperado": 225.1,
+    "fuente": "mercado 65% + modelo 35%",
+    "prob_modelo_puro": {
+     "h": 42.0,
+     "a": 58.0
+    }
+   },
+   "libre": false,
+   "tiene_ia": true,
+   "res": {
+    "h": 97,
+    "a": 124,
+    "estado": "post",
+    "detalle": "Final",
+    "reloj": "",
+    "periodo": null,
+    "wp": 0.0,
+    "corners": null,
+    "tarjetas": null
+   },
+   "check": {
+    "ganador": true,
+    "marcador": false,
+    "mercados": [
+     true,
+     true
+    ],
+    "pick": false,
+    "opciones": [
+     false,
+     true,
+     true,
+     false,
+     true,
+     false,
+     true,
+     false,
+     true
+    ]
+   },
+   "ia": {
+    "prob": {
+     "h": 32.0,
+     "a": 68.0
+    },
+    "ganador": "a",
+    "confianza": "media",
+    "marcador": "108-116",
+    "mercados": [
+     {
+      "tipo": "puntos_menos",
+      "linea": 224.5,
+      "prob": 58.0,
+      "nombre": "Menos de 224,5 puntos"
+     },
+     {
+      "tipo": "handicap",
+      "linea": -6.5,
+      "prob": 62.0,
+      "equipo": "a",
+      "nombre": "Houston Rockets hándicap -6,5"
+     }
+    ],
+    "razon": "Houston mantiene un diferencial de puntos superior de +8.59 frente al -1.24 de Philadelphia, quienes además sufren las bajas críticas de Embiid y LeBron James.",
+    "opciones": [
+     {
+      "tipo": "handicap",
+      "nombre": "Philadelphia 76ers hándicap +9,5",
+      "prob": 72.3,
+      "equipo": "h",
+      "linea": 9.5
+     },
+     {
+      "tipo": "puntos_mas",
+      "nombre": "Más de 214,5 puntos",
+      "prob": 72.2,
+      "linea": 214.5
+     },
+     {
+      "tipo": "puntos_menos",
+      "nombre": "Menos de 234,5 puntos",
+      "prob": 69.9,
+      "linea": 234.5
+     },
+     {
+      "tipo": "handicap",
+      "nombre": "Philadelphia 76ers hándicap +7,5",
+      "prob": 66.5,
+      "equipo": "h",
+      "linea": 7.5
+     },
+     {
+      "tipo": "puntos_mas",
+      "nombre": "Más de 219,5 puntos",
+      "prob": 62.2,
+      "linea": 219.5
+     },
+     {
+      "tipo": "handicap",
+      "nombre": "Philadelphia 76ers hándicap +5,5 (línea de la casa)",
+      "prob": 60.2,
+      "equipo": "h",
+      "linea": 5.5,
+      "casa": true
+     },
+     {
+      "tipo": "puntos_menos",
+      "nombre": "Menos de 229,5 puntos",
+      "prob": 59.7,
+      "linea": 229.5
+     },
+     {
+      "tipo": "puntos_mas",
+      "nombre": "Más de 224,5 puntos (línea de la casa)",
+      "prob": 51.3,
+      "linea": 224.5,
+      "casa": true
+     },
+     {
+      "tipo": "puntos_menos",
+      "nombre": "Menos de 224,5 puntos (línea de la casa)",
+      "prob": 48.7,
+      "linea": 224.5,
+      "casa": true
+     }
+    ],
+    "pick": {
+     "tipo": "handicap",
+     "linea": 9.5,
+     "equipo": "h",
+     "nombre": "Philadelphia 76ers hándicap +9,5",
+     "prob": 72.3
+    }
+   },
+   "analysis": "Cómo llegan\nHouston llega con un sólido récord de 21-8 y un diferencial de puntos de +8.59, siendo el tercer mejor equipo del Oeste. Philadelphia, pese a su 19-10, muestra fragilidad con un diferencial negativo de -1.24 y una racha reciente de 4-6 en sus últimos diez juegos.\n\nBajas y descanso\nEl factor decisivo es la ausencia de Joel Embiid y LeBron James en los 76ers. Estas bajas restan aproximadamente 8 puntos de capacidad ofensiva al equipo local. Ambos equipos llegan con buen descanso, 2 y 3 días respectivamente, lo que minimiza el impacto del cansancio físico.\n\nClaves del partido\nLa superioridad en el net rating de Houston es evidente. Sin sus dos máximas estrellas, Philadelphia carece de la profundidad necesaria para frenar a una ofensiva que promedia 118.03 puntos por partido. La defensa de los 76ers, que permite 111.97 puntos, sufrirá ante la rotación completa de los Rockets.\n\nPredicción\nLa ventaja de Houston es clara debido a la profundidad de su plantilla frente a las bajas locales. La línea de -6.5 es adecuada dado el diferencial de rendimiento.\nPosible ganador: visita (68%)\nPick con mejor pago: Houston Rockets -6.5 (62%)"
+  },
+  {
+   "eid": "401915245",
+   "sport": "americano",
+   "league": "NCAA Football",
+   "ruta": "football/college-football",
+   "inicio": "2026-12-23T21:30:00-03:00",
+   "time": "21:30",
+   "home": "Oregon State Beavers",
+   "away": "Stanford Cardinal",
+   "logo": {
+    "h": "https://a.espncdn.com/i/teamlogos/ncaa/500/204.png",
+    "a": "https://a.espncdn.com/i/teamlogos/ncaa/500/24.png"
+   },
+   "tid": {
+    "h": "204",
+    "a": "24"
+   },
+   "rec": {
+    "h": "7-5",
+    "a": "7-5"
+   },
+   "estado": "Scheduled",
+   "p": {
+    "h": 69.7,
+    "a": 30.3
+   },
+   "cuotas": "Hándicap: ORST -1.5 (el favorito da puntos con signo menos) · Total: 64.5 (Draft Kings)",
+   "casa": {
+    "fav": "h",
+    "linea": 1.5,
+    "total": 64.5
+   },
+   "sede": {
+    "estadio": "Snapdragon Stadium",
+    "ciudad": "San Diego",
+    "pais": "USA",
+    "interior": false
+   },
+   "form": {
+    "Oregon State Beavers": "PPPGG",
+    "Stanford Cardinal": "GPGGG"
+   },
+   "injuries": [],
+   "dt": {
+    "h": "Jamarcus Shephard",
+    "a": "Tavita Pritchard"
+   },
+   "modelo": null,
+   "libre": false,
+   "tiene_ia": true,
+   "res": {
+    "h": 35,
+    "a": 50,
+    "estado": "post",
+    "detalle": "Final",
+    "reloj": "",
+    "periodo": null,
+    "wp": 0.0,
+    "corners": null,
+    "tarjetas": null
+   },
+   "check": {
+    "ganador": false,
+    "marcador": false,
+    "mercados": [
+     true,
+     false,
+     false
+    ],
+    "pick": false
+   },
+   "ia": {
+    "prob": {
+     "h": 62.5,
+     "a": 37.5
+    },
+    "ganador": "h",
+    "confianza": "media",
+    "marcador": "34-28",
+    "mercados": [
+     {
+      "tipo": "puntos_mas",
+      "linea": 64.5,
+      "prob": 55.0,
+      "nombre": "Más de 64,5 puntos"
+     },
+     {
+      "tipo": "handicap",
+      "linea": -1.5,
+      "prob": 62.5,
+      "equipo": "h",
+      "nombre": "Oregon State Beavers hándicap -1,5"
+     },
+     {
+      "tipo": "puntos_menos",
+      "linea": 70.5,
+      "prob": 68.0,
+      "nombre": "Menos de 70,5 puntos"
+     }
+    ],
+    "razon": "Oregon State mantiene una ventaja de localía sólida con un registro de 4-2 y una racha de dos victorias consecutivas que supera la inconsistencia de Stanford como visitante.",
+    "opciones": [],
+    "pick": {
+     "tipo": "puntos_menos",
+     "linea": 70.5,
+     "nombre": "Menos de 70,5 puntos",
+     "prob": 68.0
+    }
+   },
+   "analysis": "Cómo llegan: Oregon State llega con un récord de 7-5 y una racha de dos victorias, mostrando solidez en casa con 4-2. Stanford también ostenta un 7-5, pero su desempeño como visitante es preocupante con un 2-4, a pesar de su racha de tres victorias recientes.\n\nBajas y descanso: No se reportan bajas críticas para este encuentro, lo que permite a ambos equipos presentar sus esquemas tácticos completos. El descanso ha sido suficiente para ambos tras el cierre de temporada regular.\n\nClaves del partido: La ventaja de localía de Oregon State es el factor diferencial. Stanford sufre demasiado fuera de casa, lo que inclina la balanza hacia los Beavers. El total de 64.5 puntos es elevado, sugiriendo un juego de alta anotación donde la eficiencia en zona roja será determinante.\n\nPredicción: El partido se perfila como un duelo ofensivo donde la localía de Oregon State debería prevalecer en un marcador ajustado. Dado que la probabilidad del favorito es 62.5%, se recomienda precaución.\nPosible ganador: Oregon State Beavers (62.5%)\nPick con mejor pago: Oregon State -1.5 (62.5%)"
+  },
+  {
+   "eid": "401910180",
+   "sport": "basquet",
+   "league": "NBA",
+   "ruta": "basketball/nba",
+   "inicio": "2026-12-23T22:00:00-03:00",
+   "time": "22:00",
+   "home": "Memphis Grizzlies",
+   "away": "Toronto Raptors",
+   "logo": {
+    "h": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/mem.png",
+    "a": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/tor.png"
+   },
+   "tid": {
+    "h": "29",
+    "a": "28"
+   },
+   "rec": {
+    "h": "20-11",
+    "a": "12-17"
+   },
+   "estado": "Scheduled",
+   "p": {
+    "h": 66.1,
+    "a": 33.9
+   },
+   "cuotas": "Hándicap: MEM -6.5 (el favorito da puntos con signo menos) · Total: 218.5 (Draft Kings)",
+   "casa": {
+    "fav": "h",
+    "linea": 6.5,
+    "total": 218.5
+   },
+   "sede": {
+    "estadio": "FedExForum",
+    "ciudad": "Memphis",
+    "pais": null,
+    "interior": false
+   },
+   "form": {
+    "Memphis Grizzlies": "GGPPG",
+    "Toronto Raptors": "PPGGP"
+   },
+   "injuries": [
+    "Memphis Grizzlies: Jaylen Wells: Day-To-Day - Neck",
+    "Memphis Grizzlies: Quinten Post: Out - Ankle",
+    "Memphis Grizzlies: Cedric Coward: Day-To-Day - Neck (JUGADOR CLAVE)",
+    "Memphis Grizzlies: Karim Lopez: Out - Hamstring",
+    "Memphis Grizzlies: Lawson Lovering: Day-To-Day - Toe",
+    "Toronto Raptors: Jamison Battle: Day-To-Day - Ankle",
+    "Toronto Raptors: Jakob Poeltl: Day-To-Day - Oblique (JUGADOR CLAVE)",
+    "Toronto Raptors: Trayce Jackson-Davis: Out - Ankle",
+    "Toronto Raptors: Scottie Barnes: Out - Knee (JUGADOR CLAVE)",
+    "Toronto Raptors: Kawhi Leonard: Out - Knee"
+   ],
+   "dt": {
+    "h": "Tuomas Iisalo",
+    "a": "Darko Rajakovic"
+   },
+   "modelo": {
+    "prob": {
+     "h": 68.8,
+     "a": 31.2
+    },
+    "margen_local": 7.8,
+    "total_esperado": 223.3,
+    "fuente": "mercado 65% + modelo 35%",
+    "prob_modelo_puro": {
+     "h": 74.3,
+     "a": 25.7
+    }
+   },
+   "libre": false,
+   "tiene_ia": true,
+   "res": {
+    "h": 141,
+    "a": 104,
+    "estado": "post",
+    "detalle": "Final",
+    "reloj": "",
+    "periodo": null,
+    "wp": 1.0,
+    "corners": null,
+    "tarjetas": null
+   },
+   "check": {
+    "ganador": true,
+    "marcador": false,
+    "mercados": [
+     true,
+     false,
+     true
+    ],
+    "pick": true,
+    "opciones": [
+     true,
+     true,
+     true,
+     false,
+     true,
+     true,
+     false,
+     true,
+     false
+    ]
+   },
+   "ia": {
+    "prob": {
+     "h": 68.0,
+     "a": 32.0
+    },
+    "ganador": "h",
+    "confianza": "alta",
+    "marcador": "115-107",
+    "mercados": [
+     {
+      "tipo": "handicap",
+      "linea": -6.5,
+      "prob": 58.0,
+      "equipo": "h",
+      "nombre": "Memphis Grizzlies hándicap -6,5"
+     },
+     {
+      "tipo": "puntos_menos",
+      "linea": 217.5,
+      "prob": 53.0,
+      "nombre": "Menos de 217,5 puntos"
+     },
+     {
+      "tipo": "puntos_mas",
+      "linea": 211.5,
+      "prob": 62.0,
+      "nombre": "Más de 211,5 puntos"
+     }
+    ],
+    "razon": "Memphis supera a Toronto en net rating y los Raptors sufren múltiples bajas clave y un back-to-back.",
+    "opciones": [
+     {
+      "tipo": "puntos_mas",
+      "nombre": "Más de 208,5 puntos",
+      "prob": 79.5,
+      "linea": 208.5
+     },
+     {
+      "tipo": "puntos_mas",
+      "nombre": "Más de 213,5 puntos",
+      "prob": 70.7,
+      "linea": 213.5
+     },
+     {
+      "tipo": "handicap",
+      "nombre": "Memphis Grizzlies hándicap -2,5",
+      "prob": 67.1,
+      "equipo": "h",
+      "linea": -2.5
+     },
+     {
+      "tipo": "puntos_menos",
+      "nombre": "Menos de 228,5 puntos",
+      "prob": 61.4,
+      "linea": 228.5
+     },
+     {
+      "tipo": "handicap",
+      "nombre": "Memphis Grizzlies hándicap -4,5",
+      "prob": 60.8,
+      "equipo": "h",
+      "linea": -4.5
+     },
+     {
+      "tipo": "puntos_mas",
+      "nombre": "Más de 218,5 puntos (línea de la casa)",
+      "prob": 60.5,
+      "linea": 218.5,
+      "casa": true
+     },
+     {
+      "tipo": "handicap",
+      "nombre": "Toronto Raptors hándicap +10,5",
+      "prob": 58.9,
+      "equipo": "a",
+      "linea": 10.5
+     },
+     {
+      "tipo": "handicap",
+      "nombre": "Memphis Grizzlies hándicap -6,5 (línea de la casa)",
+      "prob": 54.3,
+      "equipo": "h",
+      "linea": -6.5,
+      "casa": true
+     },
+     {
+      "tipo": "handicap",
+      "nombre": "Toronto Raptors hándicap +6,5 (línea de la casa)",
+      "prob": 45.7,
+      "equipo": "a",
+      "linea": 6.5,
+      "casa": true
+     }
+    ],
+    "pick": {
+     "tipo": "puntos_mas",
+     "linea": 208.5,
+     "nombre": "Más de 208,5 puntos",
+     "prob": 79.5
+    }
+   },
+   "analysis": "Cómo llegan\nMemphis Grizzlies marcha 5to en el Oeste con récord de 20-11 y una diferencia de 5.77 puntos por partido. Toronto Raptors está 9no en el Este con 12-17 y diferencial de 0.14.\nBajas y descanso\nMemphis descansa 2 días pero sufre la duda de Cedric Coward. Toronto jugó ayer, tiene un día de descanso y presenta bajas pesadas con Scottie Barnes, Jakob Poeltl y Kawhi Leonard fuera.\nClaves del partido\nLa superioridad local y el desgaste de Toronto por el back-to-back inclinan la balanza. Memphis anota 114.68 y recibe 108.9 puntos por encuentro.\nPredicción\nLos Grizzlies controlarán el ritmo y aprovecharán las ausencias visitantes para asegurar la victoria. Pick con mejor pago: Memphis Grizzlies -6.5 (58.0%).\nPosible ganador: Memphis Grizzlies (68.0%)"
+  },
+  {
+   "eid": "401910181",
+   "sport": "basquet",
+   "league": "NBA",
+   "ruta": "basketball/nba",
+   "inicio": "2026-12-23T22:00:00-03:00",
+   "time": "22:00",
+   "home": "Milwaukee Bucks",
+   "away": "Minnesota Timberwolves",
+   "logo": {
+    "h": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/mil.png",
+    "a": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/min.png"
+   },
+   "tid": {
+    "h": "15",
+    "a": "16"
+   },
+   "rec": {
+    "h": "5-26",
+    "a": "20-10"
+   },
+   "estado": "Scheduled",
+   "p": {
+    "h": 13.4,
+    "a": 86.6
+   },
+   "cuotas": "Hándicap: MIN -11.5 (el favorito da puntos con signo menos) · Total: 226.5 (Draft Kings)",
+   "casa": {
+    "fav": "a",
+    "linea": 11.5,
+    "total": 226.5
+   },
+   "sede": {
+    "estadio": "Fiserv Forum",
+    "ciudad": "Milwaukee",
+    "pais": null,
+    "interior": false
+   },
+   "form": {
+    "Milwaukee Bucks": "PPPPP",
+    "Minnesota Timberwolves": "GGPPP"
+   },
+   "injuries": [
+    "Milwaukee Bucks: Tyler Herro: Out - Back (JUGADOR CLAVE)",
+    "Milwaukee Bucks: Caris LeVert: Out - Knee",
+    "Milwaukee Bucks: Jaime Jaquez Jr.: Out - Ankle",
+    "Milwaukee Bucks: Nate Ament: Day-To-Day - Back",
+    "Milwaukee Bucks: Myles Turner: Out - Knee",
+    "Minnesota Timberwolves: Terrence Shannon Jr.: Out - Wrist",
+    "Minnesota Timberwolves: Bones Hyland: Day-To-Day - Ankle",
+    "Minnesota Timberwolves: Anthony Edwards: Out - Knee",
+    "Minnesota Timberwolves: Donte DiVincenzo: Out - Achilles",
+    "Minnesota Timberwolves: Joan Beringer: Out - Knee"
+   ],
+   "dt": {
+    "h": "Taylor Jenkins",
+    "a": "Chris Finch"
+   },
+   "modelo": {
+    "prob": {
+     "h": 19.3,
+     "a": 80.7
+    },
+    "margen_local": -6.4,
+    "total_esperado": 227.4,
+    "fuente": "mercado 65% + modelo 35%",
+    "prob_modelo_puro": {
+     "h": 29.6,
+     "a": 70.4
+    }
+   },
+   "libre": true,
+   "tiene_ia": true,
+   "res": {
+    "h": 96,
+    "a": 104,
+    "estado": "post",
+    "detalle": "Final",
+    "reloj": "",
+    "periodo": null,
+    "wp": 0.0,
+    "corners": null,
+    "tarjetas": null
+   },
+   "check": {
+    "ganador": true,
+    "marcador": false,
+    "mercados": [
+     false,
+     true
+    ],
+    "pick": true,
+    "opciones": [
+     true,
+     false,
+     true,
+     true,
+     true,
+     false,
+     true,
+     false,
+     true
+    ]
+   },
+   "ia": {
+    "prob": {
+     "h": 17.0,
+     "a": 83.0
+    },
+    "ganador": "a",
+    "confianza": "alta",
+    "marcador": "106-118",
+    "mercados": [
+     {
+      "tipo": "handicap",
+      "linea": -10.5,
+      "prob": 56.0,
+      "equipo": "a",
+      "nombre": "Minnesota Timberwolves hándicap -10,5"
+     },
+     {
+      "tipo": "puntos_menos",
+      "linea": 228.5,
+      "prob": 55.0,
+      "nombre": "Menos de 228,5 puntos"
+     }
+    ],
+    "razon": "Minnesota llega con un sólido récord de 20-10 y gran superioridad en ambos costados de la cancha frente a unos Bucks diezmados y en el fondo de la tabla.",
+    "opciones": [
+     {
+      "tipo": "handicap",
+      "nombre": "Milwaukee Bucks hándicap +15,5",
+      "prob": 77.6,
+      "equipo": "h",
+      "linea": 15.5
+     },
+     {
+      "tipo": "puntos_mas",
+      "nombre": "Más de 216,5 puntos",
+      "prob": 72.8,
+      "linea": 216.5
+     },
+     {
+      "tipo": "handicap",
+      "nombre": "Milwaukee Bucks hándicap +13,5",
+      "prob": 72.3,
+      "equipo": "h",
+      "linea": 13.5
+     },
+     {
+      "tipo": "puntos_menos",
+      "nombre": "Menos de 236,5 puntos",
+      "prob": 69.3,
+      "linea": 236.5
+     },
+     {
+      "tipo": "handicap",
+      "nombre": "Milwaukee Bucks hándicap +11,5 (línea de la casa)",
+      "prob": 66.5,
+      "equipo": "h",
+      "linea": 11.5,
+      "casa": true
+     },
+     {
+      "tipo": "puntos_mas",
+      "nombre": "Más de 221,5 puntos",
+      "prob": 62.8,
+      "linea": 221.5
+     },
+     {
+      "tipo": "puntos_menos",
+      "nombre": "Menos de 231,5 puntos",
+      "prob": 59.0,
+      "linea": 231.5
+     },
+     {
+      "tipo": "puntos_mas",
+      "nombre": "Más de 226,5 puntos (línea de la casa)",
+      "prob": 52.0,
+      "linea": 226.5,
+      "casa": true
+     },
+     {
+      "tipo": "puntos_menos",
+      "nombre": "Menos de 226,5 puntos (línea de la casa)",
+      "prob": 48.0,
+      "linea": 226.5,
+      "casa": true
+     }
+    ],
+    "pick": {
+     "tipo": "ganador",
+     "lado": "a",
+     "prob": 83.0,
+     "nombre": "Gana Minnesota Timberwolves"
+    }
+   },
+   "regalo": "pick",
+   "analysis": "Cómo llegan\nMilwaukee marcha en el puesto 15 de la Conferencia Este con récord de 5-26 y una diferencia negativa de -10.77 puntos por partido. Minnesota es cuarto en el Oeste con 20-10 y +7.07.\nBajas y descanso\nAmbos equipos llegan con 2 días de descanso. Los Bucks sufren bajas sensibles como Myles Turner y Tyler Herro, mientras que Minnesota no cuenta con Anthony Edwards.\nClaves del partido\nLa solidez visitante de los Timberwolves con 10-3 contrasta fuertemente con las 16 derrotas como local de Milwaukee. La defensa de Minnesota limitará la ofensiva local.\nPredicción\nPick con mejor pago: Minnesota Timberwolves -10.5 (56.0%)."
+  },
+  {
+   "eid": "401910182",
+   "sport": "basquet",
+   "league": "NBA",
+   "ruta": "basketball/nba",
+   "inicio": "2026-12-23T22:00:00-03:00",
+   "time": "22:00",
+   "home": "New Orleans Pelicans",
+   "away": "Oklahoma City Thunder",
+   "logo": {
+    "h": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/no.png",
+    "a": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/okc.png"
+   },
+   "tid": {
+    "h": "3",
+    "a": "25"
+   },
+   "rec": {
+    "h": "8-23",
+    "a": "15-14"
+   },
+   "estado": "Scheduled",
+   "p": {
+    "h": 23.8,
+    "a": 76.2
+   },
+   "cuotas": "Hándicap: OKC -2.5 (el favorito da puntos con signo menos) · Total: 226.5 (Draft Kings)",
+   "casa": {
+    "fav": "a",
+    "linea": 2.5,
+    "total": 226.5
+   },
+   "sede": {
+    "estadio": "Smoothie King Center",
+    "ciudad": "New Orleans",
+    "pais": null,
+    "interior": false
+   },
+   "form": {
+    "New Orleans Pelicans": "PPPPP",
+    "Oklahoma City Thunder": "GGPGP"
+   },
+   "injuries": [
+    "New Orleans Pelicans: Zion Williamson: Out - Personal (JUGADOR CLAVE)",
+    "New Orleans Pelicans: Karlo Matkovic: Out - Achilles",
+    "New Orleans Pelicans: Bennedict Mathurin: Out - Foot",
+    "Oklahoma City Thunder: Jaylin Williams: Out - Illness",
+    "Oklahoma City Thunder: Alex Caruso: Out - Ankle",
+    "Oklahoma City Thunder: Ajay Mitchell: Out - Knee",
+    "Oklahoma City Thunder: Jalen Williams: Out - Leg",
+    "Oklahoma City Thunder: Thomas Sorber: Out - Knee"
+   ],
+   "dt": {
+    "h": "Jamahl Mosley",
+    "a": "Mark Daigneault"
+   },
+   "modelo": {
+    "prob": {
+     "h": 40.8,
+     "a": 59.2
+    },
+    "margen_local": 0.8,
+    "total_esperado": 228.2,
+    "fuente": "mercado 65% + modelo 35%",
+    "prob_modelo_puro": {
+     "h": 52.8,
+     "a": 47.2
+    }
+   },
+   "libre": false,
+   "tiene_ia": true,
+   "res": {
+    "h": 98,
+    "a": 108,
+    "estado": "post",
+    "detalle": "Final",
+    "reloj": "",
+    "periodo": null,
+    "wp": 0.0,
+    "corners": null,
+    "tarjetas": null
+   },
+   "check": {
+    "ganador": true,
+    "marcador": false,
+    "mercados": [
+     false,
+     true
+    ],
+    "pick": true,
+    "opciones": [
+     true,
+     true,
+     false,
+     true,
+     true,
+     false,
+     true,
+     true,
+     false,
+     true
+    ]
+   },
+   "ia": {
+    "prob": {
+     "h": 46.5,
+     "a": 53.5
+    },
+    "ganador": "a",
+    "confianza": "baja",
+    "marcador": "114-117",
+    "mercados": [
+     {
+      "tipo": "puntos_mas",
+      "linea": 227.5,
+      "prob": 54.0,
+      "nombre": "Más de 227,5 puntos"
+     },
+     {
+      "tipo": "puntos_menos",
+      "linea": 235.5,
+      "prob": 62.0,
+      "nombre": "Menos de 235,5 puntos"
+     }
+    ],
+    "razon": "A pesar del back-to-back de Oklahoma City, la diferencia de calidad y el rendimiento defensivo superior de los Thunder superan la ventaja de descanso de los Pelicans.",
+    "opciones": [
+     {
+      "tipo": "handicap",
+      "nombre": "Oklahoma City Thunder hándicap +13,5",
+      "prob": 85.5,
+      "equipo": "a",
+      "linea": 13.5
+     },
+     {
+      "tipo": "handicap",
+      "nombre": "Oklahoma City Thunder hándicap +9,5",
+      "prob": 76.6,
+      "equipo": "a",
+      "linea": 9.5
+     },
+     {
+      "tipo": "puntos_mas",
+      "nombre": "Más de 216,5 puntos",
+      "prob": 74.2,
+      "linea": 216.5
+     },
+     {
+      "tipo": "puntos_menos",
+      "nombre": "Menos de 236,5 puntos",
+      "prob": 67.8,
+      "linea": 236.5
+     },
+     {
+      "tipo": "handicap",
+      "nombre": "Oklahoma City Thunder hándicap +5,5",
+      "prob": 65.2,
+      "equipo": "a",
+      "linea": 5.5
+     },
+     {
+      "tipo": "puntos_mas",
+      "nombre": "Más de 221,5 puntos",
+      "prob": 64.5,
+      "linea": 221.5
+     },
+     {
+      "tipo": "puntos_menos",
+      "nombre": "Menos de 231,5 puntos",
+      "prob": 57.3,
+      "linea": 231.5
+     },
+     {
+      "tipo": "handicap",
+      "nombre": "Oklahoma City Thunder hándicap +2,5",
+      "prob": 55.6,
+      "equipo": "a",
+      "linea": 2.5
+     },
+     {
+      "tipo": "puntos_mas",
+      "nombre": "Más de 226,5 puntos (línea de la casa)",
+      "prob": 53.8,
+      "linea": 226.5,
+      "casa": true
+     },
+     {
+      "tipo": "puntos_menos",
+      "nombre": "Menos de 226,5 puntos (línea de la casa)",
+      "prob": 46.2,
+      "linea": 226.5,
+      "casa": true
+     }
+    ],
+    "pick": {
+     "tipo": "handicap",
+     "linea": 13.5,
+     "equipo": "a",
+     "nombre": "Oklahoma City Thunder hándicap +13,5",
+     "prob": 85.5
+    }
+   },
+   "analysis": "Cómo llegan\nNew Orleans atraviesa una crisis profunda con 5 derrotas consecutivas y un diferencial de -6.16 puntos por partido. Oklahoma City llega con un balance de 15-14 y una diferencia positiva de +2.14, manteniendo una estructura competitiva a pesar de la inestabilidad reciente.\n\nBajas y descanso\nPelicans cuenta con las bajas de Matkovic y Mathurin. Oklahoma City enfrenta un escenario crítico: juega su segunda noche consecutiva y reporta ausencias sensibles como Jalen Williams y Alex Caruso, lo cual reduce drásticamente su capacidad defensiva y de rotación.\n\nClaves del partido\nLa fatiga de los Thunder es el factor determinante. New Orleans tiene 2 días de descanso, lo que debería permitirles controlar el ritmo inicial. Sin embargo, la brecha de eficiencia entre ambos equipos es notable; OKC promedia 113.41 puntos a favor frente a una defensa de Pelicans que permite 118.97. La falta de profundidad en OKC por las lesiones iguala las probabilidades.\n\nPredicción\nEl partido es sumamente parejo debido al cansancio del visitante y las bajas de sus jugadores clave. No se recomienda apostar al ganador directo por el riesgo del back-to-back. La opción más segura es el total de puntos, esperando un ritmo moderado por la fatiga. Posible ganador: Oklahoma City Thunder (53.5%)"
+  },
+  {
+   "eid": "mlb-850264",
+   "sport": "beisbol",
+   "league": "Liga Mexicana del Pacífico",
+   "nota": null,
+   "ruta": "mlbapi",
+   "fuente": "mlbapi",
+   "inicio": "2026-12-23T22:30:00-03:00",
+   "time": "22:30",
+   "home": "Charros de Jalisco",
+   "away": "Venados de Mazatlan",
+   "logo": {
+    "h": "https://www.mlbstatic.com/team-logos/674.svg",
+    "a": "https://www.mlbstatic.com/team-logos/679.svg"
+   },
+   "rec": {
+    "h": "29-32",
+    "a": "21-35"
+   },
+   "estado": "Scheduled",
+   "abridores": {
+    "h": null,
+    "a": null
+   },
+   "abridores_id": {
+    "h": null,
+    "a": null
+   },
+   "temporada": "2026",
+   "mlb_sid": 17,
+   "venue_id": 4710,
+   "p": null,
+   "cuotas": null,
+   "injuries": [],
+   "form": {},
+   "modelo": {
+    "prob": {
+     "h": 56.0,
+     "a": 44.0
+    },
+    "esperado": {
+     "h": 5.87,
+     "a": 5.12
+    },
+    "marcador": "5-5",
+    "total_esperado": 11.0,
+    "fuente": "modelo matemático (sin cuotas)",
+    "prob_modelo_puro": {
+     "h": 56.0,
+     "a": 44.0
+    }
+   },
+   "libre": false,
+   "tiene_ia": true,
+   "pb": {
+    "h": 56.0,
+    "a": 44.0
+   },
+   "res": {
+    "h": 7,
+    "a": 6,
+    "estado": "post",
+    "detalle": "Final",
+    "corners": null,
+    "tarjetas": null
+   },
+   "check": {
+    "ganador": true,
+    "marcador": false,
+    "mercados": [
+     true,
+     true,
+     false
+    ],
+    "pick": true,
+    "opciones": [
+     true,
+     true,
+     true,
+     false,
+     true
+    ]
+   },
+   "ia": {
+    "prob": {
+     "h": 56.0,
+     "a": 44.0
+    },
+    "ganador": "h",
+    "confianza": "baja",
+    "marcador": "6-5",
+    "mercados": [
+     {
+      "tipo": "puntos_mas",
+      "linea": 9.5,
+      "prob": 62.0,
+      "nombre": "Más de 9,5 carreras"
+     },
+     {
+      "tipo": "handicap",
+      "linea": 1.5,
+      "prob": 58.0,
+      "equipo": "a",
+      "nombre": "Venados de Mazatlan hándicap +1,5"
+     },
+     {
+      "tipo": "puntos_menos",
+      "linea": 12.5,
+      "prob": 65.0,
+      "nombre": "Menos de 12,5 carreras"
+     }
+    ],
+    "razon": "Charros muestra una ofensiva superior con 5.28 carreras por juego y una ventaja de localía de 17-13 frente a un Mazatlán que sufre fuera de casa.",
+    "opciones": [
+     {
+      "tipo": "equipo_mas",
+      "nombre": "Charros de Jalisco anota más de 4,5 carreras",
+      "prob": 69.7,
+      "equipo": "h",
+      "linea": 4.5
+     },
+     {
+      "tipo": "puntos_mas",
+      "nombre": "Más de 9,5 carreras",
+      "prob": 65.8,
+      "linea": 9.5
+     },
+     {
+      "tipo": "handicap",
+      "nombre": "Venados de Mazatlan hándicap +1,5",
+      "prob": 59.2,
+      "equipo": "a",
+      "linea": 1.5
+     },
+     {
+      "tipo": "puntos_menos",
+      "nombre": "Menos de 11,5 carreras",
+      "prob": 58.0,
+      "linea": 11.5
+     },
+     {
+      "tipo": "equipo_mas",
+      "nombre": "Venados de Mazatlan anota más de 4,5 carreras",
+      "prob": 58.0,
+      "equipo": "a",
+      "linea": 4.5
+     }
+    ],
+    "pick": {
+     "tipo": "equipo_mas",
+     "linea": 4.5,
+     "equipo": "h",
+     "nombre": "Charros de Jalisco anota más de 4,5 carreras",
+     "prob": 69.7
+    }
+   },
+   "analysis": "Cómo llegan\nCharros de Jalisco mantiene un récord de 29-32, destacando su fortaleza en casa con 17 victorias. Venados de Mazatlán llega con una marca negativa de 21-35 y una racha preocupante de 2-8 en sus últimos diez juegos, mostrando fragilidad defensiva al permitir 6.12 carreras por partido.\n\nBajas y descanso\nAmbos equipos llegan sin reportes de bajas críticas, pero la carga de trabajo en la recta final de la temporada de la Liga Mexicana del Pacífico afecta la profundidad de los bullpens, factor que inclina la balanza hacia el equipo con mejor ofensiva.\n\nClaves del partido\nLa diferencia de carreras por juego es el factor determinante: Charros anota 1.03 más que su promedio recibido, mientras que Venados tiene un diferencial negativo de -1.88. La capacidad de Jalisco para producir 5.28 carreras por juego será clave ante un pitcheo rival que ha permitido muchas libertades.\n\nPredicción\nEl partido se proyecta parejo debido a la naturaleza volátil del béisbol. Dado que el favorito no supera el 60 por ciento de probabilidad, se recomienda evitar apuestas directas al ganador y optar por el total de carreras, aprovechando que ambos equipos permiten más de 6 carreras por juego. La opción más segura es el total de carreras más de 9.5.\nPosible ganador: Charros de Jalisco (56 por ciento)"
+  },
+  {
+   "eid": "401910183",
+   "sport": "basquet",
+   "league": "NBA",
+   "ruta": "basketball/nba",
+   "inicio": "2026-12-23T23:00:00-03:00",
+   "time": "23:00",
+   "home": "Phoenix Suns",
+   "away": "Indiana Pacers",
+   "logo": {
+    "h": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/phx.png",
+    "a": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/ind.png"
+   },
+   "tid": {
+    "h": "21",
+    "a": "11"
+   },
+   "rec": {
+    "h": "15-14",
+    "a": "12-17"
+   },
+   "estado": "Scheduled",
+   "p": {
+    "h": 62.4,
+    "a": 37.6
+   },
+   "cuotas": "Hándicap: PHX -2.5 (el favorito da puntos con signo menos) · Total: 223.5 (Draft Kings)",
+   "casa": {
+    "fav": "h",
+    "linea": 2.5,
+    "total": 223.5
+   },
+   "sede": {
+    "estadio": "Mortgage Matchup Center",
+    "ciudad": "Phoenix",
+    "pais": null,
+    "interior": false
+   },
+   "form": {
+    "Phoenix Suns": "GGGGG",
+    "Indiana Pacers": "GGPGP"
+   },
+   "injuries": [
+    "Phoenix Suns: Miles Bridges: Day-To-Day - Foot (JUGADOR CLAVE)",
+    "Phoenix Suns: Dillon Brooks: Out - Knee",
+    "Phoenix Suns: Koa Peat: Out - Ankle",
+    "Phoenix Suns: Collin Gillespie: Out - Ankle",
+    "Phoenix Suns: Mark Williams: Out - Shoulder",
+    "Indiana Pacers: Kelly Oubre Jr.: Day-To-Day - Illness",
+    "Indiana Pacers: T.J. McConnell: Day-To-Day - Hamstring",
+    "Indiana Pacers: Johnny Furphy: Day-To-Day - Knee",
+    "Indiana Pacers: Braden Smith: Day-To-Day - Illness",
+    "Indiana Pacers: Ivica Zubac: Day-To-Day - Ankle (JUGADOR CLAVE)"
+   ],
+   "dt": {
+    "h": "Jordan Ott",
+    "a": "Rick Carlisle"
+   },
+   "modelo": {
+    "prob": {
+     "h": 60.7,
+     "a": 39.3
+    },
+    "margen_local": 2.1,
+    "total_esperado": 227.2,
+    "fuente": "mercado 65% + modelo 35%",
+    "prob_modelo_puro": {
+     "h": 57.1,
+     "a": 42.9
+    }
+   },
+   "libre": false,
+   "tiene_ia": true,
+   "res": {
+    "h": 82,
+    "a": 111,
+    "estado": "post",
+    "detalle": "Final",
+    "reloj": "",
+    "periodo": null,
+    "wp": 0.0,
+    "corners": null,
+    "tarjetas": null
+   },
+   "check": {
+    "ganador": false,
+    "marcador": false,
+    "mercados": [
+     true,
+     false,
+     false
+    ],
+    "pick": false,
+    "opciones": [
+     false,
+     false,
+     true,
+     true,
+     false,
+     true,
+     false,
+     true,
+     false,
+     true
+    ]
+   },
+   "ia": {
+    "prob": {
+     "h": 61.0,
+     "a": 39.0
+    },
+    "ganador": "h",
+    "confianza": "media",
+    "marcador": "115-111",
+    "mercados": [
+     {
+      "tipo": "puntos_menos",
+      "linea": 225.5,
+      "prob": 54.0,
+      "nombre": "Menos de 225,5 puntos"
+     },
+     {
+      "tipo": "handicap",
+      "linea": -3.5,
+      "prob": 52.0,
+      "equipo": "h",
+      "nombre": "Phoenix Suns hándicap -3,5"
+     },
+     {
+      "tipo": "puntos_mas",
+      "linea": 213.5,
+      "prob": 60.0,
+      "nombre": "Más de 213,5 puntos"
+     }
+    ],
+    "razon": "Phoenix Suns llega con mejor racha y enfrentará a unos Pacers diezmados por la baja de su estrella Tyrese Haliburton.",
+    "opciones": [
+     {
+      "tipo": "puntos_mas",
+      "nombre": "Más de 213,5 puntos",
+      "prob": 77.7,
+      "linea": 213.5
+     },
+     {
+      "tipo": "puntos_mas",
+      "nombre": "Más de 218,5 puntos",
+      "prob": 68.6,
+      "linea": 218.5
+     },
+     {
+      "tipo": "handicap",
+      "nombre": "Indiana Pacers hándicap +6,5",
+      "prob": 64.3,
+      "equipo": "a",
+      "linea": 6.5
+     },
+     {
+      "tipo": "puntos_menos",
+      "nombre": "Menos de 233,5 puntos",
+      "prob": 63.7,
+      "linea": 233.5
+     },
+     {
+      "tipo": "puntos_mas",
+      "nombre": "Más de 223,5 puntos (línea de la casa)",
+      "prob": 58.1,
+      "linea": 223.5,
+      "casa": true
+     },
+     {
+      "tipo": "handicap",
+      "nombre": "Indiana Pacers hándicap +4,5",
+      "prob": 57.9,
+      "equipo": "a",
+      "linea": 4.5
+     },
+     {
+      "tipo": "handicap",
+      "nombre": "Phoenix Suns hándicap -0,5",
+      "prob": 55.3,
+      "equipo": "h",
+      "linea": -0.5
+     },
+     {
+      "tipo": "handicap",
+      "nombre": "Indiana Pacers hándicap +2,5 (línea de la casa)",
+      "prob": 51.3,
+      "equipo": "a",
+      "linea": 2.5,
+      "casa": true
+     },
+     {
+      "tipo": "handicap",
+      "nombre": "Phoenix Suns hándicap -2,5 (línea de la casa)",
+      "prob": 48.7,
+      "equipo": "h",
+      "linea": -2.5,
+      "casa": true
+     },
+     {
+      "tipo": "puntos_menos",
+      "nombre": "Menos de 223,5 puntos (línea de la casa)",
+      "prob": 41.9,
+      "linea": 223.5,
+      "casa": true
+     }
+    ],
+    "pick": {
+     "tipo": "puntos_mas",
+     "linea": 213.5,
+     "nombre": "Más de 213,5 puntos",
+     "prob": 77.7
+    }
+   },
+   "analysis": "Cómo llegan\nPhoenix Suns ocupa el puesto 11 de la conferencia oeste con récord de 15-14 y una racha positiva de cinco victorias consecutivas, promediando 113.07 puntos a favor. Indiana Pacers está en la misma posición 11 en el este con registro de 12-17 y viene de caer, promediando 113.86 puntos anotados por encuentro.\nBajas y descanso\nLos Suns presentan ausencias como Dillon Brooks y Mark Williams. Por su parte, los Pacers sufren la baja crítica de su estrella Tyrese Haliburton por lesión en el isquiotibial, además de la duda de Ivica Zubac. Ambos equipos llegan con un día de descanso previo.\nClaves del partido\nLa ausencia de Haliburton resta el principal generador de juego y anotación en Indiana, inclinando la balanza para los locales que vienen encendidos con cinco triunfos al hilo y un diferencial defensivo ligeramente superior.\nPredicción\nPhoenix Suns es superior debido a la grave baja en la visita y su buen momento reciente. Pick con mejor pago: Phoenix Suns -3.5 (52.0%). Posible ganador: Phoenix Suns (61.0%)."
+  },
+  {
+   "eid": "401874414",
+   "sport": "americano",
+   "league": "NCAA Football",
+   "ruta": "football/college-football",
+   "inicio": "2026-12-23T23:00:00-03:00",
+   "time": "23:00",
+   "home": "New Mexico Lobos",
+   "away": "Liberty Flames",
+   "logo": {
+    "h": "https://a.espncdn.com/i/teamlogos/ncaa/500/167.png",
+    "a": "https://a.espncdn.com/i/teamlogos/ncaa/500/2335.png"
+   },
+   "tid": {
+    "h": "167",
+    "a": "2335"
+   },
+   "rec": {
+    "h": "11-2",
+    "a": "11-2"
+   },
+   "estado": "Scheduled",
+   "p": {
+    "h": 58.4,
+    "a": 41.6
+   },
+   "cuotas": "Hándicap: LIB -3 (el favorito da puntos con signo menos) · Total: 45.5 (Draft Kings)",
+   "casa": {
+    "fav": "a",
+    "linea": 3.0,
+    "total": 45.5
+   },
+   "sede": {
+    "estadio": "Ford Center At The Star",
+    "ciudad": "Frisco",
+    "pais": "USA",
+    "interior": false
+   },
+   "form": {
+    "New Mexico Lobos": "GPGGG",
+    "Liberty Flames": "GGGGP"
+   },
+   "injuries": [],
+   "dt": {
+    "h": "Jason Eck",
+    "a": "Jamey Chadwell"
+   },
+   "modelo": null,
+   "libre": false,
+   "tiene_ia": true,
+   "res": {
+    "h": 34,
+    "a": 20,
+    "estado": "post",
+    "detalle": "Final",
+    "reloj": "",
+    "periodo": null,
+    "wp": 1.0,
+    "corners": null,
+    "tarjetas": null
+   },
+   "check": {
+    "ganador": false,
+    "marcador": false,
+    "mercados": [
+     true,
+     true,
+     false
+    ],
+    "pick": false
+   },
+   "ia": {
+    "prob": {
+     "h": 42.0,
+     "a": 58.0
+    },
+    "ganador": "a",
+    "confianza": "baja",
+    "marcador": "24-27",
+    "mercados": [
+     {
+      "tipo": "puntos_mas",
+      "linea": 43.5,
+      "prob": 55.0,
+      "nombre": "Más de 43,5 puntos"
+     },
+     {
+      "tipo": "handicap",
+      "linea": 3.5,
+      "prob": 52.0,
+      "equipo": "h",
+      "nombre": "New Mexico Lobos hándicap +3,5"
+     },
+     {
+      "tipo": "handicap",
+      "linea": -3.5,
+      "prob": 48.0,
+      "equipo": "a",
+      "nombre": "Liberty Flames hándicap -3,5"
+     }
+    ],
+    "razon": "Liberty llega con una consistencia superior al liderar su conferencia, superando ligeramente la capacidad de New Mexico pese a la localía de estos últimos.",
+    "opciones": [],
+    "pick": {
+     "tipo": "ganador",
+     "lado": "a",
+     "prob": 58.0,
+     "nombre": "Gana Liberty Flames"
+    }
+   },
+   "analysis": "Cómo llegan\nNew Mexico Lobos presenta un récord de 11-2 y una racha de tres victorias, mostrando solidez como local con 6-1. Liberty Flames también ostenta un 11-2, liderando la Conference USA con un rendimiento equilibrado de 6-1 fuera de casa.\n\nBajas y descanso\nNo se reportan bajas críticas para ninguno de los dos programas, lo que permite que ambos equipos desplieguen sus esquemas tácticos completos. El descanso es equivalente al ser un partido de postemporada.\n\nClaves del partido\nEl factor decisivo será la capacidad de Liberty para imponer su ritmo ofensivo frente a una defensa de New Mexico que ha sido efectiva pero que enfrenta a un rival de mayor jerarquía competitiva. El clima de 2.3 grados y viento moderado de 20 km/h sugiere un juego controlado, favoreciendo ligeramente el juego terrestre y el manejo del reloj.\n\nPredicción\nEl partido es sumamente parejo, con una diferencia de apenas 3.5 puntos en las líneas de mercado. La ventaja de localía de New Mexico compensa la ligera superioridad de Liberty, por lo que el hándicap de +3.5 para el local es la opción con mayor valor estadístico. No se recomienda apostar al ganador directo debido a la paridad extrema.\nPosible ganador: Liberty Flames (58%)"
+  },
+  {
+   "eid": "mlb-850269",
+   "sport": "beisbol",
+   "league": "Liga Mexicana del Pacífico",
+   "nota": null,
+   "ruta": "mlbapi",
+   "fuente": "mlbapi",
+   "inicio": "2026-12-23T23:05:00-03:00",
+   "time": "23:05",
+   "home": "Tomateros de Culiacan",
+   "away": "Jaguares de Nayarit",
+   "logo": {
+    "h": "https://www.mlbstatic.com/team-logos/678.svg",
+    "a": "https://www.mlbstatic.com/team-logos/6483.svg"
+   },
+   "rec": {
+    "h": "34-26",
+    "a": "22-37"
+   },
+   "estado": "Scheduled",
+   "abridores": {
+    "h": null,
+    "a": null
+   },
+   "abridores_id": {
+    "h": null,
+    "a": null
+   },
+   "temporada": "2026",
+   "mlb_sid": 17,
+   "venue_id": 4995,
+   "p": null,
+   "cuotas": null,
+   "injuries": [],
+   "form": {},
+   "modelo": {
+    "prob": {
+     "h": 64.0,
+     "a": 36.0
+    },
+    "esperado": {
+     "h": 6.34,
+     "a": 4.48
+    },
+    "marcador": "6-4",
+    "total_esperado": 10.8,
+    "fuente": "modelo matemático (sin cuotas)",
+    "prob_modelo_puro": {
+     "h": 64.0,
+     "a": 36.0
+    }
+   },
+   "libre": true,
+   "tiene_ia": true,
+   "pb": {
+    "h": 64.0,
+    "a": 36.0
+   },
+   "res": {
+    "h": 7,
+    "a": 1,
+    "estado": "post",
+    "detalle": "Final",
+    "corners": null,
+    "tarjetas": null
+   },
+   "check": {
+    "ganador": true,
+    "marcador": false,
+    "mercados": [
+     true,
+     true
+    ],
+    "pick": true,
+    "opciones": [
+     false,
+     false,
+     true,
+     true
+    ]
+   },
+   "ia": {
+    "prob": {
+     "h": 64.0,
+     "a": 36.0
+    },
+    "ganador": "h",
+    "confianza": "media",
+    "marcador": "6-4",
+    "mercados": [
+     {
+      "tipo": "handicap",
+      "linea": -1.5,
+      "prob": 52.0,
+      "equipo": "h",
+      "nombre": "Tomateros de Culiacan hándicap -1,5"
+     },
+     {
+      "tipo": "puntos_menos",
+      "linea": 12.5,
+      "prob": 75.0,
+      "nombre": "Menos de 12,5 carreras"
+     }
+    ],
+    "razon": "Culiacán mantiene una ofensiva superior con 6.05 carreras por juego frente a una defensa visitante que permite 6.27, consolidando una ventaja estadística clara.",
+    "opciones": [
+     {
+      "tipo": "equipo_mas",
+      "nombre": "Jaguares de Nayarit anota más de 3,5 carreras",
+      "prob": 65.4,
+      "equipo": "a",
+      "linea": 3.5
+     },
+     {
+      "tipo": "puntos_mas",
+      "nombre": "Más de 9,5 carreras",
+      "prob": 64.0,
+      "linea": 9.5
+     },
+     {
+      "tipo": "equipo_mas",
+      "nombre": "Tomateros de Culiacan anota más de 5,5 carreras",
+      "prob": 60.7,
+      "equipo": "h",
+      "linea": 5.5
+     },
+     {
+      "tipo": "puntos_menos",
+      "nombre": "Menos de 11,5 carreras",
+      "prob": 60.1,
+      "linea": 11.5
+     }
+    ],
+    "pick": {
+     "tipo": "puntos_menos",
+     "linea": 12.5,
+     "nombre": "Menos de 12,5 carreras",
+     "prob": 75.0
+    }
+   },
+   "analysis": "Cómo llegan\nTomateros de Culiacán se ubica 4º con un récord de 34-26, promediando 6.05 carreras a favor y 4.6 en contra. Jaguares de Nayarit es 9º con 22-37, sufriendo una defensa que permite 6.27 carreras por juego y un registro de 9-21 como visitante.\n\nBajas y descanso\nNo se reportan bajas críticas. Culiacán ha mostrado consistencia con 7-3 en sus últimos 10 juegos, mientras que Nayarit lucha con un 2-8 en el mismo periodo, evidenciando una brecha de rendimiento significativa.\n\nClaves del partido\nLa diferencia de 3.08 carreras por juego en el diferencial neto favorece ampliamente a Culiacán. El pitcheo de Nayarit es el punto más débil, permitiendo casi 1.7 carreras más por juego que el promedio de Culiacán. La localía, aunque moderada en béisbol, refuerza la tendencia de los Tomateros.\n\nPredicción\nEl modelo matemático proyecta un 64% de probabilidad para el local, alineado con la disparidad de récords. Dado que no supera el umbral del 65% para confianza alta, la recomendación es buscar el total de carreras. El potencial ofensivo de Culiacán contra el pitcheo de Nayarit sugiere un marcador superior a 8.5 carreras totales.\nPosible ganador: Tomateros de Culiacan 64%\nPick con mejor pago: Tomateros de Culiacan -1.5 52%",
+   "regalo": "analisis"
+  },
+  {
+   "eid": "mlb-850271",
+   "sport": "beisbol",
+   "league": "Liga Mexicana del Pacífico",
+   "nota": null,
+   "ruta": "mlbapi",
+   "fuente": "mlbapi",
+   "inicio": "2026-12-23T23:10:00-03:00",
+   "time": "23:10",
+   "home": "Yaquis de Obregon",
+   "away": "Caneros de los Mochis",
+   "logo": {
+    "h": "https://www.mlbstatic.com/team-logos/680.svg",
+    "a": "https://www.mlbstatic.com/team-logos/675.svg"
+   },
+   "rec": {
+    "h": "30-29",
+    "a": "36-25"
+   },
+   "estado": "Scheduled",
+   "abridores": {
+    "h": null,
+    "a": null
+   },
+   "abridores_id": {
+    "h": null,
+    "a": null
+   },
+   "temporada": "2026",
+   "mlb_sid": 17,
+   "venue_id": 5245,
+   "p": null,
+   "cuotas": null,
+   "injuries": [],
+   "form": {},
+   "modelo": {
+    "prob": {
+     "h": 54.5,
+     "a": 45.5
+    },
+    "esperado": {
+     "h": 5.31,
+     "a": 4.78
+    },
+    "marcador": "5-4",
+    "total_esperado": 10.1,
+    "fuente": "modelo matemático (sin cuotas)",
+    "prob_modelo_puro": {
+     "h": 54.5,
+     "a": 45.5
+    }
+   },
+   "libre": false,
+   "tiene_ia": true,
+   "pb": {
+    "h": 53.0,
+    "a": 47.0
+   },
+   "res": {
+    "h": 5,
+    "a": 1,
+    "estado": "post",
+    "detalle": "Final",
+    "corners": null,
+    "tarjetas": null
+   },
+   "check": {
+    "ganador": true,
+    "marcador": false,
+    "mercados": [
+     false,
+     false,
+     true
+    ],
+    "pick": false,
+    "opciones": [
+     false,
+     true,
+     false,
+     true,
+     true,
+     false
+    ]
+   },
+   "ia": {
+    "prob": {
+     "h": 53.0,
+     "a": 47.0
+    },
+    "ganador": "h",
+    "confianza": "baja",
+    "marcador": "5-4",
+    "mercados": [
+     {
+      "tipo": "puntos_mas",
+      "linea": 8.5,
+      "prob": 62.0,
+      "nombre": "Más de 8,5 carreras"
+     },
+     {
+      "tipo": "handicap",
+      "linea": 1.5,
+      "prob": 65.0,
+      "equipo": "a",
+      "nombre": "Caneros de los Mochis hándicap +1,5"
+     },
+     {
+      "tipo": "puntos_menos",
+      "linea": 11.5,
+      "prob": 70.0,
+      "nombre": "Menos de 11,5 carreras"
+     }
+    ],
+    "razon": "Yaquis aprovecha su fuerte localía (20-11) y una mejor diferencia de carreras por juego (1.08) frente a unos Cañeros que sufren más fuera de casa.",
+    "opciones": [
+     {
+      "tipo": "equipo_mas",
+      "nombre": "Caneros de los Mochis anota más de 3,5 carreras",
+      "prob": 70.3,
+      "equipo": "a",
+      "linea": 3.5
+     },
+     {
+      "tipo": "puntos_menos",
+      "nombre": "Menos de 11,5 carreras",
+      "prob": 68.6,
+      "linea": 11.5
+     },
+     {
+      "tipo": "handicap",
+      "nombre": "Caneros de los Mochis hándicap +1,5",
+      "prob": 62.3,
+      "equipo": "a",
+      "linea": 1.5
+     },
+     {
+      "tipo": "equipo_mas",
+      "nombre": "Yaquis de Obregon anota más de 4,5 carreras",
+      "prob": 61.2,
+      "equipo": "h",
+      "linea": 4.5
+     },
+     {
+      "tipo": "puntos_menos",
+      "nombre": "Menos de 10,5 carreras",
+      "prob": 57.2,
+      "linea": 10.5
+     },
+     {
+      "tipo": "puntos_mas",
+      "nombre": "Más de 9,5 carreras",
+      "prob": 55.3,
+      "linea": 9.5
+     }
+    ],
+    "pick": {
+     "tipo": "equipo_mas",
+     "linea": 3.5,
+     "equipo": "a",
+     "nombre": "Caneros de los Mochis anota más de 3,5 carreras",
+     "prob": 70.3
+    }
+   },
+   "analysis": "Cómo llegan\nYaquis de Obregón mantiene un sólido registro en casa con 20 victorias y 10 derrotas, promediando 5.29 carreras a favor. Cañeros de los Mochis, aunque es segundo en la tabla, muestra una inconsistencia marcada como visitante con récord de 15-15 y una diferencia de carreras menor (0.62) respecto a su rival.\n\nBajas y descanso\nAmbos equipos llegan con ritmo similar en sus últimos 10 juegos (6-4). No se reportan bajas críticas que alteren drásticamente la estructura de los rosters para este enfrentamiento.\n\nClaves del partido\nLa capacidad de Obregón para limitar carreras (4.2 permitidas por juego) frente a la ofensiva de Mochis (5.66 anotadas) será determinante. La localía es el factor que inclina la balanza en un duelo estadísticamente muy cerrado.\n\nPredicción\nDado que la probabilidad del favorito no supera el 60%, el partido se considera parejo. Se recomienda apostar al hándicap positivo de Cañeros +1.5, ya que la paridad sugiere un juego decidido por la mínima. Posible ganador: Yaquis de Obregón (53%)."
+  },
+  {
+   "eid": "mlb-850259",
+   "sport": "beisbol",
+   "league": "Liga Mexicana del Pacífico",
+   "nota": null,
+   "ruta": "mlbapi",
+   "fuente": "mlbapi",
+   "inicio": "2026-12-23T23:30:00-03:00",
+   "time": "23:30",
+   "home": "Naranjeros de Hermosillo",
+   "away": "Aguilas de Mexicali",
+   "logo": {
+    "h": "https://www.mlbstatic.com/team-logos/677.svg",
+    "a": "https://www.mlbstatic.com/team-logos/673.svg"
+   },
+   "rec": {
+    "h": "34-26",
+    "a": "36-25"
+   },
+   "estado": "Scheduled",
+   "abridores": {
+    "h": null,
+    "a": null
+   },
+   "abridores_id": {
+    "h": null,
+    "a": null
+   },
+   "temporada": "2026",
+   "mlb_sid": 17,
+   "venue_id": 4510,
+   "p": null,
+   "cuotas": null,
+   "injuries": [],
+   "form": {},
+   "modelo": {
+    "prob": {
+     "h": 51.1,
+     "a": 48.9
+    },
+    "esperado": {
+     "h": 4.85,
+     "a": 4.74
+    },
+    "marcador": "4-4",
+    "total_esperado": 9.6,
+    "fuente": "modelo matemático (sin cuotas)",
+    "prob_modelo_puro": {
+     "h": 51.1,
+     "a": 48.9
+    }
+   },
+   "libre": false,
+   "tiene_ia": true,
+   "pb": {
+    "h": 51.5,
+    "a": 48.5
+   },
+   "res": {
+    "h": 5,
+    "a": 1,
+    "estado": "post",
+    "detalle": "Final",
+    "corners": null,
+    "tarjetas": null
+   },
+   "check": {
+    "ganador": true,
+    "marcador": false,
+    "mercados": [
+     false,
+     false,
+     true
+    ],
+    "pick": true,
+    "opciones": [
+     true,
+     false,
+     false,
+     true,
+     false
+    ]
+   },
+   "ia": {
+    "prob": {
+     "h": 51.5,
+     "a": 48.5
+    },
+    "ganador": "h",
+    "confianza": "baja",
+    "marcador": "5-4",
+    "mercados": [
+     {
+      "tipo": "puntos_mas",
+      "linea": 8.5,
+      "prob": 62.0,
+      "nombre": "Más de 8,5 carreras"
+     },
+     {
+      "tipo": "handicap",
+      "linea": 1.5,
+      "prob": 68.0,
+      "equipo": "a",
+      "nombre": "Aguilas de Mexicali hándicap +1,5"
+     },
+     {
+      "tipo": "puntos_menos",
+      "linea": 11.5,
+      "prob": 75.0,
+      "nombre": "Menos de 11,5 carreras"
+     }
+    ],
+    "razon": "Naranjeros mantiene una ligera ventaja estadística en casa y una racha positiva frente a un Mexicali que llega con dos derrotas consecutivas.",
+    "opciones": [
+     {
+      "tipo": "equipo_mas",
+      "nombre": "Naranjeros de Hermosillo anota más de 3,5 carreras",
+      "prob": 71.3,
+      "equipo": "h",
+      "linea": 3.5
+     },
+     {
+      "tipo": "equipo_mas",
+      "nombre": "Aguilas de Mexicali anota más de 3,5 carreras",
+      "prob": 69.7,
+      "equipo": "a",
+      "linea": 3.5
+     },
+     {
+      "tipo": "handicap",
+      "nombre": "Aguilas de Mexicali hándicap +1,5",
+      "prob": 67.6,
+      "equipo": "a",
+      "linea": 1.5
+     },
+     {
+      "tipo": "puntos_menos",
+      "nombre": "Menos de 10,5 carreras",
+      "prob": 63.4,
+      "linea": 10.5
+     },
+     {
+      "tipo": "puntos_mas",
+      "nombre": "Más de 8,5 carreras",
+      "prob": 61.9,
+      "linea": 8.5
+     }
+    ],
+    "pick": {
+     "tipo": "puntos_menos",
+     "linea": 11.5,
+     "nombre": "Menos de 11,5 carreras",
+     "prob": 75.0
+    }
+   },
+   "analysis": "Cómo llegan\nNaranjeros de Hermosillo llega con un récord de 34-26 y una racha de dos victorias, mostrando solidez en casa con 18-12. Águilas de Mexicali lidera la tabla con 36-25, pero atraviesa un momento irregular con dos derrotas seguidas y un rendimiento de visita de 16-14.\n\nBajas y descanso\nNo se reportan bajas críticas. Ambos equipos mantienen sus rotaciones habituales en una etapa avanzada de la temporada donde la fatiga acumulada es un factor constante en la Liga Mexicana del Pacífico.\n\nClaves del partido\nLa diferencia de carreras por juego favorece a Mexicali con 1.31 frente a 0.95 de Hermosillo, pero los Naranjeros han sido más consistentes en su estadio. El duelo se perfila como un enfrentamiento de ofensivas productivas, promediando ambos más de 5 carreras por juego, lo que sugiere un total de carreras elevado.\n\nPredicción\nDado que la probabilidad de victoria es extremadamente cerrada (51.5% vs 48.5%), no existe una ventaja clara para recomendar una apuesta directa al ganador. La opción más segura es buscar el total de carreras superior a 8.5, considerando que ambos equipos superan las 5 carreras anotadas por juego en promedio. Posible ganador: Naranjeros de Hermosillo (51.5%)."
+  },
+  {
+   "eid": "mlb-850268",
+   "sport": "beisbol",
+   "league": "Liga Mexicana del Pacífico",
+   "nota": null,
+   "ruta": "mlbapi",
+   "fuente": "mlbapi",
+   "inicio": "2026-12-23T23:30:00-03:00",
+   "time": "23:30",
+   "home": "Algodoneros de Guasave",
+   "away": "Mayos de Navojoa",
+   "logo": {
+    "h": "https://www.mlbstatic.com/team-logos/5482.svg",
+    "a": "https://www.mlbstatic.com/team-logos/676.svg"
+   },
+   "rec": {
+    "h": "34-24",
+    "a": "22-39"
+   },
+   "estado": "Scheduled",
+   "abridores": {
+    "h": null,
+    "a": null
+   },
+   "abridores_id": {
+    "h": null,
+    "a": null
+   },
+   "temporada": "2026",
+   "mlb_sid": 17,
+   "venue_id": 3069,
+   "p": null,
+   "cuotas": null,
+   "injuries": [],
+   "form": {},
+   "modelo": {
+    "prob": {
+     "h": 58.4,
+     "a": 41.6
+    },
+    "esperado": {
+     "h": 5.78,
+     "a": 4.72
+    },
+    "marcador": "5-4",
+    "total_esperado": 10.5,
+    "fuente": "modelo matemático (sin cuotas)",
+    "prob_modelo_puro": {
+     "h": 58.4,
+     "a": 41.6
+    }
+   },
+   "libre": false,
+   "tiene_ia": true,
+   "pb": {
+    "h": 59.5,
+    "a": 40.5
+   },
+   "res": {
+    "h": 4,
+    "a": 3,
+    "estado": "post",
+    "detalle": "Final",
+    "corners": null,
+    "tarjetas": null
+   },
+   "check": {
+    "ganador": true,
+    "marcador": false,
+    "mercados": [
+     false,
+     false,
+     true
+    ],
+    "pick": true,
+    "opciones": [
+     false,
+     false,
+     true,
+     false,
+     true
+    ]
+   },
+   "ia": {
+    "prob": {
+     "h": 59.5,
+     "a": 40.5
+    },
+    "ganador": "h",
+    "confianza": "media",
+    "marcador": "6-4",
+    "mercados": [
+     {
+      "tipo": "puntos_mas",
+      "linea": 8.5,
+      "prob": 68.0,
+      "nombre": "Más de 8,5 carreras"
+     },
+     {
+      "tipo": "handicap",
+      "linea": -1.5,
+      "prob": 48.0,
+      "equipo": "h",
+      "nombre": "Algodoneros de Guasave hándicap -1,5"
+     },
+     {
+      "tipo": "puntos_menos",
+      "linea": 12.5,
+      "prob": 72.0,
+      "nombre": "Menos de 12,5 carreras"
+     }
+    ],
+    "razon": "Algodoneros muestra una superioridad estadística clara con una diferencia de +0.24 carreras por juego frente al -1.25 de Mayos, además de una fortaleza notable en casa con 18-9.",
+    "opciones": [
+     {
+      "tipo": "equipo_mas",
+      "nombre": "Mayos de Navojoa anota más de 3,5 carreras",
+      "prob": 69.3,
+      "equipo": "a",
+      "linea": 3.5
+     },
+     {
+      "tipo": "equipo_mas",
+      "nombre": "Algodoneros de Guasave anota más de 4,5 carreras",
+      "prob": 68.4,
+      "equipo": "h",
+      "linea": 4.5
+     },
+     {
+      "tipo": "puntos_menos",
+      "nombre": "Menos de 11,5 carreras",
+      "prob": 63.9,
+      "linea": 11.5
+     },
+     {
+      "tipo": "puntos_mas",
+      "nombre": "Más de 9,5 carreras",
+      "prob": 60.3,
+      "linea": 9.5
+     },
+     {
+      "tipo": "handicap",
+      "nombre": "Mayos de Navojoa hándicap +1,5",
+      "prob": 55.7,
+      "equipo": "a",
+      "linea": 1.5
+     }
+    ],
+    "pick": {
+     "tipo": "puntos_menos",
+     "linea": 12.5,
+     "nombre": "Menos de 12,5 carreras",
+     "prob": 72.0
+    }
+   },
+   "analysis": "Cómo llegan\nAlgodoneros de Guasave se mantiene sólido en la tercera posición con un récord de 34-24, promediando 5.29 carreras anotadas. Mayos de Navojoa cierra la tabla con 22-39 y una fragilidad defensiva evidente al permitir 5.93 carreras por encuentro.\n\nBajas y descanso\nAmbos equipos llegan con ritmo de competencia constante. No se reportan bajas críticas que alteren la estructura de los abridores, manteniendo la consistencia de sus rotaciones actuales.\n\nClaves del partido\nLa localía es un factor determinante para Guasave, que ha ganado el 66% de sus juegos en casa. La disparidad en la diferencia de carreras por juego (0.24 contra -1.25) sugiere que Algodoneros tiene mayor capacidad para capitalizar oportunidades ofensivas frente a un pitcheo de Navojoa que permite casi una carrera más por juego que el promedio de su rival.\n\nPredicción\nEl modelo matemático proyecta una victoria de Guasave con un marcador de 5-4. Dado que la probabilidad de victoria local es del 59.5%, el partido se considera competitivo. Se recomienda apostar al total de carreras por encima de 8.5 debido a la debilidad defensiva de la visita. Pick con mejor pago: Algodoneros de Guasave -1.5 (48.0%). Posible ganador: Algodoneros de Guasave (59.5%)."
+  },
+  {
+   "eid": "401910184",
+   "sport": "basquet",
+   "league": "NBA",
+   "ruta": "basketball/nba",
+   "inicio": "2026-12-24T00:00:00-03:00",
+   "time": "00:00",
+   "home": "Los Angeles Lakers",
+   "away": "Denver Nuggets",
+   "logo": {
+    "h": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/lal.png",
+    "a": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/den.png"
+   },
+   "tid": {
+    "h": "13",
+    "a": "7"
+   },
+   "rec": {
+    "h": "23-6",
+    "a": "15-12"
+   },
+   "estado": "Scheduled",
+   "p": {
+    "h": 65.5,
+    "a": 34.5
+   },
+   "cuotas": "Hándicap: LAL -3.5 (el favorito da puntos con signo menos) · Total: 234.5 (Draft Kings)",
+   "casa": {
+    "fav": "h",
+    "linea": 3.5,
+    "total": 234.5
+   },
+   "sede": {
+    "estadio": "crypto.com Arena",
+    "ciudad": "Los Angeles",
+    "pais": null,
+    "interior": false
+   },
+   "form": {
+    "Los Angeles Lakers": "GGGGG",
+    "Denver Nuggets": "GGPPG"
+   },
+   "injuries": [
+    "Los Angeles Lakers: Adou Thiero: Day-To-Day - Face",
+    "Denver Nuggets: Trevon Brazile: Out - Thumb"
+   ],
+   "dt": {
+    "h": "JJ Redick",
+    "a": "David Adelman"
+   },
+   "modelo": {
+    "prob": {
+     "h": 65.8,
+     "a": 34.2
+    },
+    "margen_local": 5.1,
+    "total_esperado": 229.8,
+    "fuente": "mercado 65% + modelo 35%",
+    "prob_modelo_puro": {
+     "h": 66.4,
+     "a": 33.6
+    }
+   },
+   "libre": false,
+   "tiene_ia": true,
+   "res": {
+    "h": 110,
+    "a": 132,
+    "estado": "post",
+    "detalle": "Final",
+    "reloj": "",
+    "periodo": null,
+    "wp": 0.0,
+    "corners": null,
+    "tarjetas": null
+   },
+   "check": {
+    "ganador": false,
+    "marcador": false,
+    "mercados": [
+     false,
+     false,
+     true
+    ],
+    "pick": true,
+    "opciones": [
+     true,
+     false,
+     false,
+     true,
+     false,
+     true,
+     false,
+     true
+    ]
+   },
+   "ia": {
+    "prob": {
+     "h": 66.0,
+     "a": 34.0
+    },
+    "ganador": "h",
+    "confianza": "alta",
+    "marcador": "119-113",
+    "mercados": [
+     {
+      "tipo": "puntos_menos",
+      "linea": 233.5,
+      "prob": 62.0,
+      "nombre": "Menos de 233,5 puntos"
+     },
+     {
+      "tipo": "handicap",
+      "linea": -4.5,
+      "prob": 58.0,
+      "equipo": "h",
+      "nombre": "Los Angeles Lakers hándicap -4,5"
+     },
+     {
+      "tipo": "puntos_mas",
+      "linea": 225.5,
+      "prob": 65.0,
+      "nombre": "Más de 225,5 puntos"
+     }
+    ],
+    "razon": "Los Lakers mantienen una superioridad estadística clara con un Net Rating superior y una racha de 5 victorias consecutivas frente a unos Nuggets irregulares fuera de casa.",
+    "opciones": [
+     {
+      "tipo": "puntos_menos",
+      "nombre": "Menos de 244,5 puntos",
+      "prob": 79.3,
+      "linea": 244.5
+     },
+     {
+      "tipo": "puntos_menos",
+      "nombre": "Menos de 239,5 puntos",
+      "prob": 70.5,
+      "linea": 239.5
+     },
+     {
+      "tipo": "handicap",
+      "nombre": "Los Angeles Lakers hándicap -1,5",
+      "prob": 61.8,
+      "equipo": "h",
+      "linea": -1.5
+     },
+     {
+      "tipo": "puntos_mas",
+      "nombre": "Más de 224,5 puntos",
+      "prob": 61.6,
+      "linea": 224.5
+     },
+     {
+      "tipo": "puntos_menos",
+      "nombre": "Menos de 234,5 puntos (línea de la casa)",
+      "prob": 60.3,
+      "linea": 234.5,
+      "casa": true
+     },
+     {
+      "tipo": "handicap",
+      "nombre": "Denver Nuggets hándicap +7,5",
+      "prob": 57.9,
+      "equipo": "a",
+      "linea": 7.5
+     },
+     {
+      "tipo": "handicap",
+      "nombre": "Los Angeles Lakers hándicap -3,5 (línea de la casa)",
+      "prob": 55.3,
+      "equipo": "h",
+      "linea": -3.5,
+      "casa": true
+     },
+     {
+      "tipo": "handicap",
+      "nombre": "Denver Nuggets hándicap +3,5 (línea de la casa)",
+      "prob": 44.7,
+      "equipo": "a",
+      "linea": 3.5,
+      "casa": true
+     }
+    ],
+    "pick": {
+     "tipo": "puntos_menos",
+     "linea": 244.5,
+     "nombre": "Menos de 244,5 puntos",
+     "prob": 79.3
+    }
+   },
+   "analysis": "Cómo llegan\nLos Angeles Lakers llegan en un estado de forma excepcional con 5 victorias al hilo y un sólido récord de 23-6, destacando su capacidad ofensiva de 117.38 puntos por partido. Denver muestra irregularidad con un balance de 4-6 en sus últimos 10 encuentros y una defensa que permite 115.04 puntos.\n\nBajas y descanso\nAmbos equipos llegan sin bajas críticas de estrellas. Los Lakers cuentan con una ventaja de descanso significativa al tener 2 días libres, mientras que Denver ha jugado 3 partidos en los últimos 7 días, lo que podría impactar su eficiencia en el cierre del encuentro.\n\nClaves del partido\nLa diferencia de 5.66 puntos por partido de los Lakers frente al 0.48 de Denver es el factor determinante. La localía de Lakers (10-3) frente a la inconsistencia de Denver como visitante (9-6) refuerza la ventaja del equipo angelino. El ritmo de juego sugiere un marcador cercano a los 230 puntos totales.\n\nPredicción\nLos Lakers deben cubrir la línea de -4.5 debido a su mayor solidez colectiva y frescura física. El total de 233.5 parece ligeramente alto considerando la intensidad defensiva que Lakers suele aplicar en casa.\nPick con mejor pago: Lakers -4.5 (58%)"
+  },
+  {
+   "eid": "401910185",
+   "sport": "basquet",
+   "league": "NBA",
+   "ruta": "basketball/nba",
+   "inicio": "2026-12-24T00:00:00-03:00",
+   "time": "00:00",
+   "home": "Sacramento Kings",
+   "away": "Dallas Mavericks",
+   "logo": {
+    "h": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/sac.png",
+    "a": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/dal.png"
+   },
+   "tid": {
+    "h": "23",
+    "a": "6"
+   },
+   "rec": {
+    "h": "4-24",
+    "a": "17-11"
+   },
+   "estado": "Scheduled",
+   "p": {
+    "h": 23.8,
+    "a": 76.2
+   },
+   "cuotas": "Hándicap: DAL -7.5 (el favorito da puntos con signo menos) · Total: 228.5 (Draft Kings)",
+   "casa": {
+    "fav": "a",
+    "linea": 7.5,
+    "total": 228.5
+   },
+   "sede": {
+    "estadio": "Golden 1 Center",
+    "ciudad": "Sacramento",
+    "pais": null,
+    "interior": false
+   },
+   "form": {
+    "Sacramento Kings": "PPGPP",
+    "Dallas Mavericks": "GGPGG"
+   },
+   "injuries": [
+    "Sacramento Kings: Leaky Black: Day-To-Day - Ankle",
+    "Sacramento Kings: Domantas Sabonis: Day-To-Day - Thigh (JUGADOR CLAVE)",
+    "Sacramento Kings: Keegan Murray: Out - Ankle",
+    "Sacramento Kings: Daeqwon Plowden: Day-To-Day - Shoulder",
+    "Sacramento Kings: Ben Simmons: Out - Achilles",
+    "Dallas Mavericks: Naji Marshall: Day-To-Day - Shoulder",
+    "Dallas Mavericks: Tarik Biberovic: Out - Heel",
+    "Dallas Mavericks: Jett Howard: Out - Knee",
+    "Dallas Mavericks: Kyrie Irving: Out - Knee",
+    "Dallas Mavericks: Dereck Lively II: Out - Foot"
+   ],
+   "dt": {
+    "h": "Mike Woodson",
+    "a": "Dusty May"
+   },
+   "modelo": {
+    "prob": {
+     "h": 30.4,
+     "a": 69.6
+    },
+    "margen_local": -2.2,
+    "total_esperado": 225.8,
+    "fuente": "mercado 65% + modelo 35%",
+    "prob_modelo_puro": {
+     "h": 42.6,
+     "a": 57.4
+    }
+   },
+   "libre": false,
+   "tiene_ia": true,
+   "res": {
+    "h": 111,
+    "a": 117,
+    "estado": "post",
+    "detalle": "Final",
+    "reloj": "",
+    "periodo": null,
+    "wp": 0.112,
+    "corners": null,
+    "tarjetas": null
+   },
+   "check": {
+    "ganador": true,
+    "marcador": false,
+    "mercados": [
+     true,
+     false
+    ],
+    "pick": true,
+    "opciones": [
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     false
+    ]
+   },
+   "ia": {
+    "prob": {
+     "h": 27.5,
+     "a": 72.5
+    },
+    "ganador": "a",
+    "confianza": "alta",
+    "marcador": "111-118",
+    "mercados": [
+     {
+      "tipo": "handicap",
+      "linea": -5.5,
+      "prob": 68.0,
+      "equipo": "a",
+      "nombre": "Dallas Mavericks hándicap -5,5"
+     },
+     {
+      "tipo": "puntos_menos",
+      "linea": 226.5,
+      "prob": 56.0,
+      "nombre": "Menos de 226,5 puntos"
+     }
+    ],
+    "razon": "Dallas Mavericks supera claramente en récord y eficiencia a unos Sacramento Kings con múltiples bajas y en el fondo de la conferencia.",
+    "opciones": [
+     {
+      "tipo": "handicap",
+      "nombre": "Sacramento Kings hándicap +11,5",
+      "prob": 78.1,
+      "equipo": "h",
+      "linea": 11.5
+     },
+     {
+      "tipo": "puntos_menos",
+      "nombre": "Menos de 238,5 puntos",
+      "prob": 76.0,
+      "linea": 238.5
+     },
+     {
+      "tipo": "handicap",
+      "nombre": "Sacramento Kings hándicap +9,5",
+      "prob": 72.9,
+      "equipo": "h",
+      "linea": 9.5
+     },
+     {
+      "tipo": "handicap",
+      "nombre": "Sacramento Kings hándicap +7,5 (línea de la casa)",
+      "prob": 67.1,
+      "equipo": "h",
+      "linea": 7.5,
+      "casa": true
+     },
+     {
+      "tipo": "puntos_menos",
+      "nombre": "Menos de 233,5 puntos",
+      "prob": 66.6,
+      "linea": 233.5
+     },
+     {
+      "tipo": "puntos_mas",
+      "nombre": "Más de 218,5 puntos",
+      "prob": 65.7,
+      "linea": 218.5
+     },
+     {
+      "tipo": "puntos_menos",
+      "nombre": "Menos de 228,5 puntos (línea de la casa)",
+      "prob": 56.0,
+      "linea": 228.5,
+      "casa": true
+     },
+     {
+      "tipo": "puntos_mas",
+      "nombre": "Más de 223,5 puntos",
+      "prob": 55.1,
+      "linea": 223.5
+     },
+     {
+      "tipo": "puntos_mas",
+      "nombre": "Más de 228,5 puntos (línea de la casa)",
+      "prob": 44.0,
+      "linea": 228.5,
+      "casa": true
+     }
+    ],
+    "pick": {
+     "tipo": "ganador",
+     "lado": "a",
+     "prob": 72.5,
+     "nombre": "Gana Dallas Mavericks"
+    }
+   },
+   "analysis": "Cómo llegan\nSacramento Kings marcha en el puesto 15 con récord de 4-24 y una diferencia de menos 12.14 puntos por partido. Dallas Mavericks se ubica sexto con registro de 17-11 y más 2.36 de diferencia por encuentro.\n\nBajas y descanso\nSacramento sufre las ausencias clave de Domantas Sabonis y Keegan Murray. Dallas juega en segunda noche de back-to-back sin Kyrie Irving ni Dereck Lively II, pero mantiene mayor profundidad.\n\nClaves del partido\nLa debilidad defensiva local que cede 118.79 puntos por juego contrasta con la ofensiva visitante de 114.25 puntos por partido, permitiendo a Dallas dominar el ritmo a pesar del cansancio.\n\nPredicción\nLos Mavericks justifican su condición de favoritos al superar el umbral del 65 por ciento de probabilidad.\nPick con mejor pago: Dallas Mavericks -5.5 (68.0)"
+  },
+  {
+   "eid": "401910186",
+   "sport": "basquet",
+   "league": "NBA",
+   "ruta": "basketball/nba",
+   "inicio": "2026-12-24T00:30:00-03:00",
+   "time": "00:30",
+   "home": "LA Clippers",
+   "away": "Golden State Warriors",
+   "logo": {
+    "h": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/lac.png",
+    "a": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/gs.png"
+   },
+   "tid": {
+    "h": "12",
+    "a": "9"
+   },
+   "rec": {
+    "h": "5-23",
+    "a": "15-14"
+   },
+   "estado": "Scheduled",
+   "p": {
+    "h": 44.4,
+    "a": 55.6
+   },
+   "cuotas": "Hándicap: GS -4.5 (el favorito da puntos con signo menos) · Total: 229.5 (Draft Kings)",
+   "casa": {
+    "fav": "a",
+    "linea": 4.5,
+    "total": 229.5
+   },
+   "sede": {
+    "estadio": "Intuit Dome",
+    "ciudad": "Inglewood",
+    "pais": null,
+    "interior": false
+   },
+   "form": {
+    "LA Clippers": "PPPPP",
+    "Golden State Warriors": "PPPGP"
+   },
+   "injuries": [
+    "LA Clippers: Isaiah Jackson: Out - Illness",
+    "LA Clippers: Keaton Wagler: Out - Groin",
+    "LA Clippers: Bradley Beal: Out - Knee",
+    "LA Clippers: Jordan Miller: Out - Shoulder",
+    "Golden State Warriors: Charles Bassey: Day-To-Day - Illness",
+    "Golden State Warriors: De'Anthony Melton: Out - Knee",
+    "Golden State Warriors: Draymond Green: Out - Abdomen (JUGADOR CLAVE)",
+    "Golden State Warriors: Stephen Curry: Day-To-Day - Elbow",
+    "Golden State Warriors: Moses Moody: Out - Knee"
+   ],
+   "dt": {
+    "h": "Tyronn Lue",
+    "a": "Steve Kerr"
+   },
+   "modelo": {
+    "prob": {
+     "h": 47.8,
+     "a": 52.2
+    },
+    "margen_local": 1.2,
+    "total_esperado": 225.7,
+    "fuente": "mercado 65% + modelo 35%",
+    "prob_modelo_puro": {
+     "h": 54.0,
+     "a": 46.0
+    }
+   },
+   "libre": false,
+   "tiene_ia": true,
+   "res": {
+    "h": 114,
+    "a": 109,
+    "estado": "post",
+    "detalle": "Final",
+    "reloj": "",
+    "periodo": null,
+    "wp": 1.0,
+    "corners": null,
+    "tarjetas": null
+   },
+   "check": {
+    "ganador": false,
+    "marcador": false,
+    "mercados": [
+     false,
+     true
+    ],
+    "pick": true,
+    "opciones": [
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     false
+    ]
+   },
+   "ia": {
+    "prob": {
+     "h": 46.0,
+     "a": 54.0
+    },
+    "ganador": "a",
+    "confianza": "baja",
+    "marcador": "111-115",
+    "mercados": [
+     {
+      "tipo": "puntos_mas",
+      "linea": 227.5,
+      "prob": 52.0,
+      "nombre": "Más de 227,5 puntos"
+     },
+     {
+      "tipo": "puntos_menos",
+      "linea": 237.5,
+      "prob": 62.0,
+      "nombre": "Menos de 237,5 puntos"
+     }
+    ],
+    "razon": "Golden State a pesar de jugar en B2B cuenta con un plantel más competitivo frente a unos Clippers muy disminuidos por lesiones y en racha perdedora.",
+    "opciones": [
+     {
+      "tipo": "handicap",
+      "nombre": "Golden State Warriors hándicap +13,5",
+      "prob": 84.7,
+      "equipo": "a",
+      "linea": 13.5
+     },
+     {
+      "tipo": "puntos_menos",
+      "nombre": "Menos de 239,5 puntos",
+      "prob": 77.8,
+      "linea": 239.5
+     },
+     {
+      "tipo": "handicap",
+      "nombre": "Golden State Warriors hándicap +9,5",
+      "prob": 75.5,
+      "equipo": "a",
+      "linea": 9.5
+     },
+     {
+      "tipo": "puntos_menos",
+      "nombre": "Menos de 234,5 puntos",
+      "prob": 68.8,
+      "linea": 234.5
+     },
+     {
+      "tipo": "handicap",
+      "nombre": "Golden State Warriors hándicap +5,5",
+      "prob": 64.0,
+      "equipo": "a",
+      "linea": 5.5
+     },
+     {
+      "tipo": "puntos_mas",
+      "nombre": "Más de 219,5 puntos",
+      "prob": 63.5,
+      "linea": 219.5
+     },
+     {
+      "tipo": "puntos_menos",
+      "nombre": "Menos de 229,5 puntos (línea de la casa)",
+      "prob": 58.4,
+      "linea": 229.5,
+      "casa": true
+     },
+     {
+      "tipo": "puntos_mas",
+      "nombre": "Más de 229,5 puntos (línea de la casa)",
+      "prob": 41.6,
+      "linea": 229.5,
+      "casa": true
+     }
+    ],
+    "pick": {
+     "tipo": "handicap",
+     "linea": 13.5,
+     "equipo": "a",
+     "nombre": "Golden State Warriors hándicap +13,5",
+     "prob": 84.7
+    }
+   },
+   "analysis": "Cómo llegan\nLA Clippers marcha 14 en el Oeste con récord de 5-23 y una racha negativa de 8 derrotas, permitiendo 116.07 puntos por juego. Golden State está 10 en la misma conferencia con marca de 15-14.\n\nBajas y descanso\nLos Clippers no tienen a Bradley Beal ni Isaiah Jackson. Warriors llega en B2B tras jugar ayer, sin Stephen Curry, Al Horford ni su pieza clave Draymond Green.\n\nClaves del partido\nLa ausencia de Curry y Green reduce drásticamente el potencial ofensivo y defensivo de Golden State. Sin embargo, los Clippers muestran un nivel defensivo muy pobre con una diferencia de -7.93 puntos por partido y una pésima localía de 4-9.\n\nPredicción\nAl tratarse de un duelo entre un equipo local en pésimo momento y un visitante fatigado pero con mejor récord general, el margen es estrecho y no supera el 60 por ciento de favoritismo claro. Se recomienda buscar el total alternativo o hándicaps cortos.\nPosible ganador: Golden State Warriors (54.0 por ciento)"
+  },
+  {
+   "eid": "401875347",
+   "sport": "basquet",
+   "league": "NBL Australia",
+   "ruta": "basketball/nbl",
+   "inicio": "2026-12-24T05:00:00-03:00",
+   "time": "05:00",
+   "home": "Adelaide 36ers",
+   "away": "Perth Wildcats",
+   "logo": {
+    "h": "https://a.espncdn.com/i/teamlogos/nbl/500/adl.png",
+    "a": "https://a.espncdn.com/i/teamlogos/nbl/500/per.png"
+   },
+   "tid": {
+    "h": "1",
+    "a": "7"
+   },
+   "rec": {
+    "h": "10-10",
+    "a": "10-9"
+   },
+   "estado": "Scheduled",
+   "p": null,
+   "cuotas": null,
+   "casa": null,
+   "form": {
+    "Adelaide 36ers": "PPPGG",
+    "Perth Wildcats": "GGGPP"
+   },
+   "injuries": [],
+   "dt": {
+    "h": "Marko Marinovic",
+    "a": null
+   },
+   "modelo": {
+    "prob": {
+     "h": 59.3,
+     "a": 40.7
+    },
+    "margen_local": 2.8,
+    "total_esperado": 189.5,
+    "fuente": "modelo matemático (sin cuotas)",
+    "prob_modelo_puro": {
+     "h": 59.3,
+     "a": 40.7
+    }
+   },
+   "libre": false,
+   "tiene_ia": true,
+   "pb": {
+    "h": 57.0,
+    "a": 43.0
+   },
+   "res": {
+    "h": 51,
+    "a": 38,
+    "estado": "in",
+    "detalle": "0:00 - 2nd",
+    "reloj": "0:00",
+    "periodo": 2,
+    "wp": null,
+    "corners": null,
+    "tarjetas": null
+   },
+   "check": {
+    "ganador": null,
+    "marcador": null,
+    "mercados": [
+     null,
+     null,
+     null
+    ],
+    "pick": null,
+    "opciones": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   },
+   "ia": {
+    "prob": {
+     "h": 57.0,
+     "a": 43.0
+    },
+    "ganador": "h",
+    "confianza": "baja",
+    "marcador": "94-91",
+    "mercados": [
+     {
+      "tipo": "puntos_mas",
+      "linea": 184.5,
+      "prob": 62.0,
+      "nombre": "Más de 184,5 puntos"
+     },
+     {
+      "tipo": "handicap",
+      "linea": 3.5,
+      "prob": 58.0,
+      "equipo": "a",
+      "nombre": "Perth Wildcats hándicap +3,5"
+     },
+     {
+      "tipo": "puntos_menos",
+      "linea": 194.5,
+      "prob": 60.0,
+      "nombre": "Menos de 194,5 puntos"
+     }
+    ],
+    "razon": "Adelaide llega con mejor ritmo tras dos victorias consecutivas y aprovecha la localía frente a un Perth que arrastra dos derrotas y tiene mayor inactividad.",
+    "opciones": [
+     {
+      "tipo": "handicap",
+      "nombre": "Perth Wildcats hándicap +13,5",
+      "prob": 81.4,
+      "equipo": "a",
+      "linea": 13.5
+     },
+     {
+      "tipo": "puntos_menos",
+      "nombre": "Menos de 200,5 puntos",
+      "prob": 72.9,
+      "linea": 200.5
+     },
+     {
+      "tipo": "handicap",
+      "nombre": "Perth Wildcats hándicap +9,5",
+      "prob": 71.2,
+      "equipo": "a",
+      "linea": 9.5
+     },
+     {
+      "tipo": "puntos_mas",
+      "nombre": "Más de 180,5 puntos",
+      "prob": 69.1,
+      "linea": 180.5
+     },
+     {
+      "tipo": "puntos_menos",
+      "nombre": "Menos de 195,5 puntos",
+      "prob": 63.1,
+      "linea": 195.5
+     },
+     {
+      "tipo": "handicap",
+      "nombre": "Perth Wildcats hándicap +5,5",
+      "prob": 58.9,
+      "equipo": "a",
+      "linea": 5.5
+     },
+     {
+      "tipo": "puntos_mas",
+      "nombre": "Más de 185,5 puntos",
+      "prob": 58.8,
+      "linea": 185.5
+     }
+    ],
+    "pick": {
+     "tipo": "handicap",
+     "linea": 13.5,
+     "equipo": "a",
+     "nombre": "Perth Wildcats hándicap +13,5",
+     "prob": 81.4
+    }
+   },
+   "analysis": "Cómo llegan\nAdelaide 36ers muestra una racha positiva de dos victorias, con un balance de 10-10 y una diferencia de -0.6 puntos por partido. Perth Wildcats, con récord de 10-9, llega tras dos derrotas consecutivas y una diferencia de -1.26, mostrando vulnerabilidad defensiva al recibir 98.26 puntos por juego.\n\nBajas y descanso\nAmbos equipos llegan sin bajas reportadas. Adelaide cuenta con 2 días de descanso, mientras que Perth ha tenido 4 días de inactividad, lo cual puede afectar el ritmo competitivo inicial tras una racha de dos caídas.\n\nClaves del partido\nLa defensa de Perth es el punto más débil, permitiendo 98.26 puntos, lo que favorece el ataque de Adelaide que promedia 91.6. El modelo matemático otorga una ventaja de 2.8 puntos al local, situando el total esperado en 189.5 puntos. La localía es el factor determinante en este duelo de nivel similar.\n\nPredicción\nEl partido es sumamente parejo y no supera el umbral del 65% de confianza, por lo que se recomienda evitar apuestas directas al ganador y optar por el hándicap positivo a favor de la visita o el total de puntos. La paridad sugiere un marcador ajustado.\nPosible ganador: Adelaide 36ers (57%)"
+  }
+ ],
+ "live_updated": "05:52"
+}
