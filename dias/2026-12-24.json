@@ -1,0 +1,721 @@
+{
+ "date": "2026-12-24",
+ "label": "Jueves 24 de diciembre",
+ "updated": "18:14",
+ "source": "Datos de ESPN y análisis de IA (gemini-3.1-flash-lite), actualizados hoy a las 18:14. Horario de Chile.",
+ "record": {
+  "dias": 10,
+  "ganador": [
+   345,
+   595
+  ],
+  "marcador": [
+   31,
+   595
+  ],
+  "mercados": [
+   948,
+   1617
+  ],
+  "alta": [
+   90,
+   131
+  ],
+  "pick": [
+   421,
+   538
+  ]
+ },
+ "vivo_usados": 12,
+ "games": [
+  {
+   "eid": "401874415",
+   "sport": "americano",
+   "league": "NCAA Football",
+   "ruta": "football/college-football",
+   "inicio": "2026-12-24T16:30:00-03:00",
+   "time": "16:30",
+   "home": "Tulane Green Wave",
+   "away": "Wyoming Cowboys",
+   "logo": {
+    "h": "https://a.espncdn.com/i/teamlogos/ncaa/500/2655.png",
+    "a": "https://a.espncdn.com/i/teamlogos/ncaa/500/2751.png"
+   },
+   "tid": {
+    "h": "2655",
+    "a": "2751"
+   },
+   "rec": {
+    "h": "6-6",
+    "a": "7-5"
+   },
+   "estado": "Halftime",
+   "p": null,
+   "cuotas": null,
+   "casa": null,
+   "sede": {
+    "estadio": "University Stadium (NM)",
+    "ciudad": "Albuquerque",
+    "pais": "USA",
+    "interior": false
+   },
+   "form": {},
+   "injuries": [],
+   "dt": {
+    "h": "Will Hall",
+    "a": "Jay Sawvel"
+   },
+   "res": {
+    "h": 26,
+    "a": 34,
+    "estado": "post",
+    "detalle": "Final",
+    "reloj": "",
+    "periodo": null,
+    "wp": 0.0,
+    "corners": null,
+    "tarjetas": null
+   },
+   "check": {
+    "ganador": true,
+    "marcador": false,
+    "mercados": [
+     false,
+     false,
+     true
+    ],
+    "pick": false
+   },
+   "libre": false,
+   "tiene_ia": true,
+   "pb": {
+    "h": 49.5,
+    "a": 50.5
+   },
+   "ia": {
+    "prob": {
+     "h": 49.5,
+     "a": 50.5
+    },
+    "ganador": "a",
+    "confianza": "baja",
+    "marcador": "24-26",
+    "mercados": [
+     {
+      "tipo": "puntos_menos",
+      "linea": 45.5,
+      "prob": 55.0,
+      "nombre": "Menos de 45,5 puntos"
+     },
+     {
+      "tipo": "handicap",
+      "linea": 1.5,
+      "prob": 52.0,
+      "equipo": "h",
+      "nombre": "Tulane Green Wave hándicap +1,5"
+     },
+     {
+      "tipo": "puntos_mas",
+      "linea": 45.5,
+      "prob": 45.0,
+      "nombre": "Más de 45,5 puntos"
+     }
+    ],
+    "razon": "El partido es extremadamente parejo con una diferencia de probabilidad de apenas 1% y ambos equipos muestran registros similares de local y visita.",
+    "opciones": [],
+    "pick": {
+     "tipo": "puntos_menos",
+     "linea": 45.5,
+     "nombre": "Menos de 45,5 puntos",
+     "prob": 55.0
+    }
+   },
+   "analysis": "Cómo llegan / Tulane llega con un récord de 6-6, mostrando solidez en casa con 4-2, mientras que Wyoming, con 7-5, ha sido más consistente en la temporada pero mantiene un registro de 3-3 fuera de casa. Ambos equipos terminaron su temporada regular con rachas mixtas.\n\nBajas y descanso / No se reportan bajas críticas para este enfrentamiento, lo que permite a ambos equipos contar con sus plantillas completas. El periodo de descanso ha sido suficiente para ambos programas.\n\nClaves del partido / La localía de Tulane es un factor que compensa ligeramente la ligera ventaja estadística de Wyoming. Con una temperatura cercana a los 0 grados y vientos moderados, el juego terrestre será fundamental, favoreciendo un desarrollo de partido con pocos puntos.\n\nPredicción / Dado que la probabilidad de victoria está prácticamente dividida, no es recomendable apostar al ganador. La opción más segura es el total de puntos bajo, considerando las condiciones climáticas y la paridad entre defensas. Posible ganador: Wyoming (50.5%)",
+   "vivo": {
+    "ts": "2026-12-24T19:52:54.651338-03:00",
+    "hora": "19:52",
+    "momento": "1:54 - 4th",
+    "marcador": "26-34",
+    "texto": "Wyoming domina 34-26 con menos de dos minutos en el reloj. Tulane está contra las cuerdas y necesita una serie ofensiva perfecta para empatar. La probabilidad de victoria local es mínima, apenas 0.46%. Lo más probable es que Wyoming gestione el tiempo y asegure la victoria, mientras Tulane intentará un avance desesperado que probablemente no alcance para remontar el marcador.",
+    "proximo": "h"
+   }
+  },
+  {
+   "eid": "401874416",
+   "sport": "americano",
+   "league": "NCAA Football",
+   "ruta": "football/college-football",
+   "inicio": "2026-12-24T21:00:00-03:00",
+   "time": "21:00",
+   "home": "UNLV Rebels",
+   "away": "San Diego State Aztecs",
+   "logo": {
+    "h": "https://a.espncdn.com/i/teamlogos/ncaa/500/2439.png",
+    "a": "https://a.espncdn.com/i/teamlogos/ncaa/500/21.png"
+   },
+   "tid": {
+    "h": "2439",
+    "a": "21"
+   },
+   "rec": {
+    "h": "8-4",
+    "a": "6-7"
+   },
+   "estado": "Scheduled",
+   "p": {
+    "h": 56.8,
+    "a": 43.2
+   },
+   "cuotas": "Hándicap: UNLV -5.5 (el favorito da puntos con signo menos) · Total: 50.5 (DraftKings)",
+   "casa": {
+    "fav": "h",
+    "linea": 5.5,
+    "total": 50.5
+   },
+   "sede": {
+    "estadio": "Clarence T.C. Ching Athletics Complex",
+    "ciudad": "Honolulu",
+    "pais": "USA",
+    "interior": false
+   },
+   "form": {
+    "UNLV Rebels": "GPGGG",
+    "San Diego State Aztecs": "GGGPP"
+   },
+   "injuries": [],
+   "dt": {
+    "h": "Dan Mullen",
+    "a": "Sean Lewis"
+   },
+   "modelo": {
+    "prob": {
+     "h": 62.5,
+     "a": 37.5
+    },
+    "margen_local": 8.3,
+    "total_esperado": 62.5,
+    "fuente": "mercado 65% + modelo 35%",
+    "prob_modelo_puro": {
+     "h": 73.1,
+     "a": 26.9
+    }
+   },
+   "libre": false,
+   "tiene_ia": true,
+   "res": {
+    "h": 47,
+    "a": 25,
+    "estado": "post",
+    "detalle": "Final",
+    "reloj": "",
+    "periodo": null,
+    "wp": 1.0,
+    "corners": null,
+    "tarjetas": null
+   },
+   "check": {
+    "ganador": true,
+    "marcador": false,
+    "mercados": [
+     true,
+     true
+    ],
+    "pick": true,
+    "opciones": [
+     true,
+     true,
+     true,
+     true,
+     true,
+     false,
+     true,
+     false
+    ]
+   },
+   "ia": {
+    "prob": {
+     "h": 64.5,
+     "a": 35.5
+    },
+    "ganador": "h",
+    "confianza": "media",
+    "marcador": "31-24",
+    "mercados": [
+     {
+      "tipo": "puntos_mas",
+      "linea": 50.5,
+      "prob": 62.0,
+      "nombre": "Más de 50,5 puntos"
+     },
+     {
+      "tipo": "handicap",
+      "linea": -3.0,
+      "prob": 58.0,
+      "equipo": "h",
+      "nombre": "UNLV Rebels hándicap -3"
+     }
+    ],
+    "razon": "UNLV muestra una mayor solidez defensiva permitiendo solo 17 puntos por partido frente a los 48 de San Diego State, lo que inclina la balanza a su favor.",
+    "opciones": [
+     {
+      "tipo": "puntos_mas",
+      "nombre": "Más de 47,5 puntos",
+      "prob": 93.3,
+      "linea": 47.5
+     },
+     {
+      "tipo": "puntos_mas",
+      "nombre": "Más de 50,5 puntos (línea de la casa)",
+      "prob": 88.5,
+      "linea": 50.5,
+      "casa": true
+     },
+     {
+      "tipo": "puntos_mas",
+      "nombre": "Más de 53,5 puntos",
+      "prob": 81.6,
+      "linea": 53.5
+     },
+     {
+      "tipo": "puntos_mas",
+      "nombre": "Más de 57,5 puntos",
+      "prob": 69.1,
+      "linea": 57.5
+     },
+     {
+      "tipo": "handicap",
+      "nombre": "UNLV Rebels hándicap -2,5",
+      "prob": 66.6,
+      "equipo": "h",
+      "linea": -2.5
+     },
+     {
+      "tipo": "handicap",
+      "nombre": "San Diego State Aztecs hándicap +11,5",
+      "prob": 59.4,
+      "equipo": "a",
+      "linea": 11.5
+     },
+     {
+      "tipo": "handicap",
+      "nombre": "UNLV Rebels hándicap -5,5 (línea de la casa)",
+      "prob": 58.2,
+      "equipo": "h",
+      "linea": -5.5,
+      "casa": true
+     },
+     {
+      "tipo": "handicap",
+      "nombre": "San Diego State Aztecs hándicap +5,5 (línea de la casa)",
+      "prob": 41.8,
+      "equipo": "a",
+      "linea": 5.5,
+      "casa": true
+     }
+    ],
+    "pick": {
+     "tipo": "puntos_mas",
+     "linea": 50.5,
+     "nombre": "Más de 50,5 puntos (línea de la casa)",
+     "prob": 88.5
+    }
+   },
+   "analysis": "Cómo llegan\nUNLV Rebels llega con una racha de tres victorias consecutivas y una diferencia de puntos positiva de +4.0 por partido. Por el contrario, San Diego State atraviesa un momento difícil con dos derrotas seguidas y una diferencia de puntos negativa de -9.0, siendo especialmente vulnerables fuera de casa con un récord de 1-6.\n\nBajas y descanso\nNo se reportan bajas críticas para este enfrentamiento, lo que permite a ambos equipos presentar sus esquemas tácticos completos. El descanso ha sido suficiente para ambos, permitiendo una preparación adecuada para este duelo de postemporada.\n\nClaves del partido\nLa clave reside en la disparidad defensiva. UNLV promedia 17 puntos en contra, mientras que San Diego State permite 48 puntos por partido. La capacidad de UNLV para controlar el ritmo y capitalizar su localía será determinante. El clima de 26 grados y viento moderado favorece un juego ofensivo controlado.\n\nPredicción\nUNLV es el equipo superior en métricas de eficiencia defensiva y consistencia reciente. Aunque el modelo sugiere un total alto, la diferencia de puntos sugiere que UNLV debería cubrir el hándicap de -3.0 con relativa comodidad.\nPick con mejor pago: hándicap -3.0 UNLV (58%)\nPosible ganador: UNLV Rebels (64.5%)",
+   "vivo": {
+    "ts": "2026-12-24T23:02:55.539425-03:00",
+    "hora": "23:02",
+    "momento": "Halftime",
+    "marcador": "26-25",
+    "texto": "Duelo sumamente cerrado en el medio tiempo. UNLV mantiene una mínima ventaja de 26-25, cumpliendo con la tendencia de un marcador alto. La ofensiva de los Rebels ha sido más consistente, y con un 58% de probabilidad a su favor, se espera que logren ajustar su defensa para cubrir el hándicap de -3 y cerrar el juego a su favor en la segunda mitad.",
+    "proximo": "h"
+   }
+  },
+  {
+   "eid": "401873140",
+   "sport": "americano",
+   "league": "NFL",
+   "ruta": "football/nfl",
+   "inicio": "2026-12-24T22:15:00-03:00",
+   "time": "22:15",
+   "home": "Philadelphia Eagles",
+   "away": "Houston Texans",
+   "logo": {
+    "h": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/phi.png",
+    "a": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/hou.png"
+   },
+   "tid": {
+    "h": "21",
+    "a": "34"
+   },
+   "rec": {
+    "h": "4-10",
+    "a": "5-9"
+   },
+   "estado": "Scheduled",
+   "p": {
+    "h": 25.5,
+    "a": 74.3
+   },
+   "cuotas": "Hándicap: HOU -6.5 (el favorito da puntos con signo menos) · Total: 35.5 (DraftKings)",
+   "casa": {
+    "fav": "a",
+    "linea": 6.5,
+    "total": 35.5
+   },
+   "sede": {
+    "estadio": "Lincoln Financial Field",
+    "ciudad": "Philadelphia",
+    "pais": "USA",
+    "interior": false
+   },
+   "form": {
+    "Philadelphia Eagles": "GGPPP",
+    "Houston Texans": "GGPPP"
+   },
+   "injuries": [
+    "Philadelphia Eagles: Riq Woolen: Out - Quadriceps",
+    "Philadelphia Eagles: Jalen Carter: Questionable - Neck",
+    "Philadelphia Eagles: Byron Young: Injured Reserve - Pectoral",
+    "Philadelphia Eagles: Joe Milton III: Injured Reserve - Ankle (JUGADOR CLAVE)",
+    "Philadelphia Eagles: Darius Cooper: Out - Knee",
+    "Houston Texans: Ed Ingram: Out - Ankle",
+    "Houston Texans: Tommy Togiai: Out - Hip",
+    "Houston Texans: Henry To'oTo'o: Out - Hand",
+    "Houston Texans: Marlin Klein: Out - Concussion",
+    "Houston Texans: Tank Dell: Questionable - Abdomen"
+   ],
+   "dt": {
+    "h": "Nick Sirianni",
+    "a": "DeMeco Ryans"
+   },
+   "modelo": {
+    "prob": {
+     "h": 31.1,
+     "a": 68.9
+    },
+    "margen_local": -3.0,
+    "total_esperado": 44.5,
+    "fuente": "mercado 65% + modelo 35%",
+    "prob_modelo_puro": {
+     "h": 41.4,
+     "a": 58.6
+    }
+   },
+   "libre": true,
+   "tiene_ia": true,
+   "res": {
+    "h": 13,
+    "a": 17,
+    "estado": "post",
+    "detalle": "Final",
+    "reloj": "",
+    "periodo": null,
+    "wp": 0.0,
+    "corners": null,
+    "tarjetas": null
+   },
+   "check": {
+    "ganador": true,
+    "marcador": false,
+    "mercados": [
+     true,
+     false,
+     false
+    ],
+    "pick": false,
+    "opciones": [
+     true,
+     false,
+     false,
+     true,
+     false,
+     true,
+     true,
+     false,
+     true
+    ]
+   },
+   "ia": {
+    "prob": {
+     "h": 32.5,
+     "a": 67.5
+    },
+    "ganador": "a",
+    "confianza": "media",
+    "marcador": "17-24",
+    "mercados": [
+     {
+      "tipo": "puntos_menos",
+      "linea": 35.5,
+      "prob": 62.0,
+      "nombre": "Menos de 35,5 puntos"
+     },
+     {
+      "tipo": "handicap",
+      "linea": -7.0,
+      "prob": 58.0,
+      "equipo": "a",
+      "nombre": "Houston Texans hándicap -7"
+     },
+     {
+      "tipo": "puntos_mas",
+      "linea": 35.5,
+      "prob": 55.0,
+      "nombre": "Más de 35,5 puntos"
+     }
+    ],
+    "razon": "Houston mantiene una diferencia de puntos positiva de 2.0 frente al -7.5 de Philadelphia, reflejando una superioridad estructural en ambos lados del balón.",
+    "opciones": [
+     {
+      "tipo": "puntos_mas",
+      "nombre": "Más de 28,5 puntos",
+      "prob": 94.5,
+      "linea": 28.5
+     },
+     {
+      "tipo": "puntos_mas",
+      "nombre": "Más de 32,5 puntos",
+      "prob": 88.5,
+      "linea": 32.5
+     },
+     {
+      "tipo": "puntos_mas",
+      "nombre": "Más de 35,5 puntos (línea de la casa)",
+      "prob": 81.6,
+      "linea": 35.5,
+      "casa": true
+     },
+     {
+      "tipo": "handicap",
+      "nombre": "Philadelphia Eagles hándicap +12,5",
+      "prob": 75.9,
+      "equipo": "h",
+      "linea": 12.5
+     },
+     {
+      "tipo": "puntos_mas",
+      "nombre": "Más de 38,5 puntos",
+      "prob": 72.6,
+      "linea": 38.5
+     },
+     {
+      "tipo": "handicap",
+      "nombre": "Philadelphia Eagles hándicap +9,5",
+      "prob": 68.5,
+      "equipo": "h",
+      "linea": 9.5
+     },
+     {
+      "tipo": "handicap",
+      "nombre": "Philadelphia Eagles hándicap +6,5 (línea de la casa)",
+      "prob": 60.2,
+      "equipo": "h",
+      "linea": 6.5,
+      "casa": true
+     },
+     {
+      "tipo": "puntos_mas",
+      "nombre": "Más de 42,5 puntos",
+      "prob": 57.9,
+      "linea": 42.5
+     },
+     {
+      "tipo": "handicap",
+      "nombre": "Houston Texans hándicap -0,5",
+      "prob": 57.3,
+      "equipo": "a",
+      "linea": -0.5
+     }
+    ],
+    "pick": {
+     "tipo": "puntos_mas",
+     "linea": 32.5,
+     "nombre": "Más de 32,5 puntos",
+     "prob": 88.5
+    }
+   },
+   "analysis": "Cómo llegan\nPhiladelphia llega con una racha de 3 derrotas y una diferencia negativa de 7.5 puntos por partido. Houston, aunque también arrastra 3 derrotas, sostiene un diferencial de 2.0 puntos, siendo más competitivo en sus visitas con un récord de 3-4 frente al 2-6 de local de los Eagles.\n\nBajas y descanso\nPhiladelphia sufre bajas críticas, destacando la ausencia de Joe Milton III, lo que limita su capacidad ofensiva. Ambos equipos llegan con descanso corto, pero la profundidad de Houston es superior para manejar la fatiga de fin de temporada.\n\nClaves del partido\nLa probabilidad de lluvia del 92% y el viento de 21 km/h sugieren un partido de bajo puntaje donde el juego terrestre y la defensa serán determinantes. Houston promedia 23.14 puntos a favor contra 18.64 de Philadelphia, lo que inclina la balanza ante condiciones climáticas adversas.\n\nPredicción\nEl modelo y la cuota de mercado respaldan a Houston. Dada la inestabilidad de ambos, la opción más segura es el total bajo, considerando el clima y la ineficiencia ofensiva reciente de ambos equipos.\nPosible ganador: Houston Texans (67.5%)\nPick con mejor pago: Houston Texans -7 (58%)",
+   "regalo": "analisis",
+   "vivo": {
+    "ts": "2026-12-24T23:03:11.724103-03:00",
+    "hora": "23:03",
+    "momento": "9:38 - 2nd",
+    "marcador": "0-7",
+    "texto": "Los Texans dominan 7-0 a mitad del segundo cuarto. Philadelphia ha lucido desconectada, pero su defensa debe ajustar pronto para no dejar escapar el partido. Houston mantiene el control del ritmo y es favorito para ampliar la ventaja. Se espera un duelo de defensivas donde los puntos serán escasos, manteniendo la tendencia de un marcador bajo. Los Texans lucen más sólidos para llevarse la victoria final.",
+    "proximo": "a"
+   }
+  },
+  {
+   "eid": "401875333",
+   "sport": "basquet",
+   "league": "NBL Australia",
+   "ruta": "basketball/nbl",
+   "inicio": "2026-12-25T05:30:00-03:00",
+   "time": "05:30",
+   "home": "Sydney Kings",
+   "away": "Illawarra Hawks",
+   "logo": {
+    "h": "https://a.espncdn.com/i/teamlogos/nbl/500/syd.png",
+    "a": "https://a.espncdn.com/i/teamlogos/nbl/500/hwk.png"
+   },
+   "tid": {
+    "h": "9",
+    "a": "4"
+   },
+   "rec": {
+    "h": "13-7",
+    "a": "9-11"
+   },
+   "estado": "Scheduled",
+   "p": null,
+   "cuotas": null,
+   "casa": null,
+   "form": {
+    "Sydney Kings": "PGGGG",
+    "Illawarra Hawks": "GPGGG"
+   },
+   "injuries": [],
+   "dt": {
+    "h": "Bill Tomlinson",
+    "a": "Justin Tatum"
+   },
+   "modelo": {
+    "prob": {
+     "h": 76.2,
+     "a": 23.8
+    },
+    "margen_local": 8.6,
+    "total_esperado": 191.4,
+    "fuente": "modelo matemático (sin cuotas)",
+    "prob_modelo_puro": {
+     "h": 76.2,
+     "a": 23.8
+    }
+   },
+   "libre": true,
+   "tiene_ia": true,
+   "pb": {
+    "h": 75.0,
+    "a": 25.0
+   },
+   "res": {
+    "h": 33,
+    "a": 38,
+    "estado": "in",
+    "detalle": "6:27 - 2nd",
+    "reloj": "6:27",
+    "periodo": 2,
+    "wp": null,
+    "corners": null,
+    "tarjetas": null
+   },
+   "check": {
+    "ganador": null,
+    "marcador": null,
+    "mercados": [
+     null,
+     null
+    ],
+    "pick": null,
+    "opciones": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   },
+   "ia": {
+    "prob": {
+     "h": 75.0,
+     "a": 25.0
+    },
+    "ganador": "h",
+    "confianza": "alta",
+    "marcador": "98-89",
+    "mercados": [
+     {
+      "tipo": "puntos_menos",
+      "linea": 195.5,
+      "prob": 68.0,
+      "nombre": "Menos de 195,5 puntos"
+     },
+     {
+      "tipo": "handicap",
+      "linea": -7.5,
+      "prob": 62.0,
+      "equipo": "h",
+      "nombre": "Sydney Kings hándicap -7,5"
+     }
+    ],
+    "razon": "Sydney Kings domina la liga con una diferencia de +7.95 puntos por partido frente a un Illawarra que permite 101.7 puntos, consolidando una ventaja de calidad superior.",
+    "opciones": [
+     {
+      "tipo": "handicap",
+      "nombre": "Sydney Kings hándicap -1,5",
+      "prob": 72.3,
+      "equipo": "h",
+      "linea": -1.5
+     },
+     {
+      "tipo": "puntos_menos",
+      "nombre": "Menos de 201,5 puntos",
+      "prob": 71.3,
+      "linea": 201.5
+     },
+     {
+      "tipo": "puntos_mas",
+      "nombre": "Más de 181,5 puntos",
+      "prob": 70.9,
+      "linea": 181.5
+     },
+     {
+      "tipo": "handicap",
+      "nombre": "Sydney Kings hándicap -3,5",
+      "prob": 66.5,
+      "equipo": "h",
+      "linea": -3.5
+     },
+     {
+      "tipo": "handicap",
+      "nombre": "Illawarra Hawks hándicap +13,5",
+      "prob": 65.8,
+      "equipo": "a",
+      "linea": 13.5
+     },
+     {
+      "tipo": "puntos_menos",
+      "nombre": "Menos de 196,5 puntos",
+      "prob": 61.2,
+      "linea": 196.5
+     },
+     {
+      "tipo": "puntos_mas",
+      "nombre": "Más de 186,5 puntos",
+      "prob": 60.7,
+      "linea": 186.5
+     },
+     {
+      "tipo": "handicap",
+      "nombre": "Sydney Kings hándicap -5,5",
+      "prob": 60.2,
+      "equipo": "h",
+      "linea": -5.5
+     }
+    ],
+    "pick": {
+     "tipo": "ganador",
+     "lado": "h",
+     "prob": 75.0,
+     "nombre": "Gana Sydney Kings"
+    }
+   },
+   "regalo": "pick",
+   "analysis": "Cómo llegan\nSydney Kings lidera la tabla con un sólido 13-7 y una racha de 4 victorias consecutivas, destacando por su eficiencia defensiva al permitir solo 87.8 puntos. Illawarra Hawks, séptimo con 9-11, llega con 3 triunfos al hilo pero con una fragilidad defensiva notable, recibiendo 101.7 puntos por encuentro.\n\nBajas y descanso\nAmbos equipos llegan con 5 días de descanso completo, lo que garantiza que los planteles estarán en condiciones físicas óptimas. No se reportan bajas críticas que alteren la rotación establecida de los entrenadores.\n\nClaves del partido\nLa diferencia de 12.1 puntos en el margen neto entre ambos equipos es determinante. Sydney promedia 95.75 puntos a favor y su estructura colectiva es superior a la de Illawarra, que depende de un ritmo de anotación más alto pero menos consistente. El control del rebote y la defensa perimetral de los Kings serán la llave para frenar el ataque de los Hawks.\n\nPredicción\nSydney Kings es claramente superior y mantendrá su dominio en casa. El margen esperado de 8.6 puntos sugiere una victoria cómoda. Pick con mejor pago: Sydney Kings -7.5 (62 por ciento). Posible ganador: Sydney Kings (75 por ciento)."
+  }
+ ],
+ "live_updated": "05:52"
+}
