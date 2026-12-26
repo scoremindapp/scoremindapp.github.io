@@ -66,9 +66,9 @@
    "libre": false,
    "res": {
     "h": 0,
-    "a": 0,
+    "a": 4,
     "estado": "in",
-    "detalle": "Alta 2ª",
+    "detalle": "Baja 2ª",
     "corners": null,
     "tarjetas": null
    }
@@ -3902,5 +3902,5 @@
    "libre": false
   }
  ],
- "live_updated": "07:22"
+ "live_updated": "07:33"
 }
