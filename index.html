@@ -221,6 +221,7 @@ main{padding:8px 0 30px}
       <b>Paga exactamente este monto en USDT</b>
       <div class="cm2"><span id="cpm"></span><button id="cpmc" type="button">Copiar</button></div>
       <p class="warn">Red: <b id="cpr"></b>. Envía el monto <b>exacto</b> (con los decimales): así sabemos que el pago es tuyo.</p>
+      <a class="twb" id="cpnp" href="#" hidden>⚡ Pagar con NOWPayments (USDT, se activa solo)</a>
       <a class="twb" id="cptw" href="#" target="_blank" rel="noopener">📲 Pagar con Trust Wallet (todo listo)</a>
       <p class="muted2" style="margin-top:-4px">Se abre Trust Wallet con la dirección, USDT (TRC20) y el monto exacto ya puestos: solo revisa y toca <b>Enviar</b>. También puedes escanear este QR con la cámara de otro teléfono.</p>
       <div id="cpq" class="qr"></div>
@@ -576,8 +577,9 @@ function pintarVip(){
 }
 let cpTimer=null,cpOrden=null;
 function cerrarCp(){clearInterval(cpTimer);cpTimer=null;cpOrden=null;$('cp').hidden=true}
+let cpPlan=null;
 async function pagarUSDT(plan){
-  cerrarCp();$('vipm').className='am';$('vipm').textContent='Creando tu orden de pago…';
+  cerrarCp();cpPlan=plan;$('cpnp').hidden=!((window.SM_PAGOS||{}).nowpayments||{}).activo;$('vipm').className='am';$('vipm').textContent='Creando tu orden de pago…';
   try{const o=await SMAuth.criptoOrden(plan);cpOrden=o;$('vipm').textContent='';
     $('cpm').textContent=o.monto.toFixed(4)+' USDT';$('cpr').textContent=o.red;$('cpd').textContent=o.direccion;
     const tw='https://link.trustwallet.com/send?asset=c195_tTR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t&address='+encodeURIComponent(o.direccion)+'&amount='+o.monto.toFixed(4);$('cptw').href=tw;cpQR(tw);$('cpqt').dataset.m='tw';$('cpqt').textContent='¿Pagas con Binance u otra app? Ver QR solo con la dirección';
@@ -587,6 +589,8 @@ async function pagarUSDT(plan){
     let n=0;tick(n);cpTimer=setInterval(()=>tick(++n),1000);$('cp').scrollIntoView({behavior:'smooth'})}
   catch(x){$('vipm').textContent=x.message}
 }
+$('cpnp').addEventListener('click',async e=>{e.preventDefault();if(!cpPlan)return;const b=$('cpnp'),t=b.textContent;b.textContent='Abriendo NOWPayments…';
+  try{const r=await SMAuth.npOrden(cpPlan);location.href=r.url}catch(x){b.textContent=t;$('vipm').className='am';$('vipm').textContent=x.message}});
 function cpQR(t){$('cpq').innerHTML='';if(window.QRCode&&cpOrden&&!cpOrden.demo)new QRCode($('cpq'),{text:t,width:180,height:180})}
 $('cpqt').addEventListener('click',()=>{if(!cpOrden)return;const b=$('cpqt');if(b.dataset.m=='tw'){cpQR(cpOrden.direccion);b.dataset.m='dir';b.textContent='Volver al QR de Trust Wallet (con monto)'}else{cpQR($('cptw').href);b.dataset.m='tw';b.textContent='¿Pagas con Binance u otra app? Ver QR solo con la dirección'}});
 $('cpmc').addEventListener('click',()=>{if(cpOrden)navigator.clipboard.writeText(cpOrden.monto.toFixed(4)).then(()=>{$('cpmc').textContent='Copiado'},()=>{})});
