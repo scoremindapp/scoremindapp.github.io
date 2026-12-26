@@ -91,7 +91,7 @@ def _descanso_espn(get_json, ruta, tid, inicio):
         if yo and otro and ((comp.get("status") or {}).get("type") or {}).get("completed"):
             pts = lambda x: _f((x.get("score") or {}).get("value") if isinstance(x.get("score"), dict) else x.get("score"))
             if pts(yo) is not None and pts(otro) is not None:
-                jugados.append((f, yo.get("homeAway"), pts(yo) - pts(otro)))
+                jugados.append((f, yo.get("homeAway"), pts(yo) - pts(otro), pts(yo), pts(otro)))
     if not previos:
         return None
     ult = max(previos)
@@ -105,7 +105,7 @@ def _descanso_espn(get_json, ruta, tid, inicio):
     jugados.sort()
     if jugados:
         gira = 0
-        for _, lado, _d in reversed(jugados):  # partidos seguidos de visita antes de hoy
+        for _, lado, *_x in reversed(jugados):  # partidos seguidos de visita antes de hoy
             if lado != "away":
                 break
             gira += 1
@@ -113,6 +113,9 @@ def _descanso_espn(get_json, ruta, tid, inicio):
         u10 = jugados[-10:]
         out["ultimos10"] = {"ganados": sum(1 for x in u10 if x[2] > 0), "perdidos": sum(1 for x in u10 if x[2] < 0),
                             "dif_por_partido": _r(sum(x[2] for x in u10) / len(u10), 1)}
+        u6 = jugados[-6:]
+        out["ultimos6"] = {"a_favor_por_partido": _r(sum(x[3] for x in u6) / len(u6)), "en_contra_por_partido": _r(sum(x[4] for x in u6) / len(u6)),
+                           "partidos": len(u6), "forma": "".join("G" if x[2] > 0 else "E" if x[2] == 0 else "P" for x in u6)}
     return out
 
 
@@ -556,7 +559,11 @@ METODO_DEPORTE = {
     "futbol": """FÚTBOL (modelo Dixon-Coles / SPI de FiveThirtyEight):
 - Calcula goles esperados de cada equipo = su ataque (goles a favor por partido) combinado con la defensa rival (goles en contra por partido del rival), y la localía suma aprox. +0,25 a +0,35 goles al local.
 - El empate es frecuente (25-30% en partidos parejos). En partidos cerrados y de pocos goles, el empate sube.
-- Un titular clave fuera (goleador, arquero, eje del medio) pesa entre 2 y 6 puntos de probabilidad. Jugar 3 partidos en 7 días cansa: 1 a 3 puntos menos.
+- Un titular clave fuera (goleador, arquero, eje del medio) pesa entre 2 y 6 puntos de probabilidad; varias bajas en la misma línea (dos centrales, dos laterales) pesan más. Revisa suspendidos y si el técnico podría rotar por un partido de copa o europeo cercano.
+- CALENDARIO: con 3 días o menos de descanso, o 3 partidos en 7 días, el equipo rinde 1 a 3 puntos menos y se cae al final del partido; más aún si viajó lejos. Los equipos con plantel profundo lo sufren menos.
+- FORMA: contexto.descanso.ultimos6 trae los goles a favor y en contra de los últimos 6 y la racha (G/E/P). Pesa más que la tabla de hace meses, pero no la sobrevalores: 6 partidos tienen mucha suerte.
+- LOCAL Y VISITA POR SEPARADO: compara el récord de local del dueño de casa con el de visita del rival (contexto.tabla local/visita), no solo la tabla general.
+- MOTIVACIÓN: pelea por el título, clasificación a copas o descenso cambia la intensidad; un equipo ya salvado o eliminado puede relajarse.
 - GOLES ESPERADOS (xG): son mejor predictor que los goles reales. Si un equipo marca mucho más que su xG, tuvo suerte y suele bajar; si marca menos, suele subir. Usa el xG de los últimos 6 para ver la tendencia.
 - ELO (clubelo.com): mide la fuerza histórica reciente del club. "expectativa_local" ya incluye la localía y cuenta el empate como medio punto; úsala para comparar con el mercado. 100 puntos de Elo de diferencia son mucha ventaja.
 - Marcadores más comunes: 1-0, 1-1, 2-1, 0-0, 2-0. Totales típicos: línea 2,5 goles; corners 8,5 a 10,5; amarillas 3,5 a 5,5.""",
@@ -660,19 +667,33 @@ def modelo(g):
         if dep == "futbol":
             liga = _tablas.get(g.get("ruta")) or {}
             prom = _promedio_liga(liga, "a_favor_por_partido") or 1.35
-            def ataque(t, x):
-                gf = (x or {}).get("xg_a_favor_por_partido") or t.get("a_favor_por_partido")
+            def _mezcla(base, k, campo):
+                u = (des.get(k) or {}).get("ultimos6") or {}
+                if base is None or u.get(campo) is None or (u.get("partidos") or 0) < 4:
+                    return base
+                return 0.75 * base + 0.25 * u[campo]  # forma de los últimos 6 pesa 25%
+            def ataque(t, x, k):
+                gf = (x or {}).get("xg_a_favor_por_partido") or _mezcla(t.get("a_favor_por_partido"), k, "a_favor_por_partido")
                 return (gf or prom) / prom
-            def defensa(t, x):
-                gc = (x or {}).get("xg_en_contra_por_partido") or t.get("en_contra_por_partido")
+            def defensa(t, x, k):
+                gc = (x or {}).get("xg_en_contra_por_partido") or _mezcla(t.get("en_contra_por_partido"), k, "en_contra_por_partido")
                 return (gc or prom) / prom
             xg = c.get("xg") or {}
             if th.get("a_favor_por_partido") is None and not xg.get("h"):
                 return None
-            lh = prom * ataque(th, xg.get("h")) * defensa(ta, xg.get("a")) * 1.12   # localía ≈ +0,3 goles
-            la = prom * ataque(ta, xg.get("a")) * defensa(th, xg.get("h")) * 0.90
-            lh *= 0.95 if cansado["h"] else 1
-            la *= 0.95 if cansado["a"] else 1
+            lh = prom * ataque(th, xg.get("h"), "h") * defensa(ta, xg.get("a"), "a") * 1.12   # localía ≈ +0,3 goles
+            la = prom * ataque(ta, xg.get("a"), "a") * defensa(th, xg.get("h"), "h") * 0.90
+            def fatiga(k):  # calendario apretado: 3 días o menos de descanso, o 3+ partidos en 7 días
+                d = des.get(k) or {}
+                f = 1.0
+                if d.get("dias_de_descanso") is not None and d["dias_de_descanso"] <= 2:
+                    f *= 0.96
+                if (d.get("partidos_ultimos_7_dias") or 0) >= 2:
+                    f *= 0.97
+                return f
+            fh, fa = fatiga("h"), fatiga("a")
+            lh *= fh / max(fa, 0.01) ** 0.5   # el cansado ataca peor y defiende peor
+            la *= fa / max(fh, 0.01) ** 0.5
             h, d, a, marc, tot = _resumen(_matriz(lh, la, rho=-0.10))
             elo = c.get("elo") or {}
             if elo.get("expectativa_local"):  # mezcla con Elo: reparte la expectativa en local/empate/visita
