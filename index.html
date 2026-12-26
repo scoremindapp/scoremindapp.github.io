@@ -579,7 +579,7 @@ let cpTimer=null,cpOrden=null;
 function cerrarCp(){clearInterval(cpTimer);cpTimer=null;cpOrden=null;$('cp').hidden=true}
 let cpPlan=null;
 async function pagarUSDT(plan){
-  cerrarCp();cpPlan=plan;$('cpnp').hidden=!((window.SM_PAGOS||{}).nowpayments||{}).activo;$('vipm').className='am';$('vipm').textContent='Creando tu orden de pago…';
+  cerrarCp();cpPlan=plan;$('cpnp').hidden=!(((window.SM_PAGOS||{}).nowpayments||{}).activo&&plan=='mensual');$('vipm').className='am';$('vipm').textContent='Creando tu orden de pago…';
   try{const o=await SMAuth.criptoOrden(plan);cpOrden=o;$('vipm').textContent='';
     $('cpm').textContent=o.monto.toFixed(4)+' USDT';$('cpr').textContent=o.red;$('cpd').textContent=o.direccion;
     const tw='https://link.trustwallet.com/send?asset=c195_tTR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t&address='+encodeURIComponent(o.direccion)+'&amount='+o.monto.toFixed(4);$('cptw').href=tw;cpQR(tw);$('cpqt').dataset.m='tw';$('cpqt').textContent='¿Pagas con Binance u otra app? Ver QR solo con la dirección';
