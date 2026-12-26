@@ -187,9 +187,15 @@
       'Substitution': 'Cambio', 'Handball': 'Mano', 'Kickoff': 'Saque inicial', 'Halftime': 'Entretiempo', 'Penalty - Saved': 'Penal atajado',
       'Penalty - Missed': 'Penal errado', 'Penalty - Scored': '¡Gol de penal!', 'Own Goal': 'Autogol', 'Start 2nd Half': 'Comienza el 2º tiempo',
       'End Regular Time': 'Fin del tiempo reglamentario', 'Start Extra Time': 'Comienza el alargue', 'Hit Woodwork': 'Pelota en el palo',
-      'Free Kick': 'Tiro libre', 'Penalty Awarded': '¡Penal!', 'VAR': 'Revisión VAR' };
+      'Free Kick': 'Tiro libre', 'Penalty Awarded': '¡Penal!', 'VAR': 'Revisión VAR',
+      'Pass': 'Pase', 'Cross': 'Centro', 'Clear': 'Despeje', 'Clearance': 'Despeje', 'Out': 'Sale del campo', 'Throw In': 'Saque de banda',
+      'Tackle': 'Entrada', 'Interception': 'Intercepción', 'Ball Recovery': 'Recupera la pelota', 'Save': 'Atajada', 'Goal Kick': 'Saque de arco',
+      'Dribble': 'Regate', 'Take On': 'Regate', 'Aerial': 'Duelo aéreo', 'Keeper Pickup': 'El arquero la toma', 'Claim': 'El arquero atrapa',
+      'Dispossessed': 'Pierde la pelota', 'Blocked Pass': 'Pase bloqueado', 'Ball Touch': 'Control', 'Punch': 'El arquero despeja con los puños',
+      'Challenge': 'Disputa', 'Error': 'Error', 'Shield Ball Opp': 'Protege la pelota', 'Corner Taken': 'Saque de córner' };
     const nombre = t => /^Goal/.test(t || '') ? '¡GOL!' : (ES[t] || t || 'Jugada');
     let g = null, box = null, ids = new Set(), cola = [], anim = null, timer = null, equipo = {}, equipoId = {}, ultimaPos = null, datos = null;
+    let coreTimer = null, corePag = 0, coreIds = new Set(), coreOk = false;   // pelota en vivo: cada pase con su posición (ESPN core)
     const ladoDe = p => { const t = p.team || {}; return t.id && t.id === equipoId.h || t.displayName && t.displayName === equipo.h ? 'h' : t.id && t.id === equipoId.a || t.displayName && t.displayName === equipo.a ? 'a' : null; };
 
     const min = c => { const m = String(c || '').match(/\d+/g); return m ? m.reduce((a, b) => a + +b, 0) : 0; };
@@ -248,7 +254,7 @@
         <div class="ccp"></div><div class="ccl"><b></b><small></small></div>
         <div class="ccmo"><div class="ccmt"><small>Presión (últimos 10 min)</small><small class="ccmp"></small></div><div class="ccmb"><span class="ccmh"></span><span class="ccma"></span></div></div>
         <div class="ccpo"></div>
-        <p class="muted ccn">Posición de cada jugada según el relato oficial (tiros, faltas, córners y fueras de juego). Se actualiza sola cada 30 segundos.</p></section>`;
+        <p class="muted ccn">Pelota en vivo: cada pase, centro, despeje y tiro en su lugar real de la cancha, con cerca de 1 minuto de atraso. Los jugadores son ilustrativos.</p></section>`;
       box.querySelector('.ccp').append(cancha());
     }
 
@@ -328,7 +334,8 @@
 
     function reproducir() {
       if (anim) return;
-      const paso = () => { const p = cola.shift(); if (!p || !box) { anim = null; return; } mover(p); anim = setTimeout(paso, cola.length > 3 ? 650 : 1300); };
+      const paso = () => { const p = cola.shift(); if (!p || !box) { anim = null; return; } mover(p);
+        anim = setTimeout(paso, coreOk ? Math.max(380, Math.min(1400, 7500 / (cola.length + 1))) : (cola.length > 3 ? 650 : 1300)); };
       paso();
     }
 
@@ -342,14 +349,47 @@
         const comp = ((j.header || {}).competitions || [])[0] || {};
         for (const c of comp.competitors || []) { const k = c.homeAway === 'home' ? 'h' : 'a'; equipoId[k] = (c.team || {}).id; equipo[k] = (c.team || {}).displayName; }
         const plays = (j.commentary || []).map(c => c.play).filter(p => p && p.id);
-        if (!plays.length) { box.hidden = true; return; }
+        if (!plays.length) { if (!coreOk) box.hidden = true; return; }
         box.hidden = false;
         if (!box.querySelector('.ccv')) pintarBase();
         const nuevos = plays.filter(p => !ids.has(p.id));
         nuevos.forEach(p => ids.add(p.id));
-        if (primera) cola = nuevos.filter(p => pos(p)).slice(-6); else cola.push(...nuevos.filter(p => pos(p) || /^Goal/.test((p.type || {}).text || '')));
+        if (!coreOk) { if (primera) cola = nuevos.filter(p => pos(p)).slice(-6); else cola.push(...nuevos.filter(p => pos(p) || /^Goal/.test((p.type || {}).text || ''))); }
         resumen(plays); reproducir();
       } catch (e) { if (box && !box.querySelector('.ccv')) box.hidden = true; }
+    }
+
+    // Pelota en vivo: ESPN registra cada pase, centro, despeje y tiro con su lugar en la cancha (≈1 min de atraso).
+    function plano(it) {
+      const m = ((it.team || {}).$ref || '').match(/teams\/(\d+)/), jug = String(it.text || '').split(' (')[0];
+      return { id: 'c' + it.id, type: { text: (it.type || {}).text || '' }, team: { id: m ? m[1] : null }, clock: it.clock,
+        fieldPositionX: it.fieldPositionX, fieldPositionY: it.fieldPositionY, fieldPosition2X: it.fieldPosition2X, fieldPosition2Y: it.fieldPosition2Y,
+        participants: jug && jug !== it.text ? [{ athlete: { displayName: jug } }] : [] };
+    }
+    async function seguir() {
+      if (!g || !box || document.hidden) return;
+      const yo = g, liga = String(g.ruta).split('/')[1];
+      const url = pg => `https://sports.core.api.espn.com/v2/sports/soccer/leagues/${liga}/events/${g.eid}/competitions/${g.eid}/plays?limit=50&page=${pg}`;
+      try {
+        if (!corePag) {   // primera vez: solo la última página (dónde está la pelota ahora)
+          const c = await (await fetch(url(1), { cache: 'no-store' })).json(); if (g !== yo) return;
+          corePag = Math.max(1, c.pageCount || 1);
+        }
+        for (let vuelta = 0; vuelta < 3; vuelta++) {
+          const j = await (await fetch(url(corePag), { cache: 'no-store' })).json(); if (g !== yo || !box) return;
+          const items = (j.items || []).filter(it => !coreIds.has(it.id));
+          const primera = !coreIds.size;
+          items.forEach(it => coreIds.add(it.id));
+          const nuevos = items.map(plano).filter(p => pos(p));
+          if (nuevos.length) {
+            if (!box.querySelector('.ccv')) { box.hidden = false; pintarBase(); }
+            coreOk = true;
+            if (primera) { cola = nuevos.slice(-5); } else { cola.push(...nuevos); if (cola.length > 40) cola = cola.slice(-40); }
+            reproducir();
+          }
+          if ((j.pageCount || 1) > corePag) corePag++; else break;
+        }
+      } catch (e) { /* sin datos de pases: queda la cancha con tiros y faltas */ }
     }
 
     return {
@@ -359,10 +399,14 @@
         if (!juego || juego.sport !== 'futbol' || !juego.ruta || /tsdb|mlbapi/.test(juego.ruta) || !juego.eid) { cont.innerHTML = ''; cont.hidden = true; return; }
         const r = juego.res || {}; if (!r.estado || r.estado === 'pre' || r.estado === 'susp') { cont.innerHTML = ''; cont.hidden = true; return; }
         g = juego; box = cont; box.innerHTML = ''; box.hidden = true;
+        equipoId = { h: (juego.tid || {}).h, a: (juego.tid || {}).a };
         cargar(true);
-        if (r.estado === 'in') timer = setInterval(() => { if (!document.hidden) cargar(false); }, 30000);
+        if (r.estado === 'in') {
+          timer = setInterval(() => { if (!document.hidden) cargar(false); }, 30000);
+          seguir(); coreTimer = setInterval(seguir, 8000);
+        }
       },
-      cerrar() { Otros.cerrar(); clearInterval(timer); clearTimeout(anim); timer = anim = null; g = null; ids = new Set(); cola = []; equipo = {}; equipoId = {}; ultimaPos = null; datos = null; if (box) { box.innerHTML = ''; box.hidden = true; } box = null; },
+      cerrar() { Otros.cerrar(); clearInterval(timer); clearInterval(coreTimer); clearTimeout(anim); timer = anim = coreTimer = null; corePag = 0; coreIds = new Set(); coreOk = false; g = null; ids = new Set(); cola = []; equipo = {}; equipoId = {}; ultimaPos = null; datos = null; if (box) { box.innerHTML = ''; box.hidden = true; } box = null; },
     };
   })();
 
