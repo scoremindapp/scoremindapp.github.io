@@ -254,7 +254,7 @@
         <div class="ccp"></div><div class="ccl"><b></b><small></small></div>
         <div class="ccmo"><div class="ccmt"><small>Presión (últimos 10 min)</small><small class="ccmp"></small></div><div class="ccmb"><span class="ccmh"></span><span class="ccma"></span></div></div>
         <div class="ccpo"></div>
-        <p class="muted ccn">Pelota en vivo: cada pase, centro, despeje y tiro en su lugar real de la cancha, con unos 20 a 30 segundos de atraso (lo que tarda ESPN en publicar cada jugada). Los jugadores son ilustrativos.</p></section>`;
+        <p class="muted ccn">Pelota en vivo: cada pase, centro, despeje y tiro en su lugar real de la cancha, al ritmo real del partido, con 1 a 2 minutos de atraso (ESPN publica las jugadas en tandas). Los jugadores son ilustrativos.</p></section>`;
       box.querySelector('.ccp').append(cancha());
     }
 
@@ -335,7 +335,13 @@
     function reproducir() {
       if (anim) return;
       const paso = () => { const p = cola.shift(); if (!p || !box) { anim = null; return; } mover(p);
-        anim = setTimeout(paso, coreOk ? Math.max(300, Math.min(900, 2600 / (cola.length + 1))) : (cola.length > 3 ? 650 : 1300)); };
+        let espera = cola.length > 3 ? 650 : 1300;
+        if (coreOk) {   // al ritmo real del partido (hora de cada jugada), un poco más rápido para no quedar atrás
+          const q = cola[0], dt = q && p.wall && q.wall ? (Date.parse(q.wall) - Date.parse(p.wall)) : 1500;
+          const apuro = cola.length > 60 ? .4 : cola.length > 30 ? .65 : .9;
+          espera = Math.max(250, Math.min(4000, (dt > 0 ? dt : 800) * apuro));
+        }
+        anim = setTimeout(paso, espera); };
       paso();
     }
 
@@ -362,7 +368,7 @@
     // Pelota en vivo: ESPN registra cada pase, centro, despeje y tiro con su lugar en la cancha (≈1 min de atraso).
     function plano(it) {
       const m = ((it.team || {}).$ref || '').match(/teams\/(\d+)/), jug = String(it.text || '').split(' (')[0];
-      return { id: 'c' + it.id, type: { text: (it.type || {}).text || '' }, team: { id: m ? m[1] : null }, clock: it.clock,
+      return { id: 'c' + it.id, type: { text: (it.type || {}).text || '' }, team: { id: m ? m[1] : null }, clock: it.clock, wall: it.wallclock,
         fieldPositionX: it.fieldPositionX, fieldPositionY: it.fieldPositionY, fieldPosition2X: it.fieldPosition2X, fieldPosition2Y: it.fieldPosition2Y,
         participants: jug && jug !== it.text ? [{ athlete: { displayName: jug } }] : [] };
     }
@@ -384,7 +390,7 @@
           if (nuevos.length) {
             if (!box.querySelector('.ccv')) { box.hidden = false; pintarBase(); }
             coreOk = true;
-            if (primera) { cola = nuevos.slice(-5); } else { cola.push(...nuevos); if (cola.length > 40) cola = cola.slice(-40); }
+            if (primera) { cola = nuevos.slice(-5); } else { cola.push(...nuevos); if (cola.length > 150) cola = cola.slice(-150); }
             reproducir();
           }
           if ((j.pageCount || 1) > corePag) corePag++; else break;
