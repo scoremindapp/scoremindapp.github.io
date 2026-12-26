@@ -475,7 +475,7 @@
       const f = await (await fetch(`https://statsapi.mlb.com/api/v1.1/game/${pk}/feed/live`)).json();
       const ld = f.liveData || {}, ls = ld.linescore || {}, gd = f.gameData || {}, tm = gd.teams || {};
       const lado = id => id === (tm.home || {}).id ? 'h' : 'a';
-      if (primera || !box.querySelector('.ccv')) { base('Diamante en vivo', 'Datos oficiales jugada a jugada (MLB). Se actualiza solo cada 20 segundos.'); box.querySelector('.ocp').prepend(campoBeisbol()); }
+      if (primera || !box.querySelector('.ccv')) { base('Diamante en vivo', 'Datos oficiales jugada a jugada (MLB). Se actualiza sola cada 7 segundos.'); box.querySelector('.ocp').prepend(campoBeisbol()); }
       const svg = box.querySelector('.ccv'), def = ls.defense || {}, of = ls.offense || {};
       const colD = C[lado((def.team || {}).id)] || '#fff', colO = C[lado((of.team || {}).id)] || '#fff';
       const fin = (gd.status || {}).abstractGameState === 'Final';
@@ -553,7 +553,7 @@
       const comp = ((d.header || {}).competitions || [])[0] || {}, cs = comp.competitors || [];
       const ladoT = id => { const c = cs.find(x => x.id === String(id)); return c ? (c.homeAway === 'home' ? 'h' : 'a') : null; };
       const abbr = id => { const c = cs.find(x => x.id === String(id)); return c ? (c.team || {}).abbreviation || '' : ''; };
-      if (primera || !box.querySelector('.ccv')) { base('Campo en vivo', 'Posición del balón, línea de golpeo y primer down según el relato oficial de ESPN. Se actualiza solo cada 20 segundos.'); box.querySelector('.ocp').prepend(campoAmericano()); }
+      if (primera || !box.querySelector('.ccv')) { base('Campo en vivo', 'Posición del balón, línea de golpeo y primer down según el relato oficial de ESPN. Se actualiza sola cada 7 segundos.'); box.querySelector('.ocp').prepend(campoAmericano()); }
       const svg = box.querySelector('.ccv'), st = (comp.status || {}), fin = (st.type || {}).completed;
       fijar('.ccm', fin ? 'Final' : `${(st.period ? st.period + 'º C' : '')} ${st.displayClock || ''}`);
       const dr = d.drives || {}, drive = dr.current || (dr.previous || []).slice(-1)[0];
@@ -610,7 +610,7 @@
       const d = await (await fetch(`${ESPN}/${g.ruta}/summary?event=${g.eid}`)).json();
       const comp = ((d.header || {}).competitions || [])[0] || {}, cs = comp.competitors || [];
       const ladoT = id => { const c = cs.find(x => x.id === String(id)); return c ? (c.homeAway === 'home' ? 'h' : 'a') : 'h'; };
-      if (primera || !box.querySelector('.ccv')) { base('Cancha en vivo', 'Lugar exacto de cada tiro (los dos equipos atacando el mismo aro). ● acertado · ✕ fallado. Se actualiza solo cada 20 segundos.'); box.querySelector('.ocp').prepend(canchaBasquet()); }
+      if (primera || !box.querySelector('.ccv')) { base('Cancha en vivo', 'Lugar exacto de cada tiro (los dos equipos atacando el mismo aro). ● acertado · ✕ fallado. Se actualiza sola cada 7 segundos.'); box.querySelector('.ocp').prepend(canchaBasquet()); }
       const svg = box.querySelector('.ccv'), st = comp.status || {}, fin = (st.type || {}).completed, nm = nomMap(d);
       fijar('.ccm', fin ? 'Final' : `${st.period ? st.period + 'º C' : ''} ${st.displayClock || ''}`);
       const plays = d.plays || [], ok = c => c && c.x >= 0 && c.x <= 50 && c.y >= 0 && c.y <= 47;
@@ -668,7 +668,7 @@
       const d = await (await fetch(`${ESPN}/${g.ruta}/summary?event=${g.eid}`)).json();
       const comp = ((d.header || {}).competitions || [])[0] || {}, cs = comp.competitors || [];
       const ladoT = id => { const c = cs.find(x => x.id === String(id)); return c ? (c.homeAway === 'home' ? 'h' : 'a') : 'h'; };
-      if (primera || !box.querySelector('.ccv')) { base('Pista en vivo', 'Lugar de cada tiro, choque y gol según el relato oficial de ESPN. ★ gol · ● tiro al arco · ○ desviado. Se actualiza solo cada 20 segundos.'); box.querySelector('.ocp').prepend(pistaHockey()); }
+      if (primera || !box.querySelector('.ccv')) { base('Pista en vivo', 'Lugar de cada tiro, choque y gol según el relato oficial de ESPN. ★ gol · ● tiro al arco · ○ desviado. Se actualiza sola cada 7 segundos.'); box.querySelector('.ocp').prepend(pistaHockey()); }
       const svg = box.querySelector('.ccv'), st = comp.status || {}, fin = (st.type || {}).completed, nm = nomMap(d);
       fijar('.ccm', fin ? 'Final' : `${st.period ? st.period + 'º P' : ''} ${st.displayClock || ''}`);
       const plays = d.plays || [], X = c => 100 + c.x, Y = c => 42.5 - c.y;
@@ -682,6 +682,8 @@
         else gq.append(el('circle', { cx: x, cy: y, r: 1.6, fill: t === 'Shot' ? col : 'none', stroke: col, 'stroke-width': .6 }));
       }
       const p = [...plays].reverse().find(x => x.coordinate && !/Period|Stoppage/.test((x.type || {}).text || ''));
+      const conC = plays.filter(x => x.coordinate && !/Period|Stoppage/.test((x.type || {}).text || ''));
+      const ixF = conC.findIndex(x => (x.id || '') === firma), nuevosH = ixF >= 0 ? conC.slice(ixF + 1) : (p ? [p] : []);
       if (p) {
         const t = (p.type || {}).text || '', col = C[ladoT((p.team || {}).id)], quien = nm[((p.participants || [])[0] || {}).athlete && p.participants[0].athlete.id] || '';
         const txt = EVH[t] || t;
@@ -690,7 +692,11 @@
           firma = p.id || ''; banner(t === 'Goal' ? '¡GOL!' : t === 'Penalty' ? 'PENALIDAD' : t === 'Hit' ? '¡CHOQUE!' : '', t === 'Goal' ? col : '#fff');
           const pg = svg.querySelector('.oplay'); pg.innerHTML = '';
           const x = X(p.coordinate), y = Y(p.coordinate);
-          const dsk = el('circle', { cx: 0, cy: 0, r: 1.5, fill: '#111', class: 'odisco' }); dsk.style.transform = `translate(${x}px,${y}px)`; pg.append(dsk);
+          let dsk = svg.querySelector('.odisco');   // el disco se queda y viaja jugada por jugada (choques, pérdidas, robos, tiros)
+          if (!dsk) { dsk = el('circle', { cx: 0, cy: 0, r: 1.5, fill: '#111', class: 'odisco' }); svg.append(dsk); }
+          const prev = nuevosH.slice(Math.max(0, nuevosH.length - 9), -1), paso = Math.min(1100, 6000 / (prev.length + 1));
+          prev.forEach((q, i) => setTimeout(() => { if (dsk.isConnected) dsk.style.transform = `translate(${X(q.coordinate)}px,${Y(q.coordinate)}px)`; }, i * paso));
+          setTimeout(() => { if (dsk.isConnected) dsk.style.transform = `translate(${x}px,${y}px)`; }, prev.length * paso);
           if (/Goal|Shot|Missed/.test(t)) { const arco = x > 100 ? 189 : 11; pg.append(el('line', { x1: x, y1: y, x2: arco, y2: 42.5, class: 'otray', stroke: col })); }
           if (t === 'Hit') { const ch = el('g', { class: 'ochoque', transform: `translate(${x},${y})` }); ch.innerHTML = '<circle r="5"/><path d="M-6 0h12M0-6v12M-4-4l8 8M4-4l-8 8"/>'; pg.append(ch); }
           if (quien) tag(pg, x, y - 1.5, ape(quien), col, 2.2);
@@ -719,7 +725,7 @@
       abrir(j, cont) {
         this.cerrar(); g = j; box = cont; tipo = j.sport; firma = '';
         cont.innerHTML = ''; cont.hidden = true; cargar(true);
-        if ((j.res || {}).estado === 'in') timer = setInterval(() => { if (!document.hidden) cargar(false); }, 20000);
+        if ((j.res || {}).estado === 'in') timer = setInterval(() => { if (!document.hidden) cargar(false); }, 7000);
       },
       cerrar() { clearInterval(timer); timer = null; g = null; tipo = null; firma = ''; },
     };
@@ -833,7 +839,7 @@
 .ochoque circle{fill:rgba(255,210,63,.25);stroke:#ffd23f;stroke-width:.3}.ochoque path{stroke:#ffd23f;stroke-width:.35}.ochoque{animation:och 1s ease-out 1.1s both}@keyframes och{0%{opacity:0;transform-box:fill-box}30%{opacity:1}100%{opacity:.35}}
 .oyd{font:700 3px Inter,sans-serif;fill:rgba(255,255,255,.55)}.oezt{font:900 4px Inter,sans-serif;fill:#fff;letter-spacing:.5px}
 .olos{stroke:#2f7bff;stroke-width:.7}.o1st{stroke:#ffd23f;stroke-width:.7}.odrv{opacity:.25;transition:x .8s,width .8s}
-.ogol{font-size:5px;paint-order:stroke;stroke:#000;stroke-width:.4px}.odisco{transition:transform 1s cubic-bezier(.4,.1,.2,1)}
+.ogol{font-size:5px;paint-order:stroke;stroke:#000;stroke-width:.4px}.odisco{transition:transform .7s cubic-bezier(.4,.1,.2,1)}
 .obso{display:flex;justify-content:center;gap:18px;margin:10px 0 4px;font:800 14px Inter,sans-serif}.obso span{display:flex;align-items:center;gap:4px}
 .obso i{display:inline-block;width:11px;height:11px;border-radius:50%;border:1.5px solid #5d6f91}
 .omu{display:flex;gap:8px;margin:8px 0 2px}.omu span{flex:1;background:#0f1c33;border:1px solid rgba(120,170,255,.12);border-radius:10px;padding:7px 9px;min-width:0}
