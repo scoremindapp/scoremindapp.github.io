@@ -135,6 +135,7 @@
   }
   // ---------- TOP SEGUROS: página propia, con los regalos del día para el plan básico ----------
   let zModo = 'vip';
+  const unico = (g, i, a) => a.findIndex(x => x.home === g.home && x.away === g.away) === i;   // doble cartelera: un solo pick por cruce
   function pintarTop() {
     const z = $('zvip'), d = datos(); if (!z || !d) return;
     const vip = !!(window.SMAuth && SMAuth.esVip && SMAuth.esVip());
@@ -142,9 +143,9 @@
     const abiertos = conIA.filter(g => g.ia && g.ia.prob && g.ia.ganador);
     const fuerza = g => g.ia && g.ia.prob ? (pickDe(g) || {}).prob || g.ia.prob[g.ia.ganador] : Math.max(...Object.values(g.pb || g.p || { x: 0 }));
     const regalos = (d.games || []).filter(g => g.regalo && g.ia);
-    const ordenados = (vip ? abiertos : conIA).filter(g => !g.res || g.res.estado !== 'post').slice().sort((a, b) => fuerza(b) - fuerza(a)).slice(0, 10);
+    const ordenados = (vip ? abiertos : conIA).filter(g => !g.res || g.res.estado !== 'post').slice().sort((a, b) => fuerza(b) - fuerza(a)).filter(unico).slice(0, 10);
     let cuerpo = '';
-    if (!conIA.length) cuerpo = '<p class="zv-i">Los pronósticos de hoy todavía no salen. La IA analiza los partidos cada mañana a las 8:17 (hora de Chile) y aquí aparecen los más seguros.</p>';
+    if (!conIA.length) cuerpo = '<p class="zv-i">Los pronósticos de hoy todavía no salen. La IA analiza los partidos cada mañana a las 6:17 (hora de Chile) y aquí aparecen los más seguros.</p>';
     else {
       if (!vip && regalos.length) cuerpo += `<h2 class="zv-s">Regalos del día</h2><p class="zv-i">Gratis para todos, todos los días.</p>${regalos.map(g => tarjetaPick(g, `<span class="zv-n zv-g">${g.regalo === 'analisis' ? 'Análisis completo' : 'Quién gana'}</span>`)).join('')}`;
       cuerpo += `<h2 class="zv-s">Los más seguros de hoy</h2><p class="zv-i">Del más seguro al menos seguro según la IA.</p>`;
@@ -168,7 +169,7 @@
     const pre = con.filter(g => !g.res || g.res.estado === 'pre');
     const vivos = con.filter(g => g.res && g.res.estado === 'in');
     const fuerzaG = g => g.ia.prob[g.ia.ganador], fuerza = g => (pickDe(g) || {}).prob || fuerzaG(g);
-    const seguros = pre.slice().sort((a, b) => fuerza(b) - fuerza(a)).slice(0, 10);
+    const seguros = pre.slice().sort((a, b) => fuerza(b) - fuerza(a)).filter(unico).slice(0, 10);
     const valor = pre.map(g => ({ g, dif: g.p && g.p[g.ia.ganador] != null ? fuerzaG(g) - g.p[g.ia.ganador] : null })).filter(x => x.dif != null && x.dif >= 4).sort((a, b) => b.dif - a.dif);
     const merc = con.filter(g => !g.res || g.res.estado !== 'post').flatMap(g => (g.ia.mercados || []).concat(g.ia.opciones || []).map(m => ({ g, m }))).filter(x => x.m.prob >= 68 && x.m.prob <= 92).sort((a, b) => b.m.prob - a.m.prob).slice(0, 20);
     let comb = seguros.filter(g => fuerza(g) >= 70).slice(0, 4);
@@ -177,7 +178,7 @@
     const hechos = con.filter(g => g.res && g.res.estado === 'post'), ac = hechos.filter(g => resPick(g, pickDe(g)) === true).length;
     const tabs = [['seguros', 'Más seguros', seguros.length], ['vivo', 'En vivo', vivos.length], ['valor', 'Valor', valor.length], ['mercados', 'Mercados', merc.length], ['combinada', 'Combinada', comb.length ? 1 : 0], ['todos', 'Todos', con.length]];
     let cuerpo = '';
-    if (zvTab === 'seguros') cuerpo = seguros.length ? `<p class="zv-i">Los partidos donde la IA tiene más confianza hoy, del más seguro al menos seguro.</p>${seguros.map((g, i) => tarjetaPick(g, `<span class="zv-n">#${i + 1}</span>`)).join('')}` : '<p class="zv-i">Todavía no hay pronósticos para hoy. Se publican cada mañana a las 8:17.</p>';
+    if (zvTab === 'seguros') cuerpo = seguros.length ? `<p class="zv-i">Los partidos donde la IA tiene más confianza hoy, del más seguro al menos seguro.</p>${seguros.map((g, i) => tarjetaPick(g, `<span class="zv-n">#${i + 1}</span>`)).join('')}` : '<p class="zv-i">Todavía no hay pronósticos para hoy. Se publican cada mañana a las 6:17 (hora de Chile).</p>';
     if (zvTab === 'vivo') cuerpo = vivos.length ? `<p class="zv-i">Partidos jugándose ahora con el pick de la IA. Tócalo para ver los mercados en vivo y la proyección.</p>${vivos.map(g => tarjetaPick(g)).join('')}` : '<p class="zv-i">No hay partidos con pronóstico jugándose en este momento.</p>';
     if (zvTab === 'valor') cuerpo = valor.length ? `<p class="zv-i">La IA le da a este resultado más chances que las casas de apuestas. Ahí es donde los profesionales buscan "valor".</p>${valor.map(({ g, dif }) => tarjetaPick(g, `<span class="zv-m">Casas: <b>${Math.round(g.p[g.ia.ganador])}%</b> · IA: <b>${Math.round(fuerzaG(g))}%</b> · <b class="zv-v">+${dif.toFixed(1)} puntos</b></span>`)).join('')}` : '<p class="zv-i">Hoy la IA y las casas están de acuerdo: no hay diferencias grandes.</p>';
     if (zvTab === 'mercados') cuerpo = merc.length ? `<p class="zv-i">Goles, córners, tarjetas, totales y hándicap con más de 68% según la IA.</p>${merc.map(({ g, m }) => `<button class="zv-c" data-id="${esc(g.id)}"><span class="zv-l">${esc(NOMDEP[g.sport] || '')} · ${esc(g.time || '')}</span><span class="zv-t">${esc(g.home)} <i>vs</i> ${esc(g.away)}</span><span class="zv-r"><span class="zv-pk">${esc(m.nombre || m.tipo)}</span><b class="zv-p">${Math.round(m.prob)}%</b></span></button>`).join('')}` : '<p class="zv-i">Todavía no hay mercados con probabilidad alta hoy.</p>';
@@ -326,7 +327,7 @@
     if (!n && !vivos) return;
     const b = document.createElement('button');
     b.className = 'vbn';
-    b.innerHTML = `<span class="vbi"><svg viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></span><span><b>IA VEREDICTO DE HOY</b><small>${n} partido${n === 1 ? '' : 's'} analizado${n === 1 ? '' : 's'}${vivos ? ` · <em>● ${vivos} en vivo</em>` : ''}</small></span><i>›</i>`;
+    b.innerHTML = `<span class="vbi"><svg viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></span><span><b>IA VEREDICTO DE HOY</b><small>${n} de ${d.games.length} partidos analizados${vivos ? ` · <em>● ${vivos} en vivo</em>` : ''}</small></span><i>›</i>`;
     b.onclick = () => { const t = L.querySelector('.top'); if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
     L.prepend(b);
   }
