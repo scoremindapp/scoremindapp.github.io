@@ -95,7 +95,34 @@ def _descanso_espn(get_json, ruta, tid, inicio):
     }
 
 
-# ------------------------------------------------------------------ béisbol: abridores y tabla (MLB Stats API)
+# ------------------------------------------------------------------ béisbol: abridores, equipos, bullpen y estadio (MLB Stats API)
+def _entradas(txt):
+    ent, _, ter = str(txt or "0").partition(".")
+    return (_f(ent) or 0) + (_f(ter) or 0) / 3
+
+
+def _metricas_pitcheo(st):
+    """Las métricas que usan los analistas profesionales, calculadas con los datos básicos:
+    FIP y xFIP (quitan la suerte de la defensa y de los jonrones), K%, BB% y K-BB% (el mejor predictor simple)."""
+    ip = _entradas(st.get("inningsPitched"))
+    k, bb, hr = _f(st.get("strikeOuts")) or 0, _f(st.get("baseOnBalls")) or 0, _f(st.get("homeRuns")) or 0
+    hbp = _f(st.get("hitByPitch")) or 0
+    bf = _f(st.get("battersFaced")) or 0
+    fb = (_f(st.get("airOuts")) or 0) + hr  # elevados aprox. = outs al aire + jonrones
+    out = {"entradas": _r(ip, 1), "efectividad": st.get("era"), "whip": st.get("whip")}
+    if ip >= 5:
+        out["fip"] = _r((13 * hr + 3 * (bb + hbp) - 2 * k) / ip + 3.1)
+        out["xfip"] = _r((13 * fb * 0.11 + 3 * (bb + hbp) - 2 * k) / ip + 3.1) if fb else None  # 11% de elevados son jonrones en promedio
+        out["ponches_por_9"] = _r(9 * k / ip, 1)
+        out["boletos_por_9"] = _r(9 * bb / ip, 1)
+        out["jonrones_por_9"] = _r(9 * hr / ip, 2)
+    if bf >= 20:
+        out["k_pct"] = _r(100 * k / bf, 1)
+        out["bb_pct"] = _r(100 * bb / bf, 1)
+        out["k_menos_bb_pct"] = _r(100 * (k - bb) / bf, 1)
+    return out
+
+
 def _abridor(get_json, pid, temporada, sid):
     if not pid:
         return None
@@ -104,16 +131,118 @@ def _abridor(get_json, pid, temporada, sid):
         st = j["stats"][0]["splits"][0]["stat"]
     except (KeyError, IndexError, TypeError):
         return {"datos": "sin estadísticas esta temporada (posible debutante o recién llegado)"}
-    ip_txt = str(st.get("inningsPitched") or "0")
-    ent, _, ter = ip_txt.partition(".")
-    ip = (_f(ent) or 0) + (_f(ter) or 0) / 3
-    k, bb, hr = _f(st.get("strikeOuts")) or 0, _f(st.get("baseOnBalls")) or 0, _f(st.get("homeRuns")) or 0
-    fip = _r((13 * hr + 3 * bb - 2 * k) / ip + 3.1) if ip >= 5 else None
-    return {
-        "efectividad": st.get("era"), "whip": st.get("whip"), "entradas": _r(ip, 1), "aperturas": st.get("gamesStarted"),
-        "record": f"{st.get('wins', 0)}-{st.get('losses', 0)}", "ponches_por_9": _r(9 * k / ip, 1) if ip else None,
-        "boletos_por_9": _r(9 * bb / ip, 1) if ip else None, "fip": fip,
-    }
+    out = {"aperturas": st.get("gamesStarted"), "record": f"{st.get('wins', 0)}-{st.get('losses', 0)}", **_metricas_pitcheo(st)}
+    # forma reciente: sus últimas 3 salidas
+    gl = get_json(f"{MLBAPI}/people/{pid}/stats?stats=gameLog&group=pitching&season={temporada}&sportId={sid}", intentos=1) or {}
+    try:
+        sal = [x["stat"] for x in gl["stats"][0]["splits"]][-3:]
+        ip3 = sum(_entradas(x.get("inningsPitched")) for x in sal)
+        er3 = sum(_f(x.get("earnedRuns")) or 0 for x in sal)
+        if ip3:
+            out["ultimas_3_salidas"] = {"entradas": _r(ip3, 1), "efectividad": _r(9 * er3 / ip3),
+                                        "lanzamientos_ultima": sal[-1].get("numberOfPitches")}
+    except (KeyError, IndexError, TypeError):
+        pass
+    return out
+
+
+_equipos = {}
+
+
+def _equipo_mlb(get_json, team_id, temporada, sid):
+    """Pitcheo (incluye bullpen) y bateo del equipo en la temporada."""
+    clave = f"{team_id}-{temporada}-{sid}"
+    if clave in _equipos:
+        return _equipos[clave]
+    out = {}
+    for grupo in ("pitching", "hitting"):
+        j = get_json(f"{MLBAPI}/teams/{team_id}/stats?stats=season&group={grupo}&season={temporada}&sportId={sid}", intentos=2) or {}
+        try:
+            st = j["stats"][0]["splits"][0]["stat"]
+        except (KeyError, IndexError, TypeError):
+            continue
+        pj = _f(st.get("gamesPlayed")) or 0
+        if grupo == "pitching":
+            out["pitcheo"] = _metricas_pitcheo(st)
+        else:
+            pa = (_f(st.get("atBats")) or 0) + (_f(st.get("baseOnBalls")) or 0) + (_f(st.get("hitByPitch")) or 0)
+            out["bateo"] = {"ops": st.get("ops"), "obp": st.get("obp"), "slg": st.get("slg"), "avg": st.get("avg"),
+                            "carreras_por_juego": _r((_f(st.get("runs")) or 0) / pj) if pj else None,
+                            "jonrones_por_juego": _r((_f(st.get("homeRuns")) or 0) / pj) if pj else None,
+                            "k_pct": _r(100 * (_f(st.get("strikeOuts")) or 0) / pa, 1) if pa else None,
+                            "bb_pct": _r(100 * (_f(st.get("baseOnBalls")) or 0) / pa, 1) if pa else None}
+    _equipos[clave] = out
+    return out
+
+
+_boxes = {}
+
+
+def _bullpen(get_json, team_id, sid, inicio):
+    """Cansancio del bullpen: entradas y lanzamientos de los relevistas en los últimos 3 días (como hacen los apostadores profesionales)."""
+    hoy = inicio.astimezone(timezone(timedelta(hours=-4))).date()
+    j = get_json(f"{MLBAPI}/schedule?sportId={sid}&teamId={team_id}&startDate={(hoy - timedelta(days=3)).isoformat()}"
+                 f"&endDate={(hoy - timedelta(days=1)).isoformat()}", intentos=2) or {}
+    ip3 = lanz3 = lanz_ayer = 0.0
+    usados_ayer, juegos = 0, 0
+    for d in j.get("dates") or []:
+        for gm in d.get("games") or []:
+            if (gm.get("status") or {}).get("abstractGameState") != "Final":
+                continue
+            pk = gm["gamePk"]
+            if pk not in _boxes:
+                _boxes[pk] = get_json(f"{MLBAPI}/game/{pk}/boxscore", intentos=2) or {}
+            b = _boxes[pk].get("teams") or {}
+            lado = next((b[x] for x in ("home", "away") if ((b.get(x) or {}).get("team") or {}).get("id") == int(team_id)), None)
+            if not lado:
+                continue
+            juegos += 1
+            ayer = d.get("date") == (hoy - timedelta(days=1)).isoformat()
+            for pid in (lado.get("pitchers") or [])[1:]:  # el primero es el abridor
+                st = ((lado.get("players") or {}).get(f"ID{pid}") or {}).get("stats", {}).get("pitching") or {}
+                ip = _entradas(st.get("inningsPitched"))
+                n = _f(st.get("numberOfPitches") or st.get("pitchesThrown")) or 0
+                ip3 += ip
+                lanz3 += n
+                if ayer:
+                    lanz_ayer += n
+                    usados_ayer += 1
+    if not juegos:
+        return {"juegos_ultimos_3_dias": 0, "estado": "descansado"}
+    estado = "cansado" if ip3 >= 11 or lanz_ayer >= 90 else ("descansado" if ip3 <= 4 else "normal")
+    return {"juegos_ultimos_3_dias": juegos, "entradas_relevo_3_dias": _r(ip3, 1), "lanzamientos_relevo_3_dias": int(lanz3),
+            "lanzamientos_relevo_ayer": int(lanz_ayer), "relevistas_usados_ayer": usados_ayer, "estado": estado}
+
+
+# Factor de carreras aproximado de los estadios de MLB (promedio de varias temporadas; 1,00 = neutral)
+FACTOR_ESTADIO = {
+    "coors field": 1.13, "great american ball park": 1.07, "fenway park": 1.05, "citizens bank park": 1.03,
+    "kauffman stadium": 1.03, "globe life field": 1.00, "truist park": 1.01, "rogers centre": 1.01, "wrigley field": 1.01,
+    "yankee stadium": 1.01, "chase field": 1.01, "angel stadium": 1.00, "target field": 1.00, "nationals park": 1.00,
+    "oriole park at camden yards": 0.99, "progressive field": 0.99, "daikin park": 1.00, "minute maid park": 1.00,
+    "american family field": 1.00, "pnc park": 0.98, "busch stadium": 0.97, "comerica park": 0.97, "rate field": 0.99,
+    "guaranteed rate field": 0.99, "dodger stadium": 0.98, "citi field": 0.96, "loandepot park": 0.96,
+    "oracle park": 0.95, "petco park": 0.95, "t-mobile park": 0.92, "george m. steinbrenner field": 1.04,
+    "tropicana field": 0.96, "sutter health park": 1.03,
+}
+TECHADOS = {"tropicana field", "rogers centre", "chase field", "daikin park", "minute maid park", "loandepot park",
+            "t-mobile park", "american family field", "globe life field"}
+
+
+def _mlb_desde_espn(get_json, g, inicio):
+    """Partidos de MLB que vienen de ESPN: busca el mismo juego en la API oficial de MLB para tener abridores, equipos y estadio."""
+    fecha = inicio.astimezone(timezone(timedelta(hours=-4))).date().isoformat()
+    j = get_json(f"{MLBAPI}/schedule?sportId=1&date={fecha}&hydrate=probablePitcher,venue(location)", intentos=2) or {}
+    n = lambda x: _norm(x).replace(" ", "")
+    for d in j.get("dates") or []:
+        for gm in d.get("games") or []:
+            th, ta = gm["teams"]["home"], gm["teams"]["away"]
+            if n(th["team"]["name"]) == n(g.get("home")) and n(ta["team"]["name"]) == n(g.get("away")):
+                return {"ids": {"h": th["team"]["id"], "a": ta["team"]["id"]}, "temporada": gm.get("season"), "sid": 1,
+                        "abridores": {"h": (th.get("probablePitcher") or {}).get("fullName"), "a": (ta.get("probablePitcher") or {}).get("fullName")},
+                        "abridores_id": {"h": (th.get("probablePitcher") or {}).get("id"), "a": (ta.get("probablePitcher") or {}).get("id")},
+                        "venue": gm.get("venue") or {}}
+    return None
 
 
 def _tabla_mlb(get_json, team_id):
@@ -289,23 +418,45 @@ def contexto(g, get_json):
     c = {}
     try:
         inicio = datetime.fromisoformat(g["inicio"])
-        if g.get("ruta") == "mlbapi":
-            import re
-            ids = {k: (re.search(r"team-logos/(\d+)", (g.get("logo") or {}).get(k) or "") or [None, None])[1] for k in ("h", "a")}
-            tab = _tabla_mlb(get_json, ids["h"]) if ids["h"] else {}
-            c["tabla"] = {k: tab.get(str(ids[k])) for k in ("h", "a")}
-            pid = g.get("abridores_id") or {}
-            v = g.get("venue_id")
-            if v:
-                loc = ((get_json(f"{MLBAPI}/venues/{v}?hydrate=location", intentos=2) or {}).get("venues") or [{}])[0].get("location") or {}
-                co = loc.get("defaultCoordinates") or {}
-                cl = _clima(get_json, co.get("latitude"), co.get("longitude"), inicio)
-                if cl:
-                    c["clima"] = cl
+        if g.get("ruta") == "mlbapi" or (g.get("sport") == "beisbol" and g.get("ruta") == "baseball/mlb"):
+            if g.get("ruta") == "mlbapi":
+                ids = {k: (re.search(r"team-logos/(\d+)", (g.get("logo") or {}).get(k) or "") or [None, None])[1] for k in ("h", "a")}
+                temporada, sid = g.get("temporada"), g.get("mlb_sid") or 1
+                nombres, pid = g.get("abridores") or {}, g.get("abridores_id") or {}
+                venue = None
+                v = g.get("venue_id")
+                if v:
+                    venue = ((get_json(f"{MLBAPI}/venues/{v}?hydrate=location", intentos=2) or {}).get("venues") or [{}])[0]
+            else:
+                m = _mlb_desde_espn(get_json, g, inicio) or {}
+                ids, temporada, sid = m.get("ids") or {}, m.get("temporada"), 1
+                nombres, pid, venue = m.get("abridores") or {}, m.get("abridores_id") or {}, m.get("venue")
+            if ids.get("h"):
+                tab = _tabla_mlb(get_json, ids["h"])
+                c["tabla"] = {k: tab.get(str(ids[k])) for k in ("h", "a")}
             if any(pid.values()):
-                c["abridores"] = {k: {"nombre": (g.get("abridores") or {}).get(k),
-                                      **(_abridor(get_json, pid.get(k), g.get("temporada"), g.get("mlb_sid") or 1) or {})}
+                c["abridores"] = {k: {"nombre": nombres.get(k), **(_abridor(get_json, pid.get(k), temporada, sid) or {})}
                                   for k in ("h", "a") if pid.get(k)}
+            else:
+                c["abridores"] = {"aviso": "la liga no publicó los abridores probables: analiza con el pitcheo del equipo"}
+            if ids.get("h") and ids.get("a") and temporada:
+                c["equipos"] = {k: _equipo_mlb(get_json, ids[k], temporada, sid) for k in ("h", "a")}
+                c["bullpen"] = {k: _bullpen(get_json, ids[k], sid, inicio) for k in ("h", "a")}
+            if venue:
+                nom = _norm(venue.get("name"))
+                loc = venue.get("location") or {}
+                fac = {_norm(k): v for k, v in FACTOR_ESTADIO.items()}
+                techo = {_norm(k) for k in TECHADOS}
+                if nom in fac:
+                    c["estadio"] = {"nombre": venue.get("name"), "factor_carreras": fac[nom], "techado": nom in techo}
+                if nom not in techo:
+                    co = loc.get("defaultCoordinates") or {}
+                    lat, lon = co.get("latitude"), co.get("longitude")
+                    if lat is None and loc.get("city"):
+                        lat, lon = _coords_ciudad(get_json, loc["city"], loc.get("country"))
+                    cl = _clima(get_json, lat, lon, inicio)
+                    if cl:
+                        c["clima"] = cl
         elif g.get("ruta") and g.get("ruta") != "tsdb":
             tab = _tabla_espn(get_json, g["ruta"])
             tid = g.get("tid") or {}
@@ -358,12 +509,15 @@ METODO_DEPORTE = {
 - Segunda noche de back-to-back (jugó ayer): los equipos ganan cerca del 44% contra 51% con descanso normal; resta 2 a 3 puntos, pero no a todos les afecta igual.
 - Las bajas de estrellas son lo que más mueve: un jugador top fuera puede valer 4 a 8 puntos de marcador.
 - El total de puntos sale de sumar lo que anota cada equipo contra esa defensa. Líneas típicas NBA 215 a 240.""",
-    "beisbol": """BÉISBOL (modelos con abridor, FIP, bullpen y estadio):
-- EL LANZADOR ABRIDOR ES EL FACTOR MÁS IMPORTANTE. Compara la calidad de los dos abridores: efectividad, WHIP, ponches y boletos por 9 entradas y sobre todo FIP (FIP más bajo = mejor lanzador, quitando la suerte de la defensa). Un abridor con pocas entradas es una incógnita: no le des mucho peso.
-- Después pesa la ofensiva (carreras anotadas por juego) y el pitcheo total (carreras permitidas por juego), que incluye el bullpen.
+    "beisbol": """BÉISBOL (como los mejores analistas: abridor con FIP/xFIP, K-BB%, bullpen, estadio y clima):
+- EL LANZADOR ABRIDOR ES EL FACTOR MÁS IMPORTANTE. No te guíes por la efectividad (ERA) ni por el récord: usa FIP y xFIP (quitan la suerte de la defensa y de los jonrones; más bajo = mejor) y K-BB% (ponches menos boletos por bateador enfrentado; más alto = mejor, 15% o más es muy bueno). Si la efectividad es mucho mejor que su FIP, tuvo suerte y suele empeorar; si es peor, suele mejorar. Mira también sus últimas 3 salidas. Un abridor con pocas entradas es una incógnita: no le des mucho peso.
+- Si la liga no publicó los abridores (pasa en las ligas de invierno), analiza con el pitcheo del equipo (contexto.equipos.pitcheo: FIP, xFIP, K-BB%) y dilo en el análisis.
+- OFENSIVA: OPS del equipo (.750 es promedio en MLB; las ligas de invierno suelen batear más), carreras por juego y jonrones por juego.
+- BULLPEN: si está "cansado" (muchas entradas o lanzamientos de relevo en los últimos 3 días o ayer), ese equipo permite más carreras al final del juego: favorece el over y al rival. Si el bullpen está cansado y el abridor es bueno, el mercado de las primeras 5 entradas es más seguro.
+- ESTADIO Y CLIMA: factor_carreras mayor a 1 = estadio de muchas carreras (Coors 1,13), menor a 1 = de pocas (T-Mobile 0,92). Con calor (más de 27 °C) la pelota viaja más; con frío o viento fuerte en contra, menos. Lluvia probable puede suspender o acortar el juego.
 - La localía en béisbol vale poco: aprox. 53-54% para el local en igualdad.
 - El béisbol es el deporte más impredecible: un favorito claro rara vez pasa de 62-65%. Usa confianza alta muy pocas veces.
-- Totales típicos en ligas de invierno: 7,5 a 10,5 carreras. Hándicap usual -1,5 / +1,5.""",
+- Totales típicos: MLB 7,5 a 9,5 carreras; ligas de invierno 7,5 a 10,5. Hándicap usual -1,5 / +1,5.""",
     "hockey": """HOCKEY (modelos con goles esperados y arquero):
 - La fuerza se mide por diferencia de goles por partido y puntos en la tabla. El arquero titular es clave: si juega el suplente, el equipo baja.
 - La localía vale poco (aprox. 54% en igualdad) y los partidos son muy parejos; muchos se definen en prórroga.
@@ -382,7 +536,7 @@ def instrucciones(sport):
 SIGNIFICADO_CONTEXTO = (
     "contexto.tabla = posición, récord (ganados-empatados-perdidos), puntos, diferencia por partido, anotado y recibido por partido, "
     "récord de local y de visita, últimos 10 y racha; contexto.descanso = días de descanso, si jugó ayer y partidos en los últimos 7 días; "
-    "contexto.abridores = estadísticas de temporada del lanzador abridor de cada equipo (béisbol); "
+    "contexto.abridores = estadísticas del lanzador abridor de cada equipo (béisbol: efectividad, WHIP, FIP, xFIP, K%, BB%, K-BB%, últimas 3 salidas); contexto.equipos = pitcheo (FIP, xFIP, K-BB%) y bateo (OPS, carreras y jonrones por juego) de cada equipo; contexto.bullpen = entradas y lanzamientos de los relevistas en los últimos 3 días y si está cansado, normal o descansado; contexto.estadio = factor de carreras del estadio (1 = neutral) y si es techado; "
     "contexto.elo = rating Elo europeo de cada club y expectativa del local según Elo; contexto.xg = goles esperados a favor y en contra "
     "por partido (temporada y últimos 6) comparados con los goles reales; contexto.clima = pronóstico a la hora del partido."
 )
@@ -496,14 +650,31 @@ def modelo(g):
                 return None
             liga = 0.5 * (th["carreras_anotadas_por_juego"] + ta["carreras_anotadas_por_juego"] + th["carreras_permitidas_por_juego"] + ta["carreras_permitidas_por_juego"]) / 2
             ab = c.get("abridores") or {}
+            eqs = c.get("equipos") or {}
+            bp = c.get("bullpen") or {}
+            # FIP promedio de los dos equipos = referencia de la liga (las ligas de invierno anotan distinto que MLB)
+            fips = [((eqs.get(k) or {}).get("pitcheo") or {}).get("fip") for k in ("h", "a")]
+            fip_liga = sum(fips) / 2 if all(fips) else 4.3
+            def calidad(x):  # como los analistas: FIP y xFIP juntos (más estables que la efectividad)
+                f, xf = (x or {}).get("fip"), (x or {}).get("xfip")
+                return (f + xf) / 2 if f and xf else f
             def pitcheo(lado, permitidas):
-                fip = (ab.get(lado) or {}).get("fip")
-                ent = (ab.get(lado) or {}).get("entradas") or 0
-                if fip and ent >= 15:  # el abridor lanza ~60% del juego; el resto es el bullpen del equipo
-                    return 0.6 * (fip / 4.3) * liga + 0.4 * permitidas
-                return permitidas
+                # el bullpen cansado permite más carreras; el descansado, un poco menos
+                est = (bp.get(lado) or {}).get("estado")
+                rel = permitidas * (1.06 if est == "cansado" else 0.97 if est == "descansado" else 1.0)
+                a1 = ab.get(lado) or {}
+                q, ent = calidad(a1), a1.get("entradas") or 0
+                if q and ent >= 10:  # el abridor lanza ~60% del juego; el resto es el bullpen
+                    peso = 0.6 * min(1.0, ent / 30)  # con pocas entradas, su número pesa menos
+                    return peso * (q / fip_liga) * liga + (1 - peso) * rel
+                return rel
             lh = (th["carreras_anotadas_por_juego"] + pitcheo("a", ta["carreras_permitidas_por_juego"])) / 2 * 1.03
             la = (ta["carreras_anotadas_por_juego"] + pitcheo("h", th["carreras_permitidas_por_juego"])) / 2 * 0.97
+            amb = (c.get("estadio") or {}).get("factor_carreras") or 1.0  # Coors anota más, Seattle menos
+            temp = (c.get("clima") or {}).get("temperatura_c")
+            if temp is not None and not (c.get("estadio") or {}).get("techado"):
+                amb *= min(1.05, max(0.95, 1 + 0.004 * (temp - 21)))  # con calor la pelota viaja más
+            lh, la = lh * amb, la * amb
             h, d, a, marc, tot = _resumen(_matriz(lh, la, n=21))
             ph = h + d * 0.53  # los empates van a extra innings (leve ventaja local)
             ph = 0.5 + (ph - 0.5) * 0.65  # el béisbol es muy aleatorio: Poisson exagera la ventaja (los favoritos rara vez pasan de 65%)
