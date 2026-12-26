@@ -14,6 +14,8 @@ from datetime import datetime, timedelta, timezone
 ESPN_SITE = "https://site.api.espn.com/apis/site/v2/sports"
 ESPN_V2 = "https://site.api.espn.com/apis/v2/sports"
 MLBAPI = "https://statsapi.mlb.com/api/v1"
+NHLAPI = "https://api-web.nhle.com/v1"
+SV_LIGA = 0.900  # porcentaje de atajadas promedio de la NHL
 
 _tablas = {}  # caché de tablas por liga (una consulta por liga y día)
 
@@ -149,6 +151,64 @@ def _eficiencia_espn(get_json, ruta, tid, pts_contra):
     out["cuatro_factores"] = {"efg_pct": _r(100 * (fgm + 0.5 * (tres or 0)) / fga, 1), "perdidas_pct": _r(100 * tov / pos, 1),
                               "rebote_ofensivo_pct": _r(100 * orb / max(1.0, fga - fgm), 1), "tiros_libres_por_tiro": _r((ftm or 0) / fga, 3)}
     _eficiencia[clave] = out
+    return out
+
+
+# ------------------------------------------------------------------ NHL (api oficial, gratis)
+_nhl = {}
+
+
+def _nhl_partido(get_json, g, inicio):
+    """Busca el partido de ESPN en la API oficial de la NHL por fecha y nombre de los equipos."""
+    dia = (inicio - timedelta(hours=5)).strftime("%Y-%m-%d")
+    clave = "sched-" + dia
+    if clave not in _nhl:
+        j = get_json(f"{NHLAPI}/schedule/{dia}", intentos=2) or {}
+        _nhl[clave] = [x for d in j.get("gameWeek") or [] if d.get("date") == dia for x in d.get("games") or []]
+    def igual(t, nombre):
+        cn = _norm(((t or {}).get("commonName") or {}).get("default"))
+        return bool(cn) and cn in _norm(nombre)
+    for x in _nhl[clave]:
+        if igual(x.get("homeTeam"), g.get("home")) and igual(x.get("awayTeam"), g.get("away")):
+            return x
+    return None
+
+
+def _equipo_nhl(get_json, abrev, jugo_ayer):
+    """Lo que miran los analistas de NHL: tiros a favor y en contra (dominio del juego, como Corsi), PDO (suerte:
+    % de gol + % de atajadas; 100 es lo normal y tiende a volver a 100) y el arquero probable con sus atajadas sobre lo esperado."""
+    clave = "club-" + str(abrev)
+    if clave not in _nhl:
+        _nhl[clave] = get_json(f"{NHLAPI}/club-stats/{abrev}/now", intentos=2) or {}
+    j = _nhl[clave]
+    sk, go = j.get("skaters") or [], j.get("goalies") or []
+    pj = sum(x.get("gamesStarted") or 0 for x in go)
+    tiros = sum(x.get("shots") or 0 for x in sk)
+    goles = sum(x.get("goals") or 0 for x in sk)
+    ta = sum(x.get("shotsAgainst") or 0 for x in go)
+    gc = sum(x.get("goalsAgainst") or 0 for x in go)
+    if not pj or not tiros or not ta:
+        return None
+    sh, sv = goles / tiros, 1 - gc / ta
+    out = {"partidos": pj, "tiros_a_favor_por_partido": _r(tiros / pj, 1), "tiros_en_contra_por_partido": _r(ta / pj, 1),
+           "porcentaje_de_tiros": _r(100 * tiros / (tiros + ta), 1), "pct_gol": _r(100 * sh, 1), "pct_atajadas": _r(100 * sv, 1),
+           "pdo": _r(100 * (sh + sv), 1)}
+    arq = []
+    for x in sorted(go, key=lambda x: -(x.get("gamesStarted") or 0)):
+        sa = x.get("shotsAgainst") or 0
+        if not sa:
+            continue
+        nombre = f"{(x.get('firstName') or {}).get('default', '')} {(x.get('lastName') or {}).get('default', '')}".strip()
+        arq.append({"nombre": nombre, "titularidades": x.get("gamesStarted"), "pct_atajadas": _r(100 * (x.get("savePercentage") or 0), 1),
+                    "goles_en_contra_promedio": _r(x.get("goalsAgainstAverage")), "tiros_recibidos": sa,
+                    "goles_ahorrados_sobre_promedio": _r(sa * (x.get("savePercentage") or 0) - sa * SV_LIGA, 1)})
+    if arq:
+        prob = arq[0]
+        if jugo_ayer and len(arq) > 1 and (arq[1].get("titularidades") or 0) >= 3:
+            prob = arq[1]  # en back-to-back el suplente suele atajar uno de los dos partidos
+        out["arqueros"] = arq[:3]
+        out["arquero_probable"] = {**prob, "confirmado": False,
+                                   "nota": "estimado (back-to-back: suele jugar el suplente)" if prob is not arq[0] else "estimado: el que más partidos inicia"}
     return out
 
 
@@ -520,6 +580,12 @@ def contexto(g, get_json):
             c["tabla"] = {k: tab.get(str(tid.get(k))) for k in ("h", "a")}
             if g.get("sport") in ("basquet", "hockey", "futbol", "americano"):
                 c["descanso"] = {k: _descanso_espn(get_json, g["ruta"], tid.get(k), inicio) for k in ("h", "a") if tid.get(k)}
+            if g.get("ruta") == "hockey/nhl":
+                x = _nhl_partido(get_json, g, inicio)
+                if x:
+                    des = c.get("descanso") or {}
+                    c["equipos_nhl"] = {k: _equipo_nhl(get_json, (x.get(n) or {}).get("abbrev"), bool((des.get(k) or {}).get("jugo_ayer")))
+                                        for k, n in (("h", "homeTeam"), ("a", "awayTeam"))}
             if g.get("sport") == "basquet":
                 c["eficiencia"] = {k: _eficiencia_espn(get_json, g["ruta"], tid.get(k), (c["tabla"].get(k) or {}).get("en_contra_por_partido"))
                                    for k in ("h", "a") if tid.get(k)}
@@ -585,9 +651,11 @@ METODO_DEPORTE = {
 - El béisbol es el deporte más impredecible: un favorito claro rara vez pasa de 62-65%. Usa confianza alta muy pocas veces.
 - Totales típicos: MLB 7,5 a 9,5 carreras; ligas de invierno 7,5 a 10,5. Hándicap usual -1,5 / +1,5.""",
     "hockey": """HOCKEY (modelos con goles esperados y arquero):
-- La fuerza se mide por diferencia de goles por partido y puntos en la tabla. El arquero titular es clave: si juega el suplente, el equipo baja.
-- La localía vale poco (aprox. 54% en igualdad) y los partidos son muy parejos; muchos se definen en prórroga.
-- Back-to-back resta 2 a 4 puntos de probabilidad. Totales típicos 5,5 a 6,5 goles.""",
+- EL ARQUERO ES EL FACTOR QUE MÁS MUEVE UN PARTIDO: titular vs suplente vale 3 a 7 puntos de probabilidad. contexto.equipos_nhl trae el arquero probable (ESTIMADO, no confirmado) y sus goles ahorrados sobre el promedio (positivo = mejor que la media). Si es el suplente o uno flojo, favorece al rival y al over; dilo y baja la confianza porque se confirma recién horas antes.
+- DOMINIO DEL JUEGO: porcentaje_de_tiros (como Corsi; más de 52% = controla el partido) predice mejor que los goles. Un equipo que tira mucho más que el rival suele ganar a la larga.
+- SUERTE (PDO = % de gol + % de atajadas): 100 es lo normal. Por encima de 101,5 el equipo tuvo suerte y suele bajar; por debajo de 98,5 tuvo mala suerte y suele subir. No te fíes de rachas con PDO extremo.
+- Back-to-back resta 3 a 5 puntos de probabilidad (más si viajó), y además suele jugar el arquero suplente.
+- La localía vale poco (aprox. 54% en igualdad) y los partidos son muy parejos; muchos se definen en prórroga. Totales típicos 5,5 a 6,5 goles. El mercado de NHL es menos eficiente que NBA o NFL: hay más valor, sobre todo cuando juega un arquero suplente.""",
     "americano": """FÚTBOL AMERICANO (NFL):
 - La fuerza se mide por diferencia de puntos por partido. Localía aprox. +1,5 a +2 puntos.
 - El quarterback es el jugador más valioso: si el titular no juega, cambia todo (5 a 10 puntos de marcador).
@@ -603,6 +671,7 @@ SIGNIFICADO_CONTEXTO = (
     "contexto.tabla = posición, récord (ganados-empatados-perdidos), puntos, diferencia por partido, anotado y recibido por partido, "
     "récord de local y de visita, últimos 10 y racha; contexto.descanso = días de descanso, si jugó ayer y partidos en los últimos 7 días; "
     "contexto.abridores = estadísticas del lanzador abridor de cada equipo (béisbol: efectividad, WHIP, FIP, xFIP, K%, BB%, K-BB%, últimas 3 salidas); contexto.equipos = pitcheo (FIP, xFIP, K-BB%) y bateo (OPS, carreras y jonrones por juego) de cada equipo; contexto.bullpen = entradas y lanzamientos de los relevistas en los últimos 3 días y si está cansado, normal o descansado; contexto.estadio = factor de carreras del estadio (1 = neutral) y si es techado; "
+    "contexto.equipos_nhl = tiros por partido, porcentaje de tiros, PDO y arqueros (con el probable estimado) de cada equipo de NHL; "
     "contexto.eficiencia = ritmo (posesiones por partido), rating ofensivo y defensivo, net rating y Cuatro Factores de cada equipo (básquet); en contexto.descanso también: tercer partido en 4 noches, partidos seguidos de visita y últimos 10 (ganados, perdidos y diferencia por partido); "
     "contexto.elo = rating Elo europeo de cada club y expectativa del local según Elo; contexto.xg = goles esperados a favor y en contra "
     "por partido (temporada y últimos 6) comparados con los goles reales; contexto.clima = pronóstico a la hora del partido."
@@ -741,10 +810,24 @@ def modelo(g):
                 total = round((th["a_favor_por_partido"] + ta["en_contra_por_partido"]) / 2 + (ta["a_favor_por_partido"] + th["en_contra_por_partido"]) / 2, 1)
             out = {"prob": {"h": ph, "a": 1 - ph}, "margen_local": round(margen, 1), "total_esperado": total}
         elif dep == "hockey":
-            if th.get("a_favor_por_partido") is None:
+            nhl = c.get("equipos_nhl") or {}
+            if nhl.get("h") and nhl.get("a"):
+                # Como los analistas de NHL: tiros (dominio) + definición regresada a la media (PDO) + arquero probable
+                def goles(k, r):
+                    me, ot = nhl[k], nhl[r]
+                    tiros = (me["tiros_a_favor_por_partido"] + ot["tiros_en_contra_por_partido"]) / 2
+                    fin = 0.4 * me["pct_gol"] / 100 + 0.6 * (1 - SV_LIGA)  # el % de gol tiene mucha suerte
+                    a = ot.get("arquero_probable") or {}
+                    sa = a.get("tiros_recibidos") or 0
+                    w = sa / (sa + 1500)  # el % de atajadas necesita muchos tiros para ser confiable
+                    sv = w * (a.get("pct_atajadas") or 100 * SV_LIGA) / 100 + (1 - w) * SV_LIGA
+                    return tiros * max(0.04, fin - (sv - SV_LIGA))
+                lh, la = goles("h", "a") * 1.04, goles("a", "h") * 0.96
+            elif th.get("a_favor_por_partido") is None:
                 return None
-            lh = (th["a_favor_por_partido"] + ta["en_contra_por_partido"]) / 2 * 1.04
-            la = (ta["a_favor_por_partido"] + th["en_contra_por_partido"]) / 2 * 0.96
+            else:
+                lh = (th["a_favor_por_partido"] + ta["en_contra_por_partido"]) / 2 * 1.04
+                la = (ta["a_favor_por_partido"] + th["en_contra_por_partido"]) / 2 * 0.96
             lh *= 0.94 if cansado["h"] else 1
             la *= 0.94 if cansado["a"] else 1
             h, d, a, marc, tot = _resumen(_matriz(lh, la))
