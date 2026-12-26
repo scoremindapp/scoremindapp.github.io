@@ -90,7 +90,7 @@
     const list = $('list');
     if (list && !list.querySelector(':scope > .adsm')) {
       const bloques = list.querySelectorAll(':scope > .lgb');
-      bloques.forEach(b => { const s = slot(); if (s) b.after(s); });   // un anuncio debajo de cada liga
+      bloques.forEach((b, i) => { if (![0, 3, 7].includes(i)) return; const s = slot(); if (s) b.after(s); });   // máximo 3 anuncios en la lista (no uno por liga)
     }
     const pp = document.querySelector('.fpp[data-p="partido"]');
     if (pp && !pp.hidden && !pp.querySelector('.adsm')) { const s = slot(); if (s) pp.appendChild(s); }
