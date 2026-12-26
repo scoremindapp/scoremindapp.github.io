@@ -254,7 +254,7 @@
         <div class="ccp"></div><div class="ccl"><b></b><small></small></div>
         <div class="ccmo"><div class="ccmt"><small>Presión (últimos 10 min)</small><small class="ccmp"></small></div><div class="ccmb"><span class="ccmh"></span><span class="ccma"></span></div></div>
         <div class="ccpo"></div>
-        <p class="muted ccn">Pelota en vivo: cada pase, centro, despeje y tiro en su lugar real de la cancha, con cerca de 1 minuto de atraso. Los jugadores son ilustrativos.</p></section>`;
+        <p class="muted ccn">Pelota en vivo: cada pase, centro, despeje y tiro en su lugar real de la cancha, con unos 20 a 30 segundos de atraso (lo que tarda ESPN en publicar cada jugada). Los jugadores son ilustrativos.</p></section>`;
       box.querySelector('.ccp').append(cancha());
     }
 
@@ -335,7 +335,7 @@
     function reproducir() {
       if (anim) return;
       const paso = () => { const p = cola.shift(); if (!p || !box) { anim = null; return; } mover(p);
-        anim = setTimeout(paso, coreOk ? Math.max(380, Math.min(1400, 7500 / (cola.length + 1))) : (cola.length > 3 ? 650 : 1300)); };
+        anim = setTimeout(paso, coreOk ? Math.max(300, Math.min(900, 2600 / (cola.length + 1))) : (cola.length > 3 ? 650 : 1300)); };
       paso();
     }
 
@@ -403,7 +403,7 @@
         cargar(true);
         if (r.estado === 'in') {
           timer = setInterval(() => { if (!document.hidden) cargar(false); }, 30000);
-          seguir(); coreTimer = setInterval(seguir, 8000);
+          seguir(); coreTimer = setInterval(seguir, 3000);
         }
       },
       cerrar() { Otros.cerrar(); clearInterval(timer); clearInterval(coreTimer); clearTimeout(anim); timer = anim = coreTimer = null; corePag = 0; coreIds = new Set(); coreOk = false; g = null; ids = new Set(); cola = []; equipo = {}; equipoId = {}; ultimaPos = null; datos = null; if (box) { box.innerHTML = ''; box.hidden = true; } box = null; },
@@ -475,7 +475,7 @@
       const f = await (await fetch(`https://statsapi.mlb.com/api/v1.1/game/${pk}/feed/live`)).json();
       const ld = f.liveData || {}, ls = ld.linescore || {}, gd = f.gameData || {}, tm = gd.teams || {};
       const lado = id => id === (tm.home || {}).id ? 'h' : 'a';
-      if (primera || !box.querySelector('.ccv')) { base('Diamante en vivo', 'Datos oficiales jugada a jugada (MLB). Se actualiza sola cada 7 segundos.'); box.querySelector('.ocp').prepend(campoBeisbol()); }
+      if (primera || !box.querySelector('.ccv')) { base('Diamante en vivo', 'Datos oficiales jugada a jugada (MLB). Se actualiza sola cada 5 segundos.'); box.querySelector('.ocp').prepend(campoBeisbol()); }
       const svg = box.querySelector('.ccv'), def = ls.defense || {}, of = ls.offense || {};
       const colD = C[lado((def.team || {}).id)] || '#fff', colO = C[lado((of.team || {}).id)] || '#fff';
       const fin = (gd.status || {}).abstractGameState === 'Final';
@@ -553,7 +553,7 @@
       const comp = ((d.header || {}).competitions || [])[0] || {}, cs = comp.competitors || [];
       const ladoT = id => { const c = cs.find(x => x.id === String(id)); return c ? (c.homeAway === 'home' ? 'h' : 'a') : null; };
       const abbr = id => { const c = cs.find(x => x.id === String(id)); return c ? (c.team || {}).abbreviation || '' : ''; };
-      if (primera || !box.querySelector('.ccv')) { base('Campo en vivo', 'Posición del balón, línea de golpeo y primer down según el relato oficial de ESPN. Se actualiza sola cada 7 segundos.'); box.querySelector('.ocp').prepend(campoAmericano()); }
+      if (primera || !box.querySelector('.ccv')) { base('Campo en vivo', 'Posición del balón, línea de golpeo y primer down según el relato oficial de ESPN. Se actualiza sola cada 5 segundos.'); box.querySelector('.ocp').prepend(campoAmericano()); }
       const svg = box.querySelector('.ccv'), st = (comp.status || {}), fin = (st.type || {}).completed;
       fijar('.ccm', fin ? 'Final' : `${(st.period ? st.period + 'º C' : '')} ${st.displayClock || ''}`);
       const dr = d.drives || {}, drive = dr.current || (dr.previous || []).slice(-1)[0];
@@ -610,7 +610,7 @@
       const d = await (await fetch(`${ESPN}/${g.ruta}/summary?event=${g.eid}`)).json();
       const comp = ((d.header || {}).competitions || [])[0] || {}, cs = comp.competitors || [];
       const ladoT = id => { const c = cs.find(x => x.id === String(id)); return c ? (c.homeAway === 'home' ? 'h' : 'a') : 'h'; };
-      if (primera || !box.querySelector('.ccv')) { base('Cancha en vivo', 'Lugar exacto de cada tiro (los dos equipos atacando el mismo aro). ● acertado · ✕ fallado. Se actualiza sola cada 7 segundos.'); box.querySelector('.ocp').prepend(canchaBasquet()); }
+      if (primera || !box.querySelector('.ccv')) { base('Cancha en vivo', 'Lugar exacto de cada tiro (los dos equipos atacando el mismo aro). ● acertado · ✕ fallado. Se actualiza sola cada 5 segundos.'); box.querySelector('.ocp').prepend(canchaBasquet()); }
       const svg = box.querySelector('.ccv'), st = comp.status || {}, fin = (st.type || {}).completed, nm = nomMap(d);
       fijar('.ccm', fin ? 'Final' : `${st.period ? st.period + 'º C' : ''} ${st.displayClock || ''}`);
       const plays = d.plays || [], ok = c => c && c.x >= 0 && c.x <= 50 && c.y >= 0 && c.y <= 47;
@@ -668,7 +668,7 @@
       const d = await (await fetch(`${ESPN}/${g.ruta}/summary?event=${g.eid}`)).json();
       const comp = ((d.header || {}).competitions || [])[0] || {}, cs = comp.competitors || [];
       const ladoT = id => { const c = cs.find(x => x.id === String(id)); return c ? (c.homeAway === 'home' ? 'h' : 'a') : 'h'; };
-      if (primera || !box.querySelector('.ccv')) { base('Pista en vivo', 'Lugar de cada tiro, choque y gol según el relato oficial de ESPN. ★ gol · ● tiro al arco · ○ desviado. Se actualiza sola cada 7 segundos.'); box.querySelector('.ocp').prepend(pistaHockey()); }
+      if (primera || !box.querySelector('.ccv')) { base('Pista en vivo', 'Lugar de cada tiro, choque y gol según el relato oficial de ESPN. ★ gol · ● tiro al arco · ○ desviado. Se actualiza sola cada 5 segundos.'); box.querySelector('.ocp').prepend(pistaHockey()); }
       const svg = box.querySelector('.ccv'), st = comp.status || {}, fin = (st.type || {}).completed, nm = nomMap(d);
       fijar('.ccm', fin ? 'Final' : `${st.period ? st.period + 'º P' : ''} ${st.displayClock || ''}`);
       const plays = d.plays || [], X = c => 100 + c.x, Y = c => 42.5 - c.y;
@@ -694,7 +694,7 @@
           const x = X(p.coordinate), y = Y(p.coordinate);
           let dsk = svg.querySelector('.odisco');   // el disco se queda y viaja jugada por jugada (choques, pérdidas, robos, tiros)
           if (!dsk) { dsk = el('circle', { cx: 0, cy: 0, r: 1.5, fill: '#111', class: 'odisco' }); svg.append(dsk); }
-          const prev = nuevosH.slice(Math.max(0, nuevosH.length - 9), -1), paso = Math.min(1100, 6000 / (prev.length + 1));
+          const prev = nuevosH.slice(Math.max(0, nuevosH.length - 9), -1), paso = Math.min(900, 4000 / (prev.length + 1));
           prev.forEach((q, i) => setTimeout(() => { if (dsk.isConnected) dsk.style.transform = `translate(${X(q.coordinate)}px,${Y(q.coordinate)}px)`; }, i * paso));
           setTimeout(() => { if (dsk.isConnected) dsk.style.transform = `translate(${x}px,${y}px)`; }, prev.length * paso);
           if (/Goal|Shot|Missed/.test(t)) { const arco = x > 100 ? 189 : 11; pg.append(el('line', { x1: x, y1: y, x2: arco, y2: 42.5, class: 'otray', stroke: col })); }
@@ -725,7 +725,7 @@
       abrir(j, cont) {
         this.cerrar(); g = j; box = cont; tipo = j.sport; firma = '';
         cont.innerHTML = ''; cont.hidden = true; cargar(true);
-        if ((j.res || {}).estado === 'in') timer = setInterval(() => { if (!document.hidden) cargar(false); }, 7000);
+        if ((j.res || {}).estado === 'in') timer = setInterval(() => { if (!document.hidden) cargar(false); }, 5000);
       },
       cerrar() { clearInterval(timer); timer = null; g = null; tipo = null; firma = ''; },
     };
