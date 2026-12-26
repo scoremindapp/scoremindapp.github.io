@@ -1,521 +1,3047 @@
 {
- "date": "2026-12-25",
- "label": "Viernes 25 de diciembre",
- "updated": "18:15",
- "source": "Datos de ESPN y análisis de IA (gemini-3.1-flash-lite), actualizados hoy a las 18:15. Horario de Chile.",
+ "date": "2026-12-26",
+ "label": "Sábado 26 de diciembre",
+ "updated": "06:02",
+ "source": "Datos de ESPN y análisis de IA (gemini-3.1-flash-lite), actualizados hoy a las 06:02. Horario de Chile.",
  "record": {
-  "dias": 11,
+  "dias": 12,
   "ganador": [
-   348,
-   598
+   356,
+   610
   ],
   "marcador": [
    31,
-   598
+   610
   ],
   "mercados": [
-   952,
-   1625
+   972,
+   1657
   ],
   "alta": [
-   90,
-   131
+   91,
+   132
   ],
   "pick": [
-   422,
-   541
+   430,
+   553
   ]
  },
- "vivo_usados": 12,
+ "vivo_usados": 0,
  "games": [
   {
-   "eid": "401909097",
-   "sport": "basquet",
-   "league": "NBA",
-   "ruta": "basketball/nba",
-   "inicio": "2026-12-25T14:00:00-03:00",
+   "eid": "mlb-851248",
+   "sport": "beisbol",
+   "league": "Australian Baseball League",
+   "nota": null,
+   "ruta": "mlbapi",
+   "fuente": "mlbapi",
+   "inicio": "2026-12-26T07:00:00-03:00",
+   "time": "07:00",
+   "home": "Perth Heat",
+   "away": "Adelaide Giants",
+   "logo": {
+    "h": "https://www.mlbstatic.com/team-logos/4068.svg",
+    "a": "https://www.mlbstatic.com/team-logos/4064.svg"
+   },
+   "rec": {
+    "h": "8-10",
+    "a": "14-6"
+   },
+   "estado": "Scheduled",
+   "abridores": {
+    "h": null,
+    "a": null
+   },
+   "abridores_id": {
+    "h": null,
+    "a": null
+   },
+   "temporada": "2026",
+   "mlb_sid": 17,
+   "venue_id": 4209,
+   "p": null,
+   "cuotas": null,
+   "injuries": [],
+   "form": {},
+   "libre": false
+  },
+  {
+   "eid": "401878737",
+   "sport": "futbol",
+   "league": "Premier League",
+   "ruta": "soccer/eng.1",
+   "inicio": "2026-12-26T09:30:00-03:00",
+   "time": "09:30",
+   "home": "Aston Villa",
+   "away": "Leeds United",
+   "logo": {
+    "h": "https://a.espncdn.com/i/teamlogos/soccer/500/362.png",
+    "a": "https://a.espncdn.com/i/teamlogos/soccer/500/357.png"
+   },
+   "tid": {
+    "h": "362",
+    "a": "357"
+   },
+   "rec": {
+    "h": "6-7-3",
+    "a": "7-6-3"
+   },
+   "estado": "Scheduled",
+   "p": null,
+   "cuotas": "Cuota del favorito (americana, NO es hándicap): AVL +105 · Total: 2.5 (DraftKings)",
+   "casa": {
+    "total": 2.5
+   },
+   "sede": {
+    "estadio": "Villa Park",
+    "ciudad": "Birmingham",
+    "pais": "England",
+    "interior": false
+   },
+   "form": {
+    "Aston Villa": "GEEGG",
+    "Leeds United": "GPGEG"
+   },
+   "injuries": [],
+   "dt": {
+    "h": "David O'Leary",
+    "a": null
+   },
+   "libre": false
+  },
+  {
+   "eid": "401878906",
+   "sport": "futbol",
+   "league": "Liga de Bélgica",
+   "ruta": "soccer/bel.1",
+   "inicio": "2026-12-26T09:30:00-03:00",
+   "time": "09:30",
+   "home": "Club Brugge",
+   "away": "Royal Charleroi SC",
+   "logo": {
+    "h": "https://a.espncdn.com/i/teamlogos/soccer/500/570.png",
+    "a": "https://a.espncdn.com/i/teamlogos/soccer/500/3616.png"
+   },
+   "tid": {
+    "h": "570",
+    "a": "3616"
+   },
+   "rec": {
+    "h": "11-2-2",
+    "a": "9-2-4"
+   },
+   "estado": "Scheduled",
+   "p": null,
+   "cuotas": "Cuota del favorito (americana, NO es hándicap): BRU -290 · Total: 3.5 (DraftKings)",
+   "casa": {
+    "total": 3.5
+   },
+   "sede": {
+    "estadio": "Jan Breydel Stadium",
+    "ciudad": "Brugge",
+    "pais": "Belgium",
+    "interior": false
+   },
+   "form": {
+    "Club Brugge": "PPPGE",
+    "Royal Charleroi SC": "GEEPP"
+   },
+   "injuries": [],
+   "libre": false
+  },
+  {
+   "eid": "401880075",
+   "sport": "futbol",
+   "league": "Championship (Inglaterra)",
+   "ruta": "soccer/eng.2",
+   "inicio": "2026-12-26T09:30:00-03:00",
+   "time": "09:30",
+   "home": "Bolton Wanderers",
+   "away": "Burnley",
+   "logo": {
+    "h": "https://a.espncdn.com/i/teamlogos/soccer/500/358.png",
+    "a": "https://a.espncdn.com/i/teamlogos/soccer/500/379.png"
+   },
+   "tid": {
+    "h": "358",
+    "a": "379"
+   },
+   "rec": {
+    "h": "9-3-10",
+    "a": "2-11-9"
+   },
+   "estado": "Scheduled",
+   "p": null,
+   "cuotas": "Cuota del favorito (americana, NO es hándicap): BOL +135 · Total: 2.5 (DraftKings)",
+   "casa": {
+    "total": 2.5
+   },
+   "sede": {
+    "estadio": "Toughsheet Community Stadium",
+    "ciudad": "Bolton",
+    "pais": "England",
+    "interior": false
+   },
+   "form": {
+    "Bolton Wanderers": "GGGGP",
+    "Burnley": "GEEPE"
+   },
+   "injuries": [],
+   "dt": {
+    "h": "Gary Megson",
+    "a": "Sean Dyche"
+   },
+   "libre": false
+  },
+  {
+   "eid": "401879681",
+   "sport": "futbol",
+   "league": "Championship (Inglaterra)",
+   "ruta": "soccer/eng.2",
+   "inicio": "2026-12-26T09:30:00-03:00",
+   "time": "09:30",
+   "home": "Sheffield United",
+   "away": "Middlesbrough",
+   "logo": {
+    "h": "https://a.espncdn.com/i/teamlogos/soccer/500/398.png",
+    "a": "https://a.espncdn.com/i/teamlogos/soccer/500/369.png"
+   },
+   "tid": {
+    "h": "398",
+    "a": "369"
+   },
+   "rec": {
+    "h": "8-8-6",
+    "a": "13-6-3"
+   },
+   "estado": "Scheduled",
+   "p": null,
+   "cuotas": "Cuota del favorito (americana, NO es hándicap): MID +115 · Total: 2.5 (DraftKings)",
+   "casa": {
+    "total": 2.5
+   },
+   "sede": {
+    "estadio": "Bramall Lane",
+    "ciudad": "Sheffield",
+    "pais": "England",
+    "interior": false
+   },
+   "form": {
+    "Sheffield United": "EEEGP",
+    "Middlesbrough": "PEGGG"
+   },
+   "injuries": [],
+   "dt": {
+    "h": "Neil Warnock",
+    "a": "Steve McClaren"
+   },
+   "libre": false
+  },
+  {
+   "eid": "401879197",
+   "sport": "futbol",
+   "league": "Premier League",
+   "ruta": "soccer/eng.1",
+   "inicio": "2026-12-26T12:00:00-03:00",
+   "time": "12:00",
+   "home": "Everton",
+   "away": "Sunderland",
+   "logo": {
+    "h": "https://a.espncdn.com/i/teamlogos/soccer/500/368.png",
+    "a": "https://a.espncdn.com/i/teamlogos/soccer/500/366.png"
+   },
+   "tid": {
+    "h": "368",
+    "a": "366"
+   },
+   "rec": {
+    "h": "4-6-6",
+    "a": "3-5-8"
+   },
+   "estado": "Scheduled",
+   "p": null,
+   "cuotas": "Cuota del favorito (americana, NO es hándicap): EVE -105 · Total: 2.5 (DraftKings)",
+   "casa": {
+    "total": 2.5
+   },
+   "sede": {
+    "estadio": "Hill Dickinson Stadium",
+    "ciudad": "Liverpool",
+    "pais": "England",
+    "interior": false
+   },
+   "form": {
+    "Everton": "PEPGP",
+    "Sunderland": "GPEPE"
+   },
+   "injuries": [],
+   "dt": {
+    "h": "David Moyes",
+    "a": "Sam Allardyce"
+   },
+   "libre": false
+  },
+  {
+   "eid": "401878734",
+   "sport": "futbol",
+   "league": "Premier League",
+   "ruta": "soccer/eng.1",
+   "inicio": "2026-12-26T12:00:00-03:00",
+   "time": "12:00",
+   "home": "Fulham",
+   "away": "Brighton & Hove Albion",
+   "logo": {
+    "h": "https://a.espncdn.com/i/teamlogos/soccer/500/370.png",
+    "a": "https://a.espncdn.com/i/teamlogos/soccer/500/331.png"
+   },
+   "tid": {
+    "h": "370",
+    "a": "331"
+   },
+   "rec": {
+    "h": "2-7-7",
+    "a": "9-3-4"
+   },
+   "estado": "Scheduled",
+   "p": null,
+   "cuotas": "Cuota del favorito (americana, NO es hándicap): BHA -120 · Total: 2.5 (DraftKings)",
+   "casa": {
+    "total": 2.5
+   },
+   "sede": {
+    "estadio": "Craven Cottage",
+    "ciudad": "London",
+    "pais": "England",
+    "interior": false
+   },
+   "form": {
+    "Fulham": "PEEPP",
+    "Brighton & Hove Albion": "EEGEG"
+   },
+   "injuries": [],
+   "dt": {
+    "h": "Chris Coleman",
+    "a": null
+   },
+   "libre": false
+  },
+  {
+   "eid": "401879196",
+   "sport": "futbol",
+   "league": "Premier League",
+   "ruta": "soccer/eng.1",
+   "inicio": "2026-12-26T12:00:00-03:00",
+   "time": "12:00",
+   "home": "Ipswich Town",
+   "away": "Brentford",
+   "logo": {
+    "h": "https://a.espncdn.com/i/teamlogos/soccer/500/373.png",
+    "a": "https://a.espncdn.com/i/teamlogos/soccer/500/337.png"
+   },
+   "tid": {
+    "h": "373",
+    "a": "337"
+   },
+   "rec": {
+    "h": "3-3-10",
+    "a": "6-7-3"
+   },
+   "estado": "Scheduled",
+   "p": null,
+   "cuotas": "Cuota del favorito (americana, NO es hándicap): BRE -145 · Total: 3.5 (DraftKings)",
+   "casa": {
+    "total": 3.5
+   },
+   "sede": {
+    "estadio": "Portman Road",
+    "ciudad": "Ipswich",
+    "pais": "England",
+    "interior": false
+   },
+   "form": {
+    "Ipswich Town": "EPPPP",
+    "Brentford": "GEEGP"
+   },
+   "injuries": [],
+   "libre": false
+  },
+  {
+   "eid": "401878731",
+   "sport": "futbol",
+   "league": "Premier League",
+   "ruta": "soccer/eng.1",
+   "inicio": "2026-12-26T12:00:00-03:00",
+   "time": "12:00",
+   "home": "Tottenham Hotspur",
+   "away": "AFC Bournemouth",
+   "logo": {
+    "h": "https://a.espncdn.com/i/teamlogos/soccer/500/367.png",
+    "a": "https://a.espncdn.com/i/teamlogos/soccer/500/349.png"
+   },
+   "tid": {
+    "h": "367",
+    "a": "349"
+   },
+   "rec": {
+    "h": "5-5-6",
+    "a": "6-5-5"
+   },
+   "estado": "Scheduled",
+   "p": null,
+   "cuotas": "Cuota del favorito (americana, NO es hándicap): TOT +125 · Total: 2.5 (DraftKings)",
+   "casa": {
+    "total": 2.5
+   },
+   "sede": {
+    "estadio": "Tottenham Hotspur Stadium",
+    "ciudad": "London",
+    "pais": "England",
+    "interior": false
+   },
+   "form": {
+    "Tottenham Hotspur": "GEEPP",
+    "AFC Bournemouth": "PPPPE"
+   },
+   "injuries": [],
+   "dt": {
+    "h": "Harry Redknapp",
+    "a": "Eddie Howe"
+   },
+   "libre": false
+  },
+  {
+   "eid": "401878903",
+   "sport": "futbol",
+   "league": "Liga de Bélgica",
+   "ruta": "soccer/bel.1",
+   "inicio": "2026-12-26T12:00:00-03:00",
+   "time": "12:00",
+   "home": "KV Kortrijk",
+   "away": "Cercle Brugge KSV",
+   "logo": {
+    "h": "https://a.espncdn.com/i/teamlogos/soccer/500/5786.png",
+    "a": "https://a.espncdn.com/i/teamlogos/soccer/500/3610.png"
+   },
+   "tid": {
+    "h": "5786",
+    "a": "3610"
+   },
+   "rec": {
+    "h": "1-3-11",
+    "a": "4-4-7"
+   },
+   "estado": "Scheduled",
+   "p": null,
+   "cuotas": "Cuota del favorito (americana, NO es hándicap): CBK +155 · Total: 2.5 (DraftKings)",
+   "casa": {
+    "total": 2.5
+   },
+   "sede": {
+    "estadio": "Guldensporenstadion",
+    "ciudad": "Kortrijk",
+    "pais": "Belgium",
+    "interior": false
+   },
+   "form": {
+    "KV Kortrijk": "PPEEP",
+    "Cercle Brugge KSV": "GGGPE"
+   },
+   "injuries": [],
+   "libre": false
+  },
+  {
+   "eid": "401878302",
+   "sport": "futbol",
+   "league": "Premiership de Escocia",
+   "ruta": "soccer/sco.1",
+   "inicio": "2026-12-26T12:00:00-03:00",
+   "time": "12:00",
+   "home": "Celtic",
+   "away": "Motherwell",
+   "logo": {
+    "h": "https://a.espncdn.com/i/teamlogos/soccer/500/256.png",
+    "a": "https://a.espncdn.com/i/teamlogos/soccer/500/266.png"
+   },
+   "tid": {
+    "h": "256",
+    "a": "266"
+   },
+   "rec": {
+    "h": "14-1-3",
+    "a": "5-5-9"
+   },
+   "estado": "Scheduled",
+   "p": null,
+   "cuotas": "Cuota del favorito (americana, NO es hándicap): CEL -525 · Total: 3.5 (DraftKings)",
+   "casa": {
+    "total": 3.5
+   },
+   "sede": {
+    "estadio": "Celtic Park",
+    "ciudad": "Glasgow",
+    "pais": "Scotland",
+    "interior": false
+   },
+   "form": {
+    "Celtic": "PGGGG",
+    "Motherwell": "GEPPG"
+   },
+   "injuries": [],
+   "libre": false
+  },
+  {
+   "eid": "401878301",
+   "sport": "futbol",
+   "league": "Premiership de Escocia",
+   "ruta": "soccer/sco.1",
+   "inicio": "2026-12-26T12:00:00-03:00",
+   "time": "12:00",
+   "home": "Dundee",
+   "away": "St Mirren",
+   "logo": {
+    "h": "https://a.espncdn.com/i/teamlogos/soccer/500/261.png",
+    "a": "https://a.espncdn.com/i/teamlogos/soccer/500/250.png"
+   },
+   "tid": {
+    "h": "261",
+    "a": "250"
+   },
+   "rec": {
+    "h": "6-2-11",
+    "a": "6-3-10"
+   },
+   "estado": "Scheduled",
+   "p": null,
+   "cuotas": "Cuota del favorito (americana, NO es hándicap): DUN +160 · Total: 2.5 (DraftKings)",
+   "casa": {
+    "total": 2.5
+   },
+   "sede": {
+    "estadio": "The Scot Foam Stadium at Dens Park",
+    "ciudad": "Dundee",
+    "pais": "Scotland",
+    "interior": false
+   },
+   "form": {
+    "Dundee": "PPGPP",
+    "St Mirren": "PGPGE"
+   },
+   "injuries": [],
+   "libre": false
+  },
+  {
+   "eid": "401878300",
+   "sport": "futbol",
+   "league": "Premiership de Escocia",
+   "ruta": "soccer/sco.1",
+   "inicio": "2026-12-26T12:00:00-03:00",
+   "time": "12:00",
+   "home": "Falkirk",
+   "away": "Dundee United",
+   "logo": {
+    "h": "https://a.espncdn.com/i/teamlogos/soccer/500/254.png",
+    "a": "https://a.espncdn.com/i/teamlogos/soccer/500/264.png"
+   },
+   "tid": {
+    "h": "254",
+    "a": "264"
+   },
+   "rec": {
+    "h": "7-6-6",
+    "a": "7-5-6"
+   },
+   "estado": "Scheduled",
+   "p": null,
+   "cuotas": "Cuota del favorito (americana, NO es hándicap): DUN +150 · Total: 3.5 (DraftKings)",
+   "casa": {
+    "total": 3.5
+   },
+   "sede": {
+    "estadio": "Falkirk Stadium",
+    "ciudad": "Falkirk",
+    "pais": "Scotland",
+    "interior": false
+   },
+   "form": {
+    "Falkirk": "PEPEE",
+    "Dundee United": "PPGPG"
+   },
+   "injuries": [],
+   "libre": false
+  },
+  {
+   "eid": "401878297",
+   "sport": "futbol",
+   "league": "Premiership de Escocia",
+   "ruta": "soccer/sco.1",
+   "inicio": "2026-12-26T12:00:00-03:00",
+   "time": "12:00",
+   "home": "St Johnstone",
+   "away": "Aberdeen",
+   "logo": {
+    "h": "https://a.espncdn.com/i/teamlogos/soccer/500/267.png",
+    "a": "https://a.espncdn.com/i/teamlogos/soccer/500/263.png"
+   },
+   "tid": {
+    "h": "267",
+    "a": "263"
+   },
+   "rec": {
+    "h": "5-6-7",
+    "a": "5-3-11"
+   },
+   "estado": "Scheduled",
+   "p": null,
+   "cuotas": "Cuota del favorito (americana, NO es hándicap): STJ +135 · Total: 2.5 (DraftKings)",
+   "casa": {
+    "total": 2.5
+   },
+   "sede": {
+    "estadio": "McDiarmid Park",
+    "ciudad": "Perth",
+    "pais": "Scotland",
+    "interior": false
+   },
+   "form": {
+    "St Johnstone": "PGPPE",
+    "Aberdeen": "GPPEP"
+   },
+   "injuries": [],
+   "libre": false
+  },
+  {
+   "eid": "401880076",
+   "sport": "futbol",
+   "league": "Championship (Inglaterra)",
+   "ruta": "soccer/eng.2",
+   "inicio": "2026-12-26T12:00:00-03:00",
+   "time": "12:00",
+   "home": "Blackburn Rovers",
+   "away": "Birmingham City",
+   "logo": {
+    "h": "https://a.espncdn.com/i/teamlogos/soccer/500/365.png",
+    "a": "https://a.espncdn.com/i/teamlogos/soccer/500/392.png"
+   },
+   "tid": {
+    "h": "365",
+    "a": "392"
+   },
+   "rec": {
+    "h": "8-5-9",
+    "a": "10-6-6"
+   },
+   "estado": "Scheduled",
+   "p": null,
+   "cuotas": "Cuota del favorito (americana, NO es hándicap): BIR +115 · Total: 2.5 (DraftKings)",
+   "casa": {
+    "total": 2.5
+   },
+   "sede": {
+    "estadio": "Ewood Park",
+    "ciudad": "Blackburn",
+    "pais": "England",
+    "interior": false
+   },
+   "form": {
+    "Blackburn Rovers": "GPEPP",
+    "Birmingham City": "PPEGP"
+   },
+   "injuries": [],
+   "dt": {
+    "h": "Mark Hughes",
+    "a": "Steve Bruce"
+   },
+   "libre": false
+  },
+  {
+   "eid": "401880074",
+   "sport": "futbol",
+   "league": "Championship (Inglaterra)",
+   "ruta": "soccer/eng.2",
+   "inicio": "2026-12-26T12:00:00-03:00",
+   "time": "12:00",
+   "home": "Cardiff City",
+   "away": "Millwall",
+   "logo": {
+    "h": "https://a.espncdn.com/i/teamlogos/soccer/500/347.png",
+    "a": "https://a.espncdn.com/i/teamlogos/soccer/500/391.png"
+   },
+   "tid": {
+    "h": "347",
+    "a": "391"
+   },
+   "rec": {
+    "h": "7-7-8",
+    "a": "6-6-10"
+   },
+   "estado": "Scheduled",
+   "p": null,
+   "cuotas": "Cuota del favorito (americana, NO es hándicap): CAR +105 · Total: 3.5 (DraftKings)",
+   "casa": {
+    "total": 3.5
+   },
+   "sede": {
+    "estadio": "Cardiff City Stadium",
+    "ciudad": "Cardiff",
+    "pais": "Wales",
+    "interior": false
+   },
+   "form": {
+    "Cardiff City": "PGEGG",
+    "Millwall": "PGEEE"
+   },
+   "injuries": [],
+   "dt": {
+    "h": "Dave Jones",
+    "a": null
+   },
+   "libre": false
+  },
+  {
+   "eid": "401880073",
+   "sport": "futbol",
+   "league": "Championship (Inglaterra)",
+   "ruta": "soccer/eng.2",
+   "inicio": "2026-12-26T12:00:00-03:00",
+   "time": "12:00",
+   "home": "Charlton Athletic",
+   "away": "Southampton",
+   "logo": {
+    "h": "https://a.espncdn.com/i/teamlogos/soccer/500/372.png",
+    "a": "https://a.espncdn.com/i/teamlogos/soccer/500/376.png"
+   },
+   "tid": {
+    "h": "372",
+    "a": "376"
+   },
+   "rec": {
+    "h": "6-7-9",
+    "a": "11-6-5"
+   },
+   "estado": "Scheduled",
+   "p": null,
+   "cuotas": "Cuota del favorito (americana, NO es hándicap): SOU -110 · Total: 2.5 (DraftKings)",
+   "casa": {
+    "total": 2.5
+   },
+   "sede": {
+    "estadio": "The Valley",
+    "ciudad": "London",
+    "pais": "England",
+    "interior": false
+   },
+   "form": {
+    "Charlton Athletic": "PGPEE",
+    "Southampton": "GPEPG"
+   },
+   "injuries": [],
+   "dt": {
+    "h": "Alan Curbishley",
+    "a": "Claude Puel"
+   },
+   "libre": false
+  },
+  {
+   "eid": "401880072",
+   "sport": "futbol",
+   "league": "Championship (Inglaterra)",
+   "ruta": "soccer/eng.2",
+   "inicio": "2026-12-26T12:00:00-03:00",
+   "time": "12:00",
+   "home": "Lincoln City",
+   "away": "West Bromwich Albion",
+   "logo": {
+    "h": "https://a.espncdn.com/i/teamlogos/soccer/500/314.png",
+    "a": "https://a.espncdn.com/i/teamlogos/soccer/500/383.png"
+   },
+   "tid": {
+    "h": "314",
+    "a": "383"
+   },
+   "rec": {
+    "h": "5-6-11",
+    "a": "12-6-4"
+   },
+   "estado": "Scheduled",
+   "p": null,
+   "cuotas": "Cuota del favorito (americana, NO es hándicap): WBA +100 · Total: 2.5 (DraftKings)",
+   "casa": {
+    "total": 2.5
+   },
+   "sede": {
+    "estadio": "LNER Stadium",
+    "ciudad": "Lincoln",
+    "pais": "England",
+    "interior": false
+   },
+   "form": {
+    "Lincoln City": "EPGEE",
+    "West Bromwich Albion": "GGEPG"
+   },
+   "injuries": [],
+   "dt": {
+    "h": null,
+    "a": "Bryan Robson"
+   },
+   "libre": false
+  },
+  {
+   "eid": "401880071",
+   "sport": "futbol",
+   "league": "Championship (Inglaterra)",
+   "ruta": "soccer/eng.2",
+   "inicio": "2026-12-26T12:00:00-03:00",
+   "time": "12:00",
+   "home": "Portsmouth",
+   "away": "Watford",
+   "logo": {
+    "h": "https://a.espncdn.com/i/teamlogos/soccer/500/385.png",
+    "a": "https://a.espncdn.com/i/teamlogos/soccer/500/395.png"
+   },
+   "tid": {
+    "h": "385",
+    "a": "395"
+   },
+   "rec": {
+    "h": "8-5-9",
+    "a": "5-5-12"
+   },
+   "estado": "Scheduled",
+   "p": null,
+   "cuotas": "Cuota del favorito (americana, NO es hándicap): POR -105 · Total: 2.5 (DraftKings)",
+   "casa": {
+    "total": 2.5
+   },
+   "sede": {
+    "estadio": "Fratton Park",
+    "ciudad": "Portsmouth",
+    "pais": "England",
+    "interior": false
+   },
+   "form": {
+    "Portsmouth": "PPGPP",
+    "Watford": "EPEPG"
+   },
+   "injuries": [],
+   "dt": {
+    "h": "Harry Redknapp",
+    "a": "Aidy Boothroyd"
+   },
+   "libre": false
+  },
+  {
+   "eid": "401880070",
+   "sport": "futbol",
+   "league": "Championship (Inglaterra)",
+   "ruta": "soccer/eng.2",
+   "inicio": "2026-12-26T12:00:00-03:00",
+   "time": "12:00",
+   "home": "Preston North End",
+   "away": "Derby County",
+   "logo": {
+    "h": "https://a.espncdn.com/i/teamlogos/soccer/500/394.png",
+    "a": "https://a.espncdn.com/i/teamlogos/soccer/500/374.png"
+   },
+   "tid": {
+    "h": "394",
+    "a": "374"
+   },
+   "rec": {
+    "h": "3-6-13",
+    "a": "4-7-11"
+   },
+   "estado": "Scheduled",
+   "p": null,
+   "cuotas": "Cuota del favorito (americana, NO es hándicap): PNE +165 · Total: 2.5 (DraftKings)",
+   "casa": {
+    "total": 2.5
+   },
+   "sede": {
+    "estadio": "Deepdale",
+    "ciudad": "Preston",
+    "pais": "England",
+    "interior": false
+   },
+   "form": {
+    "Preston North End": "EEPPE",
+    "Derby County": "EEGGE"
+   },
+   "injuries": [],
+   "dt": {
+    "h": null,
+    "a": "Paul Jewell"
+   },
+   "libre": false
+  },
+  {
+   "eid": "401880069",
+   "sport": "futbol",
+   "league": "Championship (Inglaterra)",
+   "ruta": "soccer/eng.2",
+   "inicio": "2026-12-26T12:00:00-03:00",
+   "time": "12:00",
+   "home": "Queens Park Rangers",
+   "away": "Bristol City",
+   "logo": {
+    "h": "https://a.espncdn.com/i/teamlogos/soccer/500/334.png",
+    "a": "https://a.espncdn.com/i/teamlogos/soccer/500/333.png"
+   },
+   "tid": {
+    "h": "334",
+    "a": "333"
+   },
+   "rec": {
+    "h": "8-8-6",
+    "a": "5-4-13"
+   },
+   "estado": "Scheduled",
+   "p": null,
+   "cuotas": "Cuota del favorito (americana, NO es hándicap): QPR -155 · Total: 2.5 (DraftKings)",
+   "casa": {
+    "total": 2.5
+   },
+   "sede": {
+    "estadio": "MATRADE Loftus Road",
+    "ciudad": "London",
+    "pais": "England",
+    "interior": false
+   },
+   "form": {
+    "Queens Park Rangers": "EPPGP",
+    "Bristol City": "PPPPP"
+   },
+   "injuries": [],
+   "dt": {
+    "h": "Harry Redknapp",
+    "a": null
+   },
+   "libre": false
+  },
+  {
+   "eid": "401879680",
+   "sport": "futbol",
+   "league": "Championship (Inglaterra)",
+   "ruta": "soccer/eng.2",
+   "inicio": "2026-12-26T12:00:00-03:00",
+   "time": "12:00",
+   "home": "Stoke City",
+   "away": "Wrexham",
+   "logo": {
+    "h": "https://a.espncdn.com/i/teamlogos/soccer/500/336.png",
+    "a": "https://a.espncdn.com/i/teamlogos/soccer/500/352.png"
+   },
+   "tid": {
+    "h": "336",
+    "a": "352"
+   },
+   "rec": {
+    "h": "13-3-6",
+    "a": "8-8-6"
+   },
+   "estado": "Scheduled",
+   "p": null,
+   "cuotas": "Cuota del favorito (americana, NO es hándicap): STK +125 · Total: 2.5 (DraftKings)",
+   "casa": {
+    "total": 2.5
+   },
+   "sede": {
+    "estadio": "bet365 Stadium",
+    "ciudad": "Stoke-on-Trent",
+    "pais": "England",
+    "interior": false
+   },
+   "form": {
+    "Stoke City": "PGPGE",
+    "Wrexham": "GEGPG"
+   },
+   "injuries": [],
+   "dt": {
+    "h": "Mark Hughes",
+    "a": null
+   },
+   "libre": false
+  },
+  {
+   "eid": "401879679",
+   "sport": "futbol",
+   "league": "Championship (Inglaterra)",
+   "ruta": "soccer/eng.2",
+   "inicio": "2026-12-26T12:00:00-03:00",
+   "time": "12:00",
+   "home": "West Ham United",
+   "away": "Norwich City",
+   "logo": {
+    "h": "https://a.espncdn.com/i/teamlogos/soccer/500/371.png",
+    "a": "https://a.espncdn.com/i/teamlogos/soccer/500/381.png"
+   },
+   "tid": {
+    "h": "371",
+    "a": "381"
+   },
+   "rec": {
+    "h": "9-7-6",
+    "a": "9-5-8"
+   },
+   "estado": "Scheduled",
+   "p": null,
+   "cuotas": "Cuota del favorito (americana, NO es hándicap): WHU -135 · Total: 2.5 (DraftKings)",
+   "casa": {
+    "total": 2.5
+   },
+   "sede": {
+    "estadio": "London Stadium",
+    "ciudad": "London",
+    "pais": "England",
+    "interior": false
+   },
+   "form": {
+    "West Ham United": "GEPGG",
+    "Norwich City": "EEEEG"
+   },
+   "injuries": [],
+   "dt": {
+    "h": "Alan Curbishley",
+    "a": "Nigel Worthington"
+   },
+   "libre": false
+  },
+  {
+   "eid": "401879678",
+   "sport": "futbol",
+   "league": "Championship (Inglaterra)",
+   "ruta": "soccer/eng.2",
+   "inicio": "2026-12-26T12:00:00-03:00",
+   "time": "12:00",
+   "home": "Wolverhampton Wanderers",
+   "away": "Swansea City",
+   "logo": {
+    "h": "https://a.espncdn.com/i/teamlogos/soccer/500/380.png",
+    "a": "https://a.espncdn.com/i/teamlogos/soccer/500/318.png"
+   },
+   "tid": {
+    "h": "380",
+    "a": "318"
+   },
+   "rec": {
+    "h": "12-6-4",
+    "a": "10-5-7"
+   },
+   "estado": "Scheduled",
+   "p": null,
+   "cuotas": "Cuota del favorito (americana, NO es hándicap): WOL -175 · Total: 2.5 (DraftKings)",
+   "casa": {
+    "total": 2.5
+   },
+   "sede": {
+    "estadio": "Molineux Stadium",
+    "ciudad": "Wolverhampton",
+    "pais": "England",
+    "interior": false
+   },
+   "form": {
+    "Wolverhampton Wanderers": "EGGEP",
+    "Swansea City": "GGPEE"
+   },
+   "injuries": [],
+   "dt": {
+    "h": "Glenn Hoddle",
+    "a": "Bob Bradley"
+   },
+   "libre": false
+  },
+  {
+   "eid": "401880049",
+   "sport": "futbol",
+   "league": "League One (Inglaterra)",
+   "ruta": "soccer/eng.3",
+   "inicio": "2026-12-26T12:00:00-03:00",
+   "time": "12:00",
+   "home": "Bradford City",
+   "away": "Stockport County",
+   "logo": {
+    "h": "https://a.espncdn.com/i/teamlogos/soccer/500/387.png",
+    "a": "https://a.espncdn.com/i/teamlogos/soccer/500/400.png"
+   },
+   "tid": {
+    "h": "387",
+    "a": "400"
+   },
+   "rec": {
+    "h": "9-7-3",
+    "a": "12-3-5"
+   },
+   "estado": "Scheduled",
+   "p": null,
+   "cuotas": "Cuota del favorito (americana, NO es hándicap): STO +120 · Total: 2.5 (DraftKings)",
+   "casa": {
+    "total": 2.5
+   },
+   "sede": {
+    "estadio": "Valley Parade",
+    "ciudad": "Bradford",
+    "pais": "England",
+    "interior": false
+   },
+   "form": {
+    "Bradford City": "GGGPG",
+    "Stockport County": "GPGEG"
+   },
+   "injuries": [],
+   "libre": false
+  },
+  {
+   "eid": "401880048",
+   "sport": "futbol",
+   "league": "League One (Inglaterra)",
+   "ruta": "soccer/eng.3",
+   "inicio": "2026-12-26T12:00:00-03:00",
+   "time": "12:00",
+   "home": "Burton Albion",
+   "away": "Sheffield Wednesday",
+   "logo": {
+    "h": "https://a.espncdn.com/i/teamlogos/soccer/500/2567.png",
+    "a": "https://a.espncdn.com/i/teamlogos/soccer/500/399.png"
+   },
+   "tid": {
+    "h": "2567",
+    "a": "399"
+   },
+   "rec": {
+    "h": "6-6-8",
+    "a": "7-7-6"
+   },
+   "estado": "Scheduled",
+   "p": null,
+   "cuotas": "Cuota del favorito (americana, NO es hándicap): SHW +105 · Total: 2.5 (DraftKings)",
+   "casa": {
+    "total": 2.5
+   },
+   "sede": {
+    "estadio": "Pirelli Stadium",
+    "ciudad": "Burton-upon-Trent, Staffordshire",
+    "pais": "England",
+    "interior": false
+   },
+   "form": {
+    "Burton Albion": "GEPPG",
+    "Sheffield Wednesday": "EPPPE"
+   },
+   "injuries": [],
+   "dt": {
+    "h": null,
+    "a": "Paul Sturrock"
+   },
+   "libre": false
+  },
+  {
+   "eid": "401880047",
+   "sport": "futbol",
+   "league": "League One (Inglaterra)",
+   "ruta": "soccer/eng.3",
+   "inicio": "2026-12-26T12:00:00-03:00",
+   "time": "12:00",
+   "home": "Doncaster Rovers",
+   "away": "Wigan Athletic",
+   "logo": {
+    "h": "https://a.espncdn.com/i/teamlogos/soccer/500/279.png",
+    "a": "https://a.espncdn.com/i/teamlogos/soccer/500/350.png"
+   },
+   "tid": {
+    "h": "279",
+    "a": "350"
+   },
+   "rec": {
+    "h": "6-5-8",
+    "a": "6-5-9"
+   },
+   "estado": "Scheduled",
+   "p": null,
+   "cuotas": "Cuota del favorito (americana, NO es hándicap): DON +120 · Total: 2.5 (DraftKings)",
+   "casa": {
+    "total": 2.5
+   },
+   "sede": {
+    "estadio": "Eco-Power Stadium",
+    "ciudad": "Doncaster",
+    "pais": "England",
+    "interior": false
+   },
+   "form": {
+    "Doncaster Rovers": "GGEGG",
+    "Wigan Athletic": "EGPGE"
+   },
+   "injuries": [],
+   "dt": {
+    "h": null,
+    "a": "Paul Jewell"
+   },
+   "libre": false
+  },
+  {
+   "eid": "401880046",
+   "sport": "futbol",
+   "league": "League One (Inglaterra)",
+   "ruta": "soccer/eng.3",
+   "inicio": "2026-12-26T12:00:00-03:00",
+   "time": "12:00",
+   "home": "Huddersfield Town",
+   "away": "Blackpool",
+   "logo": {
+    "h": "https://a.espncdn.com/i/teamlogos/soccer/500/335.png",
+    "a": "https://a.espncdn.com/i/teamlogos/soccer/500/346.png"
+   },
+   "tid": {
+    "h": "335",
+    "a": "346"
+   },
+   "rec": {
+    "h": "12-5-2",
+    "a": "3-5-11"
+   },
+   "estado": "Scheduled",
+   "p": null,
+   "cuotas": "Cuota del favorito (americana, NO es hándicap): HUD -340 · Total: 2.5 (DraftKings)",
+   "casa": {
+    "total": 2.5
+   },
+   "sede": {
+    "estadio": "John Smith's Stadium",
+    "ciudad": "Huddersfield",
+    "pais": "England",
+    "interior": false
+   },
+   "form": {
+    "Huddersfield Town": "GGGGG",
+    "Blackpool": "PGPPG"
+   },
+   "injuries": [],
+   "libre": false
+  },
+  {
+   "eid": "401880045",
+   "sport": "futbol",
+   "league": "League One (Inglaterra)",
+   "ruta": "soccer/eng.3",
+   "inicio": "2026-12-26T12:00:00-03:00",
+   "time": "12:00",
+   "home": "Leicester City",
+   "away": "AFC Wimbledon",
+   "logo": {
+    "h": "https://a.espncdn.com/i/teamlogos/soccer/500/375.png",
+    "a": "https://a.espncdn.com/i/teamlogos/soccer/500/3802.png"
+   },
+   "tid": {
+    "h": "375",
+    "a": "3802"
+   },
+   "rec": {
+    "h": "8-5-6",
+    "a": "5-5-9"
+   },
+   "estado": "Scheduled",
+   "p": null,
+   "cuotas": "Cuota del favorito (americana, NO es hándicap): LEI -350 · Total: 3.5 (DraftKings)",
+   "casa": {
+    "total": 3.5
+   },
+   "sede": {
+    "estadio": "King Power Stadium",
+    "ciudad": "Leicester",
+    "pais": "England",
+    "interior": false
+   },
+   "form": {
+    "Leicester City": "PGGPG",
+    "AFC Wimbledon": "PGEPP"
+   },
+   "injuries": [],
+   "dt": {
+    "h": "Claudio Ranieri",
+    "a": null
+   },
+   "libre": false
+  },
+  {
+   "eid": "401880044",
+   "sport": "futbol",
+   "league": "League One (Inglaterra)",
+   "ruta": "soccer/eng.3",
+   "inicio": "2026-12-26T12:00:00-03:00",
+   "time": "12:00",
+   "home": "Luton Town",
+   "away": "Bromley",
+   "logo": {
+    "h": "https://a.espncdn.com/i/teamlogos/soccer/500/301.png",
+    "a": "https://a.espncdn.com/i/teamlogos/soccer/500/3129.png"
+   },
+   "tid": {
+    "h": "301",
+    "a": "3129"
+   },
+   "rec": {
+    "h": "9-5-5",
+    "a": "3-6-10"
+   },
+   "estado": "Scheduled",
+   "p": null,
+   "cuotas": "Cuota del favorito (americana, NO es hándicap): LTN -400 · Total: 3.5 (DraftKings)",
+   "casa": {
+    "total": 3.5
+   },
+   "sede": {
+    "estadio": "Kenilworth Road",
+    "ciudad": "Luton",
+    "pais": "England",
+    "interior": false
+   },
+   "form": {
+    "Luton Town": "GGPEG",
+    "Bromley": "EPEEP"
+   },
+   "injuries": [],
+   "libre": false
+  },
+  {
+   "eid": "401880043",
+   "sport": "futbol",
+   "league": "League One (Inglaterra)",
+   "ruta": "soccer/eng.3",
+   "inicio": "2026-12-26T12:00:00-03:00",
+   "time": "12:00",
+   "home": "Mansfield Town",
+   "away": "Barnsley",
+   "logo": {
+    "h": "https://a.espncdn.com/i/teamlogos/soccer/500/304.png",
+    "a": "https://a.espncdn.com/i/teamlogos/soccer/500/397.png"
+   },
+   "tid": {
+    "h": "304",
+    "a": "397"
+   },
+   "rec": {
+    "h": "5-7-7",
+    "a": "2-6-12"
+   },
+   "estado": "Scheduled",
+   "p": null,
+   "cuotas": "Cuota del favorito (americana, NO es hándicap): MNF +100 · Total: 3.5 (DraftKings)",
+   "casa": {
+    "total": 3.5
+   },
+   "sede": {
+    "estadio": "One Call Stadium",
+    "ciudad": "Mansfield",
+    "pais": "England",
+    "interior": false
+   },
+   "form": {
+    "Mansfield Town": "PGPEE",
+    "Barnsley": "EPEEP"
+   },
+   "injuries": [],
+   "libre": false
+  },
+  {
+   "eid": "401880042",
+   "sport": "futbol",
+   "league": "League One (Inglaterra)",
+   "ruta": "soccer/eng.3",
+   "inicio": "2026-12-26T12:00:00-03:00",
+   "time": "12:00",
+   "home": "Milton Keynes Dons",
+   "away": "Leyton Orient",
+   "logo": {
+    "h": "https://a.espncdn.com/i/teamlogos/soccer/500/390.png",
+    "a": "https://a.espncdn.com/i/teamlogos/soccer/500/309.png"
+   },
+   "tid": {
+    "h": "390",
+    "a": "309"
+   },
+   "rec": {
+    "h": "6-10-4",
+    "a": "8-3-8"
+   },
+   "estado": "Scheduled",
+   "p": null,
+   "cuotas": "Cuota del favorito (americana, NO es hándicap): MKD -125 · Total: 2.5 (DraftKings)",
+   "casa": {
+    "total": 2.5
+   },
+   "sede": {
+    "estadio": "Stadium MK",
+    "ciudad": "Milton Keynes",
+    "pais": "England",
+    "interior": false
+   },
+   "form": {
+    "Milton Keynes Dons": "GGGEP",
+    "Leyton Orient": "GGPPE"
+   },
+   "injuries": [],
+   "libre": false
+  },
+  {
+   "eid": "401880041",
+   "sport": "futbol",
+   "league": "League One (Inglaterra)",
+   "ruta": "soccer/eng.3",
+   "inicio": "2026-12-26T12:00:00-03:00",
+   "time": "12:00",
+   "home": "Notts County",
+   "away": "Cambridge United",
+   "logo": {
+    "h": "https://a.espncdn.com/i/teamlogos/soccer/500/340.png",
+    "a": "https://a.espncdn.com/i/teamlogos/soccer/500/351.png"
+   },
+   "tid": {
+    "h": "340",
+    "a": "351"
+   },
+   "rec": {
+    "h": "6-7-5",
+    "a": "8-6-5"
+   },
+   "estado": "Scheduled",
+   "p": null,
+   "cuotas": "Cuota del favorito (americana, NO es hándicap): NCO -110 · Total: 2.5 (DraftKings)",
+   "casa": {
+    "total": 2.5
+   },
+   "sede": {
+    "estadio": "Meadow Lane",
+    "ciudad": "Nottingham",
+    "pais": "England",
+    "interior": false
+   },
+   "form": {
+    "Notts County": "GGGGP",
+    "Cambridge United": "GGGPG"
+   },
+   "injuries": [],
+   "libre": false
+  },
+  {
+   "eid": "401880040",
+   "sport": "futbol",
+   "league": "League One (Inglaterra)",
+   "ruta": "soccer/eng.3",
+   "inicio": "2026-12-26T12:00:00-03:00",
+   "time": "12:00",
+   "home": "Oxford United",
+   "away": "Plymouth Argyle",
+   "logo": {
+    "h": "https://a.espncdn.com/i/teamlogos/soccer/500/311.png",
+    "a": "https://a.espncdn.com/i/teamlogos/soccer/500/307.png"
+   },
+   "tid": {
+    "h": "311",
+    "a": "307"
+   },
+   "rec": {
+    "h": "11-7-2",
+    "a": "7-5-8"
+   },
+   "estado": "Scheduled",
+   "p": null,
+   "cuotas": "Cuota del favorito (americana, NO es hándicap): OXF -130 · Total: 2.5 (DraftKings)",
+   "casa": {
+    "total": 2.5
+   },
+   "sede": {
+    "estadio": "The Kassam Stadium",
+    "ciudad": "Oxford",
+    "pais": "England",
+    "interior": false
+   },
+   "form": {
+    "Oxford United": "EGGPG",
+    "Plymouth Argyle": "EPPPE"
+   },
+   "injuries": [],
+   "libre": false
+  },
+  {
+   "eid": "401880039",
+   "sport": "futbol",
+   "league": "League One (Inglaterra)",
+   "ruta": "soccer/eng.3",
+   "inicio": "2026-12-26T12:00:00-03:00",
+   "time": "12:00",
+   "home": "Peterborough United",
+   "away": "Wycombe Wanderers",
+   "logo": {
+    "h": "https://a.espncdn.com/i/teamlogos/soccer/500/342.png",
+    "a": "https://a.espncdn.com/i/teamlogos/soccer/500/344.png"
+   },
+   "tid": {
+    "h": "342",
+    "a": "344"
+   },
+   "rec": {
+    "h": "3-7-10",
+    "a": "5-9-5"
+   },
+   "estado": "Scheduled",
+   "p": null,
+   "cuotas": "Cuota del favorito (americana, NO es hándicap): WYC +140 · Total: 2.5 (DraftKings)",
+   "casa": {
+    "total": 2.5
+   },
+   "sede": {
+    "estadio": "London Road Stadium",
+    "ciudad": "Peterborough",
+    "pais": "England",
+    "interior": false
+   },
+   "form": {
+    "Peterborough United": "EGEPE",
+    "Wycombe Wanderers": "EPGPG"
+   },
+   "injuries": [],
+   "libre": false
+  },
+  {
+   "eid": "401880038",
+   "sport": "futbol",
+   "league": "League One (Inglaterra)",
+   "ruta": "soccer/eng.3",
+   "inicio": "2026-12-26T12:00:00-03:00",
+   "time": "12:00",
+   "home": "Stevenage",
+   "away": "Reading",
+   "logo": {
+    "h": "https://a.espncdn.com/i/teamlogos/soccer/500/285.png",
+    "a": "https://a.espncdn.com/i/teamlogos/soccer/500/338.png"
+   },
+   "tid": {
+    "h": "285",
+    "a": "338"
+   },
+   "rec": {
+    "h": "5-7-6",
+    "a": "9-4-7"
+   },
+   "estado": "Scheduled",
+   "p": null,
+   "cuotas": "Cuota del favorito (americana, NO es hándicap): REA +110 · Total: 2.5 (DraftKings)",
+   "casa": {
+    "total": 2.5
+   },
+   "sede": {
+    "estadio": "Lamex Stadium",
+    "ciudad": "Stevenage",
+    "pais": "England",
+    "interior": false
+   },
+   "form": {
+    "Stevenage": "PPGEP",
+    "Reading": "GPGGG"
+   },
+   "injuries": [],
+   "dt": {
+    "h": null,
+    "a": "Steve Coppell"
+   },
+   "libre": false
+  },
+  {
+   "eid": "401899478",
+   "sport": "futbol",
+   "league": "Serie B de Italia",
+   "ruta": "soccer/ita.2",
+   "inicio": "2026-12-26T13:15:00-03:00",
+   "time": "13:15",
+   "home": "US Avellino",
+   "away": "Juve Stabia",
+   "logo": {
+    "h": "https://a.espncdn.com/i/teamlogos/soccer/500/4055.png",
+    "a": "https://a.espncdn.com/i/teamlogos/soccer/500/3975.png"
+   },
+   "tid": {
+    "h": "4055",
+    "a": "3975"
+   },
+   "rec": {
+    "h": "7-6-5",
+    "a": "6-5-7"
+   },
+   "estado": "Scheduled",
+   "p": null,
+   "cuotas": "Cuota del favorito (americana, NO es hándicap): AVE -120 · Total: 2.5 (DraftKings)",
+   "casa": {
+    "total": 2.5
+   },
+   "sede": {
+    "estadio": "Partenio",
+    "ciudad": "Avellino",
+    "pais": "Italy",
+    "interior": false
+   },
+   "form": {
+    "US Avellino": "PEPGE",
+    "Juve Stabia": "PGEGP"
+   },
+   "injuries": [],
+   "libre": false
+  },
+  {
+   "eid": "401874417",
+   "sport": "americano",
+   "league": "NCAA Football",
+   "ruta": "football/college-football",
+   "inicio": "2026-12-26T14:00:00-03:00",
    "time": "14:00",
-   "home": "New York Knicks",
-   "away": "San Antonio Spurs",
+   "home": "Northwestern Wildcats",
+   "away": "Virginia Cavaliers",
    "logo": {
-    "h": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/ny.png",
-    "a": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/sa.png"
+    "h": "https://a.espncdn.com/i/teamlogos/ncaa/500/77.png",
+    "a": "https://a.espncdn.com/i/teamlogos/ncaa/500/258.png"
    },
    "tid": {
-    "h": "18",
-    "a": "24"
+    "h": "77",
+    "a": "258"
    },
    "rec": {
-    "h": "15-16",
-    "a": "27-6"
-   },
-   "estado": "Final",
-   "p": null,
-   "cuotas": null,
-   "casa": null,
-   "sede": {
-    "estadio": "Madison Square Garden",
-    "ciudad": "New York",
-    "pais": null,
-    "interior": false
-   },
-   "form": {},
-   "injuries": [
-    "New York Knicks: Miles McBride: Out - Groin",
-    "New York Knicks: Landry Shamet: Out - Calf",
-    "New York Knicks: Mohamed Diawara: Out - Calf",
-    "San Antonio Spurs: Maliq Brown: Day-To-Day - Lower Leg",
-    "San Antonio Spurs: Jayden Quaintance: Out - Knee",
-    "San Antonio Spurs: De'Aaron Fox: Out - Hamstring",
-    "San Antonio Spurs: Keldon Johnson: Out - Hamstring"
-   ],
-   "dt": {
-    "h": "Mike Brown",
-    "a": "Mitch Johnson"
-   },
-   "res": {
-    "h": 91,
-    "a": 93,
-    "estado": "post",
-    "detalle": "Final",
-    "reloj": "",
-    "periodo": null,
-    "wp": 0.0,
-    "corners": null,
-    "tarjetas": null
-   },
-   "check": {
-    "ganador": true,
-    "marcador": false,
-    "mercados": [
-     true,
-     false,
-     false
-    ],
-    "pick": false,
-    "opciones": [
-     false,
-     false,
-     true,
-     true,
-     false,
-     true,
-     true,
-     false,
-     false
-    ]
-   },
-   "libre": false,
-   "tiene_ia": true,
-   "pb": {
-    "h": 38.5,
-    "a": 61.5
-   },
-   "vip": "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"
-  },
-  {
-   "eid": "401873141",
-   "sport": "americano",
-   "league": "NFL",
-   "ruta": "football/nfl",
-   "inicio": "2026-12-25T15:00:00-03:00",
-   "time": "15:00",
-   "home": "Chicago Bears",
-   "away": "Green Bay Packers",
-   "logo": {
-    "h": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/chi.png",
-    "a": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/gb.png"
-   },
-   "tid": {
-    "h": "3",
-    "a": "9"
-   },
-   "rec": {
-    "h": "12-3",
-    "a": "8-7"
-   },
-   "estado": "Final",
-   "p": null,
-   "cuotas": null,
-   "casa": null,
-   "sede": {
-    "estadio": "Soldier Field",
-    "ciudad": "Chicago",
-    "pais": "USA",
-    "interior": false
-   },
-   "form": {},
-   "injuries": [
-    "Chicago Bears: Kyle Monangai: Out - Knee",
-    "Chicago Bears: Jonah Jackson: Questionable - Back",
-    "Chicago Bears: Salvon Ahmed: Out - Coach's Decision",
-    "Chicago Bears: Case Keenum: Out - Coach's Decision",
-    "Chicago Bears: Jordan van den Berg: Out - Coach's Decision",
-    "Green Bay Packers: Kevin Zeitler: Questionable - Quadriceps",
-    "Green Bay Packers: Kaleb Johnson: Out - Coach's Decision",
-    "Green Bay Packers: Travis Glover: Out - Coach's Decision",
-    "Green Bay Packers: Donovan Jennings: Out - Coach's Decision",
-    "Green Bay Packers: Jager Burton: Out - Coach's Decision"
-   ],
-   "dt": {
-    "h": "Ben Johnson",
-    "a": "Matt LaFleur"
-   },
-   "res": {
-    "h": 21,
-    "a": 19,
-    "estado": "post",
-    "detalle": "Final",
-    "reloj": "",
-    "periodo": null,
-    "wp": 1.0,
-    "corners": null,
-    "tarjetas": null
-   },
-   "check": {
-    "ganador": true,
-    "marcador": false,
-    "mercados": [
-     false,
-     false,
-     true
-    ],
-    "pick": false,
-    "opciones": [
-     false,
-     true,
-     true,
-     false,
-     true,
-     true,
-     true,
-     false,
-     false,
-     true,
-     true
-    ]
-   },
-   "libre": false,
-   "tiene_ia": true,
-   "pb": {
-    "h": 61.5,
-    "a": 38.5
-   },
-   "vip": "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"
-  },
-  {
-   "eid": "401909098",
-   "sport": "basquet",
-   "league": "NBA",
-   "ruta": "basketball/nba",
-   "inicio": "2026-12-25T16:30:00-03:00",
-   "time": "16:30",
-   "home": "Boston Celtics",
-   "away": "Miami Heat",
-   "logo": {
-    "h": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/bos.png",
-    "a": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/mia.png"
-   },
-   "tid": {
-    "h": "2",
-    "a": "14"
-   },
-   "rec": {
-    "h": "22-8",
-    "a": "20-10"
-   },
-   "estado": "In Progress",
-   "p": null,
-   "cuotas": null,
-   "casa": null,
-   "sede": {
-    "estadio": "TD Garden",
-    "ciudad": "Boston",
-    "pais": null,
-    "interior": false
-   },
-   "form": {},
-   "injuries": [
-    "Boston Celtics: Amari Williams: Out - Teeth"
-   ],
-   "dt": {
-    "h": "Joe Mazzulla",
-    "a": "Erik Spoelstra"
-   },
-   "res": {
-    "h": 131,
-    "a": 85,
-    "estado": "post",
-    "detalle": "Final",
-    "reloj": "",
-    "periodo": null,
-    "wp": 1.0,
-    "corners": null,
-    "tarjetas": null
-   },
-   "check": {
-    "ganador": true,
-    "marcador": false,
-    "mercados": [
-     true,
-     true,
-     true
-    ],
-    "pick": true,
-    "opciones": [
-     false,
-     true,
-     false,
-     true,
-     false,
-     true,
-     false,
-     true,
-     false,
-     false,
-     true,
-     true
-    ]
-   },
-   "libre": true,
-   "tiene_ia": true,
-   "pb": {
-    "h": 72.5,
-    "a": 27.5
-   },
-   "ia": {
-    "prob": {
-     "h": 72.5,
-     "a": 27.5
-    },
-    "ganador": "h",
-    "confianza": "alta",
-    "mercados": [],
-    "marcador": "",
-    "razon": "",
-    "pick": {
-     "tipo": "ganador",
-     "lado": "h",
-     "prob": 72.5,
-     "nombre": "Gana Boston Celtics"
-    }
-   },
-   "regalo": "pick",
-   "vip": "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"
-  },
-  {
-   "eid": "401873142",
-   "sport": "americano",
-   "league": "NFL",
-   "ruta": "football/nfl",
-   "inicio": "2026-12-25T18:30:00-03:00",
-   "time": "18:30",
-   "home": "Denver Broncos",
-   "away": "Buffalo Bills",
-   "logo": {
-    "h": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/den.png",
-    "a": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/buf.png"
-   },
-   "tid": {
-    "h": "7",
-    "a": "2"
-   },
-   "rec": {
-    "h": "11-3",
-    "a": "12-2"
+    "h": "7-5",
+    "a": "7-5"
    },
    "estado": "Scheduled",
    "p": {
-    "h": 40.2,
-    "a": 59.4
+    "h": 62.1,
+    "a": 37.9
    },
-   "cuotas": "Hándicap: BUF -3 (el favorito da puntos con signo menos) · Total: 53.5 (Draft Kings)",
+   "cuotas": "Hándicap: NU -3 (el favorito da puntos con signo menos) · Total: 42.5 (DraftKings)",
+   "casa": {
+    "fav": "h",
+    "linea": 3.0,
+    "total": 42.5
+   },
+   "sede": {
+    "estadio": "Yankee Stadium",
+    "ciudad": "Bronx",
+    "pais": "USA",
+    "interior": false
+   },
+   "form": {
+    "Northwestern Wildcats": "PPPPG",
+    "Virginia Cavaliers": "PPGGG"
+   },
+   "injuries": [],
+   "dt": {
+    "h": "David Braun",
+    "a": "Tony Elliott"
+   },
+   "libre": false
+  },
+  {
+   "eid": "401878902",
+   "sport": "futbol",
+   "league": "Liga de Bélgica",
+   "ruta": "soccer/bel.1",
+   "inicio": "2026-12-26T14:15:00-03:00",
+   "time": "14:15",
+   "home": "OH Leuven",
+   "away": "KVC Westerlo",
+   "logo": {
+    "h": "https://a.espncdn.com/i/teamlogos/soccer/500/5579.png",
+    "a": "https://a.espncdn.com/i/teamlogos/soccer/500/606.png"
+   },
+   "tid": {
+    "h": "5579",
+    "a": "606"
+   },
+   "rec": {
+    "h": "4-4-7",
+    "a": "5-2-8"
+   },
+   "estado": "Scheduled",
+   "p": null,
+   "cuotas": "Cuota del favorito (americana, NO es hándicap): OHL +105 · Total: 3.5 (DraftKings)",
+   "casa": {
+    "total": 3.5
+   },
+   "sede": {
+    "estadio": "King Power at Den Dreef Stadion",
+    "ciudad": "Leuven",
+    "pais": "Belgium",
+    "interior": false
+   },
+   "form": {
+    "Oud-Heverlee Leuven": "GPEGP",
+    "KVC Westerlo": "PPPPG"
+   },
+   "injuries": [],
+   "libre": false
+  },
+  {
+   "eid": "401878733",
+   "sport": "futbol",
+   "league": "Premier League",
+   "ruta": "soccer/eng.1",
+   "inicio": "2026-12-26T14:30:00-03:00",
+   "time": "14:30",
+   "home": "Hull City",
+   "away": "Liverpool",
+   "logo": {
+    "h": "https://a.espncdn.com/i/teamlogos/soccer/500/306.png",
+    "a": "https://a.espncdn.com/i/teamlogos/soccer/500/364.png"
+   },
+   "tid": {
+    "h": "306",
+    "a": "364"
+   },
+   "rec": {
+    "h": "6-6-4",
+    "a": "8-5-3"
+   },
+   "estado": "Scheduled",
+   "p": null,
+   "cuotas": "Cuota del favorito (americana, NO es hándicap): LIV -220 · Total: 3.5 (DraftKings)",
+   "casa": {
+    "total": 3.5
+   },
+   "sede": {
+    "estadio": "The MKM Stadium",
+    "ciudad": "Hull",
+    "pais": "England",
+    "interior": false
+   },
+   "form": {
+    "Hull City": "GEGGP",
+    "Liverpool": "PPEGG"
+   },
+   "injuries": [],
+   "dt": {
+    "h": "Steve Bruce",
+    "a": "Kenny Dalglish"
+   },
+   "libre": false
+  },
+  {
+   "eid": "401878298",
+   "sport": "futbol",
+   "league": "Premiership de Escocia",
+   "ruta": "soccer/sco.1",
+   "inicio": "2026-12-26T14:45:00-03:00",
+   "time": "14:45",
+   "home": "Kilmarnock",
+   "away": "Rangers",
+   "logo": {
+    "h": "https://a.espncdn.com/i/teamlogos/soccer/500/260.png",
+    "a": "https://a.espncdn.com/i/teamlogos/soccer/500/257.png"
+   },
+   "tid": {
+    "h": "260",
+    "a": "257"
+   },
+   "rec": {
+    "h": "5-3-11",
+    "a": "14-3-1"
+   },
+   "estado": "Scheduled",
+   "p": null,
+   "cuotas": "Cuota del favorito (americana, NO es hándicap): RAN -320 · Total: 3.5 (DraftKings)",
+   "casa": {
+    "total": 3.5
+   },
+   "sede": {
+    "estadio": "The BBSP Stadium",
+    "ciudad": "Kilmarnock",
+    "pais": "Scotland",
+    "interior": false
+   },
+   "form": {
+    "Kilmarnock": "GPGGP",
+    "Rangers": "GGGGG"
+   },
+   "injuries": [],
+   "dt": {
+    "h": null,
+    "a": "Walter Smith"
+   },
+   "libre": false
+  },
+  {
+   "eid": "401910187",
+   "sport": "basquet",
+   "league": "NBA",
+   "ruta": "basketball/nba",
+   "inicio": "2026-12-26T15:00:00-03:00",
+   "time": "15:00",
+   "home": "Washington Wizards",
+   "away": "Portland Trail Blazers",
+   "logo": {
+    "h": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/wsh.png",
+    "a": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/por.png"
+   },
+   "tid": {
+    "h": "27",
+    "a": "22"
+   },
+   "rec": {
+    "h": "11-20",
+    "a": "17-13"
+   },
+   "estado": "Scheduled",
+   "p": {
+    "h": 30.6,
+    "a": 69.4
+   },
+   "cuotas": "Hándicap: POR -5.5 (el favorito da puntos con signo menos) · Total: 223.5 (DraftKings)",
    "casa": {
     "fav": "a",
-    "linea": 3.0,
+    "linea": 5.5,
+    "total": 223.5
+   },
+   "sede": {
+    "estadio": "Capital One Arena",
+    "ciudad": "Washington",
+    "pais": null,
+    "interior": false
+   },
+   "form": {
+    "Washington Wizards": "PGPGP",
+    "Portland Trail Blazers": "PGGPP"
+   },
+   "injuries": [
+    "Washington Wizards: Anthony Davis: Day-To-Day - Back (JUGADOR CLAVE)",
+    "Washington Wizards: Kyshawn George: Day-To-Day - Groin",
+    "Washington Wizards: Tristan Vukcevic: Out - Hip",
+    "Washington Wizards: Justin Champagnie: Out - Foot",
+    "Washington Wizards: Jamir Watkins: Out - Knee",
+    "Portland Trail Blazers: Damian Lillard: Out - Calf",
+    "Portland Trail Blazers: Vit Krejci: Out - Ankle",
+    "Portland Trail Blazers: Shaedon Sharpe: Out - Knee"
+   ],
+   "dt": {
+    "h": "Adam Caporn",
+    "a": "Micah Nori"
+   },
+   "libre": false
+  },
+  {
+   "eid": "401874418",
+   "sport": "americano",
+   "league": "NCAA Football",
+   "ruta": "football/college-football",
+   "inicio": "2026-12-26T16:00:00-03:00",
+   "time": "16:00",
+   "home": "Pittsburgh Panthers",
+   "away": "James Madison Dukes",
+   "logo": {
+    "h": "https://a.espncdn.com/i/teamlogos/ncaa/500/221.png",
+    "a": "https://a.espncdn.com/i/teamlogos/ncaa/500/256.png"
+   },
+   "tid": {
+    "h": "221",
+    "a": "256"
+   },
+   "rec": {
+    "h": "6-6",
+    "a": "9-3"
+   },
+   "estado": "Scheduled",
+   "p": {
+    "h": 43.5,
+    "a": 56.5
+   },
+   "cuotas": "Hándicap: JMU -7 (el favorito da puntos con signo menos) · Total: 50.5 (DraftKings)",
+   "casa": {
+    "fav": "a",
+    "linea": 7.0,
+    "total": 50.5
+   },
+   "sede": {
+    "estadio": "Fenway Park",
+    "ciudad": "Boston",
+    "pais": "USA",
+    "interior": false
+   },
+   "form": {
+    "Pittsburgh Panthers": "PGPPP",
+    "James Madison Dukes": "PPGPG"
+   },
+   "injuries": [],
+   "dt": {
+    "h": "Pat Narduzzi",
+    "a": "Billy Napier"
+   },
+   "libre": false
+  },
+  {
+   "eid": "401878899",
+   "sport": "futbol",
+   "league": "Liga de Bélgica",
+   "ruta": "soccer/bel.1",
+   "inicio": "2026-12-26T16:45:00-03:00",
+   "time": "16:45",
+   "home": "RAAL La Louvière",
+   "away": "Waasland-Beveren",
+   "logo": {
+    "h": "https://a.espncdn.com/i/teamlogos/soccer/500/131235.png",
+    "a": "https://a.espncdn.com/i/teamlogos/soccer/500/13450.png"
+   },
+   "tid": {
+    "h": "131235",
+    "a": "13450"
+   },
+   "rec": {
+    "h": "3-3-9",
+    "a": "5-3-7"
+   },
+   "estado": "Scheduled",
+   "p": null,
+   "cuotas": "Cuota del favorito (americana, NO es hándicap): WAA +145 · Total: 2.5 (DraftKings)",
+   "casa": {
+    "total": 2.5
+   },
+   "sede": {
+    "estadio": "Easi Arena",
+    "ciudad": "La Louvière",
+    "pais": "Belgium",
+    "interior": false
+   },
+   "form": {
+    "RAAL La Louvière": "PPGEE",
+    "Waasland-Beveren": "PGEGE"
+   },
+   "injuries": [],
+   "libre": false
+  },
+  {
+   "eid": "401878898",
+   "sport": "futbol",
+   "league": "Liga de Bélgica",
+   "ruta": "soccer/bel.1",
+   "inicio": "2026-12-26T16:45:00-03:00",
+   "time": "16:45",
+   "home": "Standard Liege",
+   "away": "Union St.-Gilloise",
+   "logo": {
+    "h": "https://a.espncdn.com/i/teamlogos/soccer/500/559.png",
+    "a": "https://a.espncdn.com/i/teamlogos/soccer/500/5807.png"
+   },
+   "tid": {
+    "h": "559",
+    "a": "5807"
+   },
+   "rec": {
+    "h": "6-3-6",
+    "a": "12-3-0"
+   },
+   "estado": "Scheduled",
+   "p": null,
+   "cuotas": "Cuota del favorito (americana, NO es hándicap): USG -190 · Total: 2.5 (DraftKings)",
+   "casa": {
+    "total": 2.5
+   },
+   "sede": {
+    "estadio": "Stade Maurice Dufrasne",
+    "ciudad": "Liege",
+    "pais": "Belgium",
+    "interior": false
+   },
+   "form": {
+    "Standard Liege": "PGGPP",
+    "Union St.-Gilloise": "EGEGE"
+   },
+   "injuries": [],
+   "libre": false
+  },
+  {
+   "eid": "401878732",
+   "sport": "futbol",
+   "league": "Premier League",
+   "ruta": "soccer/eng.1",
+   "inicio": "2026-12-26T17:00:00-03:00",
+   "time": "17:00",
+   "home": "Newcastle United",
+   "away": "Manchester City",
+   "logo": {
+    "h": "https://a.espncdn.com/i/teamlogos/soccer/500/361.png",
+    "a": "https://a.espncdn.com/i/teamlogos/soccer/500/382.png"
+   },
+   "tid": {
+    "h": "361",
+    "a": "382"
+   },
+   "rec": {
+    "h": "7-4-5",
+    "a": "9-4-3"
+   },
+   "estado": "Scheduled",
+   "p": null,
+   "cuotas": "Cuota del favorito (americana, NO es hándicap): MNC +105 · Total: 3.5 (DraftKings)",
+   "casa": {
+    "total": 3.5
+   },
+   "sede": {
+    "estadio": "St. James' Park",
+    "ciudad": "Newcastle-upon-Tyne",
+    "pais": "England",
+    "interior": false
+   },
+   "form": {
+    "Newcastle United": "GGPGG",
+    "Manchester City": "EPEGG"
+   },
+   "injuries": [],
+   "dt": {
+    "h": "Alan Pardew",
+    "a": "Mark Hughes"
+   },
+   "libre": false
+  },
+  {
+   "eid": "mlb-869884",
+   "sport": "beisbol",
+   "league": "LVBP Venezuela",
+   "nota": null,
+   "ruta": "mlbapi",
+   "fuente": "mlbapi",
+   "inicio": "2026-12-26T17:00:00-03:00",
+   "time": "17:00",
+   "home": "Tigres de Aragua",
+   "away": "Navegantes del Magallanes",
+   "logo": {
+    "h": "https://www.mlbstatic.com/team-logos/699.svg",
+    "a": "https://www.mlbstatic.com/team-logos/696.svg"
+   },
+   "rec": {
+    "h": "29-25",
+    "a": "26-28"
+   },
+   "estado": "Scheduled",
+   "abridores": {
+    "h": null,
+    "a": null
+   },
+   "abridores_id": {
+    "h": null,
+    "a": null
+   },
+   "temporada": "2026",
+   "mlb_sid": 17,
+   "venue_id": 2913,
+   "p": null,
+   "cuotas": null,
+   "injuries": [],
+   "form": {},
+   "libre": false
+  },
+  {
+   "eid": "401910188",
+   "sport": "basquet",
+   "league": "NBA",
+   "ruta": "basketball/nba",
+   "inicio": "2026-12-26T17:30:00-03:00",
+   "time": "17:30",
+   "home": "Atlanta Hawks",
+   "away": "Charlotte Hornets",
+   "logo": {
+    "h": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/atl.png",
+    "a": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/cha.png"
+   },
+   "tid": {
+    "h": "1",
+    "a": "30"
+   },
+   "rec": {
+    "h": "18-11",
+    "a": "11-18"
+   },
+   "estado": "Scheduled",
+   "p": {
+    "h": 74.1,
+    "a": 25.9
+   },
+   "cuotas": "Hándicap: ATL -5.5 (el favorito da puntos con signo menos) · Total: 215.5 (DraftKings)",
+   "casa": {
+    "fav": "h",
+    "linea": 5.5,
+    "total": 215.5
+   },
+   "sede": {
+    "estadio": "State Farm Arena",
+    "ciudad": "Atlanta",
+    "pais": null,
+    "interior": false
+   },
+   "form": {
+    "Atlanta Hawks": "PGGPG",
+    "Charlotte Hornets": "GGPGG"
+   },
+   "injuries": [
+    "Atlanta Hawks: Aaron Wiggins: Out - Achilles",
+    "Atlanta Hawks: Mouhamed Gueye: Out - Foot",
+    "Atlanta Hawks: CJ McCollum: Out - Calf",
+    "Atlanta Hawks: Jalen Johnson: Out - Ankle (JUGADOR CLAVE)",
+    "Atlanta Hawks: Asa Newell: Out - Toe",
+    "Charlotte Hornets: Coby White: Out - Groin (JUGADOR CLAVE)",
+    "Charlotte Hornets: Moussa Diabate: Out - Concussion (JUGADOR CLAVE)",
+    "Charlotte Hornets: Grayson Allen: Day-To-Day - Knee",
+    "Charlotte Hornets: Kon Knueppel: Out - Hamstring"
+   ],
+   "dt": {
+    "h": "Quin Snyder",
+    "a": "Charles Lee"
+   },
+   "libre": false
+  },
+  {
+   "eid": "401874419",
+   "sport": "americano",
+   "league": "NCAA Football",
+   "ruta": "football/college-football",
+   "inicio": "2026-12-26T17:30:00-03:00",
+   "time": "17:30",
+   "home": "North Carolina Tar Heels",
+   "away": "Illinois Fighting Illini",
+   "logo": {
+    "h": "https://a.espncdn.com/i/teamlogos/ncaa/500/153.png",
+    "a": "https://a.espncdn.com/i/teamlogos/ncaa/500/356.png"
+   },
+   "tid": {
+    "h": "153",
+    "a": "356"
+   },
+   "rec": {
+    "h": "6-6",
+    "a": "6-6"
+   },
+   "estado": "Scheduled",
+   "p": {
+    "h": 57.8,
+    "a": 42.2
+   },
+   "cuotas": "Hándicap: UNC -7.5 (el favorito da puntos con signo menos) · Total: 47.5 (DraftKings)",
+   "casa": {
+    "fav": "h",
+    "linea": 7.5,
+    "total": 47.5
+   },
+   "sede": {
+    "estadio": "Bank of America Stadium",
+    "ciudad": "Charlotte",
+    "pais": "USA",
+    "interior": false
+   },
+   "form": {
+    "North Carolina Tar Heels": "PGPPG",
+    "Illinois Fighting Illini": "GGPPP"
+   },
+   "injuries": [],
+   "dt": {
+    "h": "Bill Belichick",
+    "a": "Bret Bielema"
+   },
+   "libre": false
+  },
+  {
+   "eid": "mlb-871980",
+   "sport": "beisbol",
+   "league": "LBPRC Puerto Rico",
+   "nota": null,
+   "ruta": "mlbapi",
+   "fuente": "mlbapi",
+   "inicio": "2026-12-26T18:21:00-03:00",
+   "time": "18:21",
+   "home": "Indios de Mayaguez",
+   "away": "Leones de Ponce",
+   "logo": {
+    "h": "https://www.mlbstatic.com/team-logos/688.svg",
+    "a": "https://www.mlbstatic.com/team-logos/689.svg"
+   },
+   "rec": {
+    "h": "20-16",
+    "a": "21-15"
+   },
+   "estado": "Scheduled",
+   "abridores": {
+    "h": null,
+    "a": null
+   },
+   "abridores_id": {
+    "h": null,
+    "a": null
+   },
+   "temporada": "2026",
+   "mlb_sid": 17,
+   "venue_id": 3750,
+   "p": null,
+   "cuotas": null,
+   "injuries": [],
+   "form": {},
+   "libre": false
+  },
+  {
+   "eid": "401873145",
+   "sport": "americano",
+   "league": "NFL",
+   "ruta": "football/nfl",
+   "inicio": "2026-12-26T18:30:00-03:00",
+   "time": "18:30",
+   "home": "Indianapolis Colts",
+   "away": "Cincinnati Bengals",
+   "logo": {
+    "h": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/ind.png",
+    "a": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/cin.png"
+   },
+   "tid": {
+    "h": "11",
+    "a": "4"
+   },
+   "rec": {
+    "h": "4-10",
+    "a": "9-5"
+   },
+   "estado": "Scheduled",
+   "p": {
+    "h": 32.6,
+    "a": 67.1
+   },
+   "cuotas": "Hándicap: CIN -8.5 (el favorito da puntos con signo menos) · Total: 53.5 (DraftKings)",
+   "casa": {
+    "fav": "a",
+    "linea": 8.5,
     "total": 53.5
    },
    "sede": {
-    "estadio": "Empower Field at Mile High",
-    "ciudad": "Denver",
+    "estadio": "Lucas Oil Stadium",
+    "ciudad": "Indianapolis",
     "pais": "USA",
     "interior": false
    },
    "form": {
-    "Denver Broncos": "GPGGG",
-    "Buffalo Bills": "GGPGG"
+    "Indianapolis Colts": "GPPGP",
+    "Cincinnati Bengals": "PGPGP"
    },
    "injuries": [
-    "Denver Broncos: Sam Ehlinger: Out - Coach's Decision",
-    "Denver Broncos: Tyler Onyedim: Out - Coach's Decision",
-    "Denver Broncos: Taylor Rapp: Out - Coach's Decision",
-    "Denver Broncos: Alex Singleton: Out - Ankle (JUGADOR CLAVE)",
-    "Denver Broncos: Dallen Bentley: Out - Coach's Decision",
-    "Buffalo Bills: Jalon Kilgore: Out - Coach's Decision",
-    "Buffalo Bills: Jude Bowry: Out - Coach's Decision",
-    "Buffalo Bills: Mike Danna: Out - Coach's Decision",
-    "Buffalo Bills: Skyler Bell: Out - Coach's Decision",
-    "Buffalo Bills: Zane Durant: Injured Reserve - Neck"
+    "Indianapolis Colts: Justin Walley: Out - Concussion",
+    "Indianapolis Colts: CJ Allen: Injured Reserve - Hamstring",
+    "Indianapolis Colts: Grover Stewart: Injured Reserve - Calf",
+    "Indianapolis Colts: Alec Pierce: Injured Reserve - Heel",
+    "Indianapolis Colts: Will Mallory: Injured Reserve - Hamstring",
+    "Cincinnati Bengals: Kyle Dugger: Injured Reserve - Ankle",
+    "Cincinnati Bengals: Oren Burks: Questionable - Groin",
+    "Cincinnati Bengals: Colbie Young: Questionable - Ribs",
+    "Cincinnati Bengals: Chase Brown: Questionable - Ankle (JUGADOR CLAVE)",
+    "Cincinnati Bengals: Jonathan Allen: Questionable - Personal"
    ],
    "dt": {
-    "h": "Sean Payton",
-    "a": "Joe Brady"
+    "h": "Shane Steichen",
+    "a": "Zac Taylor"
    },
-   "modelo": {
-    "prob": {
-     "h": 42.8,
-     "a": 57.2
-    },
-    "margen_local": -1.0,
-    "total_esperado": 48.9,
-    "fuente": "mercado 65% + modelo 35%",
-    "prob_modelo_puro": {
-     "h": 47.2,
-     "a": 52.8
-    }
-   },
-   "libre": false,
-   "tiene_ia": true,
-   "res": {
-    "h": 20,
-    "a": 24,
-    "estado": "post",
-    "detalle": "Final",
-    "reloj": "",
-    "periodo": null,
-    "wp": 0.0,
-    "corners": null,
-    "tarjetas": null
-   },
-   "check": {
-    "ganador": true,
-    "marcador": false,
-    "mercados": [
-     false,
-     true,
-     true
-    ],
-    "pick": true,
-    "opciones": [
-     true,
-     true,
-     true,
-     true,
-     true,
-     false,
-     true,
-     false,
-     true
-    ]
-   },
-   "vip": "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"
+   "libre": false
   },
   {
-   "eid": "401909099",
+   "eid": "401910189",
    "sport": "basquet",
    "league": "NBA",
    "ruta": "basketball/nba",
-   "inicio": "2026-12-25T19:00:00-03:00",
+   "inicio": "2026-12-26T19:00:00-03:00",
    "time": "19:00",
-   "home": "Los Angeles Lakers",
-   "away": "Philadelphia 76ers",
+   "home": "Utah Jazz",
+   "away": "Indiana Pacers",
    "logo": {
-    "h": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/lal.png",
-    "a": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/phi.png"
+    "h": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/utah.png",
+    "a": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/ind.png"
    },
    "tid": {
-    "h": "13",
-    "a": "20"
+    "h": "26",
+    "a": "11"
    },
    "rec": {
-    "h": "23-7",
-    "a": "19-11"
+    "h": "8-23",
+    "a": "13-17"
    },
    "estado": "Scheduled",
    "p": {
-    "h": 51.0,
-    "a": 49.0
+    "h": 48.3,
+    "a": 51.7
    },
-   "cuotas": "Hándicap: LAL -1.5 (el favorito da puntos con signo menos) · Total: 218.5 (Draft Kings)",
+   "cuotas": "Hándicap: IND -3.5 (el favorito da puntos con signo menos) · Total: 232.5 (DraftKings)",
    "casa": {
-    "fav": "h",
-    "linea": 1.5,
-    "total": 218.5
+    "fav": "a",
+    "linea": 3.5,
+    "total": 232.5
    },
    "sede": {
-    "estadio": "crypto.com Arena",
-    "ciudad": "Los Angeles",
+    "estadio": "Delta Center",
+    "ciudad": "Salt Lake City",
     "pais": null,
     "interior": false
    },
    "form": {
-    "Los Angeles Lakers": "GGGGP",
-    "Philadelphia 76ers": "PPGPP"
+    "Utah Jazz": "PPPPG",
+    "Indiana Pacers": "GPGPG"
    },
    "injuries": [
-    "Los Angeles Lakers: Luka Doncic: Out - Quadriceps (JUGADOR CLAVE)",
-    "Philadelphia 76ers: Joel Embiid: Out - Ankle (JUGADOR CLAVE)",
-    "Philadelphia 76ers: LeBron James: Day-To-Day - Back (JUGADOR CLAVE)",
-    "Philadelphia 76ers: Ariel Hukporti: Out - Achilles"
+    "Utah Jazz: Lauri Markkanen: Day-To-Day - Calf",
+    "Utah Jazz: Jusuf Nurkic: Day-To-Day - Foot",
+    "Utah Jazz: Josh Green: Out - Ankle",
+    "Utah Jazz: Darryn Peterson: Out - Groin",
+    "Indiana Pacers: Tyrese Haliburton: Out - Hamstring",
+    "Indiana Pacers: Quenton Jackson: Out - Foot",
+    "Indiana Pacers: Ben Sheppard: Out - Knee"
    ],
    "dt": {
-    "h": "JJ Redick",
-    "a": "Nick Nurse"
+    "h": "Will Hardy",
+    "a": "Rick Carlisle"
    },
-   "modelo": {
-    "prob": {
-     "h": 57.3,
-     "a": 42.7
-    },
-    "margen_local": 5.9,
-    "total_esperado": 226.1,
-    "fuente": "mercado 65% + modelo 35%",
-    "prob_modelo_puro": {
-     "h": 68.9,
-     "a": 31.1
-    }
-   },
-   "libre": false,
-   "tiene_ia": true,
-   "res": {
-    "h": 104,
-    "a": 126,
-    "estado": "post",
-    "detalle": "Final",
-    "reloj": "",
-    "periodo": null,
-    "wp": 0.0,
-    "corners": null,
-    "tarjetas": null
-   },
-   "check": {
-    "ganador": false,
-    "marcador": false,
-    "mercados": [
-     true,
-     false
-    ],
-    "pick": true,
-    "opciones": [
-     true,
-     true,
-     true,
-     false,
-     false,
-     true,
-     false
-    ]
-   },
-   "vip": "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"
+   "libre": false
   },
   {
-   "eid": "mlb-850260",
+   "eid": "mlb-869877",
+   "sport": "beisbol",
+   "league": "LVBP Venezuela",
+   "nota": null,
+   "ruta": "mlbapi",
+   "fuente": "mlbapi",
+   "inicio": "2026-12-26T19:00:00-03:00",
+   "time": "19:00",
+   "home": "Caribes de Anzoategui",
+   "away": "Bravos de Margarita",
+   "logo": {
+    "h": "https://www.mlbstatic.com/team-logos/694.svg",
+    "a": "https://www.mlbstatic.com/team-logos/697.svg"
+   },
+   "rec": {
+    "h": "22-31",
+    "a": "20-33"
+   },
+   "estado": "Scheduled",
+   "abridores": {
+    "h": null,
+    "a": null
+   },
+   "abridores_id": {
+    "h": null,
+    "a": null
+   },
+   "temporada": "2026",
+   "mlb_sid": 17,
+   "venue_id": 3030,
+   "p": null,
+   "cuotas": null,
+   "injuries": [],
+   "form": {},
+   "libre": false
+  },
+  {
+   "eid": "mlb-869885",
+   "sport": "beisbol",
+   "league": "LVBP Venezuela",
+   "nota": null,
+   "ruta": "mlbapi",
+   "fuente": "mlbapi",
+   "inicio": "2026-12-26T19:00:00-03:00",
+   "time": "19:00",
+   "home": "Cardenales de Lara",
+   "away": "Tiburones de La Guaira",
+   "logo": {
+    "h": "https://www.mlbstatic.com/team-logos/693.svg",
+    "a": "https://www.mlbstatic.com/team-logos/698.svg"
+   },
+   "rec": {
+    "h": "32-22",
+    "a": "28-26"
+   },
+   "estado": "Scheduled",
+   "abridores": {
+    "h": null,
+    "a": null
+   },
+   "abridores_id": {
+    "h": null,
+    "a": null
+   },
+   "temporada": "2026",
+   "mlb_sid": 17,
+   "venue_id": 3032,
+   "p": null,
+   "cuotas": null,
+   "injuries": [],
+   "form": {},
+   "libre": false
+  },
+  {
+   "eid": "401874420",
+   "sport": "americano",
+   "league": "NCAA Football",
+   "ruta": "football/college-football",
+   "inicio": "2026-12-26T19:30:00-03:00",
+   "time": "19:30",
+   "home": "Central Michigan Chippewas",
+   "away": "Marshall Thundering Herd",
+   "logo": {
+    "h": "https://a.espncdn.com/i/teamlogos/ncaa/500/2117.png",
+    "a": "https://a.espncdn.com/i/teamlogos/ncaa/500/276.png"
+   },
+   "tid": {
+    "h": "2117",
+    "a": "276"
+   },
+   "rec": {
+    "h": "6-6",
+    "a": "7-5"
+   },
+   "estado": "Scheduled",
+   "p": {
+    "h": 53.4,
+    "a": 46.6
+   },
+   "cuotas": "Hándicap: MRSH -3.5 (el favorito da puntos con signo menos) · Total: 44.5 (DraftKings)",
+   "casa": {
+    "fav": "a",
+    "linea": 3.5,
+    "total": 44.5
+   },
+   "sede": {
+    "estadio": "Hancock Whitney Stadium",
+    "ciudad": "Mobile",
+    "pais": "USA",
+    "interior": false
+   },
+   "form": {
+    "Central Michigan Chippewas": "PGGPG",
+    "Marshall Thundering Herd": "GPPGG"
+   },
+   "injuries": [],
+   "dt": {
+    "h": "Matt Drinkall",
+    "a": "Tony Gibson"
+   },
+   "libre": false
+  },
+  {
+   "eid": "401910190",
+   "sport": "basquet",
+   "league": "NBA",
+   "ruta": "basketball/nba",
+   "inicio": "2026-12-26T20:00:00-03:00",
+   "time": "20:00",
+   "home": "Brooklyn Nets",
+   "away": "New Orleans Pelicans",
+   "logo": {
+    "h": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/bkn.png",
+    "a": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/no.png"
+   },
+   "tid": {
+    "h": "17",
+    "a": "3"
+   },
+   "rec": {
+    "h": "11-19",
+    "a": "8-24"
+   },
+   "estado": "Scheduled",
+   "p": {
+    "h": 58.5,
+    "a": 41.5
+   },
+   "cuotas": "Hándicap: BKN -2.5 (el favorito da puntos con signo menos) · Total: 225.5 (DraftKings)",
+   "casa": {
+    "fav": "h",
+    "linea": 2.5,
+    "total": 225.5
+   },
+   "sede": {
+    "estadio": "Barclays Center",
+    "ciudad": "Brooklyn",
+    "pais": null,
+    "interior": false
+   },
+   "form": {
+    "Brooklyn Nets": "PPGGP",
+    "New Orleans Pelicans": "PPPPP"
+   },
+   "injuries": [
+    "Brooklyn Nets: Nolan Traore: Out - Hamstring",
+    "New Orleans Pelicans: Karlo Matkovic: Out - Achilles",
+    "New Orleans Pelicans: Bennedict Mathurin: Out - Foot"
+   ],
+   "dt": {
+    "h": "Jordi Fernandez",
+    "a": "Jamahl Mosley"
+   },
+   "libre": false
+  },
+  {
+   "eid": "401892994",
+   "sport": "hockey",
+   "league": "NHL",
+   "ruta": "hockey/nhl",
+   "inicio": "2026-12-26T20:00:00-03:00",
+   "time": "20:00",
+   "home": "Florida Panthers",
+   "away": "Tampa Bay Lightning",
+   "logo": {
+    "h": "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/fla.png",
+    "a": "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/tb.png"
+   },
+   "tid": {
+    "h": "26",
+    "a": "20"
+   },
+   "rec": {
+    "h": "21-11-5",
+    "a": "20-12-5"
+   },
+   "estado": "Scheduled",
+   "p": null,
+   "cuotas": "Cuota del favorito (americana, NO es hándicap): FLA -125 · Total: 5.5 (DraftKings)",
+   "casa": {
+    "total": 5.5
+   },
+   "sede": {
+    "estadio": "Amerant Bank Arena",
+    "ciudad": "Sunrise",
+    "pais": "USA",
+    "interior": false
+   },
+   "form": {
+    "Florida Panthers": "GPPGP",
+    "Tampa Bay Lightning": "PGGPP"
+   },
+   "injuries": [
+    "Florida Panthers: Jonah Gadjovich: Injured Reserve - Neck",
+    "Tampa Bay Lightning: Brandon Hagel: Injured Reserve - Lower Body",
+    "Tampa Bay Lightning: Yanni Gourde: Out - Lower Body",
+    "Tampa Bay Lightning: Emil Lilleberg: Injured Reserve - Lower Body",
+    "Tampa Bay Lightning: Pontus Holmberg: Injured Reserve - Lower Body",
+    "Tampa Bay Lightning: Conor Geekie: Injured Reserve - Shoulder"
+   ],
+   "dt": {
+    "h": "Paul Maurice",
+    "a": "Jon Cooper"
+   },
+   "libre": false
+  },
+  {
+   "eid": "mlb-871981",
+   "sport": "beisbol",
+   "league": "LBPRC Puerto Rico",
+   "nota": null,
+   "ruta": "mlbapi",
+   "fuente": "mlbapi",
+   "inicio": "2026-12-26T20:21:00-03:00",
+   "time": "20:21",
+   "home": "Gigantes de Carolina",
+   "away": "Criollos de Caguas",
+   "logo": {
+    "h": "https://www.mlbstatic.com/team-logos/687.svg",
+    "a": "https://www.mlbstatic.com/team-logos/686.svg"
+   },
+   "rec": {
+    "h": "24-12",
+    "a": "20-16"
+   },
+   "estado": "Scheduled",
+   "abridores": {
+    "h": null,
+    "a": null
+   },
+   "abridores_id": {
+    "h": null,
+    "a": null
+   },
+   "temporada": "2026",
+   "mlb_sid": 17,
+   "venue_id": 3122,
+   "p": null,
+   "cuotas": null,
+   "injuries": [],
+   "form": {},
+   "libre": false
+  },
+  {
+   "eid": "mlb-871977",
+   "sport": "beisbol",
+   "league": "LBPRC Puerto Rico",
+   "nota": null,
+   "ruta": "mlbapi",
+   "fuente": "mlbapi",
+   "inicio": "2026-12-26T20:21:00-03:00",
+   "time": "20:21",
+   "home": "Cangrejeros de Santurce",
+   "away": "Senadores de San Juan",
+   "logo": {
+    "h": "https://www.mlbstatic.com/team-logos/685.svg",
+    "a": "https://www.mlbstatic.com/team-logos/4087.svg"
+   },
+   "rec": {
+    "h": "14-22",
+    "a": "9-27"
+   },
+   "estado": "Scheduled",
+   "abridores": {
+    "h": null,
+    "a": null
+   },
+   "abridores_id": {
+    "h": null,
+    "a": null
+   },
+   "temporada": "2026",
+   "mlb_sid": 17,
+   "venue_id": 2535,
+   "p": null,
+   "cuotas": null,
+   "injuries": [],
+   "form": {},
+   "libre": false
+  },
+  {
+   "eid": "401910191",
+   "sport": "basquet",
+   "league": "NBA",
+   "ruta": "basketball/nba",
+   "inicio": "2026-12-26T21:00:00-03:00",
+   "time": "21:00",
+   "home": "Orlando Magic",
+   "away": "Toronto Raptors",
+   "logo": {
+    "h": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/orl.png",
+    "a": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/tor.png"
+   },
+   "tid": {
+    "h": "19",
+    "a": "28"
+   },
+   "rec": {
+    "h": "15-14",
+    "a": "12-18"
+   },
+   "estado": "Scheduled",
+   "p": {
+    "h": 59.0,
+    "a": 41.0
+   },
+   "cuotas": "Hándicap: ORL -3.5 (el favorito da puntos con signo menos) · Total: 216.5 (DraftKings)",
+   "casa": {
+    "fav": "h",
+    "linea": 3.5,
+    "total": 216.5
+   },
+   "sede": {
+    "estadio": "Kia Center",
+    "ciudad": "Orlando",
+    "pais": null,
+    "interior": false
+   },
+   "form": {
+    "Orlando Magic": "PGPGP",
+    "Toronto Raptors": "PGGPP"
+   },
+   "injuries": [
+    "Orlando Magic: Jase Richardson: Day-To-Day - Concussion",
+    "Orlando Magic: Franz Wagner: Out - Ankle (JUGADOR CLAVE)",
+    "Orlando Magic: Paolo Banchero: Out - Ankle",
+    "Orlando Magic: Goga Bitadze: Out - Pectoral",
+    "Orlando Magic: Noah Penda: Out - Hamstring",
+    "Toronto Raptors: Jamison Battle: Day-To-Day - Ankle",
+    "Toronto Raptors: Jakob Poeltl: Out - Oblique (JUGADOR CLAVE)",
+    "Toronto Raptors: Trayce Jackson-Davis: Out - Ankle",
+    "Toronto Raptors: Scottie Barnes: Out - Knee (JUGADOR CLAVE)",
+    "Toronto Raptors: Kawhi Leonard: Out - Knee"
+   ],
+   "dt": {
+    "h": "Sean Sweeney",
+    "a": "Darko Rajakovic"
+   },
+   "libre": false
+  },
+  {
+   "eid": "401892995",
+   "sport": "hockey",
+   "league": "NHL",
+   "ruta": "hockey/nhl",
+   "inicio": "2026-12-26T21:00:00-03:00",
+   "time": "21:00",
+   "home": "Boston Bruins",
+   "away": "New York Islanders",
+   "logo": {
+    "h": "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/bos.png",
+    "a": "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/nyi.png"
+   },
+   "tid": {
+    "h": "1",
+    "a": "12"
+   },
+   "rec": {
+    "h": "19-17-1",
+    "a": "18-12-7"
+   },
+   "estado": "Scheduled",
+   "p": null,
+   "cuotas": "Cuota del favorito (americana, NO es hándicap): BOS -130 · Total: 6.5 (DraftKings)",
+   "casa": {
+    "total": 6.5
+   },
+   "sede": {
+    "estadio": "TD Garden",
+    "ciudad": "Boston",
+    "pais": "USA",
+    "interior": false
+   },
+   "form": {
+    "Boston Bruins": "GPPPP",
+    "New York Islanders": "GPGGG"
+   },
+   "injuries": [
+    "Boston Bruins: Will Borgen: Day-To-Day - Undisclosed",
+    "Boston Bruins: Hampus Lindholm: Injured Reserve - Upper Body",
+    "Boston Bruins: Nikita Zadorov: Injured Reserve - Forearm",
+    "Boston Bruins: Elias Lindholm: Injured Reserve - Wrist",
+    "New York Islanders: Ilya Sorokin: Day-To-Day - Lower Body",
+    "New York Islanders: Bo Horvat: Injured Reserve - Lower Body",
+    "New York Islanders: Mitchell Chaffee: Out - Lower Body",
+    "New York Islanders: Ryan Pulock: Injured Reserve - Shoulder",
+    "New York Islanders: Anthony Duclair: Injured Reserve - Lower Body"
+   ],
+   "dt": {
+    "h": "Marco Sturm",
+    "a": "Pete DeBoer"
+   },
+   "libre": false
+  },
+  {
+   "eid": "401892996",
+   "sport": "hockey",
+   "league": "NHL",
+   "ruta": "hockey/nhl",
+   "inicio": "2026-12-26T21:00:00-03:00",
+   "time": "21:00",
+   "home": "Buffalo Sabres",
+   "away": "New Jersey Devils",
+   "logo": {
+    "h": "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/buf.png",
+    "a": "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/nj.png"
+   },
+   "tid": {
+    "h": "2",
+    "a": "11"
+   },
+   "rec": {
+    "h": "19-13-5",
+    "a": "27-11-0"
+   },
+   "estado": "Scheduled",
+   "p": null,
+   "cuotas": "Cuota del favorito (americana, NO es hándicap): NJ -142 · Total: 6.5 (DraftKings)",
+   "casa": {
+    "total": 6.5
+   },
+   "sede": {
+    "estadio": "KeyBank Center",
+    "ciudad": "Buffalo",
+    "pais": "USA",
+    "interior": false
+   },
+   "form": {
+    "Buffalo Sabres": "GGGGG",
+    "New Jersey Devils": "PGGPP"
+   },
+   "injuries": [
+    "Buffalo Sabres: Jiri Kulich: Day-To-Day - Lower Body",
+    "Buffalo Sabres: Ukko-Pekka Luukkonen: Day-To-Day - Lower Body",
+    "Buffalo Sabres: Jason Zucker: Injured Reserve - Upper Body",
+    "Buffalo Sabres: Mattias Samuelsson: Injured Reserve - Lower Body",
+    "Buffalo Sabres: Noah Ostlund: Injured Reserve - Lower Body",
+    "New Jersey Devils: Brett Pesce: Injured Reserve - Neck",
+    "New Jersey Devils: Johnathan Kovacevic: Injured Reserve - Ankle"
+   ],
+   "dt": {
+    "h": "Lindy Ruff",
+    "a": "Sheldon Keefe"
+   },
+   "libre": false
+  },
+  {
+   "eid": "401892997",
+   "sport": "hockey",
+   "league": "NHL",
+   "ruta": "hockey/nhl",
+   "inicio": "2026-12-26T21:00:00-03:00",
+   "time": "21:00",
+   "home": "Montreal Canadiens",
+   "away": "Toronto Maple Leafs",
+   "logo": {
+    "h": "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/mtl.png",
+    "a": "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/tor.png"
+   },
+   "tid": {
+    "h": "10",
+    "a": "21"
+   },
+   "rec": {
+    "h": "18-12-8",
+    "a": "12-21-6"
+   },
+   "estado": "Scheduled",
+   "p": null,
+   "cuotas": "Cuota del favorito (americana, NO es hándicap): MTL -185 · Total: 6.5 (DraftKings)",
+   "casa": {
+    "total": 6.5
+   },
+   "sede": {
+    "estadio": "Bell Centre",
+    "ciudad": "Montreal",
+    "pais": "Canada",
+    "interior": false
+   },
+   "form": {
+    "Montreal Canadiens": "GGPGP",
+    "Toronto Maple Leafs": "PPPPP"
+   },
+   "injuries": [
+    "Montreal Canadiens: Ivan Demidov: Day-To-Day - Undisclosed",
+    "Montreal Canadiens: Kaiden Guhle: Injured Reserve - Upper Body",
+    "Toronto Maple Leafs: Chris Tanev: Injured Reserve - Lower Body",
+    "Toronto Maple Leafs: Miles Wood: Injured Reserve - Undisclosed",
+    "Toronto Maple Leafs: Marshall Rifai: Injured Reserve - Lower Body",
+    "Toronto Maple Leafs: Max Domi: Injured Reserve - Back",
+    "Toronto Maple Leafs: Elvis Merzlikins: Injured Reserve - Shoulder"
+   ],
+   "dt": {
+    "h": "Martin St. Louis",
+    "a": "Jim Hiller"
+   },
+   "libre": false
+  },
+  {
+   "eid": "401892999",
+   "sport": "hockey",
+   "league": "NHL",
+   "ruta": "hockey/nhl",
+   "inicio": "2026-12-26T21:00:00-03:00",
+   "time": "21:00",
+   "home": "Carolina Hurricanes",
+   "away": "Pittsburgh Penguins",
+   "logo": {
+    "h": "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/car.png",
+    "a": "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/pit.png"
+   },
+   "tid": {
+    "h": "7",
+    "a": "16"
+   },
+   "rec": {
+    "h": "27-6-3",
+    "a": "15-19-3"
+   },
+   "estado": "Scheduled",
+   "p": null,
+   "cuotas": "Cuota del favorito (americana, NO es hándicap): CAR -345 · Total: 6.5 (DraftKings)",
+   "casa": {
+    "total": 6.5
+   },
+   "sede": {
+    "estadio": "Lenovo Center",
+    "ciudad": "Raleigh",
+    "pais": "USA",
+    "interior": false
+   },
+   "form": {
+    "Carolina Hurricanes": "GGPGP",
+    "Pittsburgh Penguins": "GGPGP"
+   },
+   "injuries": [
+    "Pittsburgh Penguins: Evgeni Malkin: Day-To-Day - Upper Body",
+    "Pittsburgh Penguins: Samuel Girard: Day-To-Day - Lower Body",
+    "Pittsburgh Penguins: Rickard Rakell: Injured Reserve - Upper Body",
+    "Pittsburgh Penguins: Blake Lizotte: Injured Reserve - Lower Body",
+    "Pittsburgh Penguins: Owen Pickering: Out - Shoulder"
+   ],
+   "dt": {
+    "h": "Rod Brind'Amour",
+    "a": "Dan Muse"
+   },
+   "libre": false
+  },
+  {
+   "eid": "401893000",
+   "sport": "hockey",
+   "league": "NHL",
+   "ruta": "hockey/nhl",
+   "inicio": "2026-12-26T21:00:00-03:00",
+   "time": "21:00",
+   "home": "Nashville Predators",
+   "away": "Detroit Red Wings",
+   "logo": {
+    "h": "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/nsh.png",
+    "a": "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/det.png"
+   },
+   "tid": {
+    "h": "27",
+    "a": "5"
+   },
+   "rec": {
+    "h": "19-10-8",
+    "a": "14-18-5"
+   },
+   "estado": "Scheduled",
+   "p": null,
+   "cuotas": "Cuota del favorito (americana, NO es hándicap): NSH -148 · Total: 5.5 (DraftKings)",
+   "casa": {
+    "total": 5.5
+   },
+   "sede": {
+    "estadio": "Bridgestone Arena",
+    "ciudad": "Nashville",
+    "pais": "USA",
+    "interior": false
+   },
+   "form": {
+    "Nashville Predators": "GPGGP",
+    "Detroit Red Wings": "GGPGG"
+   },
+   "injuries": [
+    "Detroit Red Wings: Ben Chiarot: Day-To-Day - Upper Body",
+    "Detroit Red Wings: Sam Montembeault: Injured Reserve - Lower Body",
+    "Detroit Red Wings: Mason Appleton: Injured Reserve - Undisclosed"
+   ],
+   "dt": {
+    "h": "Andrew Brunette",
+    "a": "Todd McLellan"
+   },
+   "libre": false
+  },
+  {
+   "eid": "401893001",
+   "sport": "hockey",
+   "league": "NHL",
+   "ruta": "hockey/nhl",
+   "inicio": "2026-12-26T21:00:00-03:00",
+   "time": "21:00",
+   "home": "Minnesota Wild",
+   "away": "Winnipeg Jets",
+   "logo": {
+    "h": "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/min.png",
+    "a": "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/wpg.png"
+   },
+   "tid": {
+    "h": "30",
+    "a": "28"
+   },
+   "rec": {
+    "h": "24-8-7",
+    "a": "19-15-5"
+   },
+   "estado": "Scheduled",
+   "p": null,
+   "cuotas": "Cuota del favorito (americana, NO es hándicap): MIN -205 · Total: 6.5 (DraftKings)",
+   "casa": {
+    "total": 6.5
+   },
+   "sede": {
+    "estadio": "Grand Casino Arena",
+    "ciudad": "Saint Paul",
+    "pais": "USA",
+    "interior": false
+   },
+   "form": {
+    "Minnesota Wild": "GGGPP",
+    "Winnipeg Jets": "PGGPG"
+   },
+   "injuries": [
+    "Minnesota Wild: Yakov Trenin: Injured Reserve - Lower Body",
+    "Winnipeg Jets: Nico Daws: Injured Reserve - Undisclosed",
+    "Winnipeg Jets: Gabriel Vilardi: Injured Reserve - Undisclosed",
+    "Winnipeg Jets: Elias Salomonsson: Day-To-Day - Lower Body",
+    "Winnipeg Jets: Dylan DeMelo: Injured Reserve - Lower Body",
+    "Winnipeg Jets: Nick Bjugstad: Injured Reserve - Pectoral"
+   ],
+   "dt": {
+    "h": "John Hynes",
+    "a": "Scott Arniel"
+   },
+   "libre": false
+  },
+  {
+   "eid": "mlb-850257",
+   "sport": "beisbol",
+   "league": "Liga Mexicana del Pacífico",
+   "nota": "Doble cartelera · Juego 1",
+   "ruta": "mlbapi",
+   "fuente": "mlbapi",
+   "inicio": "2026-12-26T21:00:00-03:00",
+   "time": "21:00",
+   "home": "Aguilas de Mexicali",
+   "away": "Yaquis de Obregon",
+   "logo": {
+    "h": "https://www.mlbstatic.com/team-logos/673.svg",
+    "a": "https://www.mlbstatic.com/team-logos/680.svg"
+   },
+   "rec": {
+    "h": "36-26",
+    "a": "31-29"
+   },
+   "estado": "Scheduled",
+   "abridores": {
+    "h": null,
+    "a": null
+   },
+   "abridores_id": {
+    "h": null,
+    "a": null
+   },
+   "temporada": "2026",
+   "mlb_sid": 17,
+   "venue_id": 3076,
+   "p": null,
+   "cuotas": null,
+   "injuries": [],
+   "form": {},
+   "libre": false
+  },
+  {
+   "eid": "mlb-869879",
+   "sport": "beisbol",
+   "league": "LVBP Venezuela",
+   "nota": null,
+   "ruta": "mlbapi",
+   "fuente": "mlbapi",
+   "inicio": "2026-12-26T21:00:00-03:00",
+   "time": "21:00",
+   "home": "Aguilas del Zulia",
+   "away": "Leones del Caracas",
+   "logo": {
+    "h": "https://www.mlbstatic.com/team-logos/692.svg",
+    "a": "https://www.mlbstatic.com/team-logos/695.svg"
+   },
+   "rec": {
+    "h": "27-27",
+    "a": "31-23"
+   },
+   "estado": "Scheduled",
+   "abridores": {
+    "h": null,
+    "a": null
+   },
+   "abridores_id": {
+    "h": null,
+    "a": null
+   },
+   "temporada": "2026",
+   "mlb_sid": 17,
+   "venue_id": 3031,
+   "p": null,
+   "cuotas": null,
+   "injuries": [],
+   "form": {},
+   "libre": false
+  },
+  {
+   "eid": "mlb-850252",
    "sport": "beisbol",
    "league": "Liga Mexicana del Pacífico",
    "nota": null,
    "ruta": "mlbapi",
    "fuente": "mlbapi",
-   "inicio": "2026-12-25T21:00:00-03:00",
+   "inicio": "2026-12-26T21:00:00-03:00",
    "time": "21:00",
    "home": "Venados de Mazatlan",
    "away": "Algodoneros de Guasave",
@@ -524,8 +3050,8 @@
     "a": "https://www.mlbstatic.com/team-logos/5482.svg"
    },
    "rec": {
-    "h": "21-36",
-    "a": "35-24"
+    "h": "22-36",
+    "a": "35-25"
    },
    "estado": "Scheduled",
    "abridores": {
@@ -543,183 +3069,26 @@
    "cuotas": null,
    "injuries": [],
    "form": {},
-   "modelo": {
-    "prob": {
-     "h": 44.4,
-     "a": 55.6
-    },
-    "esperado": {
-     "h": 4.79,
-     "a": 5.53
-    },
-    "marcador": "4-5",
-    "total_esperado": 10.3,
-    "fuente": "modelo matemático (sin cuotas)",
-    "prob_modelo_puro": {
-     "h": 44.4,
-     "a": 55.6
-    }
-   },
-   "libre": false,
-   "tiene_ia": true,
-   "pb": {
-    "h": 42.0,
-    "a": 58.0
-   },
-   "res": {
-    "h": 7,
-    "a": 2,
-    "estado": "post",
-    "detalle": "Final",
-    "corners": null,
-    "tarjetas": null
-   },
-   "check": {
-    "ganador": false,
-    "marcador": false,
-    "mercados": [
-     true,
-     false
-    ],
-    "pick": true,
-    "opciones": [
-     true,
-     true,
-     false,
-     true,
-     false
-    ]
-   },
-   "vip": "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"
+   "libre": false
   },
   {
-   "eid": "401909100",
-   "sport": "basquet",
-   "league": "NBA",
-   "ruta": "basketball/nba",
-   "inicio": "2026-12-25T22:00:00-03:00",
-   "time": "22:00",
-   "home": "Minnesota Timberwolves",
-   "away": "Oklahoma City Thunder",
-   "logo": {
-    "h": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/min.png",
-    "a": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/okc.png"
-   },
-   "tid": {
-    "h": "16",
-    "a": "25"
-   },
-   "rec": {
-    "h": "21-10",
-    "a": "16-14"
-   },
-   "estado": "Scheduled",
-   "p": {
-    "h": 63.5,
-    "a": 36.5
-   },
-   "cuotas": "Hándicap: MIN -4.5 (el favorito da puntos con signo menos) · Total: 223.5 (Draft Kings)",
-   "casa": {
-    "fav": "h",
-    "linea": 4.5,
-    "total": 223.5
-   },
-   "sede": {
-    "estadio": "Target Center",
-    "ciudad": "Minneapolis",
-    "pais": null,
-    "interior": false
-   },
-   "form": {
-    "Minnesota Timberwolves": "GPPPG",
-    "Oklahoma City Thunder": "GPGPG"
-   },
-   "injuries": [
-    "Minnesota Timberwolves: Jonathan Kuminga: Out - Foot",
-    "Minnesota Timberwolves: Donte DiVincenzo: Out - Achilles",
-    "Minnesota Timberwolves: Terrence Shannon Jr.: Out - Wrist",
-    "Minnesota Timberwolves: Bones Hyland: Out - Ankle",
-    "Minnesota Timberwolves: Joan Beringer: Out - Knee",
-    "Oklahoma City Thunder: Jaylin Williams: Out - Illness",
-    "Oklahoma City Thunder: Ajay Mitchell: Out - Knee",
-    "Oklahoma City Thunder: Jalen Williams: Out - Leg",
-    "Oklahoma City Thunder: Thomas Sorber: Out - Knee",
-    "Oklahoma City Thunder: Cason Wallace: Out - Shoulder"
-   ],
-   "dt": {
-    "h": "Chris Finch",
-    "a": "Mark Daigneault"
-   },
-   "modelo": {
-    "prob": {
-     "h": 64.3,
-     "a": 35.7
-    },
-    "margen_local": 4.8,
-    "total_esperado": 224.0,
-    "fuente": "mercado 65% + modelo 35%",
-    "prob_modelo_puro": {
-     "h": 65.7,
-     "a": 34.3
-    }
-   },
-   "libre": false,
-   "tiene_ia": true,
-   "res": {
-    "h": 107,
-    "a": 114,
-    "estado": "post",
-    "detalle": "Final",
-    "reloj": "",
-    "periodo": null,
-    "wp": 0.0,
-    "corners": null,
-    "tarjetas": null
-   },
-   "check": {
-    "ganador": false,
-    "marcador": false,
-    "mercados": [
-     true,
-     false,
-     true
-    ],
-    "pick": true,
-    "opciones": [
-     true,
-     true,
-     false,
-     true,
-     true,
-     true,
-     false,
-     true,
-     false,
-     false,
-     true,
-     true
-    ]
-   },
-   "vip": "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"
-  },
-  {
-   "eid": "mlb-850256",
+   "eid": "mlb-850258",
    "sport": "beisbol",
    "league": "Liga Mexicana del Pacífico",
-   "nota": null,
+   "nota": "Doble cartelera · Juego 2 (empieza al terminar el juego 1)",
    "ruta": "mlbapi",
    "fuente": "mlbapi",
-   "inicio": "2026-12-25T22:00:00-03:00",
-   "time": "22:00",
-   "home": "Caneros de los Mochis",
-   "away": "Tomateros de Culiacan",
+   "inicio": "2026-12-26T21:05:00-03:00",
+   "time": "21:05",
+   "home": "Aguilas de Mexicali",
+   "away": "Yaquis de Obregon",
    "logo": {
-    "h": "https://www.mlbstatic.com/team-logos/675.svg",
-    "a": "https://www.mlbstatic.com/team-logos/678.svg"
+    "h": "https://www.mlbstatic.com/team-logos/673.svg",
+    "a": "https://www.mlbstatic.com/team-logos/680.svg"
    },
    "rec": {
     "h": "36-26",
-    "a": "35-26"
+    "a": "31-29"
    },
    "estado": "Scheduled",
    "abridores": {
@@ -732,262 +3101,296 @@
    },
    "temporada": "2026",
    "mlb_sid": 17,
-   "venue_id": 3074,
+   "venue_id": 3076,
    "p": null,
    "cuotas": null,
    "injuries": [],
    "form": {},
-   "modelo": {
-    "prob": {
-     "h": 48.9,
-     "a": 51.1
-    },
-    "esperado": {
-     "h": 5.21,
-     "a": 5.38
-    },
-    "marcador": "5-5",
-    "total_esperado": 10.6,
-    "fuente": "modelo matemático (sin cuotas)",
-    "prob_modelo_puro": {
-     "h": 48.9,
-     "a": 51.1
-    }
-   },
-   "libre": false,
-   "tiene_ia": true,
-   "pb": {
-    "h": 47.5,
-    "a": 52.5
-   },
-   "res": {
-    "h": 7,
-    "a": 8,
-    "estado": "post",
-    "detalle": "Final",
-    "corners": null,
-    "tarjetas": null
-   },
-   "check": {
-    "ganador": true,
-    "marcador": false,
-    "mercados": [
-     true,
-     true,
-     false
-    ],
-    "pick": false,
-    "opciones": [
-     true,
-     false,
-     true,
-     true,
-     true
-    ]
-   },
-   "vip": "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"
+   "libre": false
   },
   {
-   "eid": "mlb-850267",
-   "sport": "beisbol",
-   "league": "Liga Mexicana del Pacífico",
-   "nota": null,
-   "ruta": "mlbapi",
-   "fuente": "mlbapi",
-   "inicio": "2026-12-25T22:00:00-03:00",
-   "time": "22:00",
-   "home": "Jaguares de Nayarit",
-   "away": "Charros de Jalisco",
-   "logo": {
-    "h": "https://www.mlbstatic.com/team-logos/6483.svg",
-    "a": "https://www.mlbstatic.com/team-logos/674.svg"
-   },
-   "rec": {
-    "h": "22-38",
-    "a": "30-32"
-   },
-   "estado": "Scheduled",
-   "abridores": {
-    "h": null,
-    "a": null
-   },
-   "abridores_id": {
-    "h": null,
-    "a": null
-   },
-   "temporada": "2026",
-   "mlb_sid": 17,
-   "venue_id": 7260,
-   "p": null,
-   "cuotas": null,
-   "injuries": [],
-   "form": {},
-   "modelo": {
-    "prob": {
-     "h": 50.1,
-     "a": 49.9
-    },
-    "esperado": {
-     "h": 5.61,
-     "a": 5.62
-    },
-    "marcador": "5-5",
-    "total_esperado": 11.2,
-    "fuente": "modelo matemático (sin cuotas)",
-    "prob_modelo_puro": {
-     "h": 50.1,
-     "a": 49.9
-    }
-   },
-   "libre": false,
-   "tiene_ia": true,
-   "pb": {
-    "h": 48.5,
-    "a": 51.5
-   },
-   "res": {
-    "h": 0,
-    "a": 4,
-    "estado": "post",
-    "detalle": "Final",
-    "corners": null,
-    "tarjetas": null
-   },
-   "check": {
-    "ganador": true,
-    "marcador": false,
-    "mercados": [
-     false,
-     true
-    ],
-    "pick": true,
-    "opciones": [
-     false,
-     true,
-     false,
-     false,
-     false,
-     true
-    ]
-   },
-   "vip": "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"
-  },
-  {
-   "eid": "401873143",
+   "eid": "401874422",
    "sport": "americano",
-   "league": "NFL",
-   "ruta": "football/nfl",
-   "inicio": "2026-12-25T22:15:00-03:00",
-   "time": "22:15",
-   "home": "Seattle Seahawks",
-   "away": "Los Angeles Rams",
+   "league": "NCAA Football",
+   "ruta": "football/college-football",
+   "inicio": "2026-12-26T21:30:00-03:00",
+   "time": "21:30",
+   "home": "UCF Knights",
+   "away": "Minnesota Golden Gophers",
    "logo": {
-    "h": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/sea.png",
-    "a": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/lar.png"
+    "h": "https://a.espncdn.com/i/teamlogos/ncaa/500/2116.png",
+    "a": "https://a.espncdn.com/i/teamlogos/ncaa/500/135.png"
    },
    "tid": {
-    "h": "26",
-    "a": "14"
+    "h": "2116",
+    "a": "135"
    },
    "rec": {
-    "h": "9-5",
-    "a": "8-6"
+    "h": "6-6",
+    "a": "6-6"
    },
    "estado": "Scheduled",
    "p": {
-    "h": 54.8,
-    "a": 44.8
+    "h": 54.6,
+    "a": 45.4
    },
-   "cuotas": "Hándicap: SEA -4.5 (el favorito da puntos con signo menos) · Total: 38.5 (Draft Kings)",
+   "cuotas": "Hándicap: UCF -3.5 (el favorito da puntos con signo menos) · Total: 41.5 (DraftKings)",
    "casa": {
     "fav": "h",
-    "linea": 4.5,
-    "total": 38.5
+    "linea": 3.5,
+    "total": 41.5
    },
    "sede": {
-    "estadio": "Lumen Field",
-    "ciudad": "Seattle",
+    "estadio": "Mountain America Stadium",
+    "ciudad": "Tempe",
     "pais": "USA",
     "interior": false
    },
    "form": {
-    "Seattle Seahawks": "GPGGG",
-    "Los Angeles Rams": "GGPPG"
+    "UCF Knights": "PGPGP",
+    "Minnesota Golden Gophers": "PPPGP"
    },
-   "injuries": [
-    "Seattle Seahawks: Julian Neal: Injured Reserve - Hamstring",
-    "Seattle Seahawks: Josh Jobe: Out - Knee - MCL",
-    "Seattle Seahawks: Zach Charbonnet: Out - Concussion",
-    "Seattle Seahawks: Irv Charles: Questionable - Ribs",
-    "Seattle Seahawks: George Holani: Injured Reserve - Knee - MCL",
-    "Los Angeles Rams: Omar Speights: Out - Knee - MCL",
-    "Los Angeles Rams: Myles Garrett: Questionable - Knee",
-    "Los Angeles Rams: Davante Adams: Injured Reserve - Hamstring",
-    "Los Angeles Rams: Warren McClendon Jr.: Injured Reserve - Triceps",
-    "Los Angeles Rams: Puka Nacua: Injured Reserve - Knee - MCL (JUGADOR CLAVE)"
-   ],
+   "injuries": [],
    "dt": {
-    "h": "Mike Macdonald",
-    "a": "Sean McVay"
+    "h": "Scott Frost",
+    "a": "P.J. Fleck"
    },
-   "modelo": {
-    "prob": {
-     "h": 56.9,
-     "a": 43.1
-    },
-    "margen_local": 3.5,
-    "total_esperado": 41.6,
-    "fuente": "mercado 65% + modelo 35%",
-    "prob_modelo_puro": {
-     "h": 60.3,
-     "a": 39.7
-    }
-   },
-   "libre": false,
-   "tiene_ia": true,
-   "res": {
-    "h": 20,
-    "a": 13,
-    "estado": "post",
-    "detalle": "Final",
-    "reloj": "",
-    "periodo": null,
-    "wp": 1.0,
-    "corners": null,
-    "tarjetas": null
-   },
-   "check": {
-    "ganador": true,
-    "marcador": false,
-    "mercados": [
-     false,
-     true,
-     true
-    ],
-    "pick": true,
-    "opciones": [
-     true,
-     false,
-     true,
-     true,
-     false,
-     true,
-     true,
-     false,
-     true
-    ]
-   },
-   "vip": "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"
+   "libre": false
   },
   {
-   "eid": "mlb-850262",
+   "eid": "401910192",
+   "sport": "basquet",
+   "league": "NBA",
+   "ruta": "basketball/nba",
+   "inicio": "2026-12-26T22:00:00-03:00",
+   "time": "22:00",
+   "home": "Chicago Bulls",
+   "away": "Detroit Pistons",
+   "logo": {
+    "h": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/chi.png",
+    "a": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/det.png"
+   },
+   "tid": {
+    "h": "4",
+    "a": "8"
+   },
+   "rec": {
+    "h": "13-17",
+    "a": "17-13"
+   },
+   "estado": "Scheduled",
+   "p": {
+    "h": 37.9,
+    "a": 62.1
+   },
+   "cuotas": "Hándicap: DET -3.5 (el favorito da puntos con signo menos) · Total: 226.5 (DraftKings)",
+   "casa": {
+    "fav": "a",
+    "linea": 3.5,
+    "total": 226.5
+   },
+   "sede": {
+    "estadio": "United Center",
+    "ciudad": "Chicago",
+    "pais": null,
+    "interior": false
+   },
+   "form": {
+    "Chicago Bulls": "GGPPG",
+    "Detroit Pistons": "PGPGP"
+   },
+   "injuries": [
+    "Chicago Bulls: Caleb Wilson: Out - Hand",
+    "Chicago Bulls: Patrick Williams: Day-To-Day - Hamstring",
+    "Chicago Bulls: Jalen Smith: Out - Calf (JUGADOR CLAVE)",
+    "Chicago Bulls: Noa Essengue: Day-To-Day - Hip",
+    "Detroit Pistons: Jalen Duren: Out - Hamstring",
+    "Detroit Pistons: Cade Cunningham: Out - Knee",
+    "Detroit Pistons: Taurean Prince: Out - Knee"
+   ],
+   "dt": {
+    "h": "Tiago Splitter",
+    "a": "J.B. Bickerstaff"
+   },
+   "libre": false
+  },
+  {
+   "eid": "401910193",
+   "sport": "basquet",
+   "league": "NBA",
+   "ruta": "basketball/nba",
+   "inicio": "2026-12-26T22:00:00-03:00",
+   "time": "22:00",
+   "home": "Dallas Mavericks",
+   "away": "Phoenix Suns",
+   "logo": {
+    "h": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/dal.png",
+    "a": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/phx.png"
+   },
+   "tid": {
+    "h": "6",
+    "a": "21"
+   },
+   "rec": {
+    "h": "18-11",
+    "a": "15-15"
+   },
+   "estado": "Scheduled",
+   "p": {
+    "h": 55.6,
+    "a": 44.4
+   },
+   "cuotas": "Hándicap: DAL -3.5 (el favorito da puntos con signo menos) · Total: 221.5 (DraftKings)",
+   "casa": {
+    "fav": "h",
+    "linea": 3.5,
+    "total": 221.5
+   },
+   "sede": {
+    "estadio": "American Airlines Center",
+    "ciudad": "Dallas",
+    "pais": null,
+    "interior": false
+   },
+   "form": {
+    "Dallas Mavericks": "GPGGG",
+    "Phoenix Suns": "GGGGP"
+   },
+   "injuries": [
+    "Dallas Mavericks: Tobi Lawal: Day-To-Day - Ankle",
+    "Dallas Mavericks: Tarik Biberovic: Out - Heel",
+    "Dallas Mavericks: Naji Marshall: Day-To-Day - Shoulder",
+    "Dallas Mavericks: Kyrie Irving: Out - Knee",
+    "Dallas Mavericks: Jett Howard: Out - Knee",
+    "Phoenix Suns: Collin Gillespie: Out - Ankle",
+    "Phoenix Suns: Dillon Brooks: Out - Knee",
+    "Phoenix Suns: Koa Peat: Out - Ankle",
+    "Phoenix Suns: Mark Williams: Out - Shoulder"
+   ],
+   "dt": {
+    "h": "Dusty May",
+    "a": "Jordan Ott"
+   },
+   "libre": false
+  },
+  {
+   "eid": "401873147",
+   "sport": "americano",
+   "league": "NFL",
+   "ruta": "football/nfl",
+   "inicio": "2026-12-26T22:00:00-03:00",
+   "time": "22:00",
+   "home": "Minnesota Vikings",
+   "away": "Washington Commanders",
+   "logo": {
+    "h": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/min.png",
+    "a": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/wsh.png"
+   },
+   "tid": {
+    "h": "16",
+    "a": "28"
+   },
+   "rec": {
+    "h": "10-4",
+    "a": "6-7-1"
+   },
+   "estado": "Scheduled",
+   "p": {
+    "h": 71.2,
+    "a": 28.6
+   },
+   "cuotas": "Hándicap: MIN -7 (el favorito da puntos con signo menos) · Total: 42.5 (DraftKings)",
+   "casa": {
+    "fav": "h",
+    "linea": 7.0,
+    "total": 42.5
+   },
+   "sede": {
+    "estadio": "U.S. Bank Stadium",
+    "ciudad": "Minneapolis",
+    "pais": "USA",
+    "interior": false
+   },
+   "form": {
+    "Minnesota Vikings": "PGGGP",
+    "Washington Commanders": "GGPGP"
+   },
+   "injuries": [
+    "Minnesota Vikings: Kyle Van Noy: Out - Hamstring",
+    "Minnesota Vikings: James Pierre: Questionable - Concussion",
+    "Minnesota Vikings: Josh Oliver: Injured Reserve - Biceps",
+    "Minnesota Vikings: Gavin Bartholomew: Injured Reserve - Knee - MCL",
+    "Minnesota Vikings: Andrew Van Ginkel: Injured Reserve - Shoulder (JUGADOR CLAVE)",
+    "Washington Commanders: Frankie Luvu: Questionable - Ankle",
+    "Washington Commanders: Quan Martin: Out - Groin",
+    "Washington Commanders: Charles Omenihu: Out - Calf",
+    "Washington Commanders: Treylon Burks: Out - Quadriceps",
+    "Washington Commanders: Drew Stevens: Injured Reserve - Hamstring"
+   ],
+   "dt": {
+    "h": "Kevin O'Connell",
+    "a": "Dan Quinn"
+   },
+   "libre": false
+  },
+  {
+   "eid": "401892998",
+   "sport": "hockey",
+   "league": "NHL",
+   "ruta": "hockey/nhl",
+   "inicio": "2026-12-26T22:00:00-03:00",
+   "time": "22:00",
+   "home": "Washington Capitals",
+   "away": "Columbus Blue Jackets",
+   "logo": {
+    "h": "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/wsh.png",
+    "a": "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/cbj.png"
+   },
+   "tid": {
+    "h": "23",
+    "a": "29"
+   },
+   "rec": {
+    "h": "19-15-0",
+    "a": "18-17-1"
+   },
+   "estado": "Scheduled",
+   "p": null,
+   "cuotas": "Cuota del favorito (americana, NO es hándicap): WSH -192 · Total: 6.5 (DraftKings)",
+   "casa": {
+    "total": 6.5
+   },
+   "sede": {
+    "estadio": "Capital One Arena",
+    "ciudad": "Washington",
+    "pais": "USA",
+    "interior": false
+   },
+   "form": {
+    "Washington Capitals": "GGPPG",
+    "Columbus Blue Jackets": "PGGGG"
+   },
+   "injuries": [
+    "Washington Capitals: Boone Jenner: Injured Reserve - Finger",
+    "Washington Capitals: Jakob Chychrun: Injured Reserve - Upper Body",
+    "Columbus Blue Jackets: Adam Fantilli: Day-To-Day - Illness (JUGADOR CLAVE)",
+    "Columbus Blue Jackets: Dmitri Voronkov: Day-To-Day - Lower Body"
+   ],
+   "dt": {
+    "h": "Spencer Carbery",
+    "a": "Rick Bowness"
+   },
+   "libre": false
+  },
+  {
+   "eid": "mlb-850254",
    "sport": "beisbol",
    "league": "Liga Mexicana del Pacífico",
    "nota": null,
    "ruta": "mlbapi",
    "fuente": "mlbapi",
-   "inicio": "2026-12-25T22:30:00-03:00",
-   "time": "22:30",
+   "inicio": "2026-12-26T22:00:00-03:00",
+   "time": "22:00",
    "home": "Mayos de Navojoa",
    "away": "Naranjeros de Hermosillo",
    "logo": {
@@ -995,8 +3398,8 @@
     "a": "https://www.mlbstatic.com/team-logos/677.svg"
    },
    "rec": {
-    "h": "22-40",
-    "a": "35-26"
+    "h": "23-40",
+    "a": "35-27"
    },
    "estado": "Scheduled",
    "abridores": {
@@ -1014,167 +3417,453 @@
    "cuotas": null,
    "injuries": [],
    "form": {},
-   "modelo": {
-    "prob": {
-     "h": 43.7,
-     "a": 56.3
-    },
-    "esperado": {
-     "h": 4.58,
-     "a": 5.4
-    },
-    "marcador": "4-5",
-    "total_esperado": 10.0,
-    "fuente": "modelo matemático (sin cuotas)",
-    "prob_modelo_puro": {
-     "h": 43.7,
-     "a": 56.3
-    }
-   },
-   "libre": false,
-   "tiene_ia": true,
-   "pb": {
-    "h": 44.0,
-    "a": 56.0
-   },
-   "res": {
-    "h": 2,
-    "a": 0,
-    "estado": "post",
-    "detalle": "Final",
-    "corners": null,
-    "tarjetas": null
-   },
-   "check": {
-    "ganador": false,
-    "marcador": false,
-    "mercados": [
-     false,
-     true,
-     true
-    ],
-    "pick": false,
-    "opciones": [
-     false,
-     false,
-     false,
-     true,
-     true
-    ]
-   },
-   "vip": "A8aKKF2IF5nNKKklXq0XIdFs2/YwcZeHngR0hHHqUU9YMN4bOlKF85Kuo40Vg/xoVbNFcHM6tjhZpneO4iKi7+mjLN98lOx+eYgWiaCvtSd5yBjpZpkFzeEeTfTRcz3fPKGVxtNKbhvRzembG14+Hi19GKw+di1/9U4OGFeiKVfYNimw4wFRXQH8INpHsWzvKHjtzXrDS7fYObo9TsXMuNKbyjZW7vjS4C6gKk2E+bPPQevFY7f0+WN0gG7vAfGmyXIzfwOhaVAoXEVQN2NvxlJVh/VAdOuXJm6ErBSXiLpskrIKtew94WpOuU/oh5LKNWirl7tULF2EiFt2aGnb0rahgOS6QIVWD2zHIaOE38c68YqtmnybmqOINUZ3AX5Cg0wRjehd7EjcrINrHOtRPsp9rJ0ifpcbXHAOhaY1F+b6eghd7R2ijyadP8OnI5XvaN6MbEyeHiUP7WjM/xNR3xtNXnJag/wxMxMgveo8hKFMgSF2NGRO5DCYpi9gcTqd/Q6FhkRjl/qNhTG8yAuJITqbKc3devFq+pHola01NnOdxY7YxOsOaDInbh9pZAN+KiqEJucGdgfox4zXE4fEYfrhunL9xYnlafdnW6EcR6rrSZ6yTp1a/YqzJJdvlfRus2sfG6jSZ5m0DLWNPiGzdGE6+jYBVfhaKk5oWdRRBLbseBmS5Vko044TccahcxxysAOmKxsNh2TmsTks7/OY8XtQW0xsW0XVTZUwBGekINZec0AOHi0rdyc7HL1x+j66WPB7xFSkantI03kMsBiEQx4RXsKa8jbhCa//5S1TWkgRlPYJMZ20GrkebsTAJ9xBKy8r8Gipq3T74mLcNOUCa30aBxnxE/4hmwK5A28mB09TCvQTSHk1pALmlt52piAvWPi32zSSPY0jMaVtCG2R1WSD1I99bRyZezoYSuRKgALPAaTMTvTzcjTEGw6h/dQdnGTjE0DpYPY2yVxQjpZeHcqhYFCgZD49O/0mJ/I/kZbvoVLmCrYbpJMaXtg1f83/FepTPzxIGryUJwpLaVfUcCehht49bPpGT59Ci9sYQkRYhrq4POZ/51JMTpGxOit5dSkk6EM0myHx54OzeErJoLz8DJ0GeIdbS/AjcmDQ/Qy6vpQ/7aXtlp9w3WjH85tJ/vT9OqokBNRrn16mJgCeOmFkriauAEJ25cyApGPGgG57GHwYmvjHo2UfdcKy/S5GPeX9Rmqq/3UiWCdkazDHHr9jd3QDkuB69WPWD/T8MEYslmX/d9GPNFiSz6LdKrBQaEcrAkBuuOy/2CQcFmubVSksvNc5gUHnTAz5skqt30dPZDcecBtkWGjyB2fThGL5/4MyckkTWSBxueogq8xMTpcLYesMo6hY7M1Gu1npE1jpA4aiav2b9n0Uj7x59rKyTOJNHZDgKWtTkZdaf5df5V9gnTWCJw3bwQjXISMS1YClkUZpb50hEiSZuHVj2RuLE4ZfXefVuxG502Cg61aWSkW9+VomxTgZ17nF/uF0tovYZzfBrFk3gCnQeO8jCVtlhsIOpQkQQ8bQdT8IK8M4cSYzqO0jxi7aqJzQGZuf2yVD0DzVMleVTqwKZLhaYj0yOr2SNG2wQkBe+ELi9Hi7OAvyAI/y8m7V9JPoinDNjk1jnBLvqOFms2YPsecH3UJuy29bY0ecSkBWJibt72KOH7ay5LFTSr1Mc1h2rcJRWq0ptPQxbs076uXFpP0PAC5dIAW7czdNgvytQZURBYyLRqLFA67d+JfCjgFlBqPYb4eAYzxZt6feyDzWRh6/DXJQtCwz4HQBjLUbgOtbbbFBwoSEUYgpWeIKpubKZHCQL6e6f3uHc5FtQRZChfJgnXEeWOXSgTqRX5d77gG8OGKiAgVq8lM30KcV9Gj8NWLS615odr0hiEKCWLw+Hn8t7iMIAdzCbNbK2Ipk/+Iml/fhOjSgyAW2GtZBS0ytdy54HbrBeJ/gNgIOItlMSHVuzcf4gXYxGFw52u341BKLKco+UMlk3ZMeUGOvilYp8y6CsTdGoJndyzMKpD7qsufvU57s+b0TS2WAXGNwkOYF4FpqoHc4dmPDbc/GKBItJEACrbTR7+N4m5IYxbpSPycf+IRHSYNSY1ilSF1Yfqjch83rYMl0MLCxvS+a0J7K9KEW3+qI7mRly9B3x0bHJuI4aE6+3obi6Yl3RbfOECgp2QdsWU5IPri9G9Ktm//N3sP+8XoVmwC0moLLh32aOYDEAbd2QfHStfQTJYHd1r6C6jIA7atEFkl/Jf4ynG5/YIKbsMeZSKlsrRuvjcpUv4166b+Qp4JNM+s12R11NgOagXaE86NzGkgNxAuwkKVFjLKY9RAA7xX9r6t3X+wJc57xmeSt+4U8yZKlg5WJiCWcxHLlRX4WpSpKyYojcvzf8kcE0pv6ozna4X3smyGzw8Bp35Q7s0VvgOF2nX07uCB9pqoE2AHOLZnTKm3C/3+FQjRoIncvcUboV8ow+Egm0b0YaT0SMG6SxYmXFGqRxzY9jq49WJiql7yTV2RtwCkAF5301QrUuFvO1aqogzCkqTrR8n2deKem77juykVlvl97SoHiSSvg+QSfY68paLnK2yZpTO4QEt1r471dtz5QfAsbji71fZ04fOzxj0Ncqu1cofRtHrMlxQ2k/WRR4j0+rhShXv2106qP9wc1FzvWcSGBskS89gPwVoz2p+qVwnXD6aF7FGx24WqPmPJaXMJ2X4J1FmSoDesWu+gwPosIMtllEFEpbMQC+w5mHClgT5pFxSsoXoSoFYEey0Kkv+QDh48huCb4jbx7D8Zga3qmaxaX5+t9lsp0dRQhYhp1biuxsPghhRMNeJuL6b9VRmvWdNvlg8/Kw9MgsCz8GY3tbSAZx9TayHNwvyvGBkpyCY3OzXw/8koFpL2MiEAqcLMbU2cH7MKq2aLBOk9HH3Tz1/7Ni3twTUyqoRHCAh3gZF+20OVa374M7mMSkWpqGjzmu7pJIPLKy6U8aABK4j4F0FvnAxuZPEiuqEm810KvRH/hgSwYWcC/bp3xAC02xtw8gK9/55bKgGlbYKZB9dby1+O/i9qeoD3dii0Sk129KYws5ln3J5Ux7+Y+rz8d5P7nFbUs9mf1eHCToheVlaii0PwPnE28AyxOg0sLSONyKvf2VdDnB5+11rIz7Fco7SQbtOnU9Rbro2AdREAPjgR/W3OQ1b+dz5daCQz5zv182bgOItPNi8QaO3HW462cbQtEptrYFzvkNbO1YSH+3oYZ0rEEMFZq3IJvQwq0JftJKmk0tW6qSwEcpZn1w6uLWgV1fQal"
+   "libre": false
   },
   {
-   "eid": "401909101",
+   "eid": "mlb-850253",
+   "sport": "beisbol",
+   "league": "Liga Mexicana del Pacífico",
+   "nota": null,
+   "ruta": "mlbapi",
+   "fuente": "mlbapi",
+   "inicio": "2026-12-26T22:00:00-03:00",
+   "time": "22:00",
+   "home": "Caneros de los Mochis",
+   "away": "Tomateros de Culiacan",
+   "logo": {
+    "h": "https://www.mlbstatic.com/team-logos/675.svg",
+    "a": "https://www.mlbstatic.com/team-logos/678.svg"
+   },
+   "rec": {
+    "h": "36-27",
+    "a": "36-26"
+   },
+   "estado": "Scheduled",
+   "abridores": {
+    "h": null,
+    "a": null
+   },
+   "abridores_id": {
+    "h": null,
+    "a": null
+   },
+   "temporada": "2026",
+   "mlb_sid": 17,
+   "venue_id": 3074,
+   "p": null,
+   "cuotas": null,
+   "injuries": [],
+   "form": {},
+   "libre": false
+  },
+  {
+   "eid": "mlb-850251",
+   "sport": "beisbol",
+   "league": "Liga Mexicana del Pacífico",
+   "nota": null,
+   "ruta": "mlbapi",
+   "fuente": "mlbapi",
+   "inicio": "2026-12-26T22:00:00-03:00",
+   "time": "22:00",
+   "home": "Jaguares de Nayarit",
+   "away": "Charros de Jalisco",
+   "logo": {
+    "h": "https://www.mlbstatic.com/team-logos/6483.svg",
+    "a": "https://www.mlbstatic.com/team-logos/674.svg"
+   },
+   "rec": {
+    "h": "22-39",
+    "a": "31-32"
+   },
+   "estado": "Scheduled",
+   "abridores": {
+    "h": null,
+    "a": null
+   },
+   "abridores_id": {
+    "h": null,
+    "a": null
+   },
+   "temporada": "2026",
+   "mlb_sid": 17,
+   "venue_id": 7260,
+   "p": null,
+   "cuotas": null,
+   "injuries": [],
+   "form": {},
+   "libre": false
+  },
+  {
+   "eid": "401893002",
+   "sport": "hockey",
+   "league": "NHL",
+   "ruta": "hockey/nhl",
+   "inicio": "2026-12-27T00:00:00-03:00",
+   "time": "00:00",
+   "home": "Calgary Flames",
+   "away": "Vancouver Canucks",
+   "logo": {
+    "h": "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/cgy.png",
+    "a": "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/van.png"
+   },
+   "tid": {
+    "h": "3",
+    "a": "22"
+   },
+   "rec": {
+    "h": "14-20-4",
+    "a": "8-29-2"
+   },
+   "estado": "Scheduled",
+   "p": null,
+   "cuotas": "Cuota del favorito (americana, NO es hándicap): CGY -180 · Total: 6.5 (DraftKings)",
+   "casa": {
+    "total": 6.5
+   },
+   "sede": {
+    "estadio": "Scotiabank Saddledome",
+    "ciudad": "Calgary",
+    "pais": "Canada",
+    "interior": false
+   },
+   "form": {
+    "Calgary Flames": "PPPPP",
+    "Vancouver Canucks": "GPPPG"
+   },
+   "injuries": [
+    "Calgary Flames: Zayne Parekh: Day-To-Day - Upper Body",
+    "Calgary Flames: Brennan Othmann: Injured Reserve - Upper Body",
+    "Calgary Flames: Kevin Bahl: Injured Reserve - Achilles",
+    "Vancouver Canucks: Elias Pettersson: Out - Upper Body",
+    "Vancouver Canucks: Jake DeBrusk: Injured Reserve - Upper Body",
+    "Vancouver Canucks: Zeev Buium: Injured Reserve - Lower Body",
+    "Vancouver Canucks: Filip Chytil: Injured Reserve - Upper Body",
+    "Vancouver Canucks: Guillaume Brisebois: Injured Reserve - Undisclosed"
+   ],
+   "dt": {
+    "h": "Ryan Huska",
+    "a": "Manny Malhotra"
+   },
+   "libre": false
+  },
+  {
+   "eid": "401893003",
+   "sport": "hockey",
+   "league": "NHL",
+   "ruta": "hockey/nhl",
+   "inicio": "2026-12-27T00:00:00-03:00",
+   "time": "00:00",
+   "home": "Los Angeles Kings",
+   "away": "Utah Mammoth",
+   "logo": {
+    "h": "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/la.png",
+    "a": "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/uta.png"
+   },
+   "tid": {
+    "h": "8",
+    "a": "129764"
+   },
+   "rec": {
+    "h": "15-17-3",
+    "a": "20-14-5"
+   },
+   "estado": "Scheduled",
+   "p": null,
+   "cuotas": "Cuota del favorito (americana, NO es hándicap): UTAH -122 · Total: 6.5 (DraftKings)",
+   "casa": {
+    "total": 6.5
+   },
+   "sede": {
+    "estadio": "crypto.com Arena",
+    "ciudad": "Los Angeles",
+    "pais": "USA",
+    "interior": false
+   },
+   "form": {
+    "Los Angeles Kings": "PGPPG",
+    "Utah Mammoth": "GPGPP"
+   },
+   "injuries": [
+    "Los Angeles Kings: Kevin Fiala: Day-To-Day - Personal",
+    "Los Angeles Kings: Darcy Kuemper: Injured Reserve - Lower Body",
+    "Utah Mammoth: Michael Carcone: Injured Reserve - Upper Body",
+    "Utah Mammoth: Maveric Lamoureux: Injured Reserve - Shoulder"
+   ],
+   "dt": {
+    "h": "Peter Laviolette",
+    "a": "Andre Tourigny"
+   },
+   "libre": false
+  },
+  {
+   "eid": "401893004",
+   "sport": "hockey",
+   "league": "NHL",
+   "ruta": "hockey/nhl",
+   "inicio": "2026-12-27T00:00:00-03:00",
+   "time": "00:00",
+   "home": "San Jose Sharks",
+   "away": "Vegas Golden Knights",
+   "logo": {
+    "h": "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/sj.png",
+    "a": "https://a.espncdn.com/i/teamlogos/nhl/500/scoreboard/vgk.png"
+   },
+   "tid": {
+    "h": "18",
+    "a": "37"
+   },
+   "rec": {
+    "h": "19-18-3",
+    "a": "20-9-9"
+   },
+   "estado": "Scheduled",
+   "p": null,
+   "cuotas": "Cuota del favorito (americana, NO es hándicap): VGK -166 · Total: 6.5 (DraftKings)",
+   "casa": {
+    "total": 6.5
+   },
+   "sede": {
+    "estadio": "SAP Center at San Jose",
+    "ciudad": "San Jose",
+    "pais": "USA",
+    "interior": false
+   },
+   "form": {
+    "San Jose Sharks": "GGGGG",
+    "Vegas Golden Knights": "PPPGP"
+   },
+   "injuries": [
+    "San Jose Sharks: Ivar Stenberg: Day-To-Day - Lower Body",
+    "San Jose Sharks: Michael Misa: Day-To-Day - Upper Body",
+    "San Jose Sharks: Yaroslav Askarov: Injured Reserve - Hand",
+    "San Jose Sharks: Igor Chernyshov: Injured Reserve - Upper Body",
+    "San Jose Sharks: Quentin Musty: Injured Reserve - Upper Body",
+    "Vegas Golden Knights: Rasmus Andersson: Day-To-Day - Lower Body",
+    "Vegas Golden Knights: Victor Olofsson: Day-To-Day - Undisclosed",
+    "Vegas Golden Knights: Brett Howden: Injured Reserve - Arm"
+   ],
+   "dt": {
+    "h": "Ryan Warsofsky",
+    "a": "Ryan Craig"
+   },
+   "libre": false
+  },
+  {
+   "eid": "401910194",
    "sport": "basquet",
    "league": "NBA",
    "ruta": "basketball/nba",
-   "inicio": "2026-12-26T00:30:00-03:00",
+   "inicio": "2026-12-27T00:30:00-03:00",
    "time": "00:30",
-   "home": "Golden State Warriors",
-   "away": "Denver Nuggets",
+   "home": "LA Clippers",
+   "away": "Memphis Grizzlies",
    "logo": {
-    "h": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/gs.png",
-    "a": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/den.png"
+    "h": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/lac.png",
+    "a": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/mem.png"
    },
    "tid": {
-    "h": "9",
-    "a": "7"
+    "h": "12",
+    "a": "29"
    },
    "rec": {
-    "h": "15-15",
-    "a": "16-12"
+    "h": "6-23",
+    "a": "21-11"
    },
    "estado": "Scheduled",
    "p": {
-    "h": 39.9,
-    "a": 60.1
+    "h": 28.4,
+    "a": 71.6
    },
-   "cuotas": "Hándicap: DEN -4.5 (el favorito da puntos con signo menos) · Total: 235.5 (Draft Kings)",
+   "cuotas": "Hándicap: MEM -8.5 (el favorito da puntos con signo menos) · Total: 220.5 (DraftKings)",
    "casa": {
     "fav": "a",
-    "linea": 4.5,
-    "total": 235.5
+    "linea": 8.5,
+    "total": 220.5
    },
    "sede": {
-    "estadio": "Chase Center",
-    "ciudad": "San Francisco",
+    "estadio": "Intuit Dome",
+    "ciudad": "Inglewood",
     "pais": null,
     "interior": false
    },
    "form": {
-    "Golden State Warriors": "PPGPP",
-    "Denver Nuggets": "GPPGG"
+    "LA Clippers": "PPPPG",
+    "Memphis Grizzlies": "GPPGG"
    },
    "injuries": [
-    "Golden State Warriors: De'Anthony Melton: Out - Knee",
-    "Golden State Warriors: Draymond Green: Out - Abdomen (JUGADOR CLAVE)",
-    "Golden State Warriors: Stephen Curry: Day-To-Day - Elbow",
-    "Golden State Warriors: Moses Moody: Out - Knee",
-    "Golden State Warriors: Jimmy Butler III: Out - Knee",
-    "Denver Nuggets: Rui Hachimura: Out - Illness",
-    "Denver Nuggets: Spencer Jones: Out - Thumb",
-    "Denver Nuggets: Trevon Brazile: Out - Thumb",
-    "Denver Nuggets: DeMar DeRozan: Out - Personal"
+    "LA Clippers: Darius Garland: Out - Ankle (JUGADOR CLAVE)",
+    "LA Clippers: Isaiah Jackson: Out - Illness",
+    "LA Clippers: Bradley Beal: Out - Knee",
+    "LA Clippers: Jordan Miller: Out - Shoulder",
+    "Memphis Grizzlies: Quinten Post: Out - Ankle",
+    "Memphis Grizzlies: Karim Lopez: Out - Hamstring",
+    "Memphis Grizzlies: Lawson Lovering: Day-To-Day - Toe",
+    "Memphis Grizzlies: Ty Jerome: Out - Hamstring",
+    "Memphis Grizzlies: GG Jackson: Out - Foot"
    ],
    "dt": {
-    "h": "Steve Kerr",
-    "a": "David Adelman"
+    "h": "Tyronn Lue",
+    "a": "Tuomas Iisalo"
    },
-   "modelo": {
-    "prob": {
-     "h": 45.3,
-     "a": 54.7
-    },
-    "margen_local": 1.6,
-    "total_esperado": 229.0,
-    "fuente": "mercado 65% + modelo 35%",
-    "prob_modelo_puro": {
-     "h": 55.4,
-     "a": 44.6
-    }
-   },
-   "libre": false,
-   "tiene_ia": true,
-   "res": {
-    "h": 108,
-    "a": 116,
-    "estado": "post",
-    "detalle": "Final",
-    "reloj": "",
-    "periodo": null,
-    "wp": 0.0,
-    "corners": null,
-    "tarjetas": null
-   },
-   "check": {
-    "ganador": true,
-    "marcador": false,
-    "mercados": [
-     true,
-     true
-    ],
-    "pick": true,
-    "opciones": [
-     true,
-     true,
-     true,
-     true,
-     true,
-     true,
-     false
-    ]
-   },
-   "vip": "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"
+   "libre": false
   },
   {
-   "eid": "mlb-851268",
+   "eid": "401875337",
+   "sport": "basquet",
+   "league": "NBL Australia",
+   "ruta": "basketball/nbl",
+   "inicio": "2026-12-27T01:00:00-03:00",
+   "time": "01:00",
+   "home": "Illawarra Hawks",
+   "away": "New Zealand Breakers",
+   "logo": {
+    "h": "https://a.espncdn.com/i/teamlogos/nbl/500/hwk.png",
+    "a": "https://a.espncdn.com/i/teamlogos/nbl/500/nzl.png"
+   },
+   "tid": {
+    "h": "4",
+    "a": "6"
+   },
+   "rec": {
+    "h": "10-11",
+    "a": "6-13"
+   },
+   "estado": "Scheduled",
+   "p": null,
+   "cuotas": null,
+   "casa": null,
+   "form": {
+    "Illawarra Hawks": "PGGGG",
+    "New Zealand Breakers": "PPPPG"
+   },
+   "injuries": [],
+   "dt": {
+    "h": "Justin Tatum",
+    "a": "Gordon Herbert"
+   },
+   "libre": false
+  },
+  {
+   "eid": "mlb-851266",
    "sport": "beisbol",
    "league": "Australian Baseball League",
-   "nota": null,
+   "nota": "Doble cartelera · Juego 1",
    "ruta": "mlbapi",
    "fuente": "mlbapi",
-   "inicio": "2026-12-26T05:00:00-03:00",
+   "inicio": "2026-12-27T01:30:00-03:00",
+   "time": "01:30",
+   "home": "Brisbane Bandits",
+   "away": "Sydney Blue Sox",
+   "logo": {
+    "h": "https://www.mlbstatic.com/team-logos/4065.svg",
+    "a": "https://www.mlbstatic.com/team-logos/4069.svg"
+   },
+   "rec": {
+    "h": "11-9",
+    "a": "5-13"
+   },
+   "estado": "Scheduled",
+   "abridores": {
+    "h": null,
+    "a": null
+   },
+   "abridores_id": {
+    "h": null,
+    "a": null
+   },
+   "temporada": "2026",
+   "mlb_sid": 17,
+   "venue_id": 4611,
+   "p": null,
+   "cuotas": null,
+   "injuries": [],
+   "form": {},
+   "libre": false
+  },
+  {
+   "eid": "401875383",
+   "sport": "basquet",
+   "league": "NBL Australia",
+   "ruta": "basketball/nbl",
+   "inicio": "2026-12-27T03:00:00-03:00",
+   "time": "03:00",
+   "home": "Brisbane Bullets",
+   "away": "Cairns Taipans",
+   "logo": {
+    "h": "https://a.espncdn.com/i/teamlogos/nbl/500/bri.png",
+    "a": "https://a.espncdn.com/i/teamlogos/nbl/500/cns.png"
+   },
+   "tid": {
+    "h": "2",
+    "a": "3"
+   },
+   "rec": {
+    "h": "8-12",
+    "a": "13-9"
+   },
+   "estado": "Scheduled",
+   "p": null,
+   "cuotas": null,
+   "casa": null,
+   "form": {
+    "Brisbane Bullets": "PPGPP",
+    "Cairns Taipans": "GPPGG"
+   },
+   "injuries": [],
+   "dt": {
+    "h": "Markus Klusemann",
+    "a": "Adam Forde"
+   },
+   "libre": false
+  },
+  {
+   "eid": "401892115",
+   "sport": "futbol",
+   "league": "A-League (Australia)",
+   "ruta": "soccer/aus.1",
+   "inicio": "2026-12-27T04:00:00-03:00",
+   "time": "04:00",
+   "home": "Melbourne City FC",
+   "away": "Auckland FC",
+   "logo": {
+    "h": "https://a.espncdn.com/i/teamlogos/soccer/500/11143.png",
+    "a": "https://a.espncdn.com/i/teamlogos/soccer/500/22344.png"
+   },
+   "tid": {
+    "h": "11143",
+    "a": "22344"
+   },
+   "rec": {
+    "h": "3-2-2",
+    "a": "3-3-2"
+   },
+   "estado": "Scheduled",
+   "p": null,
+   "cuotas": "Cuota del favorito (americana, NO es hándicap): MBC +100 · Total: 2.5 (DraftKings)",
+   "casa": {
+    "total": 2.5
+   },
+   "sede": {
+    "estadio": "Melbourne Rectangular Stadium",
+    "ciudad": "Melbourne",
+    "pais": "Australia",
+    "interior": false
+   },
+   "form": {
+    "Melbourne City FC": "GGPGE",
+    "Auckland FC": "EEGPG"
+   },
+   "injuries": [],
+   "libre": false
+  },
+  {
+   "eid": "mlb-851265",
+   "sport": "beisbol",
+   "league": "Australian Baseball League",
+   "nota": "Doble cartelera · Juego 2 (empieza al terminar el juego 1)",
+   "ruta": "mlbapi",
+   "fuente": "mlbapi",
+   "inicio": "2026-12-27T05:00:00-03:00",
    "time": "05:00",
    "home": "Brisbane Bandits",
    "away": "Sydney Blue Sox",
@@ -1202,850 +3891,7 @@
    "cuotas": null,
    "injuries": [],
    "form": {},
-   "modelo": {
-    "prob": {
-     "h": 66.0,
-     "a": 34.0
-    },
-    "esperado": {
-     "h": 6.64,
-     "a": 4.45
-    },
-    "marcador": "6-4",
-    "total_esperado": 11.1,
-    "fuente": "modelo matemático (sin cuotas)",
-    "prob_modelo_puro": {
-     "h": 66.0,
-     "a": 34.0
-    }
-   },
-   "libre": false,
-   "tiene_ia": true,
-   "pb": {
-    "h": 66.0,
-    "a": 34.0
-   },
-   "res": {
-    "h": 3,
-    "a": 3,
-    "estado": "in",
-    "detalle": "Alta 4ª",
-    "corners": null,
-    "tarjetas": null
-   },
-   "check": {
-    "ganador": null,
-    "marcador": null,
-    "mercados": [
-     null,
-     null,
-     null
-    ],
-    "pick": null,
-    "opciones": [
-     null,
-     null,
-     null,
-     null,
-     null,
-     null
-    ]
-   },
-   "vip": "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"
-  },
-  {
-   "eid": "401875342",
-   "sport": "basquet",
-   "league": "NBL Australia",
-   "ruta": "basketball/nbl",
-   "inicio": "2026-12-26T05:30:00-03:00",
-   "time": "05:30",
-   "home": "Tasmania JackJumpers",
-   "away": "South East Melbourne Phoenix",
-   "logo": {
-    "h": "https://a.espncdn.com/i/teamlogos/nbl/500/tas.png",
-    "a": "https://a.espncdn.com/i/teamlogos/nbl/500/pnx.png"
-   },
-   "tid": {
-    "h": "10",
-    "a": "8"
-   },
-   "rec": {
-    "h": "11-7",
-    "a": "6-13"
-   },
-   "estado": "Scheduled",
-   "p": null,
-   "cuotas": null,
-   "casa": null,
-   "form": {
-    "Tasmania JackJumpers": "GGPPP",
-    "South East Melbourne Phoenix": "PPGPP"
-   },
-   "injuries": [],
-   "dt": {
-    "h": null,
-    "a": "Dan Ryan"
-   },
-   "modelo": {
-    "prob": {
-     "h": 63.8,
-     "a": 36.2
-    },
-    "margen_local": 4.2,
-    "total_esperado": 188.4,
-    "fuente": "modelo matemático (sin cuotas)",
-    "prob_modelo_puro": {
-     "h": 63.8,
-     "a": 36.2
-    }
-   },
-   "libre": false,
-   "tiene_ia": true,
-   "pb": {
-    "h": 64.5,
-    "a": 35.5
-   },
-   "res": {
-    "h": 23,
-    "a": 20,
-    "estado": "in",
-    "detalle": "0:00 - 1st",
-    "reloj": "0:00",
-    "periodo": 1,
-    "wp": null,
-    "corners": null,
-    "tarjetas": null
-   },
-   "check": {
-    "ganador": null,
-    "marcador": null,
-    "mercados": [
-     null,
-     null,
-     null
-    ],
-    "pick": null,
-    "opciones": [
-     null,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null
-    ]
-   },
-   "vip": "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"
-  },
-  {
-   "eid": "401892116",
-   "sport": "futbol",
-   "league": "A-League (Australia)",
-   "ruta": "soccer/aus.1",
-   "inicio": "2026-12-26T05:40:00-03:00",
-   "time": "05:40",
-   "home": "Western Sydney Wanderers FC",
-   "away": "Newcastle Jets",
-   "logo": {
-    "h": "https://a.espncdn.com/i/teamlogos/soccer/500/13696.png",
-    "a": "https://a.espncdn.com/i/teamlogos/soccer/500/5323.png"
-   },
-   "tid": {
-    "h": "13696",
-    "a": "5323"
-   },
-   "rec": {
-    "h": "4-2-2",
-    "a": "0-3-3"
-   },
-   "estado": "Scheduled",
-   "p": null,
-   "cuotas": "Cuota del favorito (americana, NO es hándicap): WSW -140 · Total: 3.5 (DraftKings)",
-   "casa": {
-    "total": 3.5
-   },
-   "sede": {
-    "estadio": "CommBank Stadium",
-    "ciudad": "Sydney",
-    "pais": "Australia",
-    "interior": false
-   },
-   "form": {
-    "Western Sydney Wanderers FC": "PGGPG",
-    "Newcastle Jets": "PPPPE"
-   },
-   "injuries": [],
-   "modelo": {
-    "prob": {
-     "h": 75.3,
-     "d": 15.0,
-     "a": 9.7
-    },
-    "esperado": {
-     "h": 2.91,
-     "a": 1.02
-    },
-    "marcador": "2-1",
-    "mas_2_5": 75.2,
-    "ambos_marcan": null,
-    "fuente": "modelo matemático (sin cuotas)",
-    "prob_modelo_puro": {
-     "h": 75.3,
-     "d": 15.0,
-     "a": 9.7
-    }
-   },
-   "libre": true,
-   "tiene_ia": true,
-   "pb": {
-    "h": 68.5,
-    "d": 18.5,
-    "a": 13.0
-   },
-   "alin": {
-    "h": {
-     "formacion": "4-2-3-1",
-     "titulares": [
-      {
-       "n": "Jordan Holmes",
-       "corto": "J. Holmes",
-       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/236338.png",
-       "num": "23",
-       "pos": "G",
-       "sale": false,
-       "entra": false
-      },
-      {
-       "n": "Panashe Madanha",
-       "corto": "P. Madanha",
-       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/346464.png",
-       "num": "36",
-       "pos": "RB",
-       "sale": false,
-       "entra": false
-      },
-      {
-       "n": "Alex Gersbach",
-       "corto": "A. Gersbach",
-       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/207260.png",
-       "num": "3",
-       "pos": "LB",
-       "sale": false,
-       "entra": false
-      },
-      {
-       "n": "Dylan Scicluna",
-       "corto": "D. Scicluna",
-       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/346808.png",
-       "num": "8",
-       "pos": "LM",
-       "sale": false,
-       "entra": false
-      },
-      {
-       "n": "German Ferreyra",
-       "corto": "G. Ferreyra",
-       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/195333.png",
-       "num": "33",
-       "pos": "CD-R",
-       "sale": false,
-       "entra": false
-      },
-      {
-       "n": "Marcus Savic",
-       "corto": "M. Savic",
-       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/422344.png",
-       "num": "35",
-       "pos": "CD-L",
-       "sale": false,
-       "entra": false
-      },
-      {
-       "n": "Nicolas Milanovic",
-       "corto": "N. Milanovic",
-       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/304671.png",
-       "num": "14",
-       "pos": "AM-R",
-       "sale": false,
-       "entra": false
-      },
-      {
-       "n": "Angus Thurgate",
-       "corto": "A. Thurgate",
-       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/269138.png",
-       "num": "32",
-       "pos": "RM",
-       "sale": false,
-       "entra": false
-      },
-      {
-       "n": "Brandon Borrello",
-       "corto": "B. Borrello",
-       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/194906.png",
-       "num": "26",
-       "pos": "F",
-       "sale": false,
-       "entra": false
-      },
-      {
-       "n": "Miguel Di Pizio",
-       "corto": "M. Di Pizio",
-       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/350388.png",
-       "num": "10",
-       "pos": "AM",
-       "sale": false,
-       "entra": false
-      },
-      {
-       "n": "Atiya Waraga",
-       "corto": "A. Waraga",
-       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/410947.png",
-       "num": "11",
-       "pos": "AM-L",
-       "sale": false,
-       "entra": false
-      }
-     ],
-     "inicial": [
-      {
-       "n": "Jordan Holmes",
-       "corto": "J. Holmes",
-       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/236338.png",
-       "num": "23",
-       "pos": "G",
-       "sale": false,
-       "entra": false
-      },
-      {
-       "n": "Panashe Madanha",
-       "corto": "P. Madanha",
-       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/346464.png",
-       "num": "36",
-       "pos": "RB",
-       "sale": false,
-       "entra": false
-      },
-      {
-       "n": "Alex Gersbach",
-       "corto": "A. Gersbach",
-       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/207260.png",
-       "num": "3",
-       "pos": "LB",
-       "sale": false,
-       "entra": false
-      },
-      {
-       "n": "Dylan Scicluna",
-       "corto": "D. Scicluna",
-       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/346808.png",
-       "num": "8",
-       "pos": "LM",
-       "sale": false,
-       "entra": false
-      },
-      {
-       "n": "German Ferreyra",
-       "corto": "G. Ferreyra",
-       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/195333.png",
-       "num": "33",
-       "pos": "CD-R",
-       "sale": false,
-       "entra": false
-      },
-      {
-       "n": "Marcus Savic",
-       "corto": "M. Savic",
-       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/422344.png",
-       "num": "35",
-       "pos": "CD-L",
-       "sale": false,
-       "entra": false
-      },
-      {
-       "n": "Nicolas Milanovic",
-       "corto": "N. Milanovic",
-       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/304671.png",
-       "num": "14",
-       "pos": "AM-R",
-       "sale": false,
-       "entra": false
-      },
-      {
-       "n": "Angus Thurgate",
-       "corto": "A. Thurgate",
-       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/269138.png",
-       "num": "32",
-       "pos": "RM",
-       "sale": false,
-       "entra": false
-      },
-      {
-       "n": "Brandon Borrello",
-       "corto": "B. Borrello",
-       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/194906.png",
-       "num": "26",
-       "pos": "F",
-       "sale": false,
-       "entra": false
-      },
-      {
-       "n": "Miguel Di Pizio",
-       "corto": "M. Di Pizio",
-       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/350388.png",
-       "num": "10",
-       "pos": "AM",
-       "sale": false,
-       "entra": false
-      },
-      {
-       "n": "Atiya Waraga",
-       "corto": "A. Waraga",
-       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/410947.png",
-       "num": "11",
-       "pos": "AM-L",
-       "sale": false,
-       "entra": false
-      }
-     ],
-     "suplentes": [
-      {
-       "n": "Awan Lual",
-       "corto": "A. Lual",
-       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/388454.png",
-       "num": "19",
-       "pos": "SUB",
-       "sale": false,
-       "entra": false,
-       "en_cancha": false
-      },
-      {
-       "n": "William Gillion",
-       "corto": "W. Gillion",
-       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/358410.png",
-       "num": "21",
-       "pos": "SUB",
-       "sale": false,
-       "entra": false,
-       "en_cancha": false
-      },
-      {
-       "n": "Lawrence Thomas",
-       "corto": "L. Thomas",
-       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/156929.png",
-       "num": "20",
-       "pos": "SUB",
-       "sale": false,
-       "entra": false,
-       "en_cancha": false
-      },
-      {
-       "n": "Nathan Barrie",
-       "corto": "N. Barrie",
-       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/381542.png",
-       "num": "24",
-       "pos": "SUB",
-       "sale": false,
-       "entra": false,
-       "en_cancha": false
-      },
-      {
-       "n": "Jarrod Carluccio",
-       "corto": "J. Carluccio",
-       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/291377.png",
-       "num": "17",
-       "pos": "SUB",
-       "sale": false,
-       "entra": false,
-       "en_cancha": false
-      },
-      {
-       "n": "Aydan Hammond",
-       "corto": "A. Hammond",
-       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/351363.png",
-       "num": "7",
-       "pos": "SUB",
-       "sale": false,
-       "entra": false,
-       "en_cancha": false
-      },
-      {
-       "n": "Jai Rose",
-       "corto": "J. Rose",
-       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/416547.png",
-       "num": "27",
-       "pos": "SUB",
-       "sale": false,
-       "entra": false,
-       "en_cancha": false
-      }
-     ]
-    },
-    "a": {
-     "formacion": "4-1-4-1",
-     "titulares": [
-      {
-       "n": "Jordan Baylis",
-       "corto": "J. Baylis",
-       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/388167.png",
-       "num": "40",
-       "pos": "G",
-       "sale": false,
-       "entra": false
-      },
-      {
-       "n": "Joel Bertolissio",
-       "corto": "J. Bertolissio",
-       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/351688.png",
-       "num": "22",
-       "pos": "RB",
-       "sale": false,
-       "entra": false
-      },
-      {
-       "n": "Daniel Wilmering",
-       "corto": "D. Wilmering",
-       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/286982.png",
-       "num": "23",
-       "pos": "LB",
-       "sale": false,
-       "entra": false
-      },
-      {
-       "n": "Max Burgess",
-       "corto": "M. Burgess",
-       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/212917.png",
-       "num": "14",
-       "pos": "DM",
-       "sale": false,
-       "entra": false
-      },
-      {
-       "n": "Joe Shaughnessy",
-       "corto": "J. Shaughnessy",
-       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/143180.png",
-       "num": "5",
-       "pos": "CD-R",
-       "sale": false,
-       "entra": false
-      },
-      {
-       "n": "Max Cooper",
-       "corto": "M. Cooper",
-       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/410629.png",
-       "num": "42",
-       "pos": "CD-L",
-       "sale": false,
-       "entra": false
-      },
-      {
-       "n": "Zach Clough",
-       "corto": "Z. Clough",
-       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/191564.png",
-       "num": "10",
-       "pos": "RM",
-       "sale": false,
-       "entra": false
-      },
-      {
-       "n": "Will Dobson",
-       "corto": "W. Dobson",
-       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/390049.png",
-       "num": "28",
-       "pos": "CM-R",
-       "sale": false,
-       "entra": false
-      },
-      {
-       "n": "Nikolaos Vergos",
-       "corto": "N. Vergos",
-       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/196064.png",
-       "num": "9",
-       "pos": "F",
-       "sale": false,
-       "entra": false
-      },
-      {
-       "n": "Alexander Badolato",
-       "corto": "A. Badolato",
-       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/328544.png",
-       "num": "19",
-       "pos": "CM-L",
-       "sale": false,
-       "entra": false
-      },
-      {
-       "n": "Xavier Bertoncello",
-       "corto": "X. Bertoncello",
-       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/410630.png",
-       "num": "43",
-       "pos": "LM",
-       "sale": false,
-       "entra": false
-      }
-     ],
-     "inicial": [
-      {
-       "n": "Jordan Baylis",
-       "corto": "J. Baylis",
-       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/388167.png",
-       "num": "40",
-       "pos": "G",
-       "sale": false,
-       "entra": false
-      },
-      {
-       "n": "Joel Bertolissio",
-       "corto": "J. Bertolissio",
-       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/351688.png",
-       "num": "22",
-       "pos": "RB",
-       "sale": false,
-       "entra": false
-      },
-      {
-       "n": "Daniel Wilmering",
-       "corto": "D. Wilmering",
-       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/286982.png",
-       "num": "23",
-       "pos": "LB",
-       "sale": false,
-       "entra": false
-      },
-      {
-       "n": "Max Burgess",
-       "corto": "M. Burgess",
-       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/212917.png",
-       "num": "14",
-       "pos": "DM",
-       "sale": false,
-       "entra": false
-      },
-      {
-       "n": "Joe Shaughnessy",
-       "corto": "J. Shaughnessy",
-       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/143180.png",
-       "num": "5",
-       "pos": "CD-R",
-       "sale": false,
-       "entra": false
-      },
-      {
-       "n": "Max Cooper",
-       "corto": "M. Cooper",
-       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/410629.png",
-       "num": "42",
-       "pos": "CD-L",
-       "sale": false,
-       "entra": false
-      },
-      {
-       "n": "Zach Clough",
-       "corto": "Z. Clough",
-       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/191564.png",
-       "num": "10",
-       "pos": "RM",
-       "sale": false,
-       "entra": false
-      },
-      {
-       "n": "Will Dobson",
-       "corto": "W. Dobson",
-       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/390049.png",
-       "num": "28",
-       "pos": "CM-R",
-       "sale": false,
-       "entra": false
-      },
-      {
-       "n": "Nikolaos Vergos",
-       "corto": "N. Vergos",
-       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/196064.png",
-       "num": "9",
-       "pos": "F",
-       "sale": false,
-       "entra": false
-      },
-      {
-       "n": "Alexander Badolato",
-       "corto": "A. Badolato",
-       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/328544.png",
-       "num": "19",
-       "pos": "CM-L",
-       "sale": false,
-       "entra": false
-      },
-      {
-       "n": "Xavier Bertoncello",
-       "corto": "X. Bertoncello",
-       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/410630.png",
-       "num": "43",
-       "pos": "LM",
-       "sale": false,
-       "entra": false
-      }
-     ],
-     "suplentes": [
-      {
-       "n": "Julian Recchia",
-       "corto": "J. Recchia",
-       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/3140886.png",
-       "num": "27",
-       "pos": "SUB",
-       "sale": false,
-       "entra": false,
-       "en_cancha": false
-      },
-      {
-       "n": "Angus Benjamin Reid",
-       "corto": "A. Reid",
-       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/3140885.png",
-       "num": "34",
-       "pos": "SUB",
-       "sale": false,
-       "entra": false,
-       "en_cancha": false
-      },
-      {
-       "n": "Alex Nassiep",
-       "corto": "A. Nassiep",
-       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/399256.png",
-       "num": "20",
-       "pos": "SUB",
-       "sale": false,
-       "entra": false,
-       "en_cancha": false
-      },
-      {
-       "n": "Joe Lolley",
-       "corto": "J. Lolley",
-       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/191001.png",
-       "num": "11",
-       "pos": "SUB",
-       "sale": false,
-       "entra": false,
-       "en_cancha": false
-      },
-      {
-       "n": "Patrick Wood",
-       "corto": "P. Wood",
-       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/310562.png",
-       "num": "8",
-       "pos": "SUB",
-       "sale": false,
-       "entra": false,
-       "en_cancha": false
-      },
-      {
-       "n": "Ethan Debono",
-       "corto": "E. Debono",
-       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/410631.png",
-       "num": "17",
-       "pos": "SUB",
-       "sale": false,
-       "entra": false,
-       "en_cancha": false
-      },
-      {
-       "n": "Zane Schreiber",
-       "corto": "Z. Schreiber",
-       "foto": "https://a.espncdn.com/i/headshots/soccer/players/full/368559.png",
-       "num": "6",
-       "pos": "SUB",
-       "sale": false,
-       "entra": false,
-       "en_cancha": false
-      }
-     ]
-    }
-   },
-   "res": {
-    "h": 1,
-    "a": 1,
-    "estado": "in",
-    "detalle": "13'",
-    "reloj": "13'",
-    "periodo": 1,
-    "wp": null,
-    "corners": 2,
-    "tarjetas": 0
-   },
-   "check": {
-    "ganador": null,
-    "marcador": null,
-    "mercados": [
-     null,
-     null,
-     true
-    ],
-    "pick": true,
-    "opciones": [
-     true,
-     true,
-     null,
-     null,
-     null,
-     null,
-     null,
-     null,
-     true,
-     null,
-     true,
-     null,
-     null
-    ]
-   },
-   "eventos": [
-    {
-     "min": "4'",
-     "tipo": "gol",
-     "eq": "h",
-     "j": "Brandon Borrello",
-     "j2": "Dylan Scicluna"
-    },
-    {
-     "min": "12'",
-     "tipo": "autogol",
-     "eq": "a",
-     "j": "German Ferreyra",
-     "j2": null
-    }
-   ],
-   "ia": {
-    "prob": {
-     "h": 68.5,
-     "d": 18.5,
-     "a": 13.0
-    },
-    "ganador": "h",
-    "confianza": "alta",
-    "marcador": "2-1",
-    "mercados": [
-     {
-      "tipo": "goles_mas",
-      "linea": 2.5,
-      "prob": 72.0,
-      "nombre": "Más de 2,5 goles"
-     },
-     {
-      "tipo": "ambos_marcan_si",
-      "linea": 0,
-      "prob": 65.0,
-      "nombre": "Ambos marcan: sí"
-     }
-    ],
-    "razon": "Western Sydney Wanderers muestra una superioridad estadística clara con 1.88 goles a favor por partido frente a una defensa de Newcastle que concede 1.83 goles por encuentro.",
-    "pick": {
-     "tipo": "goles_mas",
-     "linea": 1.5,
-     "nombre": "Más de 1,5 goles",
-     "prob": 90.9
-    }
-   },
-   "analysis": "Cómo llegan\nWestern Sydney Wanderers ocupa la tercera posición con 14 puntos y una diferencia de goles positiva de 0.38. Por el contrario, Newcastle Jets es penúltimo sin victorias y una diferencia de -0.83, evidenciando una fragilidad defensiva constante.\n\nBajas y descanso\nAmbos equipos llegan con descanso adecuado, 7 días para el local y 6 para la visita, sin reportes de bajas críticas que alteren la estructura táctica base de los conjuntos.\n\nClaves del partido\nLa capacidad goleadora de Wanderers (1.88) ante la defensa más permeable de la liga será el factor determinante. Newcastle promedia apenas 1.0 gol por partido, lo que sugiere que aunque puedan anotar, su incapacidad para cerrar partidos les costará el resultado frente a un equipo local con mayor solidez y orden táctico.\n\nPredicción\nEl modelo matemático proyecta una victoria local sólida con un marcador esperado de 2.91 a 1.02, respaldando una alta probabilidad de superar la línea de 2.5 goles totales. La superioridad en el rendimiento de los locales justifica la confianza alta.\nPosible ganador: Western Sydney Wanderers (68.5%)\nPick con mejor pago: Western Sydney Wanderers -1.0 (62%)",
-   "regalo": "analisis",
-   "vip": "KK0DcZPgbR5ciyoCS28uvsWypdNR5VFYSNBf8HChPzz5wLVF3BrJMzfvTb+ASSq+sz66Mmd4VP80SIhRelFwlx1xNqQB2igXA5DsvNfy3IDocknVZb+EyPEpJkoy/JeaEhMyPcSTAyNtPz7BV+JMppX5xALh+RU/gZ7lqc5qebEnC9tPApA5STOrq2yc0NZ1LtUrw3L6j4ucTqi4KEqBBJIHg3Hh6z8bM8IJWqOJsUF3IXuteETfZpqYdRFHY0arkBa8s3vj7U7ugwaDaYE7kPLLZhkQHhMqOjjqx4iQZlAjAlvipEEwnIU19RQ0oY12DpwUcynONml7dYN1HyYdQKE9xwixwPYTa68COpgCJBGHhGkWg4s8pFB19qYgECx/jphQYzi0ic8buhumd51qIyWDHkpLqP7OOKvy3ojxfU1qzjuNQV4DEsH2AKBG4jlUfqbZZY+zeu2tVL1m+tevkXIftCag5vYHR29HYPZsnVcLm0U0s9QKJUP5hNe/k1M8qT4ZbxSIBNyV2FsExzCKn9sfk5gienrNnlHgrVBeOA1yVnVBP7Y6gf3Iy4dwUYpDHJWQ+Dyf8bSoAuZL4WWjaGQ3RjoftSkstdnRBCkG8cJEsVSpM6c03pFxVfky+V3LF39IjH6pUAPszZfR791r5eyEr5wW71DF2hbPT/zhDPFVkhqGgsVZyx5GQh3dhwC8259tk5lu0CCf5GvAFXhw+KwoIFFUFnrJfSfcWZID7H3i1MC1I+psrBLKEClTd0LyqZbXnkFrM7VYaAnChR0PGUZJ5RvliCGMl2ZmureBE95T4aYhz7AeNb5HLH7L5d0uEXBthlULxIdjRttCTq1tj+6ZlXJAQNPZNQeHJmaCdDFLKdowpaqsyaSH0W0WsLWGq1sm90WJ9XhlkEGbDgQlwLDT38xHlx/kpMDMWbsCZFxH006OHA/Qe2nA56v/RkG8ady+JFqhXw1gecaruZec75eT4ZlCZMZVZBRsxqD/3iBvuNcQxfOTm0nwHObCucY8pvRC2FMrXy7ePC9O9xP/Sa4mPYrh85Ssghy+bFwJiuoAAKmBvEcM4E7qEqZmeLUGvFHxWpG1oGjEmw7d8kUFZkMq8Ap/QCYKe/eBd3lu/+IFjBxp1YlroozRDrr1WbQlUEahoAZbAOpHBrXy5ys1xUXrMz1ZePt7ia07cLcUld5BNN50A4cXxIXajxs9iDzoR+HaEER2SSQkzK8JoE3LsMGLGFVGbiZZnJHLRCQPX9sznkQwZU01gsjdpa+RtnoRqmmj/nQHTG0Nzl8fbZwmSnJ9N8JbrYeCVEusElN5IMYda6Urq8C2wiAwMQPyyIZmTmbj+Vi/joGiL8PXzS2K1Ht/oQ4T7HQbMbaOe1kVJGWuz4ThaX3PK8WUKTrjVguHxl4M12GJdoRi3yLRCnNLjUjmAO9RLuUgDXCTYmFX9N8hMn+O12fKf3LiO/JzdP5xrwPSSbkU5XxYd9VHCBIzAIBbd5veGcofSXAMc0IF7cr1/mzHHTqOuFkCXyecRpAqiyS5y5jWIKCeMDyqsfkiy76T8+BbFz92OpzmtipW3xG/AoEDQzMMmxxqrxZYStAo+DRY82uBr5qMiVUwL6gSpAiFmxHezxuh3qltrr5zxreOY2YWq8zLIgB6Sjln+2TNrYScaCMJcCZicQ/DyPh/TyokcV/bqYbU5lIsUHGLwMi/YVlHn9gsR2tPyKsp4/OSrLc7997PBuZS8LOQrvItbrWrDpD0ZsoL1ea5KNjtVkGqVmgY3MnmW//nwhxv18W4PmNY68FW30FggtLE0gMtRL9ewiWXGyHICUf3hh57AZXXynpSZCjtkPedj6y1D0FfHozzptcvpdnrmyCwhJrmKPS/QAfrVbg78+Xa24Vi0fyO4uHS2ksivoUTMhHG/H1VuC1YN6jOD1YweiTKyxAukzbWwm7SyskgJNk458WAnbCQM4mmFJPFdYE8uyQfjhKJjHAXi8akaCEPvLEpBHCPdsGdvX1Vu2FTSlEQCsuZgNXz+3yAWJMkZnfYAEEPgPaHDOGcEKuZJJOzRB2Hxh2KzX6ibF4soO/1BdU6w687YO8Os0kj6lOCHeoUIdQtbvSXpXaMER4kumwxpK2k3c+w1hUvUiSJbSvVSyhdD6CnoBPpItJA0kAUOW4MhJUkaU58j40wRHNFgwXXSuF3u//FmYk6GXmYj7aQZ9nd/SRMQCSff0R2mx1nWpZUvRqcmSnt4eD6wH2+7NXt9gWqjmRdJPcPifybjcryt9eCvDdjTtm2x3p+3imqOl1W5tpnLJ2wOvNlme3MEjNA+cmDOu1B1Rrlb21+1YJwORmyPQDOR4Tfr/0iEvGaGdNo0tI1zgs6bQ7woJt9ZQrjPePhmk3TqDOH0k9vQybhw2l4xy//MOHaCRs6JaEUm2MIdR9MTgeaLzFyOOSqmZXVWFPT8v5unYCbb/FoINF4Jk0SYqFHNDJKW0VMdUnVAorXJtlBHCMJ+I3XIYXYaM7eN1okV8eYk8PVc9/XZldydqRXxt2mjVVJAV1CqI+6TtX3FHx/H4fUCq1YHNAqAvRlxnogFdYYokkMS0kAF7gpQH+FSVebsooYdocO1v480HEVkWP7SnCUcZIO4QnR5RRfrPplfoSymPT1ZpldumfAJ38a4xpCxjfByzZsyqfmEuy88tv3R2KaBV2Xxww/Vt6HH1xtMPq3OY6GI0sIJdCifA8GaE1JDjIWkSSU34uLs8LnX6TS4fnZsyj70IVPu0Dyj5x12Dj4BmZLEKDFT2umTlgpG1MBviacdjWEBT1PKndStqOl2TlC5fb1zlSN8O9iapemPo2fnhef54XMqAy7Y1cMvpKUddgqSUhH9AnPcCTm+wLIFgZDAKboU8JNEsRDf7prisNvZZAVkErnkGIrYxOqDLO7rinZbh01dNbpqNYWTCF0yaNaCoi5sxN7Rtmz3O7nWFwGKsNbeDcDMrX9bH4bbyTyeU7jl4dw5hbaEHTJAtpAuTo3Z/ypExfPjThX/szi1YvZoT/ry5lTLBYi8rM1D629mVLEekBJKqrW+RXFUDzCZc41FbDGgW+/24df2lewu2cZHT2173C69g7nhy6kbGDoCjiLc5Xf4avJFwZ2SUWZCVMnhZYkFhVZ7fMcFN2R1yJbn9dnUsIk0x3q8SpOIR+hMCaBbuOuXpn7yxfCyKcMA/95cIATpjfahpGeAmNoVA6GsDc37q4Deq9yImUfEfilBhI9/ETRDHUIUUSjRL26YeHLGZjZQK5yMEMmNfUDPHJY7PMU5WTyfbqxDZ/aWMCMd13CntGhWO/bMhiu5fdrkxFEkS/mkdRZkSnqRD5Vxn1jG3tU7jeIOyFtkW8yzG1tPN+Ti1CU3+1H53YtRqSQ5eIkqZxU9VNHXMnWQ6i636x7BvR+BBzsylPvFwS0r3PlgpMDoi9Bkv0NsJ0H/VUNNyx2VvwqCl1ur8gEpxgU/QC45oWBMYa0bntMHsin2/im1SgGKL+uELdTJ3tj1RF8FDwt3pKIdMuvap3leBjvFLUwxj/H2W8yQAffEo/rBgEZOvongob6Sn2eRRQKtmZKQ+jP1PVfHVbANN6aIDFYnekwmYIC0dxWhdwkP78wDcyb+V+ZKiITuKyGB7W1i+4UwFk40F8IapWnHauEamf/bymlJ3SsodIbZI3sNEAhdOYgRD2ufLJCzxM9w2nhzQjj70h4QMILf78rDWNdOdEha6qIlp5QDP1t01xjfx4R2uEbmnNJUI4CDfa13WRvgpVqjaO60qCPDTUmO0fqbMado8Lp88gFBZh78sWYe2/oXFX6hlgWlzokMwYJtIk4LPVYMUL9YjX7hQgvpSNQo7jLrdoF93yoF3U3CGxidWXQHhzIZTa/77vRoa5H7HwE95e22sxMA40uiebc4HO+3B2dy665qzz3AluwySWabmU5oC/MZ/QbfgFtuyy1atscnivtNwC5XJUGZJkfSIHM8iM8CVMKwtv6/eWRyy7yyOTUH5PSpN/muk8rCmK0OzXvWVY8q1dfXRAMBLG1WoTopSRwtVuguxEoaGd4sZGq++OsYbmb0U1rRkoh3+/rQP0gAf0n/NC9RxuV8Iw9PoKFiNG4yqX+R1n9c6M5AM3hduLgIdX0KsCbq3DZVg6fDX/JkZHAPVCLfShDnJCq31L+K4/A06o0V8iQ2MZNzPwDmITIK6GwvN61rdsSKm7aw+feaFQ8/X6ctdFghtF7DAop2EfwoHSdyJEoB51st6KEwTuvUjpOOJdy/RgV1Ze2wLVTTUm0h9lIT+8SL199Z0+ZADSKgCcU6XDKZDiFChCXTfyBizWrTmF4SvbO2GAykPD+ZQVEAnEC8sI7dlzW"
+   "libre": false
   }
- ],
- "live_updated": "05:52"
+ ]
 }
