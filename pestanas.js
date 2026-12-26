@@ -38,15 +38,18 @@
     const pkBox = document.createElement('div'); pkBox.id = 'fppick';
     P.ia.el.append(pkBox, $('ver'), secDe('ai'), $('mk'));
 
-    // --- Noticias: lesionados y novedades ---
-    P.noticias.el.append(secDe('inj'));
+    // --- Noticias: noticias del partido y de los dos equipos, videos, lesionados ---
+    const newsBox = document.createElement('section'); newsBox.className = 'sec fpn';
+    newsBox.innerHTML = '<h3>Noticias del partido</h3><div class="nw" id="fpnw"></div>';
+    P.noticias.el.append(newsBox, secDe('inj'));
     const chatBox = document.createElement('section'); chatBox.className = 'sec chw'; P.chat.el.append(chatBox);
 
     cont.prepend(bar, ...Object.values(P).map(p => p.el));
 
     let actual = 'partido';
     function mostrar(k) {
-      actual = k; if (k === 'chat') Chat.abrir(window.SMD && SMD().cur, chatBox); else Chat.pausar();
+      actual = k; if (k === 'noticias') cargarNoticias(window.SMD && SMD().cur);
+      if (k === 'chat') Chat.abrir(window.SMD && SMD().cur, chatBox); else Chat.pausar();
       for (const [kk, p] of Object.entries(P)) p.el.hidden = kk !== k;
       for (const b of bar.querySelectorAll('button')) b.setAttribute('aria-selected', b.dataset.p === k);
           }
@@ -119,6 +122,58 @@
     mostrar('partido'); alAbrir();
   }
 
+
+  // ================= Noticias del partido (ESPN en español) =================
+  // Junta: la nota del partido, las noticias de cada equipo y los videos. Si la liga no está en ESPN, ofrece Google Noticias.
+  const nwCache = {};
+  const nnorm = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  const hace = iso => { const m = Math.max(1, Math.round((Date.now() - new Date(iso)) / 60000)); return m < 60 ? `hace ${m} min` : m < 1440 ? `hace ${Math.round(m / 60)} h` : `hace ${Math.round(m / 1440)} d`; };
+  async function nwJson(u) { try { const r = await fetch(u); return r.ok ? await r.json() : null; } catch (e) { return null; } }
+  async function cargarNoticias(g) {
+    const box = $('fpnw'); if (!box || !g) return;
+    if (box.dataset.id === String(g.id)) return;
+    box.dataset.id = String(g.id);
+    const google = `https://news.google.com/search?q=${encodeURIComponent(g.home + ' ' + g.away)}&hl=es-419&gl=US&ceid=US:es-419`;
+    const mas = `<a class="fpn-mas" href="${esc(google)}" target="_blank" rel="noopener">Ver más noticias de este partido en Google Noticias →</a>`;
+    if (!g.ruta || g.ruta === 'mlbapi' || g.ruta === 'tsdb' || !g.eid) {
+      box.innerHTML = '<p class="muted">Para esta liga todavía no hay noticias automáticas.</p>' + mas; return;
+    }
+    if (nwCache[g.id]) { box.innerHTML = nwCache[g.id]; return; }
+    box.innerHTML = '<p class="muted">Cargando noticias…</p>';
+    const E = 'https://site.api.espn.com/apis/site/v2/sports', tid = g.tid || {};
+    const [s, nh, na] = await Promise.all([
+      nwJson(`${E}/${g.ruta}/summary?event=${g.eid}&lang=es&region=us`),
+      tid.h ? nwJson(`${E}/${g.ruta}/news?team=${tid.h}&lang=es&region=us&limit=10`) : null,
+      tid.a ? nwJson(`${E}/${g.ruta}/news?team=${tid.a}&lang=es&region=us&limit=10`) : null]);
+    if (box.dataset.id !== String(g.id)) return;   // el usuario ya cambió de partido
+    const palabras = n => nnorm(n).split(/\s+/).filter(w => w.length > 3);
+    const kh = palabras(g.home), ka = palabras(g.away);
+    const habla = (a, k) => { const x = nnorm(a.headline + ' ' + (a.description || '')); return k.some(w => x.includes(w)); };
+    const vistos = new Set(), lista = [];
+    const add = (a, tag) => { if (!a || !a.headline || vistos.has(a.headline)) return; vistos.add(a.headline); lista.push({ a, tag }); };
+    const liga = ((s && s.news && s.news.articles) || []);
+    if (s && s.article) add(s.article, 'Del partido');
+    liga.filter(a => habla(a, kh) && habla(a, ka)).forEach(a => add(a, 'Del partido'));
+    const eq = [];
+    for (const a of (nh && nh.articles) || []) eq.push({ a, tag: g.home });
+    for (const a of (na && na.articles) || []) eq.push({ a, tag: g.away });
+    eq.sort((x, y) => new Date(y.a.published || 0) - new Date(x.a.published || 0)).forEach(x => add(x.a, x.tag));
+    liga.forEach(a => add(a, 'Liga'));
+    const vids = ((s && s.videos) || []).filter(v => v.headline && v.links && v.links.web && v.links.web.href).slice(0, 4);
+    const item = ({ a, tag }) => {
+      const img = ((a.images || [])[0] || {}).url, href = ((a.links || {}).web || {}).href;
+      return `<a href="${esc(href || google)}" target="_blank" rel="noopener">${img ? `<img src="${esc(img)}" alt="" loading="lazy">` : '<span></span>'}<span><em class="fpn-t">${esc(tag)}</em><b>${esc(a.headline)}</b><small>${a.published ? hace(a.published) : ''}${a.description ? ' · ' + esc(a.description.slice(0, 120)) : ''}</small></span></a>`;
+    };
+    const vid = v => `<a href="${esc(v.links.web.href)}" target="_blank" rel="noopener">${v.thumbnail ? `<img src="${esc(v.thumbnail)}" alt="" loading="lazy">` : '<span></span>'}<span><em class="fpn-t fpn-v">▶ Video</em><b>${esc(v.headline)}</b></span></a>`;
+    const html = (lista.length || vids.length)
+      ? lista.slice(0, 12).map(item).join('') + (vids.length ? `<h4 class="fpot">Videos</h4>${vids.map(vid).join('')}` : '') + mas
+      : '<p class="muted">Todavía no hay noticias de este partido.</p>' + mas;
+    nwCache[g.id] = html; box.innerHTML = html;
+  }
+  const nwCss = document.createElement('style');
+  nwCss.textContent = `.fpn-t{display:inline-block;font-style:normal;font-size:10.5px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;color:#b5e035;background:rgba(181,224,53,.12);border-radius:6px;padding:1px 6px;margin-bottom:3px}
+.fpn-v{color:#7fd3e6;background:rgba(63,163,185,.14)}.fpn-mas{display:block;margin-top:6px;text-align:center;color:#7fd3e6;font-weight:700;font-size:14px;text-decoration:none;padding:9px;border:1px solid rgba(63,163,185,.45);border-radius:10px}`;
+  document.head.appendChild(nwCss);
 
   // ================= Cancha en vivo (fútbol) =================
   // ESPN entrega cada jugada del relato con su posición en la cancha (tiros, faltas, córners, fueras de juego).
