@@ -24,6 +24,7 @@ window.SM_PAGOS = {
   admin: "asyteocompanyyustiz@gmail.com",                    // tu correo: verás el panel para activar VIP a mano
   paypal: { clientId: null, planSemanal: null, planMensual: null },  // opcional
   usdt: { activo: true, precios: { semanal: "3 USDT", mensual: "8 USDT" } },  // pagos automáticos en USDT (TRC20)
+  nowpayments: { activo: false },  // pagar con NOWPayments (se enciende cuando el servidor tenga sus claves)
   binance: { payId: null },       // opcional: tu Binance Pay ID (activación manual)
   contacto: null                  // correo o WhatsApp donde te mandan el comprobante de Binance
 };
