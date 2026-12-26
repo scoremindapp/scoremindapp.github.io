@@ -65,10 +65,10 @@
    "form": {},
    "libre": false,
    "res": {
-    "h": 0,
+    "h": 1,
     "a": 4,
     "estado": "in",
-    "detalle": "Baja 3ª",
+    "detalle": "Final 3ª",
     "corners": null,
     "tarjetas": null
    }
@@ -3902,5 +3902,5 @@
    "libre": false
   }
  ],
- "live_updated": "07:52"
+ "live_updated": "08:02"
 }
