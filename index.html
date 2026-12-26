@@ -7,6 +7,16 @@
 <meta name="claude:search" content="ScoreMind: app estilo marcador deportivo con todos los partidos del día: fútbol, básquet, béisbol (MLB, ligas de invierno y Japón), fútbol americano y hockey. Tocas un partido y ves probabilidades de victoria, mercados de goles, marcadores probables y un análisis con IA. Diseño oscuro verde cancha, lista por liga y ficha de partido.">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#050b17">
+<meta name="description" content="Pronósticos deportivos con inteligencia artificial: fútbol, NBA, MLB, NHL y NFL. Todos los partidos del día analizados, con probabilidades, mercados y la jugada más segura.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ScoreMind">
+<meta property="og:title" content="ScoreMind · Pronósticos deportivos con IA">
+<meta property="og:description" content="Pronósticos deportivos con inteligencia artificial: fútbol, NBA, MLB, NHL y NFL. Todos los partidos del día analizados, con probabilidades, mercados y la jugada más segura.">
+<meta property="og:url" content="https://scoremindapp.github.io/">
+<meta property="og:image" content="https://scoremindapp.github.io/compartir.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="tema.css?v=8">
 <link rel="icon" href="icono-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -625,8 +635,10 @@ const ini=n=>String(n||'?').replace(/[^A-Za-zÁÉÍÓÚÑáéíóúñ0-9 ]/g,'')
 const hue=n=>{let x=0;for(const c of String(n))x=(x*31+c.charCodeAt(0))>>>0;return COL[x%COL.length]};
 const LG=(g,k)=>{const n=k=='h'?g.home:g.away,u=(g.logo||{})[k];return `<span class="lgo" style="background:${hue(n)}">${esc(ini(n))}${u&&/^https:\/\//.test(u)?`<img src="${esc(u)}" alt="" loading="lazy">`:''}</span>`};
 document.addEventListener('error',e=>{if(e.target&&e.target.tagName=='IMG')e.target.remove()},true);
+function cuenta(gs){let p=0,f=0;for(const g of gs)(g.res&&g.res.estado=='post')?f++:p++;return p+' por jugar'+(f?' · '+f+' terminados':'')}
 function tabs(){
   const F=favs();const c={todos:0};for(const g of D.games){if(g.res&&g.res.estado=='post'){c.fin=(c.fin||0)+1;continue}c.todos++;c[g.sport]=(c[g.sport]||0)+1;if(g.res&&g.res.estado=='in')c.vivo=(c.vivo||0)+1;if(F.has(g.home)||F.has(g.away))c.fav=(c.fav||0)+1}
+  {const dl=$('dl');if(dl&&/^Análisis IA/.test(dl.textContent)&&D.label)dl.textContent='Análisis IA · '+D.label+' · '+cuenta(D.games)}
   if((tab=='vivo'&&!c.vivo)||(tab=='fav'&&!c.fav)||(tab=='fin'&&!c.fin))tab='todos';
   $('tabs').innerHTML=Object.keys(SP).filter(k=>c[k]||k=='todos').map(k=>`<button data-t="${k}" class="${k=='vivo'?'lvb':k=='fin'?'finb':''}" aria-pressed="${k==tab}">${SP[k]}<small>${c[k]}</small></button>`).join('');
 }
@@ -634,7 +646,7 @@ function list(){
   const F=favs();const tf=g=>!!(g.res&&g.res.estado=='post');const gs=D.games.filter(g=>tab=='fin'?tf(g):!tf(g)&&(tab=='todos'||g.sport==tab||(tab=='vivo'&&g.res&&g.res.estado=='in')||(tab=='fav'&&(F.has(g.home)||F.has(g.away)))));
   const by={};for(const g of gs)(by[g.league]=by[g.league]||[]).push(g);
   const nm=(g,k)=>k=='h'?g.home:k=='a'?g.away:'Empate';
-  const top=gs.filter(g=>g.ia).map(g=>[g,g.ia.prob[g.ia.ganador]]).sort((x,y)=>(y[0].ia.confianza=='alta')-(x[0].ia.confianza=='alta')||y[1]-x[1]).slice(0,6);
+  const top=gs.filter(g=>g.ia).map(g=>[g,g.ia.prob[g.ia.ganador]]).sort((x,y)=>(y[0].ia.confianza=='alta')-(x[0].ia.confianza=='alta')||y[1]-x[1]).filter((x,i,a)=>a.findIndex(y=>y[0].home==x[0].home&&y[0].away==x[0].away)==i).slice(0,6);
   const bloq=esVip()?0:gs.filter(g=>g.tiene_ia&&!g.ia).length;
   const topH=top.length||bloq?`<section class="top"><h2>Los más seguros de hoy</h2><div class="tps">${top.map(([g,p],i)=>{const w=g.ia.ganador,R=g.res;
     return `<button class="tp" data-id="${esc(g.id)}"><span class="r"><span class="n">#${i+1}</span><span class="cf ${esc(g.ia.confianza)}">confianza ${esc(g.ia.confianza)}</span>${R&&R.estado=='post'?`<span style="margin-left:auto">${MK((g.check||{}).ganador)}</span>`:''}</span>
@@ -724,7 +736,7 @@ $('go').addEventListener('click',async()=>{
 // Cada usuario ve la hora de los partidos en SU hora (Chile, Venezuela, México, España...), según su teléfono
 function horaLocal(d){for(const g of d.games||[])if(g.inicio){const t=new Date(g.inicio);if(!isNaN(t))g.time=t.toLocaleTimeString('es',{hour:'2-digit',minute:'2-digit',hour12:false})}
   d.source=String(d.source||'').replace(/\s*Horario de Chile\.?/,' (hora de Chile). Los partidos se muestran en tu hora local.')}
-fetch('data.json',{cache:'no-store'}).then(r=>r.json()).then(j=>{D=j;horaLocal(D);prep();vivo();setInterval(vivo,90000);$('dl').textContent='Análisis IA · '+j.label+' · '+j.games.length+' partidos';$('src').textContent=j.source+' Mercados de goles calculados con modelo de Poisson a partir de esas probabilidades. Son estimaciones, no certezas.';tabs();list()}).catch(()=>{$('dl').textContent='No se pudieron cargar los partidos.'});
+fetch('data.json',{cache:'no-store'}).then(r=>r.json()).then(j=>{D=j;horaLocal(D);prep();vivo();setInterval(vivo,90000);$('dl').textContent='Análisis IA · '+j.label+' · '+cuenta(j.games);$('src').textContent=j.source+' Mercados de goles calculados con modelo de Poisson a partir de esas probabilidades. Son estimaciones, no certezas.';tabs();list()}).catch(()=>{$('dl').textContent='No se pudieron cargar los partidos.'});
 // Cambiar de día (como 365Scores): toda la app pasa a mostrar los partidos y resultados del día elegido
 let HOYD=null;
 window.SMDia=async f=>{
@@ -736,7 +748,7 @@ window.SMDia=async f=>{
   D=j;cur=null;tab='todos';$('sheet').classList.remove('on');
   if(j!==HOYD)for(const g of D.games){g.id=g.id||g.eid;g.libre=true}
   prep();tabs();list();
-  $('dl').textContent=j===HOYD?'Análisis IA · '+j.label+' · '+j.games.length+' partidos':(j.vacio?'Sin datos guardados de ese día':'Resultados · '+(j.label||f)+' · '+j.games.length+' partidos');
+  $('dl').textContent=j===HOYD?'Análisis IA · '+j.label+' · '+cuenta(j.games):(j.vacio?'Sin datos guardados de ese día':'Resultados · '+(j.label||f)+' · '+j.games.length+' partidos');
   return j;
 };
 window.SMHoy=()=>HOYD?HOYD.date:(D&&D.date);
@@ -745,7 +757,7 @@ if(window.claude&&claude.use)claude.use('sample').then(s=>{sample=s;if(cur)$('go
 }
 </script>
 <script src="pestanas.js?v=8"></script>
-<script src="jugada.js?v=5"></script>
+<script src="jugada.js?v=6"></script>
 <script src="envivo.js?v=1"></script>
 <script>
 /* Términos y condiciones: hay que aceptarlos CADA VEZ que se inicia sesión o se crea la cuenta (correo o Google) */
