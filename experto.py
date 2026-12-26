@@ -76,23 +76,77 @@ def _tabla_espn(get_json, ruta):
 # ------------------------------------------------------------------ descanso y calendario (ESPN)
 def _descanso_espn(get_json, ruta, tid, inicio):
     j = get_json(f"{ESPN_SITE}/{ruta}/teams/{tid}/schedule", intentos=2) or {}
-    previos = []
+    previos, jugados = [], []
     for ev in j.get("events") or []:
         try:
             f = datetime.fromisoformat(ev["date"].replace("Z", "+00:00"))
         except (KeyError, ValueError):
             continue
-        if f < inicio - timedelta(hours=3):
-            previos.append(f)
+        if f >= inicio - timedelta(hours=3):
+            continue
+        previos.append(f)
+        comp = (ev.get("competitions") or [{}])[0]
+        yo = next((x for x in comp.get("competitors") or [] if str((x.get("team") or {}).get("id")) == str(tid)), None)
+        otro = next((x for x in comp.get("competitors") or [] if x is not yo), None)
+        if yo and otro and ((comp.get("status") or {}).get("type") or {}).get("completed"):
+            pts = lambda x: _f((x.get("score") or {}).get("value") if isinstance(x.get("score"), dict) else x.get("score"))
+            if pts(yo) is not None and pts(otro) is not None:
+                jugados.append((f, yo.get("homeAway"), pts(yo) - pts(otro)))
     if not previos:
         return None
     ult = max(previos)
     horas = (inicio - ult).total_seconds() / 3600
-    return {
+    out = {
         "dias_de_descanso": max(0, round(horas / 24 - 0.5)),
         "jugo_ayer": horas < 36,
         "partidos_ultimos_7_dias": sum(1 for f in previos if f > inicio - timedelta(days=7)),
+        "tercer_partido_en_4_noches": sum(1 for f in previos if f > inicio - timedelta(hours=84)) >= 2,
     }
+    jugados.sort()
+    if jugados:
+        gira = 0
+        for _, lado, _d in reversed(jugados):  # partidos seguidos de visita antes de hoy
+            if lado != "away":
+                break
+            gira += 1
+        out["partidos_seguidos_de_visita"] = gira
+        u10 = jugados[-10:]
+        out["ultimos10"] = {"ganados": sum(1 for x in u10 if x[2] > 0), "perdidos": sum(1 for x in u10 if x[2] < 0),
+                            "dif_por_partido": _r(sum(x[2] for x in u10) / len(u10), 1)}
+    return out
+
+
+_eficiencia = {}
+
+
+def _eficiencia_espn(get_json, ruta, tid, pts_contra):
+    """Lo que miden los analistas de NBA: posesiones (pace), rating ofensivo y defensivo (puntos cada 100 posesiones),
+    net rating y los Cuatro Factores de Dean Oliver (eFG%, pérdidas, rebote ofensivo y tiros libres)."""
+    clave = f"{ruta}-{tid}"
+    if clave in _eficiencia:
+        return _eficiencia[clave]
+    j = get_json(f"{ESPN_SITE}/{ruta}/teams/{tid}/statistics", intentos=2) or {}
+    st = {}
+    for c in ((j.get("results") or {}).get("stats") or {}).get("categories") or []:
+        for x in c.get("stats") or []:
+            st[x.get("name")] = _f(x.get("value"))
+    fga, fgm, fta = st.get("avgFieldGoalsAttempted"), st.get("avgFieldGoalsMade"), st.get("avgFreeThrowsAttempted")
+    ftm, orb, tov, pts = st.get("avgFreeThrowsMade"), st.get("avgOffensiveRebounds"), st.get("avgTurnovers"), st.get("avgPoints")
+    tres = None
+    if st.get("threePointFieldGoalsMade") and st.get("fieldGoalsMade") and fgm:
+        tres = st["threePointFieldGoalsMade"] / st["fieldGoalsMade"] * fgm  # triples por partido
+    if not all(v for v in (fga, fgm, fta, orb, tov, pts)):
+        _eficiencia[clave] = None
+        return None
+    pos = fga + 0.44 * fta - orb + tov  # posesiones por partido
+    out = {"pace": _r(pos, 1), "rating_ofensivo": _r(100 * pts / pos, 1)}
+    if pts_contra:
+        out["rating_defensivo"] = _r(100 * pts_contra / pos, 1)
+        out["net_rating"] = _r(out["rating_ofensivo"] - out["rating_defensivo"], 1)
+    out["cuatro_factores"] = {"efg_pct": _r(100 * (fgm + 0.5 * (tres or 0)) / fga, 1), "perdidas_pct": _r(100 * tov / pos, 1),
+                              "rebote_ofensivo_pct": _r(100 * orb / max(1.0, fga - fgm), 1), "tiros_libres_por_tiro": _r((ftm or 0) / fga, 3)}
+    _eficiencia[clave] = out
+    return out
 
 
 # ------------------------------------------------------------------ béisbol: abridores, equipos, bullpen y estadio (MLB Stats API)
@@ -463,6 +517,9 @@ def contexto(g, get_json):
             c["tabla"] = {k: tab.get(str(tid.get(k))) for k in ("h", "a")}
             if g.get("sport") in ("basquet", "hockey", "futbol", "americano"):
                 c["descanso"] = {k: _descanso_espn(get_json, g["ruta"], tid.get(k), inicio) for k in ("h", "a") if tid.get(k)}
+            if g.get("sport") == "basquet":
+                c["eficiencia"] = {k: _eficiencia_espn(get_json, g["ruta"], tid.get(k), (c["tabla"].get(k) or {}).get("en_contra_por_partido"))
+                                   for k in ("h", "a") if tid.get(k)}
             if g.get("sport") == "futbol":
                 elo = {k: _buscar_eq(g[n], _elos()) for k, n in (("h", "home"), ("a", "away"))}
                 if elo["h"] and elo["a"]:
@@ -503,12 +560,14 @@ METODO_DEPORTE = {
 - GOLES ESPERADOS (xG): son mejor predictor que los goles reales. Si un equipo marca mucho más que su xG, tuvo suerte y suele bajar; si marca menos, suele subir. Usa el xG de los últimos 6 para ver la tendencia.
 - ELO (clubelo.com): mide la fuerza histórica reciente del club. "expectativa_local" ya incluye la localía y cuenta el empate como medio punto; úsala para comparar con el mercado. 100 puntos de Elo de diferencia son mucha ventaja.
 - Marcadores más comunes: 1-0, 1-1, 2-1, 0-0, 2-0. Totales típicos: línea 2,5 goles; corners 8,5 a 10,5; amarillas 3,5 a 5,5.""",
-    "basquet": """BÁSQUET (modelos de NBA con net rating, descanso y viajes):
-- La fuerza se mide por la diferencia de puntos por partido (o por 100 posesiones). Cada punto de diferencia esperada vale aprox. 3 puntos de probabilidad.
-- La localía vale aprox. +2 a +3 puntos en el marcador.
-- Segunda noche de back-to-back (jugó ayer): los equipos ganan cerca del 44% contra 51% con descanso normal; resta 2 a 3 puntos, pero no a todos les afecta igual.
-- Las bajas de estrellas son lo que más mueve: un jugador top fuera puede valer 4 a 8 puntos de marcador.
-- El total de puntos sale de sumar lo que anota cada equipo contra esa defensa. Líneas típicas NBA 215 a 240.""",
+    "basquet": """BÁSQUET (como los mejores analistas de NBA: eficiencia por posesión, ritmo, Cuatro Factores, cansancio y bajas):
+- LA FUERZA SE MIDE POR NET RATING (rating ofensivo menos defensivo, puntos cada 100 posesiones), no por puntos por partido ni por el récord. Cada punto de net rating de diferencia vale aprox. 1 punto de marcador. Da más peso a la forma de los últimos 10 que a la de hace meses.
+- RITMO (pace): define el total. Dos equipos rápidos = total alto; dos lentos = bajo. El total esperado sale de ritmo × eficiencia de cada ataque contra la defensa rival.
+- CUATRO FACTORES (en orden de importancia): tiro efectivo eFG% (el más importante, casi el doble que los demás), pérdidas, rebote ofensivo y tiros libres. Úsalos para explicar por qué un equipo es mejor y qué duelo decide el partido.
+- CANSANCIO (la ventaja más confiable): segunda noche de back-to-back resta 2 a 3 puntos; tercer partido en 4 noches resta otro punto; giras largas de visita (4 o más seguidos) cansan al visitante. Un equipo descansado contra uno en back-to-back es una ventaja clara.
+- La localía vale aprox. +2 a +3 puntos.
+- LAS BAJAS DE ESTRELLAS SON LO QUE MÁS MUEVE: un jugador top fuera puede valer 4 a 8 puntos de marcador; un titular normal, 1 a 2. En back-to-back las estrellas a veces descansan: si hay duda, bájale la confianza.
+- Totales típicos NBA 215 a 240. Si el mercado tiene línea, quédate cerca de ella.""",
     "beisbol": """BÉISBOL (como los mejores analistas: abridor con FIP/xFIP, K-BB%, bullpen, estadio y clima):
 - EL LANZADOR ABRIDOR ES EL FACTOR MÁS IMPORTANTE. No te guíes por la efectividad (ERA) ni por el récord: usa FIP y xFIP (quitan la suerte de la defensa y de los jonrones; más bajo = mejor) y K-BB% (ponches menos boletos por bateador enfrentado; más alto = mejor, 15% o más es muy bueno). Si la efectividad es mucho mejor que su FIP, tuvo suerte y suele empeorar; si es peor, suele mejorar. Mira también sus últimas 3 salidas. Un abridor con pocas entradas es una incógnita: no le des mucho peso.
 - Si la liga no publicó los abridores (pasa en las ligas de invierno), analiza con el pitcheo del equipo (contexto.equipos.pitcheo: FIP, xFIP, K-BB%) y dilo en el análisis.
@@ -537,6 +596,7 @@ SIGNIFICADO_CONTEXTO = (
     "contexto.tabla = posición, récord (ganados-empatados-perdidos), puntos, diferencia por partido, anotado y recibido por partido, "
     "récord de local y de visita, últimos 10 y racha; contexto.descanso = días de descanso, si jugó ayer y partidos en los últimos 7 días; "
     "contexto.abridores = estadísticas del lanzador abridor de cada equipo (béisbol: efectividad, WHIP, FIP, xFIP, K%, BB%, K-BB%, últimas 3 salidas); contexto.equipos = pitcheo (FIP, xFIP, K-BB%) y bateo (OPS, carreras y jonrones por juego) de cada equipo; contexto.bullpen = entradas y lanzamientos de los relevistas en los últimos 3 días y si está cansado, normal o descansado; contexto.estadio = factor de carreras del estadio (1 = neutral) y si es techado; "
+    "contexto.eficiencia = ritmo (posesiones por partido), rating ofensivo y defensivo, net rating y Cuatro Factores de cada equipo (básquet); en contexto.descanso también: tercer partido en 4 noches, partidos seguidos de visita y últimos 10 (ganados, perdidos y diferencia por partido); "
     "contexto.elo = rating Elo europeo de cada club y expectativa del local según Elo; contexto.xg = goles esperados a favor y en contra "
     "por partido (temporada y últimos 6) comparados con los goles reales; contexto.clima = pronóstico a la hora del partido."
 )
@@ -623,6 +683,31 @@ def modelo(g):
                 h, d, a = h / s, d / s, a / s
             out = {"prob": {"h": h, "d": d, "a": a}, "esperado": {"h": round(lh, 2), "a": round(la, 2)}, "marcador": marc,
                    "mas_2_5": round(100 * (1 - sum(tot[:3])), 1), "ambos_marcan": None}
+        elif dep == "basquet" and all(((c.get("eficiencia") or {}).get(k) or {}).get("net_rating") is not None for k in ("h", "a")):
+            # Como los analistas de NBA: eficiencia por posesión (net rating de la temporada y de los últimos 10), ritmo y cansancio
+            ef = c["eficiencia"]
+            pace = (ef["h"]["pace"] + ef["a"]["pace"]) / 2
+            def net(k):
+                n = ef[k]["net_rating"]
+                u = (des.get(k) or {}).get("ultimos10") or {}
+                if u.get("dif_por_partido") is not None:
+                    n = 0.7 * n + 0.3 * (100 * u["dif_por_partido"] / ef[k]["pace"])  # forma reciente pesa 30%
+                return n
+            margen = pace / 100 * (net("h") - net("a")) / 2 + 2.5  # localía +2,5
+            for k, sg in (("h", -1), ("a", 1)):
+                d = des.get(k) or {}
+                if d.get("jugo_ayer"):
+                    margen += sg * 2.5  # segunda noche de back-to-back
+                if d.get("tercer_partido_en_4_noches"):
+                    margen += sg * 1.0
+            if ((des.get("a") or {}).get("partidos_seguidos_de_visita") or 0) >= 4:
+                margen += 1.0  # gira larga del visitante
+            ph = _ncdf(margen / 12.0)
+            liga = (ef["h"]["rating_ofensivo"] + ef["a"]["rating_ofensivo"] + ef["h"]["rating_defensivo"] + ef["a"]["rating_defensivo"]) / 4
+            pts_h = pace / 100 * (ef["h"]["rating_ofensivo"] + ef["a"]["rating_defensivo"] - liga)
+            pts_a = pace / 100 * (ef["a"]["rating_ofensivo"] + ef["h"]["rating_defensivo"] - liga)
+            out = {"prob": {"h": ph, "a": 1 - ph}, "margen_local": round(margen, 1), "total_esperado": round(pts_h + pts_a, 1),
+                   "ritmo_esperado": round(pace, 1)}
         elif dep in ("basquet", "americano"):
             if th.get("dif_por_partido") is None or ta.get("dif_por_partido") is None:
                 return None
