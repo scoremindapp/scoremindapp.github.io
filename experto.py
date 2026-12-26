@@ -154,6 +154,52 @@ def _eficiencia_espn(get_json, ruta, tid, pts_contra):
     return out
 
 
+# ------------------------------------------------------------------ NFL (estadísticas de ESPN)
+_nfl = {}
+
+
+def _eficiencia_nfl(get_json, ruta, tid):
+    """Lo que miran los analistas de NFL: eficiencia por jugada (yardas por jugada a favor y en contra, que es la base
+    de EPA/DVOA), pase y carrera, tercer down, zona roja, pérdidas de balón (mucha suerte) y capturas."""
+    clave = f"{ruta}-{tid}"
+    if clave in _nfl:
+        return _nfl[clave]
+    j = (get_json(f"{ESPN_SITE}/{ruta}/teams/{tid}/statistics", intentos=2) or {}).get("results") or {}
+    def plano(lado):
+        cats = lado.get("categories") if isinstance(lado, dict) else lado
+        d = {}
+        for c in cats or []:
+            for x in c.get("stats") or []:
+                d.setdefault(c.get("name"), {})[x.get("name")] = _f(x.get("value"))
+        return d
+    yo, rival = plano(j.get("stats")), plano(j.get("opponent"))
+    def ypp(d):
+        ry = (d.get("rushing") or {})
+        ty, pl = ry.get("totalYards"), ry.get("totalOffensivePlays")
+        if not ty or not pl:
+            pa = d.get("passing") or {}
+            ty, pl = pa.get("totalYards") or ty, pa.get("totalOffensivePlays") or pl
+        return _r(ty / pl, 2) if ty and pl else None
+    of, de = ypp(yo), ypp(rival)
+    if of is None:
+        _nfl[clave] = None
+        return None
+    mi = yo.get("miscellaneous") or {}
+    out = {"yardas_por_jugada": of, "yardas_por_jugada_permitidas": de,
+           "neto_yardas_por_jugada": _r(of - de, 2) if de is not None else None,
+           "yardas_por_pase": (yo.get("passing") or {}).get("yardsPerPassAttempt"),
+           "yardas_por_pase_permitidas": (rival.get("passing") or {}).get("yardsPerPassAttempt"),
+           "yardas_por_carrera": (yo.get("rushing") or {}).get("yardsPerRushAttempt"),
+           "yardas_por_carrera_permitidas": (rival.get("rushing") or {}).get("yardsPerRushAttempt"),
+           "tercer_down_pct": mi.get("thirdDownConvPct"), "tercer_down_pct_permitido": (rival.get("miscellaneous") or {}).get("thirdDownConvPct"),
+           "zona_roja_td_pct": mi.get("redzoneTouchdownPct"), "diferencial_perdidas": mi.get("turnOverDifferential"),
+           "capturas_hechas": (yo.get("defensive") or {}).get("sacks"), "capturas_recibidas": (yo.get("passing") or {}).get("sacks"),
+           "rating_qb": (yo.get("passing") or {}).get("QBRating")}
+    out = {k: v for k, v in out.items() if v is not None}
+    _nfl[clave] = out
+    return out
+
+
 # ------------------------------------------------------------------ NHL (api oficial, gratis)
 _nhl = {}
 
@@ -580,6 +626,8 @@ def contexto(g, get_json):
             c["tabla"] = {k: tab.get(str(tid.get(k))) for k in ("h", "a")}
             if g.get("sport") in ("basquet", "hockey", "futbol", "americano"):
                 c["descanso"] = {k: _descanso_espn(get_json, g["ruta"], tid.get(k), inicio) for k in ("h", "a") if tid.get(k)}
+            if g.get("sport") == "americano":
+                c["eficiencia_nfl"] = {k: _eficiencia_nfl(get_json, g["ruta"], tid.get(k)) for k in ("h", "a") if tid.get(k)}
             if g.get("ruta") == "hockey/nhl":
                 x = _nhl_partido(get_json, g, inicio)
                 if x:
@@ -656,10 +704,13 @@ METODO_DEPORTE = {
 - SUERTE (PDO = % de gol + % de atajadas): 100 es lo normal. Por encima de 101,5 el equipo tuvo suerte y suele bajar; por debajo de 98,5 tuvo mala suerte y suele subir. No te fíes de rachas con PDO extremo.
 - Back-to-back resta 3 a 5 puntos de probabilidad (más si viajó), y además suele jugar el arquero suplente.
 - La localía vale poco (aprox. 54% en igualdad) y los partidos son muy parejos; muchos se definen en prórroga. Totales típicos 5,5 a 6,5 goles. El mercado de NHL es menos eficiente que NBA o NFL: hay más valor, sobre todo cuando juega un arquero suplente.""",
-    "americano": """FÚTBOL AMERICANO (NFL):
-- La fuerza se mide por diferencia de puntos por partido. Localía aprox. +1,5 a +2 puntos.
-- El quarterback es el jugador más valioso: si el titular no juega, cambia todo (5 a 10 puntos de marcador).
-- Totales típicos 38 a 50 puntos; diferencias clave en el marcador: 3 y 7 puntos.""",
+    "americano": """FÚTBOL AMERICANO (NFL, como los analistas profesionales: eficiencia por jugada, quarterback, descanso y suerte):
+- EFICIENCIA, NO MARCADOR: juzga a cada equipo por yardas por jugada a favor y permitidas (contexto.eficiencia_nfl; base de EPA y DVOA), tercer down y yardas por pase. Son más estables que los puntos. 1 yarda neta por jugada de diferencia vale aprox. 6 a 7 puntos por partido.
+- SUERTE: las pérdidas de balón (diferencial_perdidas) y la zona roja cambian mucho de semana a semana. Un equipo con récord mejor que su eficiencia, ganando por pérdidas a favor, suele bajar; uno con buena eficiencia y mal récord suele subir.
+- QUARTERBACK: es el único jugador que mueve mucho la línea. Un QB de élite vale 6 a 7,5 puntos sobre su suplente; uno promedio, 2 a 4. Revisa lesionados: si el QB titular no juega, ajusta fuerte y baja la confianza. Otros jugadores casi nunca valen más de 1 a 2 puntos.
+- DUELOS: pase contra defensa de pase (yardas por pase vs permitidas), presión (capturas hechas vs recibidas) y carrera contra defensa de carrera. Ofensivas eficientes contra defensas flojas = over.
+- DESCANSO: viniendo de semana libre (bye) suma 1 a 2 puntos; semana corta (jueves) resta aprox. 1. Localía aprox. +1,5 puntos.
+- NÚMEROS CLAVE: muchos partidos terminan por 3 o 7 puntos; un hándicap de -2,5 vale mucho más que uno de -3,5. Totales típicos 38 a 50. Clima: viento fuerte baja el pase y el total.""",
 }
 
 
@@ -671,6 +722,7 @@ SIGNIFICADO_CONTEXTO = (
     "contexto.tabla = posición, récord (ganados-empatados-perdidos), puntos, diferencia por partido, anotado y recibido por partido, "
     "récord de local y de visita, últimos 10 y racha; contexto.descanso = días de descanso, si jugó ayer y partidos en los últimos 7 días; "
     "contexto.abridores = estadísticas del lanzador abridor de cada equipo (béisbol: efectividad, WHIP, FIP, xFIP, K%, BB%, K-BB%, últimas 3 salidas); contexto.equipos = pitcheo (FIP, xFIP, K-BB%) y bateo (OPS, carreras y jonrones por juego) de cada equipo; contexto.bullpen = entradas y lanzamientos de los relevistas en los últimos 3 días y si está cansado, normal o descansado; contexto.estadio = factor de carreras del estadio (1 = neutral) y si es techado; "
+    "contexto.eficiencia_nfl = yardas por jugada a favor y permitidas, pase, carrera, tercer down, zona roja, pérdidas, capturas y rating del QB de cada equipo de NFL; "
     "contexto.equipos_nhl = tiros por partido, porcentaje de tiros, PDO y arqueros (con el probable estimado) de cada equipo de NHL; "
     "contexto.eficiencia = ritmo (posesiones por partido), rating ofensivo y defensivo, net rating y Cuatro Factores de cada equipo (básquet); en contexto.descanso también: tercer partido en 4 noches, partidos seguidos de visita y últimos 10 (ganados, perdidos y diferencia por partido); "
     "contexto.elo = rating Elo europeo de cada club y expectativa del local según Elo; contexto.xg = goles esperados a favor y en contra "
@@ -798,6 +850,26 @@ def modelo(g):
             pts_a = pace / 100 * (ef["a"]["rating_ofensivo"] + ef["h"]["rating_defensivo"] - liga)
             out = {"prob": {"h": ph, "a": 1 - ph}, "margen_local": round(margen, 1), "total_esperado": round(pts_h + pts_a, 1),
                    "ritmo_esperado": round(pace, 1)}
+        elif dep == "americano" and all(((c.get("eficiencia_nfl") or {}).get(k) or {}).get("neto_yardas_por_jugada") is not None for k in ("h", "a")) \
+                and th.get("dif_por_partido") is not None and ta.get("dif_por_partido") is not None:
+            # Como los analistas de NFL: eficiencia por jugada (más estable que el marcador) + diferencia de puntos, descanso y localía
+            ef = c["eficiencia_nfl"]
+            def fuerza(t, e):
+                perd = (e.get("diferencial_perdidas") or 0) / max(1, t.get("partidos") or 1)
+                puntos = t["dif_por_partido"] - 2.0 * perd  # las pérdidas de balón tienen mucha suerte: se descuentan
+                return 0.5 * puntos + 0.5 * 6.5 * e["neto_yardas_por_jugada"]  # 1 yarda neta por jugada ≈ 6,5 puntos por partido
+            margen = (fuerza(th, ef["h"]) - fuerza(ta, ef["a"])) / 2 + 1.5
+            for k, sg in (("h", 1), ("a", -1)):
+                d = des.get(k) or {}
+                if (d.get("dias_de_descanso") or 0) >= 10:
+                    margen += sg * 1.5  # viene de semana libre (bye)
+                elif d.get("dias_de_descanso") is not None and d["dias_de_descanso"] <= 4:
+                    margen -= sg * 1.0  # semana corta (jueves)
+            ph = _ncdf(margen / 13.5)
+            total = None
+            if all(x.get(k) is not None for x in (th, ta) for k in ("a_favor_por_partido", "en_contra_por_partido")):
+                total = round((th["a_favor_por_partido"] + ta["en_contra_por_partido"]) / 2 + (ta["a_favor_por_partido"] + th["en_contra_por_partido"]) / 2, 1)
+            out = {"prob": {"h": ph, "a": 1 - ph}, "margen_local": round(margen, 1), "total_esperado": total}
         elif dep in ("basquet", "americano"):
             if th.get("dif_por_partido") is None or ta.get("dif_por_partido") is None:
                 return None
