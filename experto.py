@@ -678,6 +678,7 @@ METODO_DEPORTE = {
 - FORMA: contexto.descanso.ultimos6 trae los goles a favor y en contra de los últimos 6 y la racha (G/E/P). Pesa más que la tabla de hace meses, pero no la sobrevalores: 6 partidos tienen mucha suerte.
 - LOCAL Y VISITA POR SEPARADO: compara el récord de local del dueño de casa con el de visita del rival (contexto.tabla local/visita), no solo la tabla general.
 - MOTIVACIÓN: pelea por el título, clasificación a copas o descenso cambia la intensidad; un equipo ya salvado o eliminado puede relajarse.
+- EMPATES (nuestro mayor error medido): los modelos y las casas subestiman el empate. En partidos parejos (menos de 10 puntos entre local y visita) el empate sale cerca de 1 de cada 3 veces, y en ligas de mucha paridad (Championship, League One, Bélgica, Serie B de Italia, Segunda de España, Francia, Escocia) es frecuente aunque haya favorito. En esos casos NO pongas confianza alta en el ganador: considera el empate en las probabilidades y prefiere doble oportunidad, empate no apuesta o un mercado de goles como jugada segura.
 - GOLES ESPERADOS (xG): son mejor predictor que los goles reales. Si un equipo marca mucho más que su xG, tuvo suerte y suele bajar; si marca menos, suele subir. Usa el xG de los últimos 6 para ver la tendencia.
 - ELO (clubelo.com): mide la fuerza histórica reciente del club. "expectativa_local" ya incluye la localía y cuenta el empate como medio punto; úsala para comparar con el mercado. 100 puntos de Elo de diferencia son mucha ventaja.
 - Marcadores más comunes: 1-0, 1-1, 2-1, 0-0, 2-0. Totales típicos: línea 2,5 goles; corners 8,5 a 10,5; amarillas 3,5 a 5,5.""",
@@ -697,6 +698,7 @@ METODO_DEPORTE = {
 - ESTADIO Y CLIMA: factor_carreras mayor a 1 = estadio de muchas carreras (Coors 1,13), menor a 1 = de pocas (T-Mobile 0,92). Con calor (más de 27 °C) la pelota viaja más; con frío o viento fuerte en contra, menos. Lluvia probable puede suspender o acortar el juego.
 - La localía en béisbol vale poco: aprox. 53-54% para el local en igualdad.
 - El béisbol es el deporte más impredecible: un favorito claro rara vez pasa de 62-65%. Usa confianza alta muy pocas veces.
+- LAS CARRERAS VARÍAN EL DOBLE DE LO QUE PARECE: un equipo que promedia 5 carreras se queda en 3 o menos muy seguido. No des más de 65% a "equipo anota más de X" salvo que la línea quede 2 carreras o más por debajo de lo esperado, y evítalo con el equipo NO favorito o sin abridores confirmados (medimos: 82% de acierto con el favorito, 63% con el otro). Sin abridores, prefiere líneas bajas o el total del partido.
 - Totales típicos: MLB 7,5 a 9,5 carreras; ligas de invierno 7,5 a 10,5. Hándicap usual -1,5 / +1,5.""",
     "hockey": """HOCKEY (modelos con goles esperados y arquero):
 - EL ARQUERO ES EL FACTOR QUE MÁS MUEVE UN PARTIDO: titular vs suplente vale 3 a 7 puntos de probabilidad. contexto.equipos_nhl trae el arquero probable (ESTIMADO, no confirmado) y sus goles ahorrados sobre el promedio (positivo = mejor que la media). Si es el suplente o uno flojo, favorece al rival y al over; dilo y baja la confianza porque se confirma recién horas antes.
