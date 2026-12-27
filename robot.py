@@ -910,9 +910,16 @@ def _nd(x):
     return 0.5 * (1 + math.erf(x / math.sqrt(2)))
 
 
-def _matriz_goles(lh, la, n=11, rho=0.0):
+def _matriz_goles(lh, la, n=11, rho=0.0, disp=1.0):
     import math
-    pois = lambda k, l: math.exp(-l) * l ** k / math.factorial(k)
+
+    def pois(k, l):
+        if disp <= 1.0 or l <= 0:
+            return math.exp(-l) * l ** k / math.factorial(k)
+        # binomial negativa: en béisbol las carreras varían el doble que su promedio (Poisson se queda corto)
+        r = l / (disp - 1)
+        p = r / (r + l)
+        return math.exp(math.lgamma(k + r) - math.lgamma(r) - math.lgamma(k + 1) + r * math.log(p) + k * math.log(1 - p))
     m = [[pois(i, lh) * pois(j, la) for j in range(n)] for i in range(n)]
     if rho:
         m[0][0] *= 1 - lh * la * rho; m[0][1] *= 1 + lh * rho; m[1][0] *= 1 + la * rho; m[1][1] *= 1 - rho
@@ -930,7 +937,7 @@ def _estimar_goles(dep, pr, total=None):
         mejor = None
         for k in range(5, 96):
             s = k / 100
-            m = _matriz_goles(T * s, T * (1 - s), n, -0.10 if dep == "futbol" else 0.0)
+            m = _matriz_goles(T * s, T * (1 - s), n, -0.10 if dep == "futbol" else 0.0, 2.0 if dep == "beisbol" else 1.0)
             gh = sum(m[i][j] for i in range(n) for j in range(n) if i > j)
             ga = sum(m[i][j] for i in range(n) for j in range(n) if i < j)
             obj = gh if "d" in pr else gh / (gh + ga)
@@ -986,7 +993,7 @@ def opciones(g, ia):
             k0 = (float(tc0) - 0.2) / (lh + la)
             lh, la = lh * k0, la * k0
         n = 21 if dep == "beisbol" else 11
-        m = _matriz_goles(lh, la, n, -0.10 if dep == "futbol" else 0.0)
+        m = _matriz_goles(lh, la, n, -0.10 if dep == "futbol" else 0.0, 2.0 if dep == "beisbol" else 1.0)
         rng = range(n)
         P = lambda f: sum(m[i][j] for i in rng for j in rng if f(i, j))
         # ajuste: que quién gana coincida con la probabilidad final de la IA
@@ -1118,11 +1125,12 @@ def elegir_pick(ia, g):
     for m in (ia.get("mercados") or []) + (ia.get("opciones") or []):
         c = {k: m[k] for k in ("tipo", "linea", "equipo", "nombre", "prob") if k in m}
         cand.append(c)
-    if pr[gan] >= 70:
+    empate_alto = pr.get("d", 0) >= 28   # partido de mucho empate: mejor doble oportunidad o goles que "gana X"
+    if pr[gan] >= 70 and not empate_alto:
         return cand[0]
-    buenos = [c for c in cand if c["prob"] <= 92]
+    buenos = [c for c in cand if c["prob"] <= 92 and not (empate_alto and c is cand[0])]
     mejor = max(buenos, key=lambda c: c["prob"]) if buenos else cand[0]
-    if mejor is not cand[0] and cand[0]["prob"] >= mejor["prob"] - 3:
+    if not empate_alto and mejor is not cand[0] and cand[0]["prob"] >= mejor["prob"] - 3:
         return cand[0]
     return mejor
 
@@ -1171,10 +1179,17 @@ def validar(texto, g):
         pr = {k: min(max(v, base[k] - 10), base[k] + 10) for k, v in pr.items()}
         t2 = sum(pr.values())
         pr = {k: round(100 * v / t2, 1) for k, v in pr.items()}
+    if "d" in pr:  # fútbol: modelos y casas subestiman el empate (sobre todo con favorito claro y en partidos parejos)
+        objetivo = min(40.0, max(pr["d"], 22.0) + (4.0 if abs(pr["h"] - pr["a"]) < 10 else 0.0))
+        if objetivo > pr["d"]:
+            resto, falta = pr["h"] + pr["a"], objetivo - pr["d"]
+            pr = {"h": round(pr["h"] - falta * pr["h"] / resto, 1), "d": round(objetivo, 1), "a": round(pr["a"] - falta * pr["a"] / resto, 1)}
     gan = max(pr, key=pr.get)  # el ganador siempre es el de mayor probabilidad
     conf = r.get("confianza") if r.get("confianza") in ("alta", "media", "baja") else "media"
     if conf == "alta" and pr[gan] < 65:
         conf = "media"
+    if conf == "alta" and pr.get("d", 0) >= 28:
+        conf = "media"  # mucho empate posible: el ganador no es una jugada segura
     merc = []
     validos = TIPOS_F if g.get("sport") == "futbol" else TIPOS_O
     for m in (r.get("mercados") or [])[:5]:
