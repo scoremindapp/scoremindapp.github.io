@@ -626,11 +626,11 @@
     "h": 0,
     "a": 0,
     "estado": "in",
-    "detalle": "3'",
-    "reloj": "3'",
+    "detalle": "12'",
+    "reloj": "12'",
     "periodo": 1,
     "wp": null,
-    "corners": 1,
+    "corners": 6,
     "tarjetas": 0
    },
    "libre": false
@@ -4221,5 +4221,6 @@
    "injuries": [],
    "libre": false
   }
- ]
+ ],
+ "live_updated": "06:12"
 }
