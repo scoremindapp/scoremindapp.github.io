@@ -257,7 +257,7 @@ main{padding:8px 0 30px}
     <p class="legal">El VIP dura 7 o 30 días desde que llega tu pago; para seguir, renuevas con un toque (te avisamos antes de que venza). Solo mayores de 18 años. ScoreMind entrega análisis estadísticos: son probabilidades, no garantizan resultados.</p>
   </div>
 </div>
-<main><div class="wrap" id="list"></div><div class="wrap"><p class="foot" id="src"></p></div></main>
+<main><div class="wrap" id="list"></div><div class="wrap"><p class="foot" id="src"></p><p class="foot"><a href="resultados.html" style="color:var(--acc)">Ver resultados reales de la IA (aciertos y fallos)</a><br>Solo mayores de 18 años. ScoreMind entrega análisis estadísticos: son probabilidades, ningún pronóstico es seguro. No somos una casa de apuestas.</p></div></main>
 
 <style>
 .sheet{position:fixed;inset:0;background:var(--bg);overflow-y:auto;z-index:10;display:none}
@@ -541,6 +541,7 @@ function recBanner(){
   if(R&&R.ganador&&R.ganador[1])t+=`Récord de la IA (últimos ${R.dias} días): ganador <b>${p(R.ganador)}</b> (${R.ganador[0]}/${R.ganador[1]}) · mercados <b>${p(R.mercados)}</b> · confianza alta <b>${p(R.alta)}</b>`;
   let ok=0,ko=0;for(const g of D.games){const c=g.check;if(!c)continue;for(const v of [c.ganador,c.marcador,...(c.mercados||[])]){if(v===true)ok++;if(v===false)ko++}}
   if(ok+ko)t+=`${t?'<br>':''}Hoy: <b>${ok} ✓</b> acertadas · <b>${ko} ✗</b> falladas`;
+  if(t)t+=` · <a href="resultados.html" style="color:inherit;text-decoration:underline">Ver historial completo</a>`;
   if(D.demo)t=`<b>Vista previa.</b> Los partidos y probabilidades son reales; los veredictos de la IA son de ejemplo hasta que el robot funcione.`+(t?'<br>'+t:'');
   $('rec').innerHTML=t;$('rec').hidden=!t;
 }
