@@ -9,7 +9,7 @@
   st.vipHasta = null;
   let desuscribir = null;
   const esVip = () => !!(st.vipHasta && st.vipHasta > new Date());
-  window.SMAuth = { st, onChange: f => cbs.push(f), toggleFav, logout, esVip, suscribir, clave, adminActivar, vipDemo, criptoOrden, criptoEstado, criptoConfirmar, npOrden,
+  window.SMAuth = { st, onChange: f => cbs.push(f), toggleFav, logout, esVip, suscribir, clave, adminActivar, vipDemo, criptoOrden, criptoEstado, criptoConfirmar, npOrden, api: (r, m, c) => llamar(r, m, c),
     esAdmin: () => !!(st.user && PAG.admin && st.user.email && st.user.email.toLowerCase() == String(PAG.admin).toLowerCase()) };
   async function idToken() { return auth && auth.currentUser ? auth.currentUser.getIdToken() : null }
   async function llamar(ruta, metodo, cuerpo) {
