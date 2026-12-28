@@ -19,8 +19,8 @@ window.FIREBASE_CONFIG = {
 // Pagos y VIP. Mientras "servidor" esté en null, la página VIP funciona en modo demostración.
 window.SM_PAGOS = {
   servidor: "https://scoremind-pagos.sebastianyustiz9.workers.dev",  // servidor de pagos en Cloudflare
-  precios: { semanal: "$2.990", mensual: "$7.990" },
-  moneda: "CLP",
+  precios: { semanal: "US$5", mensual: "US$10" },
+  moneda: "",
   admin: "asyteocompanyyustiz@gmail.com",                    // tu correo: verás el panel para activar VIP a mano
   paypal: { clientId: null, planSemanal: null, planMensual: null },  // opcional
   usdt: { activo: true, precios: { semanal: "5 USDT", mensual: "10 USDT" } },  // pagos automáticos en USDT (TRC20)
