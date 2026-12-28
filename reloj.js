@@ -45,7 +45,9 @@
   function paso() {
     const ahora = performance.now();
     for (const { el, key, g } of objetivos()) {
-      if (!g || !g.res || g.res.estado !== 'in' || el.children.length) continue;
+      const vivo = !!(g && g.res && g.res.estado === 'in');
+      if (el.id === 'scl' || el.classList.contains('ccm')) el.classList.toggle('rj', vivo);   // reloj en rojo
+      if (!vivo || el.children.length) continue;
       const txt = el.textContent;
       let e = est[key];
       if (!e || txt !== e.escrito) {   // la app puso un texto nuevo: es el dato real
@@ -77,5 +79,8 @@
     }
   }
   const futbol = e => e.futbol;
+  const css = document.createElement('style');
+  css.textContent = '.rj{color:var(--live,#ff3d5a)!important;font-weight:800!important;font-size:14px!important}';
+  document.head.appendChild(css);
   setInterval(() => { if (!document.hidden) paso(); }, 250);
 })();
