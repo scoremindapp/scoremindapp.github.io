@@ -234,6 +234,70 @@ def linea_cuotas(comp):
     return " · ".join(partes) + (f" ({prov})" if prov and partes else "") if partes else None
 
 
+CORE = "https://sports.core.api.espn.com/v2/sports"
+# Mercados de la casa (DraftKings, vía ESPN) que usamos para saber qué líneas existen de verdad
+TIPOS_CASA_EQUIPO = ("Team Total Points", "Team Total Goals", "Team Total Goals (Excl OT)", "Team Total Runs")
+
+
+def _num_casa(x):
+    try:
+        return float(str(x).replace("+", ""))
+    except (TypeError, ValueError):
+        return None
+
+
+def mercados_casa(g):
+    """Antes de analizar: qué ofrece la casa de apuestas en este partido (además del hándicap y total principal).
+    Totales por equipo, córners, ambos marcan, doble oportunidad... Así el motor solo recomienda cosas que existen."""
+    dep, liga = (g.get("ruta") or "/").split("/", 1)
+    base = f"{CORE}/{dep}/leagues/{liga}/events/{g['eid']}/competitions/{g['eid']}/odds?limit=50"
+    od = get_json(base, intentos=2)
+    prov = next((i for i in (od or {}).get("items") or [] if (i.get("propBets") or {}).get("$ref")), None)
+    if not prov:
+        return None
+    items, pag = [], 1
+    while pag <= 6:
+        u = prov["propBets"]["$ref"].replace("http://", "https://")
+        r = get_json(u + ("&" if "?" in u else "?") + f"limit=1000&page={pag}", intentos=2)
+        items += [x for x in (r or {}).get("items") or [] if not x.get("athlete")]  # solo mercados del partido/equipo
+        if not r or pag >= int(r.get("pageCount") or 1):
+            break
+        pag += 1
+    if not items:
+        return None
+    tid = {str(v): k for k, v in (g.get("tid") or {}).items()}
+    out = {"tipos": sorted({(x.get("type") or {}).get("name", "") for x in items} - {""})}
+    for x in items:
+        nombre = (x.get("type") or {}).get("name", "")
+        lin = _num_casa(((x.get("current") or {}).get("target") or {}).get("value"))
+        if lin is None:
+            lin = _num_casa(((x.get("odds") or {}).get("total") or {}).get("value"))
+        eq = tid.get(re.sub(r".*/teams/(\d+).*", r"\1", ((x.get("team") or {}).get("$ref") or "")))
+        if nombre in TIPOS_CASA_EQUIPO and eq and lin is not None and lin > 0:
+            out.setdefault("eq_total", {}).setdefault(eq, set()).add(lin)
+        elif nombre == "Total Corners" and lin:
+            out.setdefault("corners", set()).add(lin)
+    if "eq_total" in out:
+        out["eq_total"] = {k: sorted(v) for k, v in out["eq_total"].items()}
+    if "corners" in out:
+        out["corners"] = sorted(out["corners"])
+    out["ambos"] = "Both Teams To Score" in out.pop("tipos")
+    return out
+
+
+def texto_casa(g):
+    """Las opciones de la casa en palabras, para que la IA use solo lo que existe."""
+    mc, partes = g.get("casa_extra") or {}, []
+    for k in ("h", "a"):
+        ls = (mc.get("eq_total") or {}).get(k)
+        if ls:
+            txt = ", ".join(f"{x:g}" for x in ls) if len(ls) <= 4 else f"de {ls[0]:g} a {ls[-1]:g}"
+            partes.append(f"total de {g['home'] if k == 'h' else g['away']}: {txt}")
+    if mc.get("corners"):
+        partes.append("córners: " + ", ".join(f"{x:g}" for x in mc["corners"]))
+    return ("Otras líneas de la casa → " + " · ".join(partes)) if partes else None
+
+
 def lesionados(summary, lideres):
     out = {}
     for t in summary.get("injuries") or []:
@@ -486,6 +550,16 @@ def completar(g):
     if g.get("fuente") in ("tsdb", "mlbapi"):  # sin lesionados ni cuotas: la IA usa su conocimiento
         g["injuries"], g["form"] = [], {}
         return
+    try:
+        mc = mercados_casa(g)  # siempre revisa qué ofrece la casa antes de analizar
+    except Exception as e:  # noqa: BLE001
+        mc = None
+        print(f"  ! no se pudieron leer las opciones de la casa: {e}")
+    if mc:
+        g["casa_extra"] = mc
+        t = texto_casa(g)
+        if t:
+            g["cuotas"] = (g.get("cuotas") + " · " if g.get("cuotas") else "") + t
     s = get_json(f"{ESPN}/{g['ruta']}/summary?event={g['eid']}")
     if not s:
         return
@@ -961,6 +1035,30 @@ MARGEN_TOTAL = {"beisbol": 2.0, "hockey": 1.0, "basquet": 3.0, "americano": 3.0}
 MARGEN_HANDICAP = {"basquet": 3.0, "americano": 3.0}
 
 
+# Líneas que las casas de apuestas dan siempre, por mercado (si la casa no dice otra cosa)
+RANGO_LINEA = {"goles": (0.5, 4.5), "corners": (6.5, 12.5), "tarjetas": (1.5, 6.5)}
+
+
+def linea_existe(tipo, linea, eq, g):
+    """¿Esta línea la ofrecen de verdad las casas de apuestas? Revisa las líneas de la casa antes de cada mercado."""
+    dep, base = g.get("sport"), tipo.split("_")[0]
+    if base in RANGO_LINEA:
+        lo, hi = RANGO_LINEA[base]
+        if not (lo <= linea <= hi) or (linea * 2) % 2 != 1:
+            return False  # ej. "más de 15,5 córners" o "más de 3 goles" no existen como línea normal
+    if base == "corners":
+        cc = (g.get("casa_extra") or {}).get("corners")
+        if cc and min(abs(linea - c) for c in cc) > 2:
+            return False  # muy lejos de los córners que da la casa
+    if tipo == "handicap":
+        a = abs(linea)
+        if dep == "futbol" and a not in (0.5, 1.5, 2.5):
+            return False
+        if dep in ("hockey", "beisbol") and a not in (1.5, 2.5):
+            return False  # puck line / run line: 1,5 (y 2,5 alternativo)
+    return True
+
+
 def opciones(g, ia):
     """Calcula la probabilidad de muchos mercados distintos: doble oportunidad, empate no apuesta, goles por equipo,
     gana y más de X, hándicap, totales... Con el modelo matemático (Poisson / normal) ajustado a la probabilidad final."""
@@ -1036,6 +1134,9 @@ def opciones(g, ia):
                 # bajísimas que no existen en las casas (ej. "anota más de 1,5 carreras")
                 c = _linea_casa(lh if k == "h" else la)
                 lineas = tuple(x for x in (c - 1, c) if x >= (2.5 if dep == "beisbol" else 1.5))
+                lc_eq = ((g.get("casa_extra") or {}).get("eq_total") or {}).get(k)
+                if lc_eq:  # la casa dice qué totales por equipo da: solo esos (o a 1 de distancia)
+                    lineas = tuple(sorted({x for x in lc_eq} | {x - 1 for x in lc_eq if x - 1 >= 0.5}))
             for l in lineas:
                 f = (lambda i, j, l=l: i > l) if k == "h" else (lambda i, j, l=l: j > l)
                 add("equipo_mas", f"{nom[k]} anota más de {num(l)} {u}", P(f), equipo=k, linea=l)
@@ -1214,6 +1315,8 @@ def validar(texto, g):
             ref = (g.get("casa") or {}).get("total") or ((g.get("modelo") or {}).get("total_esperado"))
             if tipo.startswith("puntos") and ref and abs(linea - float(ref)) > MARGEN_TOTAL.get(g.get("sport"), 9999):
                 continue  # línea que la casa de apuestas no ofrece (muy lejos de su total)
+            if not linea_existe(tipo, linea, eq, g):
+                continue  # línea que las casas no ofrecen
             mm = {"tipo": tipo, "linea": linea, "prob": max(0.0, min(100.0, float(m["prob"])))}
             if tipo == "handicap":
                 # como en las casas de apuestas: el favorito siempre con línea negativa (-5.5) y el otro con positiva (+5.5)
@@ -1307,7 +1410,9 @@ def pedir_ia(g, fecha_txt):
         "Confianza alta solo si el favorito supera 65% y la información lo respalda.\n"
         "LÍNEAS REALES: usa SOLO líneas que de verdad ofrecen las casas de apuestas. Si en los datos viene la línea de la casa "
         "(cuotas: hándicap y total), tus totales y hándicaps deben estar en esa línea o muy cerca (béisbol ±1 carrera, hockey ±1 gol, "
-        "básquet ±3 puntos del total y del hándicap de la casa, fútbol americano ±3; con la casa, el favorito del hándicap es el de la casa). En béisbol, el total de carreras de un equipo en las casas suele estar entre 3,5 y 5,5: "
+        "básquet ±3 puntos del total y del hándicap de la casa, fútbol americano ±3; con la casa, el favorito del hándicap es el de la casa). "
+        "Si vienen \"Otras líneas de la casa\" (totales por equipo, córners), usa esas líneas o una de distancia. Fútbol: hándicap solo ±0,5, ±1,5 o ±2,5; "
+        "hockey y béisbol: hándicap ±1,5. Córners entre 6,5 y 12,5 y tarjetas entre 1,5 y 6,5. En béisbol, el total de carreras de un equipo en las casas suele estar entre 3,5 y 5,5: "
         "NUNCA recomiendes líneas que no existen como \"anota más de 1.5 carreras\" o \"más de 2.5 carreras\" en el partido. "
     )
     t = gemini(prompt, 0.4)
