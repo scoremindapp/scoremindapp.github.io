@@ -69,7 +69,8 @@
         v = e.srv + corrido;
         if (e.mostrado != null && v < e.mostrado && e.mostrado - v < 90) v = e.mostrado;   // nunca retrocede
       } else {
-        v = Math.max(0, e.srv - corrido);
+        // último minuto: el reloj se detiene a cada rato (faltas, tiempos muertos), así que se muestra el real
+        v = e.srv <= 60 ? e.srv : Math.max(60, e.srv - corrido);
         if (e.mostrado != null && v > e.mostrado && v - e.mostrado < 30) v = e.mostrado;   // nunca retrocede
       }
       e.mostrado = v;
