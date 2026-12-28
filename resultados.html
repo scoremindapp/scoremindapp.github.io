@@ -86,8 +86,7 @@ function kpis(H){
   const s=k=>H.reduce((a,d)=>(d[k]&&a.map((v,i)=>v+d[k][i]))||a,[0,0]);
   const pk=s('pick'),gan=s('ganador'),alta=s('alta');
   $('kpis').innerHTML=`<div class="kpi"><b>${pct(pk)??'—'}%</b><span>de los picks acertados (${pk[0]} de ${pk[1]}) en ${H.length} días</span></div>`+
-    `<div class="kpi"><b>${pct(alta)??'—'}%</b><span>con confianza alta (${alta[0]} de ${alta[1]})</span></div>`+
-    `<div class="kpi"><b>${pct(gan)??'—'}%</b><span>acertando quién gana (${gan[0]} de ${gan[1]})</span></div>`;
+    `<div class="kpi"><b>${pct(alta)??'—'}%</b><span>con confianza alta (${alta[0]} de ${alta[1]})</span></div>`;
 }
 function grafico(H){
   const D=H.filter(d=>d.pick&&d.pick[1]).slice(-14);if(!D.length){$('graf').innerHTML='<p class="muted">Aún no hay días con picks.</p>';return}
