@@ -960,6 +960,18 @@ def modelo(g):
     s = sum(base.values())
     out["prob"] = {k: round(100 * v / s, 1) for k, v in base.items()}
     out["prob_modelo_puro"] = {k: round(v, 1) for k, v in pm.items()}
+    # Total y hándicap: la línea de la casa le atina igual o mejor que el modelo (medido: NBA error 14 vs 14 puntos,
+    # NFL 19,5 vs 8). Se mezclan como hacen los profesionales: la casa pesa más.
+    casa = g.get("casa") or {}
+    if dep in ("basquet", "americano"):
+        wt, wm = {"basquet": (0.7, 0.65), "americano": (0.9, 0.65)}[dep]
+        if casa.get("total") and out.get("total_esperado"):
+            out["total_modelo_puro"] = out["total_esperado"]
+            out["total_esperado"] = round(wt * float(casa["total"]) + (1 - wt) * float(out["total_esperado"]), 1)
+        if casa.get("linea") and casa.get("fav") in ("h", "a") and out.get("margen_local") is not None:
+            cm = float(casa["linea"]) if casa["fav"] == "h" else -float(casa["linea"])
+            out["margen_modelo_puro"] = out["margen_local"]
+            out["margen_local"] = round(wm * cm + (1 - wm) * float(out["margen_local"]), 1)
     return out
 
 
