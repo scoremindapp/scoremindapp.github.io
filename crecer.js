@@ -1,4 +1,4 @@
-// ScoreMind · crecer: invita a un amigo (los dos ganan VIP) y contador de visitas por origen.
+// ScoreMind · crecer: invita a un amigo (el amigo gana VIP; quien invita gana VIP una sola vez) y contador de visitas por origen.
 // No usa cookies ni guarda datos personales: solo cuenta cuántas visitas llegan desde cada lugar.
 (function () {
   const SRV = ((window.SM_PAGOS || {}).servidor || 'https://scoremind-pagos.sebastianyustiz9.workers.dev').replace(/\/$/, '');
@@ -67,7 +67,7 @@
   const caja = document.createElement('div');
   caja.className = 'wrap';
   caja.innerHTML = '<div id="smInv" style="margin:10px 0;padding:12px 14px;border-radius:14px;background:linear-gradient(135deg,#0b3f9e,#04102e);color:#fff;display:flex;gap:12px;align-items:center;flex-wrap:wrap">' +
-    '<div style="flex:1 1 200px"><b style="font-size:16px">🎁 Invita a un amigo y ganan los dos</b><br><span id="smInvT" style="color:#c9d8f5;font-size:13.5px">Cada amigo que cree su cuenta con tu link les da 3 días de VIP gratis a ti y a él.</span></div>' +
+    '<div style="flex:1 1 200px"><b style="font-size:16px">🎁 Invita a un amigo y ganan los dos</b><br><span id="smInvT" style="color:#c9d8f5;font-size:13.5px">Tu amigo gana 3 días de VIP gratis al crear su cuenta con tu link, y tú ganas 3 días con tu primer amigo invitado.</span></div>' +
     '<button id="smInvB" style="background:#3cc8ff;color:#04102e;border:0;border-radius:10px;padding:10px 14px;font-weight:800">Compartir mi link</button></div>';
   const rec = document.getElementById('rec');
   (rec.closest('.wrap') || rec.parentNode).insertAdjacentElement('afterend', caja);
@@ -78,14 +78,14 @@
     b.textContent = 'Compartir mi link';
     if (A.api && !A.st.demo) try {
       const j = await A.api('/referidos', 'GET');
-      if (j.referidos) t.textContent = 'Ya invitaste a ' + j.referidos + (j.referidos == 1 ? ' amigo' : ' amigos') + '. Cada nuevo amigo les da ' + j.dias + ' días de VIP a los dos.';
+      if (j.premiado) t.textContent = 'Ya ganaste tus ' + j.dias + ' días por invitar' + (j.referidos ? ' (llevas ' + j.referidos + (j.referidos == 1 ? ' amigo' : ' amigos') + ')' : '') + '. Sigue compartiendo: cada amigo nuevo recibe ' + j.dias + ' días de VIP gratis.';
     } catch (e) {}
   }
   document.getElementById('smInvB').addEventListener('click', async () => {
     const A = window.SMAuth;
     if (!A || !A.st.user) { const a = document.getElementById('auth'); if (a) { document.documentElement.classList.remove('ses'); a.hidden = false; a.style.display = ''; a.scrollIntoView({ behavior: 'smooth' }) } return }
     const link = 'https://scoremindapp.github.io/?ref=' + A.st.user.uid;
-    const texto = '⚽🏀 Mira ScoreMind: pronósticos deportivos con IA, con todos sus aciertos y fallos a la vista. Si creas tu cuenta con mi link, los dos ganamos 3 días de VIP gratis:';
+    const texto = '⚽🏀 Mira ScoreMind: pronósticos deportivos con IA, con todos sus aciertos y fallos a la vista. Si creas tu cuenta con mi link, te regalan 3 días de VIP gratis:';
     try {
       if (navigator.share) { await navigator.share({ title: 'ScoreMind', text: texto, url: link }); return }
     } catch (e) { if (e && e.name === 'AbortError') return }
