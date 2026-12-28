@@ -174,20 +174,50 @@ def ml_a_prob(ml):
     return 100 / (ml + 100) if ml > 0 else -ml / (-ml + 100)
 
 
+def _ml(odds, lado):
+    """Cuota americana de quién gana. ESPN la entrega en dos formatos: el antiguo (homeTeamOdds.moneyLine)
+    y el nuevo (moneyline.home.close.odds). Se leen los dos."""
+    viejo = {"home": "homeTeamOdds", "away": "awayTeamOdds", "draw": "drawOdds"}[lado]
+    v = (odds.get(viejo) or {}).get("moneyLine")
+    if v is None:
+        m = (odds.get("moneyline") or {}).get(lado) or {}
+        v = ((m.get("close") or {}).get("odds")) or ((m.get("current") or {}).get("odds")) or ((m.get("open") or {}).get("odds"))
+    try:
+        return float(str(v).replace("+", "")) if v not in (None, "", "OFF", "EVEN") else (100.0 if v == "EVEN" else None)
+    except ValueError:
+        return None
+
+
+def sin_margen(q):
+    """Quita la ganancia de la casa. 2 resultados: proporcional. 3 resultados (fútbol): método de potencia,
+    que corrige que la casa le cobra más margen al que no es favorito (sesgo favorito-sorpresa)."""
+    q = {k: v for k, v in q.items() if v}
+    if len(q) == 3:
+        lo, hi = 1.0, 3.0
+        for _ in range(60):
+            k = (lo + hi) / 2
+            if sum(v ** k for v in q.values()) > 1:
+                lo = k
+            else:
+                hi = k
+        p = {x: v ** k for x, v in q.items()}
+    else:
+        p = dict(q)
+    t = sum(p.values())
+    return {x: round(100 * v / t, 1) for x, v in p.items()}
+
+
 def probs_desde_cuotas(comp):
     odds = (comp.get("odds") or [None])[0]
     if not odds:
         return None
-    h = ml_a_prob((odds.get("homeTeamOdds") or {}).get("moneyLine"))
-    a = ml_a_prob((odds.get("awayTeamOdds") or {}).get("moneyLine"))
-    d = ml_a_prob((odds.get("drawOdds") or {}).get("moneyLine"))
+    h = ml_a_prob(_ml(odds, "home"))
+    a = ml_a_prob(_ml(odds, "away"))
+    d = ml_a_prob(_ml(odds, "draw"))
     if h is None or a is None:
         return None
-    tot = h + a + (d or 0)  # quita el margen de la casa
-    out = {"h": round(100 * h / tot, 1), "a": round(100 * a / tot, 1)}
-    if d:
-        out["d"] = round(100 * d / tot, 1)
-    return out
+    out = sin_margen({"h": h, "a": a, "d": d})
+    return {k: out[k] for k in ("h", "d", "a") if k in out}
 
 
 def _detalle_casa(odds):
@@ -252,9 +282,15 @@ def mercados_casa(g):
     dep, liga = (g.get("ruta") or "/").split("/", 1)
     base = f"{CORE}/{dep}/leagues/{liga}/events/{g['eid']}/competitions/{g['eid']}/odds?limit=50"
     od = get_json(base, intentos=2)
+    pc = None  # probabilidades de la casa (respaldo si el marcador de ESPN no trae las cuotas)
+    for i in (od or {}).get("items") or []:
+        h, a, d = (ml_a_prob(_ml(i, x)) for x in ("home", "away", "draw"))
+        if h and a and "Live" not in str((i.get("provider") or {}).get("name")):
+            pc = sin_margen({"h": h, "a": a, "d": d})
+            break
     prov = next((i for i in (od or {}).get("items") or [] if (i.get("propBets") or {}).get("$ref")), None)
     if not prov:
-        return None
+        return {"p": pc} if pc else None
     items, pag = [], 1
     while pag <= 6:
         u = prov["propBets"]["$ref"].replace("http://", "https://")
@@ -264,7 +300,7 @@ def mercados_casa(g):
             break
         pag += 1
     if not items:
-        return None
+        return {"p": pc} if pc else None
     tid = {str(v): k for k, v in (g.get("tid") or {}).items()}
     out = {"tipos": sorted({(x.get("type") or {}).get("name", "") for x in items} - {""})}
     for x in items:
@@ -282,6 +318,8 @@ def mercados_casa(g):
     if "corners" in out:
         out["corners"] = sorted(out["corners"])
     out["ambos"] = "Both Teams To Score" in out.pop("tipos")
+    if pc:
+        out["p"] = pc
     return out
 
 
@@ -555,6 +593,10 @@ def completar(g):
     except Exception as e:  # noqa: BLE001
         mc = None
         print(f"  ! no se pudieron leer las opciones de la casa: {e}")
+    if mc and mc.get("p") and not g.get("p"):
+        g["p"] = mc.pop("p")  # cuotas reales de la casa para quién gana
+    elif mc:
+        mc.pop("p", None)
     if mc:
         g["casa_extra"] = mc
         t = texto_casa(g)
@@ -1282,8 +1324,8 @@ def validar(texto, g):
         return None
     pr = {k: round(100 * v / tot, 1) for k, v in pr.items()}
     base = (g.get("modelo") or {}).get("prob") or {}
-    if all(k in base for k in pr):  # como los profesionales: la IA no se aleja más de 10 puntos del modelo matemático
-        pr = {k: min(max(v, base[k] - 10), base[k] + 10) for k, v in pr.items()}
+    if all(k in base for k in pr):  # como los profesionales: la IA no se aleja más de 6 puntos del modelo (que ya incluye la casa)
+        pr = {k: min(max(v, base[k] - 6), base[k] + 6) for k, v in pr.items()}  # medido: con ±10 se confiaba de más (65-75% acertaba 57%)
         t2 = sum(pr.values())
         pr = {k: round(100 * v / t2, 1) for k, v in pr.items()}
     if "d" in pr:  # fútbol: modelos y casas subestiman el empate (sobre todo con favorito claro y en partidos parejos)
