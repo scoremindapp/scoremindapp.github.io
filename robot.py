@@ -956,7 +956,9 @@ def _linea_casa(x):
 
 
 # Cuánto se puede alejar una línea de total del total de la casa (o del esperado) para que sea una línea que de verdad ofrecen
-MARGEN_TOTAL = {"beisbol": 2.0, "hockey": 1.0, "basquet": 12.0, "americano": 7.0}
+MARGEN_TOTAL = {"beisbol": 2.0, "hockey": 1.0, "basquet": 3.0, "americano": 3.0}
+# Cuánto se puede alejar un hándicap de la línea principal de la casa (las casas dan alternativas solo cerca de su línea)
+MARGEN_HANDICAP = {"basquet": 3.0, "americano": 3.0}
 
 
 def opciones(g, ia):
@@ -1050,11 +1052,14 @@ def opciones(g, ia):
         am = abs(mg)
         lf, ld = ((1.5, 3.5, 5.5, 7.5, 9.5), (2.5, 5.5, 9.5, 13.5)) if dep == "basquet" else ((1.5, 3.5, 6.5), (3.5, 6.5, 10.5, 13.5))
         casa = g.get("casa") or {}
-        lc = casa.get("linea") if casa.get("fav") == fav else None  # la línea principal de la casa de apuestas
-        if lc:  # hay línea de la casa: solo líneas cercanas a ella (las que la casa ofrece como alternativas)
-            paso = 2.0 if dep == "basquet" else 3.0
-            lf = tuple(sorted(x for x in (lc - 2 * paso, lc - paso, lc, lc + paso) if x > 0))
-            ld = tuple(sorted(x for x in (lc, lc + paso, lc + 2 * paso) if x > 0))
+        lc = casa.get("linea") if casa.get("fav") in ("h", "a") else None  # la línea principal de la casa de apuestas
+        if lc:  # hay línea de la casa: el favorito es el de la casa y solo líneas a ±3 de la suya (las alternativas que dan)
+            fav = casa["fav"]
+            dog = "a" if fav == "h" else "h"
+            am = mg if fav == "h" else -mg  # margen esperado a favor del favorito de la casa (puede ser negativo)
+            mx = MARGEN_HANDICAP.get(dep, 3.0)
+            lf = tuple(sorted(x for x in (lc - mx, lc - 1, lc, lc + 1) if x > 0))
+            ld = tuple(sorted(x for x in (lc, lc + 1, lc + 2, lc + mx) if x > 0))
         for l in lf:
             add("handicap", f"{nom[fav]} hándicap -{num(l)}" + (" (línea de la casa)" if l == lc else ""), _nd((am - l) / sd_m), equipo=fav, linea=-l, casa=(l == lc) or None)
         for l in ld:
@@ -1064,7 +1069,8 @@ def opciones(g, ia):
             base = round(te) + 0.5
             tc = (g.get("casa") or {}).get("total")  # total de la casa de apuestas
             centro = float(tc) if tc else base  # como en las casas: alrededor del total de la casa
-            for l in sorted({centro + d for d in ((-10, -5, 0, 5, 10) if dep == "basquet" else (-7, -3, 0, 3, 7))}):
+            mx = MARGEN_TOTAL.get(dep, 3.0) if tc else (10 if dep == "basquet" else 7)  # con línea de la casa: solo ±3 (lo que dan)
+            for l in sorted({centro + d for d in (-mx, -2, 0, 2, mx)}):
                 ec = (l == tc) or None
                 marca = " (línea de la casa)" if ec else ""
                 add("puntos_mas", f"Más de {num(l)} puntos{marca}", 1 - _nd((l - te) / sd_t), linea=l, casa=ec)
@@ -1212,6 +1218,11 @@ def validar(texto, g):
             if tipo == "handicap":
                 # como en las casas de apuestas: el favorito siempre con línea negativa (-5.5) y el otro con positiva (+5.5)
                 fav = "h" if pr.get("h", 0) >= pr.get("a", 0) else "a"
+                cs = g.get("casa") or {}
+                if cs.get("linea") and cs.get("fav") in ("h", "a") and g.get("sport") in MARGEN_HANDICAP:
+                    fav = cs["fav"]  # el favorito es el que dice la casa
+                    if abs(abs(linea) - float(cs["linea"])) > MARGEN_HANDICAP[g["sport"]]:
+                        continue  # hándicap que la casa no ofrece (muy lejos de su línea)
                 if (eq == fav) != (linea < 0):
                     continue
                 mm["equipo"] = eq
@@ -1246,7 +1257,7 @@ EJ_VALOR = {
     "futbol": "hándicap -1.5, gana y más de 1.5 goles, o el favorito anota más de 1.5 goles",
     "beisbol": "run line -1.5, o el favorito anota más de 4.5 carreras (total por equipo cerca de lo que da la casa)",
     "hockey": "puck line -1.5, o el favorito anota más de 2.5 goles",
-    "basquet": "hándicap cercano a la línea de la casa, ej. si la casa da -6.5, entonces -4.5 o -6.5",
+    "basquet": "hándicap cercano a la línea de la casa, ej. si la casa da -6.5, entonces -4.5 o -6.5 (nunca a más de 3 puntos de la línea de la casa)",
     "americano": "hándicap cercano a la línea de la casa, ej. si la casa da -7.5, entonces -3.5 o -7.5",
 }
 
@@ -1296,7 +1307,7 @@ def pedir_ia(g, fecha_txt):
         "Confianza alta solo si el favorito supera 65% y la información lo respalda.\n"
         "LÍNEAS REALES: usa SOLO líneas que de verdad ofrecen las casas de apuestas. Si en los datos viene la línea de la casa "
         "(cuotas: hándicap y total), tus totales y hándicaps deben estar en esa línea o muy cerca (béisbol ±1 carrera, hockey ±1 gol, "
-        "básquet ±10 puntos, fútbol americano ±7). En béisbol, el total de carreras de un equipo en las casas suele estar entre 3,5 y 5,5: "
+        "básquet ±3 puntos del total y del hándicap de la casa, fútbol americano ±3; con la casa, el favorito del hándicap es el de la casa). En béisbol, el total de carreras de un equipo en las casas suele estar entre 3,5 y 5,5: "
         "NUNCA recomiendes líneas que no existen como \"anota más de 1.5 carreras\" o \"más de 2.5 carreras\" en el partido. "
     )
     t = gemini(prompt, 0.4)
