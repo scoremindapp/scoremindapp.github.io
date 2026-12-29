@@ -76,7 +76,7 @@ const j=u=>fetch(u+(u.includes('?')?'&':'?')+'v='+(Date.now()>>20),{cache:'no-ca
 
 function resumenDia(d){
   const r={date:d.date,pick:[0,0],ganador:[0,0],alta:[0,0]};
-  for(const g of d.games||[]){const c=g.check;if(!c)continue;
+  for(const g of d.games||[]){const c=g.check;if(!c||(g.res||{}).estado!=='post')continue;
     if(typeof c.pick==='boolean'){r.pick[1]++;if(c.pick)r.pick[0]++}
     if(typeof c.ganador==='boolean'){r.ganador[1]++;if(c.ganador)r.ganador[0]++;
       if(g.ia&&g.ia.confianza==='alta'){r.alta[1]++;if(c.ganador)r.alta[0]++}}}
@@ -102,7 +102,7 @@ function grafico(H){
   $('dias-txt').textContent=`Mejor día: ${fecha(mejor.date)} (${pct(mejor.pick)}%). Peor día: ${fecha(peor.date)} (${pct(peor.pick)}%). La línea punteada es 50%.`;
 }
 function porDeporte(dias){
-  const t={};for(const d of dias)for(const g of d.games||[]){const c=g.check;if(!c||typeof c.pick!=='boolean')continue;const k=g.sport;t[k]=t[k]||[0,0];t[k][1]++;if(c.pick)t[k][0]++}
+  const t={};for(const d of dias)for(const g of d.games||[]){const c=g.check;if(!c||typeof c.pick!=='boolean'||(g.res||{}).estado!=='post')continue;const k=g.sport;t[k]=t[k]||[0,0];t[k][1]++;if(c.pick)t[k][0]++}
   const f=Object.entries(t).filter(([,v])=>v[1]>=5).sort((a,b)=>b[1][1]-a[1][1]);
   if(!f.length){$('dep').innerHTML='<p class="muted">Sin datos suficientes.</p>';return}
   $('dep').innerHTML='<table><thead><tr><th>Deporte</th><th class="n">Picks</th><th class="n">Acierto</th></tr></thead><tbody>'+
@@ -121,7 +121,7 @@ function fila(g,estado){
   if(H.length){kpis(H);grafico(H)}else $('kpis').innerHTML='<div class="kpi"><b>—</b><span>Historial no disponible</span></div>';
   porDeporte(dias);
   const ayer=dias[dias.length-1];
-  if(ayer){const gs=(ayer.games||[]).filter(g=>g.ia&&g.ia.pick&&g.check&&typeof g.check.pick==='boolean');
+  if(ayer){const gs=(ayer.games||[]).filter(g=>g.ia&&g.ia.pick&&g.check&&typeof g.check.pick==='boolean'&&(g.res||{}).estado==='post');
     const ok=gs.filter(g=>g.check.pick).length;
     $('ayer-txt').textContent=`${fecha(ayer.date)}: ${ok} de ${gs.length} acertados.`;
     const html=gs.map(g=>fila(g,g.check.pick));const N=12;
