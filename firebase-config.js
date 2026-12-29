@@ -25,7 +25,7 @@ window.SM_PAGOS = {
   paypal: { clientId: null, planSemanal: null, planMensual: null },  // opcional
   usdt: { activo: true, precios: { semanal: "5 USDT", mensual: "10 USDT" } },  // pagos automáticos en USDT (TRC20)
   nowpayments: { activo: false },  // apagado hasta que NOWPayments responda sobre tarjeta (28 dic 2026); poner true para volver a mostrarlo
-  telegram: { activo: false },  // pago con tarjeta vía Telegram Stars (bot de ScoreMind); poner true cuando el bot esté conectado
+  telegram: { activo: true },  // pago con tarjeta vía Telegram Stars (bot @ScoreMindVIPbot, conectado el 29 dic 2026); false para ocultar el botón
   binance: { payId: null },       // opcional: tu Binance Pay ID (activación manual)
   contacto: null                  // correo o WhatsApp donde te mandan el comprobante de Binance
 };
