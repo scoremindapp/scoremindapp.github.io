@@ -16,7 +16,9 @@ ARCHIVO = "lab.json"
 PARTE_1T = 0.43          # medido en 337 partidos nuestros (dic 2026): 43% de los goles caen en el 1er tiempo
 CUOTA_MIN = 3.0          # solo cuotas altas: 3,00 o más (probabilidad de 33% o menos)
 CUOTA_MAX = 13.0         # y no más de 13 (probabilidad de 7,7% o más)
-MAX_PICKS = 5
+MAX_PICKS = 10           # pedido de Sebastián: entre 5 y 10 partidos al día, los mejores candidatos
+MIN_PICKS = 5
+MARGEN_MIN = 30          # solo partidos que empiezan al menos 30 minutos después del análisis (antes del partido)
 LIDER = 0.92             # el que gana al descanso marca ~8% menos en el 2do tiempo
 PERDEDOR = 1.12          # el que pierde al descanso marca ~12% más (busca el empate)
 N = 9
@@ -335,45 +337,80 @@ def _mitades(nombre):
             f"2do tiempo {e['gf2']} a favor y {e['gc2']} en contra.")
 
 
-def elegir(juegos, ahora, gemini):
+def calidad(g, c):
+    """Qué tan confiable es el partido para estos mercados (0 a 1): datos de la casa de apuestas (el mejor
+    pronosticador según Spann y Skiera, 2009), análisis de la IA, y datos por mitad de la liga y de ambos equipos."""
+    q = 0.0
+    if (g.get("p") or {}).get("d"):
+        q += 0.35
+    if g.get("ia") or (g.get("modelo") or {}).get("esperado"):
+        q += 0.15
+    l = TEND["liga"].get(g.get("league")) or [0, 0]
+    q += 0.15 * min(1.0, l[1] / 60)
+    for nombre in (g["home"], g["away"]):
+        e = TEND["equipo"].get(nombre) or {"pj": 0}
+        q += 0.175 * min(1.0, e["pj"] / 5)
+    return round(q, 3)
+
+
+def preseleccion(juegos, ahora):
+    """Embudo: de todos los partidos de fútbol del día quedan solo los ~20 mejores candidatos.
+    Se ordenan por la probabilidad de su mejor opción de cuota alta y por la calidad de sus datos."""
+    from datetime import timedelta
     from datetime import datetime as dt
-    futbol = [g for g in juegos if g.get("sport") == "futbol" and ((g.get("modelo") or {}).get("esperado") or g.get("p"))
-              and dt.fromisoformat(g["inicio"]) > ahora]
-    futbol.sort(key=lambda g: (not g.get("ia"), not g.get("p")))
-    futbol = futbol[:12]
+    limite = ahora + timedelta(minutes=MARGEN_MIN)
     lista = []
-    for g in futbol:
+    for g in juegos:
+        if g.get("sport") != "futbol" or dt.fromisoformat(g["inicio"]) <= limite:
+            continue
+        if not ((g.get("p") or {}).get("d") or (g.get("modelo") or {}).get("esperado")):
+            continue
         c = candidatos(g)
-        if c:
-            lista.append((g, c))
+        if not c:
+            continue
+        q = calidad(g, c)
+        if q < 0.35:  # sin datos de la casa ni del modelo/equipos: no es confiable
+            continue
+        puntaje = c[0]["prob"] / 100 * (0.6 + 0.4 * q)
+        lista.append((puntaje, q, g, c))
+    lista.sort(key=lambda t: -t[0])
+    return [(g, c, q) for _, q, g, c in lista[:20]]
+
+
+def elegir(juegos, ahora, gemini):
+    lista = preseleccion(juegos, ahora)
+    print(f"Laboratorio: {len(lista)} partidos pasaron el filtro de candidatos.")
     if not lista:
         return []
     elegidos = []
     if gemini:
         bloques = []
-        for g, c in lista:
+        for g, c, q in lista:
             ops = "; ".join(f"[{x['id']}] {x['mercado']} = {x['prob']}% (cuota justa {x['cuota']})" for x in c)
-            bloques.append(_contexto(g) + f"\n  Opciones (eid {g['eid']}): {ops}")
+            bloques.append(_contexto(g) + f" Calidad de datos: {round(q * 100)}%.\n  Opciones (eid {g['eid']}): {ops}")
         prompt = (
             "Eres un analista de fútbol experto en mercados por mitades (1er tiempo, 2do tiempo, medio tiempo/final, "
-            "marcador al descanso). Abajo están los partidos de hoy con las probabilidades de un modelo de goles. "
-            "Elige las " + str(MAX_PICKS) + " jugadas de cuota alta con más chance real de acertar, corrigiendo el modelo "
-            "con lo que sabes de cada equipo. Revisa siempre: (1) si arranca lento o fuerte y cómo reparte sus goles por mitad "
-            "(datos abajo); (2) si el favorito es defensivo o especulador, que deja el 1er tiempo empatado; (3) si su técnico "
-            "suele mejorar al equipo en el 2do tiempo con cambios; (4) que en el 2do tiempo caen más goles y el que va perdiendo "
-            "ataca más, por eso las remontadas y los empates tardíos pasan más de lo que parece; (5) cansancio por partidos "
-            "seguidos, motivación (tabla, copa, clásico) y lesionados clave. Prefiere jugadas donde tu probabilidad ajustada "
-            "quede por ENCIMA de la del modelo (eso es valor). Máximo una jugada por partido. Usa SOLO los ids de la lista.\n\n"
+            "marcador al descanso). Abajo están los mejores candidatos de hoy, ya filtrados, con las probabilidades de un modelo "
+            "de goles basado en las cuotas de las casas de apuestas. Elige ENTRE " + str(MIN_PICKS) + " Y " + str(MAX_PICKS) +
+            " partidos (solo los que de verdad te den confianza; si hay pocos buenos, elige menos de 10) y una jugada de cuota "
+            "alta por partido, corrigiendo el modelo con lo que sabes de cada equipo. Revisa siempre: (1) si arranca lento o "
+            "fuerte y cómo reparte sus goles por mitad (datos abajo); (2) si el favorito es defensivo o especulador, que deja el "
+            "1er tiempo empatado; (3) si su técnico suele mejorar al equipo en el 2do tiempo con cambios; (4) que en el 2do tiempo "
+            "caen más goles y el que va perdiendo ataca más, por eso las remontadas y los empates tardíos pasan más de lo que "
+            "parece; (5) cansancio por partidos seguidos, rotaciones, motivación (tabla, copa, clásico) y lesionados clave; "
+            "(6) las cuotas muy largas suelen estar sobrevaloradas por la gente: desconfía de jugadas raras con poca base. "
+            "Prefiere jugadas donde tu probabilidad ajustada quede POR ENCIMA de la del modelo (eso es valor) y descarta "
+            "partidos con calidad de datos baja. Usa SOLO los ids de la lista.\n\n"
             + "\n".join(bloques) +
-            "\n\nResponde SOLO con JSON, sin markdown: [{\"eid\": \"...\", \"id\": \"...\", \"prob_ajustada\": número 0-100, "
-            "\"por\": \"una o dos frases en español latino de por qué\"}]"
+            "\n\nResponde SOLO con JSON, sin markdown, ordenado de más a menos confianza: [{\"eid\": \"...\", \"id\": \"...\", "
+            "\"prob_ajustada\": número 0-100, \"por\": \"una o dos frases en español latino de por qué\"}]"
         )
         try:
             t = gemini(prompt, 0.3) or ""
             t = t.strip().strip("`")
             t = t[t.find("["): t.rfind("]") + 1]
             for x in json.loads(t):
-                g, c = next(((g, c) for g, c in lista if g["eid"] == str(x.get("eid"))), (None, None))
+                g, c = next(((g, c) for g, c, _ in lista if g["eid"] == str(x.get("eid"))), (None, None))
                 if not g:
                     continue
                 op = next((o for o in c if o["id"] == x.get("id")), None)
@@ -384,11 +421,13 @@ def elegir(juegos, ahora, gemini):
                     break
         except Exception as e:  # noqa: BLE001
             print(f"  ! Laboratorio: la IA no respondió bien ({e}); se usa solo el modelo.")
-    if len(elegidos) < 3:
-        resto = sorted(((g, c[0]) for g, c in lista if not any(e["eid"] == g["eid"] for e in elegidos)),
-                       key=lambda t: -t[1]["prob"])
-        for g, op in resto[: MAX_PICKS - len(elegidos)]:
-            elegidos.append(_pick(g, op, "Elegida solo por el modelo de goles (la opción de cuota alta más probable del partido).", None))
+    if len(elegidos) < MIN_PICKS:
+        for g, c, q in lista:
+            if len(elegidos) >= MIN_PICKS:
+                break
+            if any(e["eid"] == g["eid"] for e in elegidos):
+                continue
+            elegidos.append(_pick(g, c[0], "Elegida por el modelo de goles: la opción de cuota alta más probable entre los mejores candidatos del día.", None))
     return elegidos
 
 
