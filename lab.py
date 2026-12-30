@@ -388,7 +388,7 @@ def _pick(g, op, por, prob_aj):
         prob_aj = None
     return {"fecha": None, "eid": g["eid"], "partido": f"{g['home']} vs {g['away']}", "liga": g.get("league"),
             "hora": g.get("time"), "id": op["id"], "mercado": op["mercado"], "prob": op["prob"], "cuota": op["cuota"],
-            "prob_ia": prob_aj, "por": (por or "").strip()[:400]}
+            "prob_ia": prob_aj, "por": (por or "").strip()[:400], "logo": g.get("logo")}
 
 
 def correr(juegos, hoy, ahora, gemini, leer_json, con_ia):
