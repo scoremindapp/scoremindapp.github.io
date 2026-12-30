@@ -787,7 +787,8 @@ def actualizar_resultados(juegos):
                     "reloj": (comp.get("status") or {}).get("displayClock", ""),
                     "periodo": (comp.get("status") or {}).get("period"), "wp": wp,
                     "corners": estadistica(box, "wonCorners") if g["sport"] == "futbol" else None,
-                    "tarjetas": estadistica(box, "yellowCards") if g["sport"] == "futbol" else None}
+                    "tarjetas": estadistica(box, "yellowCards") if g["sport"] == "futbol" else None,
+                    "stats": __import__("vivo").stats_vivo(box) if g["sport"] == "futbol" else None}
         calificar(g)
 
 
@@ -861,23 +862,41 @@ def comentario_vivo(g, data):
     ult = (g.get("vivo") or {}).get("ts")
     if ult and ahora - datetime.fromisoformat(ult) < timedelta(minutes=30):
         return
+    modelo = None
+    if g.get("sport") == "futbol":
+        try:
+            import lab
+            import vivo
+            modelo = vivo.modelo_vivo(g, lab.goles_esperados(dict(g, p=g.get("p") or ia.get("prob"))))
+        except Exception as e:  # noqa: BLE001
+            print(f"  ! modelo en vivo: {e}")
     datos = {"liga": g["league"], "local": g["home"], "visita": g["away"], "marcador": f"{r['h']}-{r['a']}",
              "momento": r.get("detalle"), "corners": r.get("corners"), "amarillas": r.get("tarjetas"),
+             "estadisticas": r.get("stats"), "modelo_estadistico_desde_ahora": modelo,
              "prob_local_en_vivo": r.get("wp"), "prediccion_previa": {k: ia.get(k) for k in ("prob", "marcador", "mercados")},
              "formaciones": {k: (g.get("alin") or {}).get(k, {}).get("formacion") for k in ("h", "a")}}
     prompt = ("Eres un comentarista y analista deportivo. Este partido se está jugando AHORA. Datos en vivo:\n"
               + json.dumps(datos, ensure_ascii=False) +
-              "\nResponde SOLO con JSON: {\"texto\": \"máximo 70 palabras en español latino, sin markdown: qué está "
+              "\nReglas: si hay \"modelo_estadistico_desde_ahora\", úsalo como base: dice cuántos goles se esperan de aquí "
+              "al final y la probabilidad de que no caiga ningún gol más. En los últimos minutos lo más probable suele ser que "
+              "NO caiga otro gol: no inventes goles. El que va ganando suele replegarse y el que pierde ataca más. Corrige el "
+              "modelo solo con datos claros (por ejemplo, un equipo con muchos más remates al arco o un expulsado). "
+              "Responde SOLO con JSON: {\"texto\": \"máximo 70 palabras en español latino, sin markdown: qué está "
               "pasando y qué es más probable que pase de aquí al final (próximo gol, ganador, goles/puntos, corners o "
               "tarjetas)\", \"proximo\": \"h\" | \"a\" | \"nadie\" (quién es más probable que anote primero desde ahora)}")
     try:
-        t = gemini(prompt, 0.5)
+        t = gemini(prompt, 0.4)
         if not t:
             return
         j = json.loads(t[t.find("{"): t.rfind("}") + 1])
+        prox = j.get("proximo") if j.get("proximo") in ("h", "a", "nadie") else None
+        if modelo:
+            prox = vivo.elegir_proximo(modelo, prox)
         g["vivo"] = {"ts": ahora.isoformat(), "hora": ahora.strftime("%H:%M"), "momento": r.get("detalle", ""),
                      "marcador": f"{r['h']}-{r['a']}", "texto": str(j.get("texto", "")).replace("*", "")[:600],
-                     "proximo": j.get("proximo") if j.get("proximo") in ("h", "a", "nadie") else None}
+                     "proximo": prox, "modelo": (modelo or {}).get("proximo_gol")}
+        g.setdefault("vivo_hist", []).append({"momento": r.get("detalle", ""), "marcador": f"{r['h']}-{r['a']}", "proximo": prox,
+                                               "modelo": (modelo or {}).get("proximo_gol")})
         data["vivo_usados"] = data.get("vivo_usados", 0) + 1
         time.sleep(PAUSA_IA)
     except Exception as e:  # noqa: BLE001
