@@ -317,8 +317,8 @@ def modelo_hockey(g, ia, n=6000):
                     rh *= 0.90; ra *= 1.15
                 else:
                     rh *= 1.15; ra *= 0.90
-            # arco vacío: perdiendo por 1 en los últimos 3 min o por 2 en los últimos 4
-            if (abs(dif) == 1 and restan <= 3) or (abs(dif) == 2 and restan <= 4):
+            # arco vacío: en promedio se saca al arquero perdiendo por 1 en los últimos ~2 min y por 2 en los últimos ~3
+            if (abs(dif) == 1 and restan <= 2) or (abs(dif) == 2 and restan <= 3):
                 fuerza_atq = (bh if dif < 0 else ba) / (3.0 / 60)
                 if dif < 0:
                     rh, ra = 0.112 * fuerza_atq, 0.232
