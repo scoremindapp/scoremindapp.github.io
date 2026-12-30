@@ -30,11 +30,12 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
           VIP_KEY: ${{ secrets.VIP_KEY }}
+          LAB_KEY: ${{ secrets.LAB_KEY }}
         run: python robot.py
       - name: Guardar resultados
         run: |
           git config user.name "robot-deportes"
           git config user.email "robot@users.noreply.github.com"
-          git add data.json; git add historial.json 2>/dev/null || true; git add dias 2>/dev/null || true
+          git add data.json; git add historial.json 2>/dev/null || true; git add dias 2>/dev/null || true; git add lab.json 2>/dev/null || true
           git commit -m "Analisis del dia $(date -u +%F)" || exit 0
           git pull --rebase -X theirs && git push || (git rebase --abort 2>/dev/null; sleep 8; git pull --rebase -X theirs && git push)
