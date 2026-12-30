@@ -13,7 +13,7 @@ from datetime import datetime
 
 LAB_KEY = os.environ.get("LAB_KEY", "").strip()
 ARCHIVO = "lab.json"
-PARTE_1T = 0.45          # en el fútbol, cerca del 45% de los goles caen en el 1er tiempo
+PARTE_1T = 0.43          # medido en 337 partidos nuestros (dic 2026): 43% de los goles caen en el 1er tiempo
 CUOTA_MIN = 3.0          # solo cuotas altas: 3,00 o más (probabilidad de 33% o menos)
 CUOTA_MAX = 13.0         # y no más de 13 (probabilidad de 7,7% o más)
 MAX_PICKS = 5
@@ -86,13 +86,62 @@ def goles_esperados(g):
     return mejor[1], mejor[2]
 
 
+TEND = {"liga": {}, "equipo": {}}
+
+
+def aprender(carpeta="dias"):
+    """Aprende de los partidos ya jugados (archivos dias/*.json) qué parte de los goles cae en el 1er tiempo,
+    por liga y por equipo (equipos que arrancan fuerte o se caen al final), y sus goles a favor/en contra por mitad."""
+    liga, eq = {}, {}
+    try:
+        archivos = sorted(os.listdir(carpeta))[-120:]
+    except FileNotFoundError:
+        return
+    for f in archivos:
+        try:
+            with open(os.path.join(carpeta, f), encoding="utf-8") as fh:
+                dia = json.load(fh)
+        except Exception:  # noqa: BLE001
+            continue
+        for g in dia.get("games") or []:
+            if g.get("sport") != "futbol" or (g.get("res") or {}).get("estado") != "post":
+                continue
+            ht = marcador_descanso(g)
+            if not ht:
+                continue
+            h1, a1 = ht
+            hf, af = g["res"]["h"], g["res"]["a"]
+            l = liga.setdefault(g.get("league"), [0, 0])
+            l[0] += h1 + a1; l[1] += hf + af
+            for nombre, f1, c1, ff, cf in ((g["home"], h1, a1, hf, af), (g["away"], a1, h1, af, hf)):
+                e = eq.setdefault(nombre, {"pj": 0, "gf1": 0, "gc1": 0, "gf2": 0, "gc2": 0})
+                e["pj"] += 1; e["gf1"] += f1; e["gc1"] += c1; e["gf2"] += ff - f1; e["gc2"] += cf - c1
+    TEND["liga"], TEND["equipo"] = liga, eq
+
+
+def parte_1t(g):
+    """Parte de los goles del 1er tiempo para este partido: liga y equipos, con más peso a medida que hay más datos."""
+    K = 20.0  # goles "de respaldo": con pocos datos manda el promedio general
+    l = TEND["liga"].get(g.get("league")) or [0, 0]
+    base = (l[0] + K * PARTE_1T) / (l[1] + K)
+    partes = []
+    for nombre in (g["home"], g["away"]):
+        e = TEND["equipo"].get(nombre)
+        if e:
+            g1 = e["gf1"] + e["gc1"]; tot = g1 + e["gf2"] + e["gc2"]
+            partes.append((g1 + K * base) / (tot + K))
+    s = sum(partes) / len(partes) if partes else base
+    return max(0.33, min(0.53, s))
+
+
 def mercados(g):
     """Probabilidad de cada mercado por mitades, a partir de los goles esperados."""
     lh, la = goles_esperados(g)
     if not lh or not la:
         return []
-    m1 = _matriz(lh * PARTE_1T, la * PARTE_1T, -0.05)
-    m2 = _matriz(lh * (1 - PARTE_1T), la * (1 - PARTE_1T), -0.05)
+    p1 = parte_1t(g)
+    m1 = _matriz(lh * p1, la * p1)
+    m2 = _matriz(lh * (1 - p1), la * (1 - p1))
     H, A = g["home"], g["away"]
     nom = {"L": H, "E": "Empate", "V": A}
     r1 = {"L": 0.0, "E": 0.0, "V": 0.0}
@@ -261,13 +310,22 @@ def calificar_pendientes(lab, leer_json):
 # ---------- Elección del día ----------
 def _contexto(g):
     ia = g.get("ia") or {}
-    pr = ia.get("prob") or (g.get("modelo") or {}).get("prob") or {}
+    pr = ia.get("prob") or (g.get("modelo") or {}).get("prob") or g.get("p") or {}
     forma = g.get("form") or {}
     return (f"- {g['home']} vs {g['away']} ({g.get('league')}, {g.get('time')} hora de Chile). "
             f"Goles esperados: {g['home']} {goles_esperados(g)[0]}, {g['away']} {goles_esperados(g)[1]}. "
             f"Prob. final L/E/V: {pr.get('h')}/{pr.get('d')}/{pr.get('a')}. Racha: {json.dumps(forma, ensure_ascii=False)[:120]}. "
             f"Récord: {json.dumps(g.get('rec'), ensure_ascii=False)[:80]}. Lesionados: {len(g.get('injuries') or [])}. "
+            f"{_mitades(g['home'])} {_mitades(g['away'])} Parte de goles en el 1er tiempo usada: {round(parte_1t(g) * 100)}%. "
             f"Razón de la IA: {ia.get('razon', '')}")
+
+
+def _mitades(nombre):
+    e = TEND["equipo"].get(nombre)
+    if not e or e["pj"] < 2:
+        return ""
+    return (f"{nombre} en sus últimos {e['pj']} partidos registrados: 1er tiempo {e['gf1']} a favor y {e['gc1']} en contra; "
+            f"2do tiempo {e['gf2']} a favor y {e['gc2']} en contra.")
 
 
 def elegir(juegos, ahora, gemini):
@@ -338,6 +396,7 @@ def correr(juegos, hoy, ahora, gemini, leer_json, con_ia):
     try:
         lab = leer()
         calificar_pendientes(lab, leer_json)
+        aprender()
         if con_ia and lab.get("hoy") != hoy:
             picks = elegir(juegos, ahora, gemini)
             for p in picks:
