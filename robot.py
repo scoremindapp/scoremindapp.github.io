@@ -1565,6 +1565,13 @@ def main():
         g.pop("contexto", None)
     actualizar_resultados(juegos)
 
+    # Laboratorio privado de cuotas altas (solo administrador; cifrado con LAB_KEY). Nunca rompe el robot.
+    try:
+        import lab
+        lab.correr(juegos, hoy, ahora, gemini if GEMINI_KEY else None, leer, MAX_IA > 0)
+    except Exception as e:  # noqa: BLE001
+        print(f"  ! Laboratorio: {e}")
+
     salida = {
         "date": hoy, "label": fecha_txt, "updated": ahora.strftime("%H:%M"),
         "source": f"Datos de ESPN y análisis de IA ({_modelo_ok or GEMINI_MODEL}), actualizados hoy a las {ahora.strftime('%H:%M')}. Horario de Chile.",
