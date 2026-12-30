@@ -2,8 +2,7 @@
 
 Cada día elige de 3 a 5 jugadas de fútbol de cuota alta (1er tiempo, 2do tiempo, medio tiempo/final, marcador
 al descanso...) con el modelo de goles + la IA, y al día siguiente las califica con los minutos de los goles.
-Todo se guarda cifrado en lab.json con la clave LAB_KEY (secreto de GitHub): sin esa clave nadie puede leerlo.
-La app lo muestra solo en la cuenta de administrador, que escribe la misma clave una vez.
+Se guarda en lab.json. La app lo muestra solo en la cuenta de administrador (pedido de Sebastián: sin clave).
 """
 import base64
 import hashlib
@@ -30,6 +29,9 @@ def leer():
     try:
         with open(ARCHIVO, encoding="utf-8") as f:
             caja = json.load(f)
+        if "ct" not in caja:
+            return caja
+        # versión vieja cifrada (29 dic): se abre una vez con LAB_KEY y desde ahí queda sin clave
         crudo = _aes().decrypt(base64.b64decode(caja["iv"]), base64.b64decode(caja["ct"]), None)
         return json.loads(crudo.decode("utf-8"))
     except FileNotFoundError:
@@ -40,10 +42,8 @@ def leer():
 
 
 def guardar(lab):
-    iv = os.urandom(12)
-    ct = _aes().encrypt(iv, json.dumps(lab, ensure_ascii=False).encode("utf-8"), None)
     with open(ARCHIVO, "w", encoding="utf-8") as f:
-        json.dump({"v": 1, "iv": base64.b64encode(iv).decode(), "ct": base64.b64encode(ct).decode()}, f)
+        json.dump(lab, f, ensure_ascii=False)
 
 
 # ---------- Modelo por mitades ----------
@@ -335,9 +335,6 @@ def _pick(g, op, por, prob_aj):
 
 def correr(juegos, hoy, ahora, gemini, leer_json, con_ia):
     """Punto de entrada desde robot.py. Nunca debe romper el robot."""
-    if not LAB_KEY:
-        print("Laboratorio: falta el secreto LAB_KEY; se salta.")
-        return False
     try:
         lab = leer()
         calificar_pendientes(lab, leer_json)

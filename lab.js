@@ -1,5 +1,5 @@
 // Laboratorio privado de cuotas altas: solo aparece en la cuenta de administrador.
-// Los datos (lab.json) vienen cifrados; se abren con la clave LAB_KEY que el administrador escribe una vez.
+// Sin clave (pedido de Sebastián): el botón y el panel solo existen en la cuenta de administrador.
 (function () {
   const K = 'sm_lab_clave';
   const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -25,6 +25,8 @@
     const r = await fetch('lab.json?v=' + Date.now(), { cache: 'no-store' });
     if (!r.ok) throw new Error('Todavía no hay datos del Laboratorio: aparecen después del análisis de las 6:17.');
     const caja = await r.json();
+    if (!caja.ct) return caja;
+    if (!clave) throw new Error('El Laboratorio se está actualizando; vuelve a abrirlo en unos minutos.');
     const h = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(clave));
     const k = await crypto.subtle.importKey('raw', h, 'AES-GCM', false, ['decrypt']);
     let t;
@@ -70,7 +72,7 @@
   async function cargar(cont, clave) {
     cont.innerHTML = '<p class="mut">Cargando…</p>';
     try { pintarDatos(await abrir(clave), cont) }
-    catch (e) { if (/clave/.test(e.message)) { try { localStorage.removeItem(K) } catch (x) { } pedirClave(cont, e.message) } else cont.innerHTML = `<p class="mut">${esc(e.message)}</p>` }
+    catch (e) { cont.innerHTML = `<p class="mut">${esc(e.message)}</p>` }
   }
   function abrirPanel() {
     if (!(window.SMAuth && SMAuth.esAdmin())) return;
@@ -81,7 +83,7 @@
     ov.hidden = false; document.body.style.overflow = 'hidden';
     ov.querySelector('#labX').onclick = () => { ov.hidden = true; document.body.style.overflow = '' };
     const c = ov.querySelector('#labC'); let clave = null; try { clave = localStorage.getItem(K) } catch (e) { }
-    clave ? cargar(c, clave) : pedirClave(c);
+    cargar(c, clave);
   }
   function pintar() {
     const adm = window.SMAuth && SMAuth.esAdmin();
