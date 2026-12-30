@@ -745,7 +745,8 @@ def actualizar_resultados(juegos):
                         "a": int((ls.get("teams") or {}).get("away", {}).get("runs") or 0),
                         "estado": {"Live": "in", "Final": "post"}.get(ab, "pre"),
                         "detalle": "Final" if ab == "Final" else (f"{lado} {ls.get('currentInning', '')}ª".strip() if ab == "Live" else ""),
-                        "corners": None, "tarjetas": None}
+                        "corners": None, "tarjetas": None, "entrada": ls.get("currentInning"), "outs": ls.get("outs"),
+                        "bases": "".join(c if (ls.get("offense") or {}).get(k) else "_" for k, c in (("first", "1"), ("second", "2"), ("third", "3")))}
             calificar(g)
             continue
         if g.get("fuente") == "tsdb":
@@ -788,7 +789,11 @@ def actualizar_resultados(juegos):
                     "periodo": (comp.get("status") or {}).get("period"), "wp": wp,
                     "corners": estadistica(box, "wonCorners") if g["sport"] == "futbol" else None,
                     "tarjetas": estadistica(box, "yellowCards") if g["sport"] == "futbol" else None,
-                    "stats": __import__("vivo").stats_vivo(box) if g["sport"] == "futbol" else None}
+                    "stats": __import__("vivo").stats_vivo(box) if g["sport"] == "futbol" else __import__("vivo").stats_generales(box)}
+        if g["sport"] in ("beisbol", "americano") and st.get("state") == "in":
+            g["res"].update(__import__("vivo").situacion(s, g["sport"]))
+            if g["sport"] == "beisbol":
+                g["res"]["entrada"] = (comp.get("status") or {}).get("period")
         calificar(g)
 
 
@@ -851,6 +856,30 @@ def gemini(prompt, temperatura=0.4):
     return None
 
 
+# Lo que miran los analistas profesionales en vivo, por deporte (investigación dic 2026)
+REGLAS_VIVO = {
+    "futbol": "En los últimos minutos lo más probable suele ser que NO caiga otro gol: no inventes goles. El que va "
+              "ganando suele replegarse y el que pierde ataca más. Un equipo con un expulsado marca ~30% menos. Corrige el "
+              "modelo con remates al arco o expulsiones.",
+    "basquet": "En básquet una ventaja de 10 puntos con 8 minutos o de 18 al entretiempo es muy segura, pero menos de 6 "
+               "puntos en el 4to cuarto sigue abierto. El ritmo (posesiones) vuelve a lo normal: un 1er tiempo con muchos "
+               "puntos no significa que el 2do también. En los últimos 2 minutos de un partido cerrado el que pierde hace "
+               "faltas a propósito y caen más puntos. Mira faltas personales de las figuras y rachas de tiros (vuelven a su "
+               "promedio). No hables de \"próximo punto\": habla de quién gana y del total.",
+    "americano": "En fútbol americano los márgenes más comunes son 3 y 7 puntos: ir ganando por 3 o menos en el 4to "
+                 "cuarto es frágil. Importan la posesión, el down, la yarda (zona roja) y los tiempos muertos. "
+                 "La probabilidad de ESPN ya considera la posición en el campo. No hables de \"próximo punto\".",
+    "hockey": "En hockey el que pierde en el 3er período tira mucho más al arco, pero el que gana suele aguantar. "
+              "Cuando el que pierde saca al arquero en los últimos 2-3 minutos, es más probable un gol al arco vacío del "
+              "que gana que el empate. Un empate al final va a alargue 3 contra 3 y penales (casi 50/50). Mira tiros al "
+              "arco y power plays.",
+    "beisbol": "En béisbol la mayoría de las entradas terminan sin carreras (~72%). Importan los outs y los corredores "
+               "en base: con 0 outs y corredor en 3ra se anota ~84% de las veces; con bases vacías y 2 outs, ~7%. "
+               "Desde la 6ª-7ª entrada entra el bullpen, y la 3ra vuelta del abridor por el lineup suele ser peor. "
+               "Si el local va ganando, no batea en la baja de la 9ª.",
+}
+
+
 def comentario_vivo(g, data):
     """Cada 30 min como máximo, la IA comenta un partido en juego y dice qué es más probable que pase."""
     r, ia = g.get("res") or {}, g.get("ia")
@@ -863,40 +892,52 @@ def comentario_vivo(g, data):
     if ult and ahora - datetime.fromisoformat(ult) < timedelta(minutes=30):
         return
     modelo = None
+    import vivo
     if g.get("sport") == "futbol":
         try:
             import lab
-            import vivo
             modelo = vivo.modelo_vivo(g, lab.goles_esperados(dict(g, p=g.get("p") or ia.get("prob"))))
         except Exception as e:  # noqa: BLE001
             print(f"  ! modelo en vivo: {e}")
+    else:
+        modelo = vivo.modelo_deporte(g, ia)
     datos = {"liga": g["league"], "local": g["home"], "visita": g["away"], "marcador": f"{r['h']}-{r['a']}",
              "momento": r.get("detalle"), "corners": r.get("corners"), "amarillas": r.get("tarjetas"),
+             "situacion": {k: r.get(k) for k in ("outs", "bases", "situacion", "zona_roja") if r.get(k) is not None} or None,
              "estadisticas": r.get("stats"), "modelo_estadistico_desde_ahora": modelo,
              "prob_local_en_vivo": r.get("wp"), "prediccion_previa": {k: ia.get(k) for k in ("prob", "marcador", "mercados")},
              "formaciones": {k: (g.get("alin") or {}).get(k, {}).get("formacion") for k in ("h", "a")}}
     prompt = ("Eres un comentarista y analista deportivo. Este partido se está jugando AHORA. Datos en vivo:\n"
               + json.dumps(datos, ensure_ascii=False) +
-              "\nReglas: si hay \"modelo_estadistico_desde_ahora\", úsalo como base: dice cuántos goles se esperan de aquí "
-              "al final y la probabilidad de que no caiga ningún gol más. En los últimos minutos lo más probable suele ser que "
-              "NO caiga otro gol: no inventes goles. El que va ganando suele replegarse y el que pierde ataca más. Corrige el "
-              "modelo solo con datos claros (por ejemplo, un equipo con muchos más remates al arco o un expulsado). "
-              "Responde SOLO con JSON: {\"texto\": \"máximo 70 palabras en español latino, sin markdown: qué está "
-              "pasando y qué es más probable que pase de aquí al final (próximo gol, ganador, goles/puntos, corners o "
-              "tarjetas)\", \"proximo\": \"h\" | \"a\" | \"nadie\" (quién es más probable que anote primero desde ahora)}")
+              "\nReglas generales: \"modelo_estadistico_desde_ahora\" es un cálculo matemático de lo que queda del partido "
+              "(probabilidad de ganar, puntos/goles/carreras esperados). Úsalo como base y corrígelo solo con datos claros. "
+              "No exageres: si el modelo da 55%, el partido está abierto; dilo así. " + REGLAS_VIVO.get(g.get("sport"), "") +
+              " Responde SOLO con JSON: {\"texto\": \"máximo 70 palabras en español latino, sin markdown: qué está "
+              "pasando y qué es más probable que pase de aquí al final (ganador, próximo gol/carrera, total de "
+              "goles/puntos/carreras)\", \"ganador\": \"h\" | \"a\" (quién es más probable que gane), "
+              "\"proximo\": \"h\" | \"a\" | \"nadie\" (quién anota primero desde ahora; en básquet y americano "
+              "pon el que probablemente gane)}")
     try:
         t = gemini(prompt, 0.4)
         if not t:
             return
         j = json.loads(t[t.find("{"): t.rfind("}") + 1])
         prox = j.get("proximo") if j.get("proximo") in ("h", "a", "nadie") else None
+        gan = j.get("ganador") if j.get("ganador") in ("h", "a", "empate") else None
         if modelo:
-            prox = vivo.elegir_proximo(modelo, prox)
+            gan = vivo.elegir_ganador(modelo, gan)
+            clave = next((k for k in ("proximo_gol", "proxima_carrera") if k in modelo), None)
+            if clave:
+                prox = vivo.elegir_proximo({"proximo_gol": modelo[clave]}, prox)
+            elif gan in ("h", "a"):
+                prox = gan
         g["vivo"] = {"ts": ahora.isoformat(), "hora": ahora.strftime("%H:%M"), "momento": r.get("detalle", ""),
                      "marcador": f"{r['h']}-{r['a']}", "texto": str(j.get("texto", "")).replace("*", "")[:600],
-                     "proximo": prox, "modelo": (modelo or {}).get("proximo_gol")}
+                     "proximo": prox, "ganador": gan, "modelo": (modelo or {}).get("proximo_gol") or (modelo or {}).get("proxima_carrera"),
+                     "modelo_final": (modelo or {}).get("final")}
         g.setdefault("vivo_hist", []).append({"momento": r.get("detalle", ""), "marcador": f"{r['h']}-{r['a']}", "proximo": prox,
-                                               "modelo": (modelo or {}).get("proximo_gol")})
+                                               "ganador": gan, "modelo_final": (modelo or {}).get("final"),
+                                               "modelo": (modelo or {}).get("proximo_gol") or (modelo or {}).get("proxima_carrera")})
         data["vivo_usados"] = data.get("vivo_usados", 0) + 1
         time.sleep(PAUSA_IA)
     except Exception as e:  # noqa: BLE001
