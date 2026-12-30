@@ -17,6 +17,8 @@ PARTE_1T = 0.43          # medido en 337 partidos nuestros (dic 2026): 43% de lo
 CUOTA_MIN = 3.0          # solo cuotas altas: 3,00 o más (probabilidad de 33% o menos)
 CUOTA_MAX = 13.0         # y no más de 13 (probabilidad de 7,7% o más)
 MAX_PICKS = 5
+LIDER = 0.92             # el que gana al descanso marca ~8% menos en el 2do tiempo
+PERDEDOR = 1.12          # el que pierde al descanso marca ~12% más (busca el empate)
 N = 9
 
 
@@ -141,38 +143,43 @@ def mercados(g):
         return []
     p1 = parte_1t(g)
     m1 = _matriz(lh * p1, la * p1)
-    m2 = _matriz(lh * (1 - p1), la * (1 - p1))
+    lh2, la2 = lh * (1 - p1), la * (1 - p1)
+    # El 2do tiempo depende de cómo terminó el 1ro (Dixon y Robinson, 1998; Silva y Swartz, 2016):
+    # el que va perdiendo ataca más y el que gana se repliega, así que se corrigen los goles esperados.
+    m2 = {"E": _matriz(lh2, la2),
+          "L": _matriz(lh2 * LIDER, la2 * PERDEDOR),
+          "V": _matriz(lh2 * PERDEDOR, la2 * LIDER)}
     H, A = g["home"], g["away"]
     nom = {"L": H, "E": "Empate", "V": A}
     r1 = {"L": 0.0, "E": 0.0, "V": 0.0}
+    r2 = {"L": 0.0, "E": 0.0, "V": 0.0}
     htft = {}
     ht_exacto = {}
+    ambos_tiempos = {"L": 0.0, "V": 0.0}
     mas15_1t = ambos_1t = 0.0
     for i in range(N):
         for j in range(N):
-            p1 = m1[i][j]
-            r1[_signo(i, j)] += p1
+            p1v = m1[i][j]
+            s1 = _signo(i, j)
+            r1[s1] += p1v
             if i + j >= 2:
-                mas15_1t += p1
+                mas15_1t += p1v
             if i and j:
-                ambos_1t += p1
+                ambos_1t += p1v
             if i <= 2 and j <= 2:
-                ht_exacto[f"{i}-{j}"] = ht_exacto.get(f"{i}-{j}", 0) + p1
+                ht_exacto[f"{i}-{j}"] = ht_exacto.get(f"{i}-{j}", 0) + p1v
+            mm = m2[s1]
             for k in range(N):
                 for l in range(N):
-                    p = p1 * m2[k][l]
-                    if p < 1e-7:
+                    p = p1v * mm[k][l]
+                    if p < 1e-8:
                         continue
-                    clave = _signo(i, j) + _signo(i + k, j + l)
+                    s2 = _signo(k, l)
+                    r2[s2] += p
+                    if s1 == s2 and s1 in ambos_tiempos:
+                        ambos_tiempos[s1] += p
+                    clave = s1 + _signo(i + k, j + l)
                     htft[clave] = htft.get(clave, 0) + p
-    # 2do tiempo: solo los goles de esa mitad
-    r2 = {"L": 0.0, "E": 0.0, "V": 0.0}
-    for k in range(N):
-        for l in range(N):
-            r2[_signo(k, l)] += m2[k][l]
-    ambos_tiempos = {"L": 0.0, "V": 0.0}
-    for s in ("L", "V"):
-        ambos_tiempos[s] = r1[s] * r2[s]
 
     out = []
 
@@ -351,8 +358,12 @@ def elegir(juegos, ahora, gemini):
             "Eres un analista de fútbol experto en mercados por mitades (1er tiempo, 2do tiempo, medio tiempo/final, "
             "marcador al descanso). Abajo están los partidos de hoy con las probabilidades de un modelo de goles. "
             "Elige las " + str(MAX_PICKS) + " jugadas de cuota alta con más chance real de acertar, corrigiendo el modelo "
-            "con lo que sabes de cada equipo: si arranca lento o fuerte, si se cae en el 2do tiempo, si cuida el resultado, "
-            "cansancio, motivación y lesionados. Máximo una jugada por partido. Usa SOLO los ids de la lista.\n\n"
+            "con lo que sabes de cada equipo. Revisa siempre: (1) si arranca lento o fuerte y cómo reparte sus goles por mitad "
+            "(datos abajo); (2) si el favorito es defensivo o especulador, que deja el 1er tiempo empatado; (3) si su técnico "
+            "suele mejorar al equipo en el 2do tiempo con cambios; (4) que en el 2do tiempo caen más goles y el que va perdiendo "
+            "ataca más, por eso las remontadas y los empates tardíos pasan más de lo que parece; (5) cansancio por partidos "
+            "seguidos, motivación (tabla, copa, clásico) y lesionados clave. Prefiere jugadas donde tu probabilidad ajustada "
+            "quede por ENCIMA de la del modelo (eso es valor). Máximo una jugada por partido. Usa SOLO los ids de la lista.\n\n"
             + "\n".join(bloques) +
             "\n\nResponde SOLO con JSON, sin markdown: [{\"eid\": \"...\", \"id\": \"...\", \"prob_ajustada\": número 0-100, "
             "\"por\": \"una o dos frases en español latino de por qué\"}]"
