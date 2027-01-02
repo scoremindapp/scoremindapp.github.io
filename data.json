@@ -1,8 +1,8 @@
 {
  "date": "2027-01-02",
  "label": "Sábado 2 de enero",
- "updated": "06:02",
- "source": "Datos de ESPN y análisis de IA (gemini-3.1-flash-lite), actualizados hoy a las 06:02. Horario de Chile.",
+ "updated": "06:17",
+ "source": "Datos de ESPN y análisis de IA (gemini-3.1-flash-lite), actualizados hoy a las 06:17. Horario de Chile.",
  "record": {
   "dias": 19,
   "ganador": [
@@ -92,7 +92,29 @@
     "Genoa": "PPEPP"
    },
    "injuries": [],
-   "libre": false
+   "modelo": {
+    "prob": {
+     "h": 34.2,
+     "d": 34.9,
+     "a": 30.9
+    },
+    "esperado": {
+     "h": 0.78,
+     "a": 0.7
+    },
+    "marcador": "0-0",
+    "mas_2_5": 18.6,
+    "ambos_marcan": null,
+    "fuente": "mercado 65% + modelo 35%",
+    "prob_modelo_puro": {
+     "h": 32.7,
+     "d": 39.5,
+     "a": 27.9
+    }
+   },
+   "libre": false,
+   "tiene_ia": true,
+   "vip": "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"
   },
   {
    "eid": "401878728",
@@ -164,7 +186,29 @@
     "h": null,
     "a": "Jose Mourinho"
    },
-   "libre": false
+   "modelo": {
+    "prob": {
+     "h": 64.5,
+     "d": 18.9,
+     "a": 16.5
+    },
+    "esperado": {
+     "h": 2.84,
+     "a": 0.53
+    },
+    "marcador": "2-0",
+    "mas_2_5": 65.5,
+    "ambos_marcan": null,
+    "fuente": "mercado 65% + modelo 35%",
+    "prob_modelo_puro": {
+     "h": 84.2,
+     "d": 11.9,
+     "a": 3.9
+    }
+   },
+   "libre": false,
+   "tiene_ia": true,
+   "vip": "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"
   },
   {
    "eid": "401878290",
@@ -231,7 +275,29 @@
     "Dundee United": "GPGGP"
    },
    "injuries": [],
-   "libre": false
+   "modelo": {
+    "prob": {
+     "h": 31.2,
+     "d": 27.4,
+     "a": 41.5
+    },
+    "esperado": {
+     "h": 1.23,
+     "a": 1.39
+    },
+    "marcador": "1-1",
+    "mas_2_5": 48.7,
+    "ambos_marcan": null,
+    "fuente": "mercado 65% + modelo 35%",
+    "prob_modelo_puro": {
+     "h": 31.8,
+     "d": 28.6,
+     "a": 39.6
+    }
+   },
+   "libre": false,
+   "tiene_ia": true,
+   "vip": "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"
   },
   {
    "eid": "401882750",
@@ -256,11 +322,11 @@
    },
    "estado": "Scheduled",
    "p": {
-    "h": 18.3,
-    "d": 22.6,
-    "a": 59.1
+    "h": 17.6,
+    "d": 22.2,
+    "a": 60.1
    },
-   "cuotas": "Cuota del favorito (americana, NO es hándicap): ATM -155 · Total: 2.5 (DraftKings) · Otras líneas de la casa → total de Rayo Vallecano: 0.5, 1.5, 2.5 · total de Atlético Madrid: de 0.5 a 4.5 · córners: 8.5, 9.5, 10.5, 11.5, 12.5",
+   "cuotas": "Cuota del favorito (americana, NO es hándicap): ATM -160 · Total: 2.5 (DraftKings) · Otras líneas de la casa → total de Rayo Vallecano: 0.5, 1.5, 2.5 · total de Atlético Madrid: de 0.5 a 4.5 · córners: 8.5, 9.5, 10.5, 11.5, 12.5",
    "casa": {
     "total": 2.5
    },
@@ -299,7 +365,29 @@
     "Atlético Madrid": "PEEGG"
    },
    "injuries": [],
-   "libre": false
+   "modelo": {
+    "prob": {
+     "h": 17.0,
+     "d": 21.1,
+     "a": 61.9
+    },
+    "esperado": {
+     "h": 1.24,
+     "a": 2.55
+    },
+    "marcador": "1-2",
+    "mas_2_5": 72.9,
+    "ambos_marcan": null,
+    "fuente": "mercado 65% + modelo 35%",
+    "prob_modelo_puro": {
+     "h": 16.0,
+     "d": 18.9,
+     "a": 65.1
+    }
+   },
+   "libre": false,
+   "tiene_ia": true,
+   "vip": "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"
   },
   {
    "eid": "401883077",
@@ -366,7 +454,29 @@
     "Real Sociedad II": "PPGPE"
    },
    "injuries": [],
-   "libre": false
+   "modelo": {
+    "prob": {
+     "h": 60.2,
+     "d": 22.4,
+     "a": 17.3
+    },
+    "esperado": {
+     "h": 2.09,
+     "a": 0.77
+    },
+    "marcador": "2-0",
+    "mas_2_5": 54.3,
+    "ambos_marcan": null,
+    "fuente": "mercado 65% + modelo 35%",
+    "prob_modelo_puro": {
+     "h": 67.1,
+     "d": 21.2,
+     "a": 11.7
+    }
+   },
+   "libre": false,
+   "tiene_ia": true,
+   "vip": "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"
   },
   {
    "eid": "401900841",
@@ -495,7 +605,29 @@
     "Lazio": "GEGGG"
    },
    "injuries": [],
-   "libre": false
+   "modelo": {
+    "prob": {
+     "h": 20.4,
+     "d": 20.4,
+     "a": 59.2
+    },
+    "esperado": {
+     "h": 0.88,
+     "a": 3.01
+    },
+    "marcador": "0-3",
+    "mas_2_5": 74.6,
+    "ambos_marcan": null,
+    "fuente": "mercado 65% + modelo 35%",
+    "prob_modelo_puro": {
+     "h": 7.3,
+     "d": 13.4,
+     "a": 79.3
+    }
+   },
+   "libre": false,
+   "tiene_ia": true,
+   "vip": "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"
   },
   {
    "eid": "401875042",
@@ -520,11 +652,11 @@
    },
    "estado": "Scheduled",
    "p": {
-    "h": 42.6,
-    "d": 28.9,
-    "a": 28.4
+    "h": 41.8,
+    "d": 28.6,
+    "a": 29.6
    },
-   "cuotas": "Cuota del favorito (americana, NO es hándicap): TOR +120 · Total: 2.5 (DraftKings) · Otras líneas de la casa → total de Torino: 0.5, 1.5, 2.5, 3.5 · total de Venezia: 0.5, 1.5, 2.5 · córners: 7.5, 8.5, 9.5, 10.5, 11.5",
+   "cuotas": "Cuota del favorito (americana, NO es hándicap): TOR +125 · Total: 2.5 (DraftKings) · Otras líneas de la casa → total de Torino: 0.5, 1.5, 2.5, 3.5 · total de Venezia: 0.5, 1.5, 2.5 · córners: 7.5, 8.5, 9.5, 10.5, 11.5",
    "casa": {
     "total": 2.5
    },
@@ -562,7 +694,29 @@
     "Venezia": "PEGEP"
    },
    "injuries": [],
-   "libre": false
+   "modelo": {
+    "prob": {
+     "h": 48.1,
+     "d": 27.9,
+     "a": 24.0
+    },
+    "esperado": {
+     "h": 1.62,
+     "a": 0.65
+    },
+    "marcador": "1-0",
+    "mas_2_5": 39.5,
+    "ambos_marcan": null,
+    "fuente": "mercado 65% + modelo 35%",
+    "prob_modelo_puro": {
+     "h": 59.8,
+     "d": 26.6,
+     "a": 13.6
+    }
+   },
+   "libre": false,
+   "tiene_ia": true,
+   "vip": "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"
   },
   {
    "eid": "401900438",
@@ -727,7 +881,48 @@
     "h": "Arsene Wenger",
     "a": null
    },
-   "libre": false
+   "modelo": {
+    "prob": {
+     "h": 86.0,
+     "d": 10.2,
+     "a": 3.8
+    },
+    "esperado": {
+     "h": 3.03,
+     "a": 0.48
+    },
+    "marcador": "3-0",
+    "mas_2_5": 68.1,
+    "ambos_marcan": null,
+    "fuente": "mercado 65% + modelo 35%",
+    "prob_modelo_puro": {
+     "h": 86.9,
+     "d": 10.1,
+     "a": 3.0
+    }
+   },
+   "libre": true,
+   "ia": {
+    "prob": {
+     "h": 74.8,
+     "d": 22.0,
+     "a": 3.2
+    },
+    "ganador": "h",
+    "confianza": "alta",
+    "mercados": [],
+    "marcador": "",
+    "razon": "",
+    "pick": {
+     "tipo": "ganador",
+     "lado": "h",
+     "prob": 74.8,
+     "nombre": "Gana Arsenal"
+    }
+   },
+   "regalo": "pick",
+   "tiene_ia": true,
+   "vip": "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"
   },
   {
    "eid": "401879184",
@@ -799,7 +994,29 @@
     "h": null,
     "a": "Alan Pardew"
    },
-   "libre": false
+   "modelo": {
+    "prob": {
+     "h": 68.0,
+     "d": 19.0,
+     "a": 12.9
+    },
+    "esperado": {
+     "h": 2.84,
+     "a": 0.84
+    },
+    "marcador": "2-0",
+    "mas_2_5": 71.2,
+    "ambos_marcan": null,
+    "fuente": "mercado 65% + modelo 35%",
+    "prob_modelo_puro": {
+     "h": 77.9,
+     "d": 14.4,
+     "a": 7.6
+    }
+   },
+   "libre": false,
+   "tiene_ia": true,
+   "vip": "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"
   },
   {
    "eid": "401879181",
@@ -872,7 +1089,63 @@
     "h": "Kenny Dalglish",
     "a": "Micky Adams"
    },
-   "libre": false
+   "modelo": {
+    "prob": {
+     "h": 80.2,
+     "d": 12.7,
+     "a": 7.1
+    },
+    "esperado": {
+     "h": 2.89,
+     "a": 0.72
+    },
+    "marcador": "2-0",
+    "mas_2_5": 70.0,
+    "ambos_marcan": null,
+    "fuente": "mercado 65% + modelo 35%",
+    "prob_modelo_puro": {
+     "h": 80.9,
+     "d": 13.2,
+     "a": 5.9
+    }
+   },
+   "libre": true,
+   "ia": {
+    "prob": {
+     "h": 71.8,
+     "d": 22.0,
+     "a": 6.2
+    },
+    "ganador": "h",
+    "confianza": "alta",
+    "marcador": "3-0",
+    "mercados": [
+     {
+      "tipo": "goles_mas",
+      "linea": 1.5,
+      "prob": 85.0,
+      "nombre": "Más de 1,5 goles"
+     },
+     {
+      "tipo": "handicap",
+      "linea": -1.5,
+      "prob": 68.0,
+      "equipo": "h",
+      "nombre": "Liverpool hándicap -1,5"
+     }
+    ],
+    "razon": "Liverpool posee una superioridad abrumadora en ataque y solidez defensiva frente a un Coventry que permite 2.22 goles por partido.",
+    "pick": {
+     "tipo": "ganador",
+     "lado": "h",
+     "prob": 71.8,
+     "nombre": "Gana Liverpool"
+    }
+   },
+   "analysis": "Cómo llegan / Liverpool mantiene una forma sólida con 1.61 goles a favor por partido y una diferencia positiva de 0.56, mientras que Coventry sufre en el puesto 17 con una defensa que concede 2.22 goles por encuentro y una racha negativa reciente. Bajas y descanso / Ambos equipos llegan con 2 días de descanso, factor que no altera la disparidad técnica. Liverpool tiene un plantel más profundo para gestionar la carga de partidos. Claves del partido / La clave es la fragilidad defensiva de Coventry ante el ataque de Liverpool que promedia 2.89 goles esperados. La localía de Liverpool, con 9 victorias en casa, es determinante ante un visitante que ha perdido 12 de 18 partidos. Predicción / La brecha de calidad es significativa. Liverpool debería controlar el marcador desde el inicio. Pick con mejor pago: Liverpool hándicap -1.5 (68 por ciento). Posible ganador: local (80.5 por ciento).",
+   "regalo": "analisis",
+   "tiene_ia": true,
+   "vip": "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"
   },
   {
    "eid": "401879179",
@@ -943,7 +1216,29 @@
     "h": "Gary Megson",
     "a": "Chris Coleman"
    },
-   "libre": false
+   "modelo": {
+    "prob": {
+     "h": 51.8,
+     "d": 28.0,
+     "a": 20.2
+    },
+    "esperado": {
+     "h": 1.46,
+     "a": 0.73
+    },
+    "marcador": "1-0",
+    "mas_2_5": 37.4,
+    "ambos_marcan": null,
+    "fuente": "mercado 65% + modelo 35%",
+    "prob_modelo_puro": {
+     "h": 53.6,
+     "d": 29.0,
+     "a": 17.4
+    }
+   },
+   "libre": false,
+   "tiene_ia": true,
+   "vip": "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"
   },
   {
    "eid": "401879178",
@@ -1014,7 +1309,29 @@
     "h": "Sam Allardyce",
     "a": "Steve Bruce"
    },
-   "libre": false
+   "modelo": {
+    "prob": {
+     "h": 41.9,
+     "d": 30.4,
+     "a": 27.7
+    },
+    "esperado": {
+     "h": 0.99,
+     "a": 1.15
+    },
+    "marcador": "1-1",
+    "mas_2_5": 36.2,
+    "ambos_marcan": null,
+    "fuente": "mercado 65% + modelo 35%",
+    "prob_modelo_puro": {
+     "h": 30.0,
+     "d": 32.2,
+     "a": 37.8
+    }
+   },
+   "libre": false,
+   "tiene_ia": true,
+   "vip": "IYKPQLjfeuQPRz0KXe/gXPpcLT8YxniB15+DPOS/yOY4N2ocOhaIB6np77veGraaiskyVZ9ssBbtlnze/AzHYc7AzfE3fPHVyKWUwsg2gyDczRQOk0h33N+cmxsUdLlYBvhkdVZXeky3LCQSTaA/uFDfNA1wY/wM+IyLOnuhPpdOJxqjJJ0WYjjzMOkaU8ojStRQIylLaCN3nD5TR5Hi68dr1K07HbhJU9U2HVq6sySUHK/BFBBgcs5ybho2JHVI+r1a8WJnHZT9dj9JG0x4P+qgOqZpw8Ap0TcKTzH0l4N+Oda6XAWYnbRXzzt8al8dhI+PGXtdoKegUG7cHNlHKIWfzipKxXZg7+p1t5UsiutGxh1b/b4/VsN+hXJ1DNiOwrjgGVO9zpmdcXSRiFkA91/vs6NEG42+3bMwTI2liX7DsYjFxdOMiERNSrkgfmEIQHL4mlc6JIFOpw5nccuzGncHlnZaOwRAyth/HnZOKqWv6A/On/eesWKo0C+VmvG2H0NnhP3KhruENq/sIey1xZ4xuEVwFq1jWNNk3Kd4MW4FNme+mNt+QhWL1tO3AY08Pypvg1fFdDkw3lbKvQTItuUa2BjKTP7Ob/2dg4wH0+Qn0Q8JasmNeQigKjVmNnOoLWiM8PODoXqhxBOTbOTP0xr3r4DnZf6DQdfgG7fCVbH3DInBZX+hHGQcXmJfJBuPfrTWjwKtfCATOm0sdbbiz5ibWRK2k/pZKS22KrUyhL4f6HYux/ktO+hHHHmQ9Bi2+6LKFVGhhBLcLTkBRsdx6n1duaGsrPFdqrT9UX0cb0d+AxbVqRo+uKWxoWeTEOOZLYSb45c6G8vg360tnH/8FUKio1w5PNuv6OHa8qEsU//mlCOIyCyTeQ5PGpCrWh2FImrdAr+JuDXDcjuvJWu4jWam2AQZI2tzsT9rLz6C2t5cG9s+KwQoFNuZBPLlhYx6Sf1IdHrNmeG43o5lcSAHBYoZ211nVgOM0Wk8+MkoSzNw2fPpCI/tCzGxFNtTtPykmMWQ/BJvu5FuJrK9RFRW7LdBac+wGafNucwXu86EaADbNd7Eesb3DNXeopBhvvxvcLWXKDIwsO5y9GtaA6SO3IfqD1hAFtbeItrslN4O/uYWqop0X/he6sO8HeqM0ziNv64ptYpE1R2r9YFln9CqeusbQHPesbB2thUcA8nGlEJ6CL2mSHGz/EtnkDu33C94lQ/jWMSad47lzrmDXT7aoG0Q2UxmzCn31Imfysq1GG5FUMbND5suCleAhYt8UpjM52jbWiyaLg0oz5GFNXOWrN0YNU8ApBogJzs8K7LXTpY7ZyLBnYnVyTioIeNpUziq4Nj+kfI/pv6OBK/sN/pUp/AWE+fbkgqmfrdPNt8mik13rQvhqBrOpLGcdjC4gjpCzReXwSxin3Tf26olcCJIxeBn+euXHLLgV5jf3wVOkeEcl7UhPPUiCYnM/lDG0bzB95A2AMvOpAV1JR60aIGOO8SPQYzqesqR1/+mLGZJZ9IzZL/YmvqfKFGcbf8tRTUcy9/XsB2Xcy/URNRfu5IBHuAnLks6izOGde5nzNNXchOaPGjq4OAf5niQ4qP/DGyDaQqwFcpsmZd+Ce21bvFHeyo2BmCnX5zvOC7FwOottQHMFtSNxM4Vd/AE2qfAbd86a7Po6KPZKYzQ69K7QDL7v/Hle65pHm/Z49Kg+CaqnKL/v4jTbb8179US1p+sG1XhDnc31eTj5ua+aBCsCbRNQHXHyZ6wHu76ipx+/kXWPMmZu7oiXVbpHbLZCZmdJC7RqhrDU44k9hEmh+QvUDvQLTzJaJPKne7f/f2li0mTsp0hHG/Q/TzmVbEofSeVmQm4cmbz6xSNO7yI6F4qUN5WESbgTDa5Qz2wvK0bHbJgNK4RTjIdx51u/HgHNcqRtjw4u1aYE22WNyB60oKd1BoEDVnbezs207cGToxDSNGVv18TmZMUbbmL++FtYkyuYUAO3uyZOeV5CidnR6fW5hcyfKmoSAhz5/fFGFvhIX9BARzEIivESZhXGUDXLUL7v1PZdMPTSsNAnDCn7nbuduZ4z8XqqZaVonZYBNC1n0mrV7P5vot3YYAlWOGVcHU/4LJBTK0NlUvKn7ngwHAjLWhi32UEaWbj+6WnltskJI42LUZVn8KbHdMFsDdHanl4tfV0YOcUWQRwFSf61IpNuykGozYnmWEuXiGIeMA5q+PyiiYQTnme4sjC3JrfKKLuvupbOmcb+ZSlD3sWAV9qeEDuzX3dtB9foBiISLUvMlRzqXVDTEkLf7yZZFTcjzqaYIY+ShEZXy5SwEIOhi9s2Cib14mV35Vi9EjJ6IZFmlw1NkoLR5bkzd7EH8lFTW/zCR5aOpccGZVG2T94opYwNSPn0Xr0vF9M7nkIVx2tQ1KXZpioDfdQFVqbKglLcbugwhrthXXLu4SgEPjETzsxwaioYpkDrOSMk5oTop4215q2mRHG5Yf4yhif59c80s9MwB0U97OWFCpSj7KQlhnsXm5Jg+dD1hCN32qWYTeUPlGj1dN5ZeATv1VRQsfPJLSR7J3lwqmEDp3t8ROWkTJ89jD9lfgJGAYB/HXcPaiOXg+cRSQMk9xUNNaYQ4+p8Pru8EZuFS08u+xS4xkBTMZGefcraNxeFR0GObDdkMOza0J0ZwRDKoNJJ+Xz0qsE7gq+p61LQvDlQhd+fHGkPFWzl/aJXgpwX0POw9RGQq+Qw5Op+Q98nU8wi9GpPbCTzj7xqU6D3lNHbmhYXPtm3AhAijnZzq/VxGQMBoQaMrb7cSJXiuNXrq8ACF2WymrB6lEIaJMOStaKfL/EFCwhlhY1tlYym1Yw517Cb3ej5DJLOrKgTGlzBcfHVcoK+hfzhZ0fq9BEAadscxKxcXStTGT9qXmgZFevd/mkTULXV+Ue73do5qkIOjRpNVvqe0m0PKfKzI1M1dWZXPzUsdeuHuihi+kPY5N8rRpV0yM6tuN5HLoCMTUeDuq29HAjxsedzaoJs7vZ2flPkYxHlKrNSFGe0v00tU2a28PxEruZD5F9KUdXpYfVYaOc8TCjR+r7caMgy/988i42g1mw+uepEY1CRpTHhaBMSLv48Dc2HWcRi26IjOQdK29pI++hIfKMV8hQxRgFNrpy37Er8PBoCmad7MTHwH2IN6aP7U3dO5Qlb+ZiJXnRa8zj6MW4ClThOr0i7ZCnDLobVo8wxKHOxh1zRcxYWVYm2pQsGoU5xwzhu/886qbDAOUDl82ggBK8ByKABqCXTffSmJTXZvBkPm25hs6M3FobJ5ZeABfqkwEOehgwGx3R0V1z4cU/A2Nu62lnf4jdOreNzibWAp0DOcemjOosB1h8DbvLQyE/JOkvXkPtohZRTR+kvG5AMU/JDjwPS0st3EMVTUfwawmohFzW5ylhJ10m9p+oGy0019+63TVWCmlWeL5Via1Tg87HOn+l7r1yJhOXoy0QTYoZXzsRWXNJSy/uc2JW/P0ido9+tojwjOiqRIW+RLRtP0Qg68Md9Umjtary3Fiq2OBbRU7fFE3nRhiQCKOl4VBysQStYknvD00yzSaHEunQvQhlyAb8D6udg79AfHPxtUYkSVtV2ggPF1G/A7MMOHGhDi1o6FDDSHMwYc0K8zA6PXi0BKi3/YtDM3Q02BFsF/iyp4Ams7/j97vNa5Hpnlgc+V2+Uvcg8RIKUO25pH/JWoNCDuq5jLzZL7z01zp1PWpQnzH48BbXFEpZNLwBFGQUCJp7iN4DOEdO+knJCDEqgPM+odMBpqgrmbtEHOt8iOoBWAYgF8yVxUHm3wWnx+E/lGLqV4KXKiYrVRFw9thVMs91/UF4GhJqyqDZDkvNI4aYQm3F7O+NRMLnlO1ha3Y30rrLuqBOlaYafG7bLqMqEQyZwx3iwF/7zy5JNV8uGaYYuz6haqANhvXiuWMw4CQpldWJ4RFGhwgSdkabFGN0+fHZP9Ff5pEW7BwEZibv9+59DIAH/FV6CJV72GUg+csQLYoBC+AseY5ApkFNY+l8BPZ2Smma17rHyncEJXKqRXnariaNbByiXeoLSRIhwjcU5usNnCqp5Dg3pjCazaXINWX8QT0YdGaScArR/9GJMHtBOlWEH5nFjVQFqUQdenHaKLsWlNGWeO94dbvp55dqP8IXkSy7SX8FnXLvtkVcqbtO/UZy/yjSFknKZ33WjO+UKOLzyPGxzNwOBG3AqAj8UAkcJjyujocE0aTlRQ46VGmhy636Iw/fdeh2Nl833zaALaJoqPJ45XNfJsGvAXoZGuJ+xpAlyliOTxDUwM1XGRzaQ8XOpUd8sBE="
   },
   {
    "eid": "401878289",
@@ -1081,7 +1398,29 @@
     "Hibernian": "PPEPG"
    },
    "injuries": [],
-   "libre": false
+   "modelo": {
+    "prob": {
+     "h": 37.9,
+     "d": 28.7,
+     "a": 33.5
+    },
+    "esperado": {
+     "h": 1.26,
+     "a": 0.71
+    },
+    "marcador": "1-0",
+    "mas_2_5": 31.5,
+    "ambos_marcan": null,
+    "fuente": "mercado 65% + modelo 35%",
+    "prob_modelo_puro": {
+     "h": 48.4,
+     "d": 32.0,
+     "a": 19.7
+    }
+   },
+   "libre": false,
+   "tiene_ia": true,
+   "vip": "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"
   },
   {
    "eid": "401878288",
@@ -1106,11 +1445,11 @@
    },
    "estado": "Scheduled",
    "p": {
-    "h": 74.5,
-    "d": 15.0,
-    "a": 10.5
+    "h": 73.4,
+    "d": 16.0,
+    "a": 10.7
    },
-   "cuotas": "Cuota del favorito (americana, NO es hándicap): HOM -320 · Total: 3.5 (DraftKings) · Otras líneas de la casa → total de Heart of Midlothian: de 0.5 a 5.5 · total de Kilmarnock: 0.5, 1.5, 2.5 · córners: 8.5, 9.5, 10.5, 11.5, 12.5",
+   "cuotas": "Cuota del favorito (americana, NO es hándicap): HOM -300 · Total: 3.5 (DraftKings) · Otras líneas de la casa → total de Heart of Midlothian: de 0.5 a 4.5 · total de Kilmarnock: 0.5, 1.5, 2.5 · córners: 8.5, 9.5, 10.5, 11.5, 12.5",
    "casa": {
     "total": 3.5
    },
@@ -1126,8 +1465,7 @@
       1.5,
       2.5,
       3.5,
-      4.5,
-      5.5
+      4.5
      ]
     },
     "corners": [
@@ -1150,7 +1488,29 @@
     "Kilmarnock": "GGPPG"
    },
    "injuries": [],
-   "libre": false
+   "modelo": {
+    "prob": {
+     "h": 76.6,
+     "d": 14.3,
+     "a": 9.1
+    },
+    "esperado": {
+     "h": 3.35,
+     "a": 0.92
+    },
+    "marcador": "3-0",
+    "mas_2_5": 79.9,
+    "ambos_marcan": null,
+    "fuente": "mercado 65% + modelo 35%",
+    "prob_modelo_puro": {
+     "h": 82.5,
+     "d": 11.3,
+     "a": 6.1
+    }
+   },
+   "libre": false,
+   "tiene_ia": true,
+   "vip": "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"
   },
   {
    "eid": "401878287",
@@ -1175,11 +1535,11 @@
    },
    "estado": "Scheduled",
    "p": {
-    "h": 45.8,
-    "d": 27.1,
-    "a": 27.1
+    "h": 44.7,
+    "d": 27.2,
+    "a": 28.1
    },
-   "cuotas": "Cuota del favorito (americana, NO es hándicap): MOT +110 · Total: 2.5 (DraftKings) · Otras líneas de la casa → total de Motherwell: 0.5, 1.5, 2.5, 3.5 · total de St Johnstone: 0.5, 1.5, 2.5 · córners: 8.5, 9.5, 10.5, 11.5, 12.5",
+   "cuotas": "Cuota del favorito (americana, NO es hándicap): MOT +115 · Total: 2.5 (DraftKings) · Otras líneas de la casa → total de Motherwell: 0.5, 1.5, 2.5, 3.5 · total de St Johnstone: 0.5, 1.5, 2.5 · córners: 8.5, 9.5, 10.5, 11.5, 12.5",
    "casa": {
     "total": 2.5
    },
@@ -1217,7 +1577,29 @@
     "St Johnstone": "PPEPE"
    },
    "injuries": [],
-   "libre": false
+   "modelo": {
+    "prob": {
+     "h": 43.8,
+     "d": 27.1,
+     "a": 29.1
+    },
+    "esperado": {
+     "h": 1.58,
+     "a": 1.33
+    },
+    "marcador": "1-1",
+    "mas_2_5": 55.8,
+    "ambos_marcan": null,
+    "fuente": "mercado 65% + modelo 35%",
+    "prob_modelo_puro": {
+     "h": 42.2,
+     "d": 26.8,
+     "a": 31.0
+    }
+   },
+   "libre": false,
+   "tiene_ia": true,
+   "vip": "Tcg+6ssmGimp1gTJx5HMfFeLveEqwwavObjTyBaJ2FymBpltjhoI5zkMzijYm0UqTMOVP7gmoqHBtSz25wP3XVoixhDhsBDeae3GhuQSslg5vx0WYrXH1gh51RwHjuSsnQoWxsWg2tVBqXWeyKfJ33hCv0T0M3qfYFauCq/FFCk65BvtMgMmvFkWl1ADS3vYnYCo/oXZRrxLNyYGA6pA32N8bN/V6CGadFKNV87nBSvCprMENhxuLqDFue+6Y61KrQj3Ye6yOWihhaTzQFKa2CiVXk38PI80yZhLlnniLq30t+gsTznZNMSPWKrZaVi2RqkkmcJvuGPg2VAEAyO6t8nwdppwl6SFu5G/2MUge5OXmx5D8hDkaHWp48GdX3GXh3lasSOAeebx3stjeGEiXLGVnN5w8O0EDvJZ4GTD9mViYpaMdOLUCVVGDMt1G9uiCIHnHrU/g+NvFQRaOzrAzX6hk94mVqvfw9dhAKD2a5SXk+je7105Wq20C3JwtrefYVmpfYSWcnVEME8eEQunk/plnN4w1BZklauvAy5Yj6RUIv3OXTlW5/BVlJb6vmdD1pvWzM5VxzKKFDjZM/NiILNqqIpHkw7wbguoCV9OHFw7q2Qrmr3g9w05YEjeWpO3so5d6rHvZBGkTDc/xWdLLn2KyjQa4jkiBaCvHdW7Q1q6q9iPVeVyrtNrGoBfIKuwzj/o6NpQUtZECmZcXx/ldpuHJHoy6pQ1PkU8gSq1PKMoA9hjaZrWfy27Gw8MSR/B4ggNEOxO1wJCbJ+iQ/s1JscjO7yT+sZt3mL46toVlIdx0LY/KLaVnDkWDdhpEAkh1O825rtOCdjR4yjnIh/HPj4h3Qf4Jpa8AyizR45a8PF1m8DqN6mJzzQP8PZoIIDyN34Sh0tuDiFBEEP/b4FfaGkyaKoDhqnEv3YeQh6H6wg68UmEbUl+vQR0sRWtANeRY3LgaII5T519XbieAH8lKRt5bJw7C2wr5kLKjDZpO1Hg0F1ANqfTP7fpxWYS6aqeR+ChTGrcDgRnaupLK0pTgJzhWCxid+ICYye9TmOLwaTb52SaYajIv3y92SQic0Df1QX5yPhswk++nxKwDUwtl4azOicImi+XzRvxugx30zbdsjtGejAMAatcxIy57kOUrIgl84DF8SokoOZzXg/vzF5E4Oge1kNwXRNsQ4mkcDydNkwTtDg8nQFZ9oUquIT1EieEeo39MUY/lhf5k4cAn8eTy7aBUOhswNbfdPhXkElwxnzPPdDgu5VbhipnGQ5ej2Q7hfnCEJL4alJryFaZRoVNeeTUD8RUURUuICfv6ulOpx2FCHXgjRru43OVApvGLJHMytAzOazA8C9y65HBnkw1QilY1wFmTbllLizMgnH2woVIVi1UvkjYHtXaKSBZrHF3XhwdYlO8WVFhMsEJnVKhfWMHTy2GlcI2W29hVbV0YYkJe/c/MxtSYLqnfhNnUQx24wogh+McdzyAAZ3QkBIMO2yfm8cCAon9k08i7uQS5luEDTQox84Pa3GpTSwPyp54I84qMz+DbtVHAloEmzl2ksOZLM8t7xWT1bhZKzKea2gA2OUkwNdHsLrA7rI629d5oDOlGaFWdjnNA8og9uVoPDp7jtHLJxA0XIS6qcZtCBU0BOrnz8NC0kaR+FgriOREPir7/cOOHBiDV1sMtQmr3ghuKqowHjcdJt+LzxPhtKdH4TOjcYe6sVcjc97RqXrvUXZ5MPaafqqayzgstIv2FRSwbDTflJJnEwRQVbyE0qUTWRPeNlQon3XxCD7euCePZ0SLM0yGgMd3sH7LeMDv3WfJd6mWTotljkb7EVum/MIwqUqaTbJANhHU0t5gAxAO5zkoreGxgQqzE1Q25M7hT7lgKuNi/LTV5srfUNLOn0TEaQPxIay6NZZZ8FGep6Mnxu29b4U+f4PwM4J86OdWBnb4lRn0wdt02jh++2HrRIcMjcLrcgC0M3x9GJ9/z/fR5PyxkE/4t1yuMneMwy36pWEH/sruiR8TjmRRojRcTBkGzYBqBNVYWV5+OB1jE2vA1DBEfOxPdSOa+gOgFw3h0I3aSL75gEcaLjGM6gaQefW/ALaGxLUpRlLi4ENP7VPQcP7kn+SoyYKVYfEWWJFOiNm7vFYyWH7UXNc2H4CdObJZo+F3fmREk20suQOSuvfe/aD7MmScBJoL6qKj5ARXa2ZjGaa7t0G8lrLvoSAAuzHHKJ+Wl4wverxi8+urxN4pHV/WQMPqXLCJ5hxNJQzRUeXcLaeqC00epnEibCRCMGqhHPko6paTAAnlV/83U+hK195qUGjXzOBd4E2pNIZqu8vfglZiqsCUdooWHAsd49A2S02AqBonwX0DEhUOpQt5IfwegY10ANVYqr1aB1VSzKYGkJWlxgf1DDgDhkeel7+6aR1tHPLAq/f9oAFOfBw4YIdEIXp5DOv3OGMFFtzNu7bpYZV6ETuVpr+fQH2FhoNl4JfJVyGCeVMHzlbgg4CvDd+FqFsbTffoEVrpgbpKBDGjNTjskwtdZRS07bzxnSPTZEdDLt7dwXUz9pXN9ELbMd8ZEMe5v4sF9Amzodi01QoNyI6Hm3l+I5St7USjSiz4yp/I62m74gObBovxrhNcMO57m2lAM+8u7VsI8dctNJo/8N7FZH7URKX46/YZ7kBA7b32vBViFiWuUaC5KGtYi4F6VfZXWCPqoEr3UbwP40x0fUJcLejcdSl2ckZUIXWdFsmWZPrW/XSF3+XSmZPHuJUENgANcKL+lA12WT0viqXfyYO4sTWR3SRJAOEVlWJsguWJIxtNXoHOcezKp7qL7pgUARhzCqm4crA423sQ06Ll/MEEQ0y//GEKR3KQ3YsBbtsrZwRrbch3u7b3ruf0b6zmACZyo4InqPvta6mebYMftqpYixEUMTnPCkKKhRZV1CJJih+XJAqU1uoOMqaocjbWKIfzQ8pPFAYQ2zoYEFGcpDvTNlRKVafvxw9LwonPmrU4cbNm7smt5vUlUeSjBh7yf9nkpOgHyhwO/rbm2t5NGPJN0VquNFJbJYQpBSWdlstGfx4WijgrDY4XSpmP4eYiwDY4cWLOijVy5S/kpFM/AKFZ41vCYtHhkSgZN8H2ydq2mnWnBxDjCL4iGKXnbI//abkeI33RZ3vRSfj7Fr1eRaQmbQrnkPH4oZ8o3uvebdqxtHvkI+nl9Sti0BYKcqE6gGDDKW1d9sc5McvG5gC25dx5TaJ2YECEXe3Ajmm/avkMknICAnn62hLkeZXv8G0PtX9xATQkuh9o+L0UdNFNahTSBM1diIRfgs4FnvTZ1syos10rTigp7PO11HyDvNxf9dOSTH7wrJNsp6Rq7d0sWc7b76Vfxbqj8LhAj59rGaz3tWnzIKM7CtCSTXHfbs36Bt8CoQiIEmS9CVVLGjfH43y+bIILNzbUCg4ZmyAwxg9FpMyXL53cbfnLgYE+DmmomX6GgINk/kSVdAfY/ZvzR6W4AOGVOMYc861uFj+X6koTWH+gl+dnzaz6eKLbzeFKG80IrTLRnc1lm/Y/vQyjG1sH0jSoN/l7tVcAog6kvqpqUOZ5zsdFRaEQ9X0Ebv6zAuPU4m4LxBEFL51x/BBxjhqUYkrLYHB1cr1v77idu6Zjhen2NNE4fUeWPSqJePSBesE+90GfVeNiCXGIzPUB3O1U0rma2RMvkvvc9RWnke0/JQkP4FChxlkvheLhk8bTS5I63bK+T466L2puLulxTBxl+eAx3XKe2J99WaLbzJk2LXND2Va9BFc7qZCcmUUClirjG8LVrAKmBRB14jDa51xy4mop9ojzK3T5ng+VuGu/4uhXsGccUS6iZbQwRUfW/s3yAAiRZwZr53IsWiYkf3BLGtL8tHTf1IaxvoVsj2aopq7NDs3jI9ALkAuqW0cpc8HQdmANfDVJPqmLKh0E58t7E0CpxIeRakvAow7ypG1qhIpXxuNHCQGxKrbjc7/B9Q=="
   },
   {
    "eid": "401880021",
@@ -1443,11 +1825,11 @@
    },
    "estado": "Scheduled",
    "p": {
-    "h": 35.3,
-    "d": 29.5,
-    "a": 35.3
+    "h": 34.1,
+    "d": 29.7,
+    "a": 36.2
    },
-   "cuotas": "Cuota del favorito (americana, NO es hándicap): LEV +170 · Total: 2.5 (DraftKings) · Otras líneas de la casa → total de Levante: 0.5, 1.5, 2.5 · total de Valencia: 0.5, 1.5, 2.5 · córners: 7.5, 8.5, 9.5, 10.5, 11.5",
+   "cuotas": "Cuota del favorito (americana, NO es hándicap): VAL +165 · Total: 2.5 (DraftKings) · Otras líneas de la casa → total de Levante: 0.5, 1.5, 2.5 · total de Valencia: 0.5, 1.5, 2.5 · córners: 7.5, 8.5, 9.5, 10.5, 11.5",
    "casa": {
     "total": 2.5
    },
@@ -1484,7 +1866,29 @@
     "Valencia": "GGEGP"
    },
    "injuries": [],
-   "libre": false
+   "modelo": {
+    "prob": {
+     "h": 36.8,
+     "d": 30.0,
+     "a": 33.2
+    },
+    "esperado": {
+     "h": 1.29,
+     "a": 1.01
+    },
+    "marcador": "1-1",
+    "mas_2_5": 40.5,
+    "ambos_marcan": null,
+    "fuente": "mercado 65% + modelo 35%",
+    "prob_modelo_puro": {
+     "h": 41.7,
+     "d": 30.6,
+     "a": 27.7
+    }
+   },
+   "libre": false,
+   "tiene_ia": true,
+   "vip": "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"
   },
   {
    "eid": "401883075",
@@ -1551,7 +1955,29 @@
     "CD Sabadell": "EPEEG"
    },
    "injuries": [],
-   "libre": false
+   "modelo": {
+    "prob": {
+     "h": 47.6,
+     "d": 29.3,
+     "a": 23.1
+    },
+    "esperado": {
+     "h": 1.23,
+     "a": 0.66
+    },
+    "marcador": "1-0",
+    "mas_2_5": 29.3,
+    "ambos_marcan": null,
+    "fuente": "mercado 65% + modelo 35%",
+    "prob_modelo_puro": {
+     "h": 48.7,
+     "d": 32.6,
+     "a": 18.7
+    }
+   },
+   "libre": false,
+   "tiene_ia": true,
+   "vip": "lkMcIHnTV4DWkwV7i3YfqoZHrt0FbWdfavCv2O2HkmcoYIc8+AvGMMblKRulyVkIc6u8r7Z8WCNOFtui0hwM9z5aqpr+oeJRqZSWbCWlhAJrFQiezEJZym9rX6smrWO/4WKgdokiGWicGd1m5ghzCz3QfiJZnb4ySQjtrTCHPjyk3/wDgn4/K/xJ/ztWbdt0FhI6yfW8hocGQUde1p/QD2tAGUHi3eRlylb1VEbevbWgcZsjz4dU6sxDYFc76BlXQbShynyfVQWOt2V3TGehgCCUTIKDCqMb01CEYNQWVxpW76EMgaDAkpjgcu5Y6nOK72591x+OBTM4eJfoLolXxh4Kwt4VouUio5voa0uD3LpduOPkkzJD3ZXFquwnEiIoGUOkVXtCT5B1zcgvLVPCZLGrro8kCrnyn8zMMD8RlRhSWc01+9l0Dn8A8rhF0Zt7zFEYejMku1au50ySL8k0p7sSr44XBHG7gmRBX2/oD37cyx1L7l+X6tvho0PH2MBPCLCID0EA9+6qPEye38tBsFK+eK3iKPInHO7VwLZZYaNzNTMyQPUgc3fE9aBSvSjXXFMUFqb+tac/2szIRCiYZl0UenaNptja1Yg2glWyuxVyZRKIbrfRGfEqlr8WvPU6XSiJXvFedXvdtk7cnMDXUx2N1uzYFM2/YZMNeUjda1FqE+ieuiE4+KX2uXuwY/x/QkIn+PAKKmnvkc4ouzRLv4egc6F51Z4+JUgAutTTh2HYthKId/1kdp4VrtTWkCeSVjW7b2BUsDPE6YhuoqOMMxYb5hEK0HsIeqi99F0X/Oi0o2pSktThyOP6PM9XTXHZPaU0vMkAMuS6n6UnMTquVw5rrxvQ9HCRVpsOJr3fagMBCaawP+xB5CzIdnan1K2ZqTJRcc1xUGtKp2H5spzXNHCLuq/Deb8GsVfU5vR9FsSU5Wr0GQ2KbMh68RwrBaLgbOrYGE2VX7irqJYWMK+c0mv3++RWC8w+I/7i0zP+RzzZSJo+p7qvuXN6PQMlCfg4S/OBUaig4BEssskhb6nvXmOzwTqvUT+aeRmqeO4Q+FhEdXeIoj2y0NG1rbup8QbErUnjGBLWWhaw9J5xMogmK7VeOZTedZL/BWfnZsW/pSa4iXQk421L6DvsN3V0YXsX8xfRGHXe12dUzWbn5Gn4ReBeqSxut7oRKKEcgvFzukKzq6n0uKmJjQW314EuMwcV5uKe3kw9YJ0ciVOAEv9qjE22QzehWHQ6HHKzht/7+q3izQ91Iss8inti6tcA5YTXpiavZx9R8148PlOI/xOWvlutK7kTGHLZlDySk+SeCqMEz8M9q84h4rd9TEMD+LPQl8mPXsyJA1Hzbi3yMP1fGDL9iplMHFkMFkrEdhD9UWybUCIn15GF7j5xuCxiOjXz8cyzGERSwKFDvG+j/TLrHEIZi4w5wD96nqrVV8ThEFal12K7CR2SmSNb6j2VGiRXIW4zi1b54B+iDtvDUxf09DHgnYyZAMaB2uJFKX2TeChpOdLqBpy/b/EP9RgUi7pS9lT9gegK/5o4SLfPUJHMf7ReOZxz/CKgCQ79X13mM3WO8xiqKtY5m0C9IZ4c8M85ivYJViKkOfnZdk1jGAE3qm2NDfUm8HZVCnvIHlO7Unt6AIPKarRvgfOa6YcAGeMuMQA5TLK/VfQ8FDePul/trz42lr3mDSgiXlyrfqPUkysygjhcpgHf6evSNSc+LSQlc/7v5DcYVMqKlszwi5X6j0IqFGoJlS/S99ff8re/s3w9/sCYB892WEbFO42rOTa3gDuZGsiY6ZZoUtSM+oEmvI790ME3aXPaYljCRAZScbdWJUvo9I/g5Mdx1ovwR10it2fjGWbmEMw4Nk4YmvPmM3OceNrtIIGEUBcVqaBNNrm5sNtJCHSL+Gt6/4MU8rCLE2wKUMZfFZmso3yFHAXq5nRzdrZh1iOROPNUaX1sB0++wWARN8psaAvgh6LEqPjGBe+56OYOtktA89bI7d5XI9gOZEk1rkFggLoZl9M72jysIjU7hNJUzrSPPub9L9WWMlH/LDf7Rfz4gZMFcUzzcP0RGO9TWQx8bcssfw8ZhttHZt8szddsNYSuITgOplG9nmdG1r/1LdgUD+h9vwt9/AYzNMWP2NxDPqE6MguGcvad+itIDvTEx4UTT4om3UOx4+npTuNVNfOR0hzc273Q1A/7BX/xC+5uxcHFCWvQqf96hq5M/W7FvkWu+m33SkRo6Y39gnDEZXAdbuXIHFcNZxONN8EKSpHLRkfKWuoKeqTARE1d9AVE+2jPJPU7NlGvGdcM+bRfEcHb2alL3wljuEOLK7RNhzdM42Qg3gkzsN9EujIJf26q8bJgk32errwaEzIOTTwZ6zi6J7p+zK1NCKGMoK6apOzNWMEE46C0iUWX/toiyyJ/5nGz4ti2uCWm5lANbaAl0TyGomhBzZeifTo7ZvcE/PjmTziFsxBeOXjzFAOrLv7LjejqUaFoZvrA1woK+XLApyVRYUp0ojMasF/bZUlKmHVyHSXsC+HVPQUJMtXY2UJKD//FwMss5BXUuawlxgypVXz48PFpGiKbmM5CpzWqCFc4rOVZZ3UY4judpBrnlpkbV2HqnqrI25ggYCgDnG+HHmQFmLwihiTKr4mOJhxXwxe2lFnTL3V5QN8NODdkVxc6dRrsZOp6EN+UgmrdvurZBOCwrw6IRwQY73NE+vq29/wKJTNHCD1l/sinnyna542tmfjsDzakjOrHIBwj/bAaJ2Ud7HAU5AZs5N0SWnC9fRs7O1YTFIZ8k1WMiJ8HgA1JTmUgz0S749y95nISKQ5CXJuFkIX4mnhXCrWo8VmK5+OR5WbIo6Fc14DJP3nH2z7/+dei5cuMYNFigZGOitYNUeD/vTBzQC5tz6fvNtNm/Fzbp94oe1XKEvVCV6n+QNnsXmi6/3uQy/h9GHimLhbXaF9hdKZ9+2sx/OYfO02ByxJFgi6ZNFMBUhutSbVLAoDl3aZa2Ia7swrMbOHcGx/f1N6luHTtkzpXgGX3k9Bz1kDCXu3kwBST72qAM0iSf0ygviDw8JucVZHWLJXuqpTnJerNLt3nl5cW2P5Y0+NLMUaMKPXfqrq+45L/TksdXkWAOSic4mwpVjOGDJWKl/8/ccMNzWZVdRmZUPBWXQojMo+pqausgwWPHrHJqCZJnzqgMDgNkFu41hC+F+NcwEL0AYWAHKjQbdNXEW/G21FNI1qCTw5qfBKCua7KFUSSewDW7soRDDul2JSZS9YPuc0NHvNVaHCPcxojk+woskacExmW9VTEdzVQm3Xgj19C6rUtrEcT0Qf2icRpedf3WzbmOrIZwWATFCe5ZUJVT4DrhloPEgdWEXgfNVMgZFrgagAEinDrDlAwDf4Dkz/MVENpxVPC/ib5n1myAHoF4xsuqHEcXZigUgxmZMGeajFF0UV3PxyNkEzK9lZxlMxJGVD00NOqpVVzTJfNRRSdlLrAtoYKN/dq7w7+9EJgK7u2U2ix2arJEZrxGccq+KPH7fTa936G+X0L++K7n5p6Ox5wukOl4gYW"
   },
   {
    "eid": "401876367",
@@ -1619,7 +2045,29 @@
     "Marseille": "GGEGG"
    },
    "injuries": [],
-   "libre": false
+   "modelo": {
+    "prob": {
+     "h": 35.0,
+     "d": 26.7,
+     "a": 38.2
+    },
+    "esperado": {
+     "h": 1.45,
+     "a": 1.38
+    },
+    "marcador": "1-1",
+    "mas_2_5": 53.7,
+    "ambos_marcan": null,
+    "fuente": "mercado 65% + modelo 35%",
+    "prob_modelo_puro": {
+     "h": 37.7,
+     "d": 27.5,
+     "a": 34.8
+    }
+   },
+   "libre": false,
+   "tiene_ia": true,
+   "vip": "kk0SRdJdpdyUubFodIPGvKodPj1nOuv8hsI9kaF8BRhsoQhfSfXK9tQBQcKO31n46TNBeCc0YIk7iW2tO37lLmfuvGUYGMMfjmOKN4kfjKPHwuE8c3JJEbcxR9nEzbiIvj0qnwlcU5TlSGJyUWwQH1rmLksaQ0KAzFwkG53E80IIe/STV3umgGy3sK+fR5q552QmEsi62ukEOa8wio5GAkHTNfREgbpSXAW22x7H8LkHIBtvA8htaHxi4YCQ/lJN3fZ5GvUZoqC3Ww01nE74ELIg9Rgwpc90CX0pPtK1zM6gh6U5IWsgibaU8lrJkDhX0i8musPrhoKBkXpEIDuuBp3Xx4vaqT6vT+pDDrr80JzTSrt+xpqHk/hdKVwfe1rjT2isiIad9JqyVEGGMgyOdn0ruxo/DXqcpVOEaxmUqVAFRsPqnym9HVxSb5mZuELvSFYnXvgcW4hGQ6A7Z4ne7dvyQUITqOVFZZOLCzcwSdUz3yvZRP8FNXa1vtsOQNUbU5HB66hlxew0+zlV7/E7YHfkPFP+YkIWqF3b9Ed5F7Km0+p5Fo1RDwxTAJ3ZegrFmU9RfDglM2XscS5RqDIWhzGBhBLz6Jkss9R1m7d3Q38sHgOWuTjZbs7fMKskg0C760Do5sxRUc1O8CpzRRh+yRf5nslJkjmxh+zKbJfPpSvbSFvE7p8tusn+0JhXvnpsR1sM6IFML1/IVg5PpVgCbziGUKsP6lj1g03SEN3Gd3YvGJUcOsE/XQx6J5aP6TcOadtakCl4RX7aKIqL6dxCOlsDrGWyIC9wS14LEdapWxZVFArwlIbTqwGWgOWcu8umIiDbpLMCQzmsY5rcYpACXmfJJdXFzxLvL/ENppmxgestm5yLyPPj3vskudvi+4wqTIuqyyUe4HMRaut3rB908EhG+8a1kimgMjjOHJqaBcQZibvWWKjyqY/iz6IkRO1wC1CkW/EoPikzVJGy5iryGWRdp4yMEZBj1EHjGOP5Zjb1HBViJYDva7kNNDRabwvWi4K2A8E5gbwcRsJK33OuiTkrJSeQfeZ+Kc7JKb2jvzWwW8n/boXDKXakBiFUcG3tsncNIa18UiRmrwWlji9HghhmfpOzNVL/rI3w3ysUfvDxsTr+qBcV1gxVwjZig0iL44ek4WPgSOQVOfmYpjGRMJUl5I3fn9zvCQEFClo6AOgXX5Z88Yubw4eiLHGv0eCM9jzG3RfJ5HL6w7E5jt7BsCZWtLmQYvaURhFaUmzrCX1QAe4L+kNzkh7BS79B2oFau0aj1loI1vbLLTgs8UfV+Zz/L5+lEb0W44gF9QkEHAobOMp+rkfJwLlCYjee+bCM3kpPSvrmr9ETNfbNX5TLAoaNaN74lIef1v1zirTb7lfUXGS/WaIv4y+nJEjsOkTfjVVzAz1Z5JXBNzGGJ0tfjvyLmTUJEGnMS4LWozbcCicKDtEuWDnA+viVVbyDjT8wZ/g6C4brRR7W5+VbPqtLIGtU7pAWCUhrJT2FpDCTLu3wHObTnt7yW9OSZs+EexPQpxFW9semf9dmncMyFJCA5HUqmHJUQQn0EJO12+/kH8MOlIO+5GI2HguDwhS0X9oCFnx1Yd4YbXa5xy5kNQZcE6fTfVSs6C7rLg4jMZCM3sS+GdmKAKCQ0vid/eupS2anwPYYGuY0Ia8p61VKPcb37DWXzBbUT9rbk2oAKApxUFCxZo9VogsSZxbr9DEb1+wvJEbbFPrroIdVsQOrgNWADLXrIHy2zCrKeMWtnQC3pp4ZO9xuO+P78WIEmLpSj/xNhM9GEK5kHaAHzyjxeI4YLfEZKlJVA4kstm3YxPQYbpRjqOtxHOpLfUtBhfGPaKoCK4V3bgnWUokmMUxn8FL/dOWN9XIm5pzI6qmHktX3UCijbVQ3jIZcKdQYk+sR+1FIiJq43hKuHVGayE1a/FLnCkJmM8bdQ73/+01rsDrnui7Sd1QW07HWAYj9YJJa2M9rziD9YHVqv5hwQv39rmYVTIakRufJrSy3Pqn12JW1FAFUV3IyViLRiS07wGMQvZ/JKMSzwjD+5buiFF1LPfoCvYBfYaZn46U7IZjIVwwFeOhuaGu3Kn9TDzbAtTS+nzTrJ0zlfZwIaFXivIshlqlEST3LtwjZKDXc94hEbVOI23CUeAwUNuUJx72c8N3+gST/Q9CQ4C0Cw1pi06MBu5nSLrEy1KsOZ5IhQ1/VInIhMEdKgfRQD6BLCqAjYQNjU+RbsAU21OfyWPUAy1QIrSGCFsKohqqHx2q0CQui1/MwTQMCwSpvTdCzWJta7ysTfevk2jnGUbMmbq+GRTZdvUFOntbfQWd0kgo+l0Z/mAVgbedK39k+1viH99Bg+OU9/bxFhvX/IvLlyQTYLa6CsvI/PIp4s5MkyE2r8JQ9rJbFc9BTbLRBGau9k4mfWdFKUz+tc1KTnnn8RpPd2XrDRrOZNckJ6pnrT9T4ZZ5VUswxwa4mxv9loXr+v8xO9wF8DynT/RFESF/v5qMyxFcVEGdSlfAIKooT+j+x4t+ZnrhOMt0Vu850B7awdTSrQo47tyJw+Cz0zeYn2Klj74LT3eUznq3AvmStc1XaIoMciQCIMDWM/uT/hLO0yxBYZvwpk1BXJstUpGJvQsMfIIiwaaTNvz37rBNfHNteJfc4Z2taDCm9HODpAq+3Mzg/4hnwOoBHs1gLlM4NjGo0q2tc3DqwZz6IeKL05IYhNzWEh8MPEUrj6+GomNnIuYzJGtMskdTKOSakbK50mM7D+vBwJb93WesneN0riLCBgWPR0kioGuY7EeBS+RZJgIXtSsHfCbzRoiVa7EUwDs6Hr4Mfe2dcpQlzX50r7uwYbguAXe1zsx1UnfGImo8UuevWhnrGl555l5K01QhSdicn05b+AGjnn8QZYL9TDAMYAzzvgE/SXMXQAdZxfS8aveL/9jKHHTcBDCJGM8SLZDq2/TFMhyRzHgWo/OEZq/X9q5bur3/4FA3Foxp3OSJWx0DVX6tVqMOErnKk7uE5iPrEkghkDtgWfd31fW6kxJMOts0/G6o8KKPFF1yubvPI1B61VpXXP1b0WU16ygWhaGqtuPc/ew9Fmy3RLI7iPip0HYSyiuka92ZqRCoPDucn7waPwLmHCZg/ksSBdrE7zmjblG/ZP3sc9bW3Ss1LVWqdVMggv1/oI8EzN2lZNwxXwP497Z+J+4eOSk6SgvYK0Yg515LGEdKEyo/w9Lt6FPHHLno9pR1qsC+yqvzRZ7dbSUryaw6nhzaGnNs1W/pGc3cqukyrSIc+JADlSODAc2ZUC5xxW1l2trDvufF00SMJfRzsUdvfd44pak5PgLct8M1uZI+XamZZLI7Hz8I+93Rp8FQv81ArdTxFrC82gh99ay3hoAHlAaVE4nMFGCQi3aEqBbAeB6uAFADknZlOfYLfCnN7MX/8njAjlAKaBCNoXjDqDvE+G+zH1WnDbTztw3dvPrAnhsYBYCPoDd4BKqktnnDn4adD30Osph13Q9ys1J8dyOVNal6vNf2oOrOVtoFyZh+5FhHDJetMJpxNe49qvxGckmJo8wcwSLCWFkeOVcfDKdkZm+33rN0gJTCvvLhDVXr/8CTfPujZVNnyS6OQdKTDpZgupoaJJlJdtWU2vJUQ1VUgVlpnOkE6mK+1JjlRXSKbmVfeeWIKGN32tXb7o4Z0OqLomaYIg5aOPPsfvazhNtfQacM+pg509B69Totn3VN/HSp05LE8SVVXxMtRjqtGAVYtojV6JFjt/orcLFxfAaw5ewaA7M8AiX3nVeCsZ7ldgpn5HfJBONFj+MbjKuEuZHg+sJgzBfpTi9LCP/ELjV1+u3HE1jfdlDxpHHFP3Y2hZmAiFsNRwgY2XxekCOPStR5HsaybdVFOHa01rZrF+aMNDC7dSEdWf7vjT6tCKkBfw1lHVFyU3z1eo4AzDcg/e6Dfz/SKBHk60uqvPi/p1q6Vil7M1Sts"
   },
   {
    "eid": "401900839",
@@ -1751,7 +2199,29 @@
     "Frosinone": "PGEGP"
    },
    "injuries": [],
-   "libre": false
+   "modelo": {
+    "prob": {
+     "h": 74.1,
+     "d": 13.5,
+     "a": 12.4
+    },
+    "esperado": {
+     "h": 3.99,
+     "a": 1.43
+    },
+    "marcador": "3-1",
+    "mas_2_5": 90.6,
+    "ambos_marcan": null,
+    "fuente": "mercado 65% + modelo 35%",
+    "prob_modelo_puro": {
+     "h": 81.2,
+     "d": 10.4,
+     "a": 8.3
+    }
+   },
+   "libre": false,
+   "tiene_ia": true,
+   "vip": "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"
   },
   {
    "eid": "401874432",
@@ -1779,7 +2249,7 @@
     "h": 48.9,
     "a": 51.1
    },
-   "cuotas": "Hándicap: OU -1.5 (el favorito da puntos con signo menos) · Total: 38.5 (Draft Kings)",
+   "cuotas": "Hándicap: OU -1.5 (el favorito da puntos con signo menos) · Total: 38.5 (DraftKings)",
    "casa": {
     "fav": "a",
     "linea": 1.5,
@@ -1851,7 +2321,7 @@
     "d": 25.4,
     "a": 28.6
    },
-   "cuotas": "Cuota del favorito (americana, NO es hándicap): BOU +110 · Total: 3.5 (DraftKings) · Otras líneas de la casa → total de AFC Bournemouth: 0.5, 1.5, 2.5, 3.5 · total de Aston Villa: 0.5, 1.5, 2.5, 3.5 · córners: 7.5, 8.5, 9.5, 10.5, 11.5",
+   "cuotas": "Cuota del favorito (americana, NO es hándicap): BOU +110 · Total: 3.5 (DraftKings) · Otras líneas de la casa → total de AFC Bournemouth: 0.5, 1.5, 2.5, 3.5 · total de Aston Villa: 0.5, 1.5, 2.5, 3.5 · córners: 8.5, 9.5, 10.5, 11.5, 12.5",
    "casa": {
     "total": 3.5
    },
@@ -1871,11 +2341,11 @@
      ]
     },
     "corners": [
-     7.5,
      8.5,
      9.5,
      10.5,
-     11.5
+     11.5,
+     12.5
     ],
     "ambos": true
    },
@@ -1894,7 +2364,29 @@
     "h": "Eddie Howe",
     "a": "David O'Leary"
    },
-   "libre": false
+   "modelo": {
+    "prob": {
+     "h": 40.7,
+     "d": 25.6,
+     "a": 33.7
+    },
+    "esperado": {
+     "h": 1.39,
+     "a": 1.67
+    },
+    "marcador": "1-1",
+    "mas_2_5": 59.2,
+    "ambos_marcan": null,
+    "fuente": "mercado 65% + modelo 35%",
+    "prob_modelo_puro": {
+     "h": 31.0,
+     "d": 25.9,
+     "a": 43.1
+    }
+   },
+   "libre": false,
+   "tiene_ia": true,
+   "vip": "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"
   },
   {
    "eid": "401882748",
@@ -1962,7 +2454,29 @@
     "Osasuna": "GGPPP"
    },
    "injuries": [],
-   "libre": false
+   "modelo": {
+    "prob": {
+     "h": 56.4,
+     "d": 22.6,
+     "a": 20.9
+    },
+    "esperado": {
+     "h": 1.98,
+     "a": 1.34
+    },
+    "marcador": "1-1",
+    "mas_2_5": 64.5,
+    "ambos_marcan": null,
+    "fuente": "mercado 65% + modelo 35%",
+    "prob_modelo_puro": {
+     "h": 51.4,
+     "d": 23.7,
+     "a": 24.9
+    }
+   },
+   "libre": false,
+   "tiene_ia": true,
+   "vip": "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"
   },
   {
    "eid": "401882284",
@@ -2029,7 +2543,29 @@
     "Burgos": "PPGPG"
    },
    "injuries": [],
-   "libre": false
+   "modelo": {
+    "prob": {
+     "h": 52.3,
+     "d": 25.0,
+     "a": 22.7
+    },
+    "esperado": {
+     "h": 1.94,
+     "a": 1.35
+    },
+    "marcador": "1-1",
+    "mas_2_5": 63.8,
+    "ambos_marcan": null,
+    "fuente": "mercado 65% + modelo 35%",
+    "prob_modelo_puro": {
+     "h": 50.2,
+     "d": 24.0,
+     "a": 25.7
+    }
+   },
+   "libre": false,
+   "tiene_ia": true,
+   "vip": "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"
   },
   {
    "eid": "401876663",
@@ -2095,7 +2631,29 @@
     "Pau": "GPPPE"
    },
    "injuries": [],
-   "libre": false
+   "modelo": {
+    "prob": {
+     "h": 30.6,
+     "d": 27.2,
+     "a": 42.2
+    },
+    "esperado": {
+     "h": 1.22,
+     "a": 1.74
+    },
+    "marcador": "1-1",
+    "mas_2_5": 56.8,
+    "ambos_marcan": null,
+    "fuente": "mercado 65% + modelo 35%",
+    "prob_modelo_puro": {
+     "h": 25.7,
+     "d": 25.8,
+     "a": 48.5
+    }
+   },
+   "libre": false,
+   "tiene_ia": true,
+   "vip": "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"
   },
   {
    "eid": "401876662",
@@ -2161,7 +2719,29 @@
     "Nantes": "GGEEP"
    },
    "injuries": [],
-   "libre": false
+   "modelo": {
+    "prob": {
+     "h": 40.6,
+     "d": 28.9,
+     "a": 30.6
+    },
+    "esperado": {
+     "h": 1.39,
+     "a": 0.91
+    },
+    "marcador": "1-1",
+    "mas_2_5": 40.6,
+    "ambos_marcan": null,
+    "fuente": "mercado 65% + modelo 35%",
+    "prob_modelo_puro": {
+     "h": 46.8,
+     "d": 29.8,
+     "a": 23.4
+    }
+   },
+   "libre": false,
+   "tiene_ia": true,
+   "vip": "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"
   },
   {
    "eid": "401876661",
@@ -2186,11 +2766,11 @@
    },
    "estado": "Scheduled",
    "p": {
-    "h": 39.0,
-    "d": 27.2,
-    "a": 33.9
+    "h": 37.1,
+    "d": 27.3,
+    "a": 35.6
    },
-   "cuotas": "Cuota del favorito (americana, NO es hándicap): DUN +145 · Total: 2.5 (DraftKings) · Otras líneas de la casa → total de Dunkerque: 0.5, 1.5, 2.5, 3.5 · total de Boulogne: 0.5, 1.5, 2.5 · córners: 7.5, 8.5, 9.5, 10.5, 11.5",
+   "cuotas": "Cuota del favorito (americana, NO es hándicap): DUN +155 · Total: 2.5 (DraftKings) · Otras líneas de la casa → total de Dunkerque: 0.5, 1.5, 2.5, 3.5 · total de Boulogne: 0.5, 1.5, 2.5 · córners: 7.5, 8.5, 9.5, 10.5, 11.5",
    "casa": {
     "total": 2.5
    },
@@ -2228,7 +2808,29 @@
     "Boulogne": "GPPGG"
    },
    "injuries": [],
-   "libre": false
+   "modelo": {
+    "prob": {
+     "h": 40.3,
+     "d": 26.6,
+     "a": 33.1
+    },
+    "esperado": {
+     "h": 1.78,
+     "a": 1.36
+    },
+    "marcador": "1-1",
+    "mas_2_5": 60.9,
+    "ambos_marcan": null,
+    "fuente": "mercado 65% + modelo 35%",
+    "prob_modelo_puro": {
+     "h": 46.3,
+     "d": 25.2,
+     "a": 28.5
+    }
+   },
+   "libre": false,
+   "tiene_ia": true,
+   "vip": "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"
   },
   {
    "eid": "401876660",
@@ -2287,7 +2889,29 @@
     "Sochaux": "PGEEG"
    },
    "injuries": [],
-   "libre": false
+   "modelo": {
+    "prob": {
+     "h": 38.5,
+     "d": 32.0,
+     "a": 29.4
+    },
+    "esperado": {
+     "h": 0.99,
+     "a": 0.73
+    },
+    "marcador": "0-0",
+    "mas_2_5": 24.7,
+    "ambos_marcan": null,
+    "fuente": "mercado 65% + modelo 35%",
+    "prob_modelo_puro": {
+     "h": 39.3,
+     "d": 36.0,
+     "a": 24.6
+    }
+   },
+   "libre": false,
+   "tiene_ia": true,
+   "vip": "MtjRVmguLw92okN4I9BBe5lxKgVvN04pfE9PRalW7/IRj+cbXjUDQJEcky38YVcTcP/N4PzXAwONgY4KST01ujzan7WmvBX7XivmCfM6MTjBifVy2ceNak3ZOkf/pcaKYEsX5LmviGCNdkQAiSvjRylsIuIOJRUThJInPD7zNBcgv5Nr4D3teQUrqNAm8Rs+gcDCg1suhk/1yiWRC3rDg8ftoam7x2wCQ6Yjw/+O1r43kN5TTInh7YBesXYdGsgw22ZX7dR2w2w0YW5VmwmzafJb14phuQthqNzq9M+dou6xqTUo7+3zLI9RKn/81Em87tpqEUwGQ3Rdxmur/FaT8RgtwHLwcjnrxzhnyPuT3vKtIa6UsOqOOgvQ9L484ycBHtE+nyl7flDdfBDmt7qyiQo6uMqPSF2wYXz+4BI+cVBhpT0nkn3VrWsQKWyM/2wqf3M53WgeKfuOL25Oke1J3jSKshVuZDGK19+jCCUpE0XDCGOH3a95QgPWoV6nTmqn+NvftRx3Jc6BiEfsIQ4n65N/2RYQJ0punYo/7UD+/YDByPVgIlCuf0deojjg5pqI7z43cdc/qnOMVwhmtK6xyvx/PFcdcfKEjAuSLUdJZf2/aUiXYt/CR96xV6tt93m5L0/7tqxGX+uCD5mt02584DhVoNUXEGOEs2NSQ2z4uxL4abIGm6qjD9u5bAKd8MBQ/ea9LZ0Qatwxrvws6nw3T7typiIkhQ/ECxKL0apQHSD3L7IHv8UTszFcGJn1SDjYJ5el49nl5vMmNxmRkCrEIf5pm2ugX9XY9GMLuNZv9QiUefFkrCV8NQq+xSTEOToq2+ZmoYElttZgHQvvsC/fIFuH6+N2UAv9Mn49OpfXq5s/l90fKIqAjoIGX5BBRJb+lRzuBZgI732xhKjwujyDxXIUWm0VVxIKnBOihP7QHYfZo5dsdqQUMTibonn56Ma+B0BzLDD/u+FHjxIB5Cl7ZIW8xXz2EUwNzMDyceHi5mEiGnbtah8bRhfNd9FV90K+tQCIl11afBiacZH6cfMMhl9qsUew6J647nLz/EcYaj6wtaXV2qzxQ6WjvmgkiUTsopOnL+AqU19BKhvBxywurwvqOjv9FbsDH3pUyv+qd2mgX2eczYyvOEsIyiYyPMWn51AImwRO+e5iO3JlptBb/hUuG/oolrp9UKvBNKZQ5dt+YVWrcaKtfYqZY+8SsiKBOkIk+pn6yTrpq9ejShxuA/DkgsfP5/Qi5Oq1zRMpTntNAxCfqSNjEQgWjd557dp1ILqgvAiPToaeZl0Q6n7goKYiCduLlz3wArRmsmrscSK+K3uQI1G6fmMqEs/knPtJdfFRViiz/87tSjkLQkRXSHr5OQ37djzrmP9jARYzCRRGSEqEaTm7T6d+UmixTrUsynLvEhgRmwOibQWKZEty3LtPVOnXRpfv6IZPmVURTDjkn7Pu83mFGwaE3cRZx1qJNfui/3Q3mroxh0ik9Qgo74f86nLtwm2RKGBIKuOCQXAdWPrNuEjHFhJLHr7Rs8Ypja0bSDE3eAPaaieFEA1DwrJZDN7W4CPHVvZ62h2ay2A6FaV/5CsKoYR7t3gSW6aHKbrUPsCUpVaEQyjiHRDo6quyU7PTm4MoZ5g9d5YpJV6Fc0J03tofUb2bOt2n4YJRgEfAc2sQsnPv7fKX+yEr/Pvx22E2A2UVSkghgSkvKYv079hcwlSVpefjWZZBDV+y+Wc9jiqfplfUmlRobAxOOs54XO2Lc0x1N2tccoNPEwV8amnHE4TauYJydSeJjJoP5T8YcRZ5AqM6mczqXz5dlwhM7mGMtC2zyqqChXgvCiN57LkyM8auQmfnTL+uoF1PYioSKZfSxE3r55RN4sQoifVKYwc0Zz9zfyKAPT5ePqB2NKafPorCRpNQ9nUlduhLxoiK5I0A1k/i4qS3m6xAN8s7jDygm2iWFUtxNiSHn9IftoDGukEtoSSEfXS4m3lUFmeHA1OQVD/WjHD9Xfes/3+h6N4lSwJFPoSjpuuzlFXEmfwzu5u53qmrxSr62auwv6nwPXmuTiKrJREYHbeExVCCVa6iO3h+e/llPnLkG0xuQZ46nuJu99l1w9lJ46fYB+w1yFFLMiTbhXFQjuhiAqoGevw3+5/6Tyt9Ye2Ajq1wRBxA8/niGX09LtcwBDgwl6MXbnmkTHpPwi4jufEz6x+jax8inpBQEm2OBsuP2pzMz9IxhCu1OddVPaGSSOfkiYChCL57K6qHLj+WxOw3rsMDZxoyvMM6kRypU+7Vkuirsu8vDN47G0mM+gzRQsc+173LUAw8S1Ptextk59LvTTN2mPzlMuGbXJJ2yVN2zqZHYN7oix6+Pcbe/gh8hXMLEN47ZcIH3lWI3aD7idhULM1vZuTCZH2cHw77CErQanvimur9wzVz6GUun8a0t6aj7hW8SodIxNA/QlDn1/Tz5lMtzdhoJSOtDkeqG2LarS3Eq8YRtoVd2voBaiz5Ztfq8gtGqgEgo+SzhXdzwi3ejonMDf/KfOTY8SQ/XyRbqZ4A5aa4waSYaXysAcqSLDFHyj8WTsg1nxoBM3ppAswS45piPpwzJE0fE8PuW2PcVMe5jYcnYY0kxoJDkqaF0O7g4xIPBWJojKg5MZva1LRFYJ9qtSKxeUbF6tg4w1EsiQkn99Lg4hfJvWTe6CfwpzP8PEtam9lsj8/LMy93Ks0Bgdj/qDCDSS2Cpq6hhTgt6qN7b6IVo+9IqX4h9fXJuv1Mw8Ru9U5QBfp8RklbNxURl58UtTxb9/BXE0PwZ29s4bdMQKzEjWHmZs3AfpGB6QNQ+h4sn+szqBWK1D2uLKZb3EO1+PbkkHzW5qLkW9/JStkHW2X6bAnYxL6AJJz086Wu3lHA3uEhpiCjkNjXI6DLUYZ2OC0tIN5hFZ8ZYclzcrwf5BCQexa5NRA0VfO0gpki2nRPJNGkNWvf7BEMYefRRAp04BenD7I7e7JqzgZ8kLJzuOJ0WJ82K3pt7OURbTz4V1gXpFklfu9M5i+73ZMto1+Sr7PWMkri8dTrCW0weyKmOhRgCrv18rkztPHucgHUQhqsFNAoyMO+oF3VMvr6sbe2xxGv4mY9UMhcz6jCqn8m/3BRKHk9boTv2fq51zpsSIHl5vij5sVL1Zw0bbIKSRTNRbA2LIEdNhWH4CZDO9TksXjTzFRfSENnn+mqpIuoBVMBQC7mQAF/qbZMmSaJz3fJRP8OsN+xpeonZJTGyNNMCN4ssTPY0u5Reh+6OsTaBOELftRjVo4b5FAwcWxNI/P5x1D0Z145DHhN3DyblzhJkwdlWVKDqoj25VhWMdct8WISNR4eCFzjKZLMd+kEPHhuUC+xXxXUNhfK+xTnJBd31/EPe3NpEmapGLnOQZTMaoEdDxfR6n4Sv7TXRTsNS/p49tO0T3Y34JNYkoYbHivE/fI/mPNZxa+R6DOJLu88ZoLhBRdmLBqXsYK3EVbK2yn6c9fdSbaysztO6sYkGX06bwOG1eVlVfgN7GnDVjcdeu31MXw4AjB6i/qYzx4r2De3a4Ysug2p96uoxANt5qQqbsYA5/GF9noS1IK/1/B12owVR2hpV64Ap1n7xtN3+P1PpvFonsLnyMadVf1w2/Q2mT+m5mx8ELiySQHKKRjB/tcfQ6ciRBXdXzGTZU49/DzDqmNweGSo82KieSyyUzwiIfD3MhVvoiJWoGMiI2J3GKVeL6racYwiPnVl6GpoOT+lBC7qCovVEmlbL1zSs9AihM+jUzxWpYs7D9Svef56+i9VbaKIZyNoFiNKJZ+rs47zAob53arIv4suuASDaFLK2v3BbVndxr5q3tUOOUPsnUnEMDgORLlP"
   },
   {
    "eid": "401876658",
@@ -2354,7 +2978,29 @@
     "Guingamp": "PPGPE"
    },
    "injuries": [],
-   "libre": false
+   "modelo": {
+    "prob": {
+     "h": 52.1,
+     "d": 26.2,
+     "a": 21.7
+    },
+    "esperado": {
+     "h": 1.56,
+     "a": 0.67
+    },
+    "marcador": "1-0",
+    "mas_2_5": 38.6,
+    "ambos_marcan": null,
+    "fuente": "mercado 65% + modelo 35%",
+    "prob_modelo_puro": {
+     "h": 57.5,
+     "d": 27.6,
+     "a": 14.9
+    }
+   },
+   "libre": false,
+   "tiene_ia": true,
+   "vip": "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"
   },
   {
    "eid": "401876656",
@@ -2450,7 +3096,7 @@
     "h": 42.9,
     "a": 57.1
    },
-   "cuotas": "Hándicap: CLE -3.5 (el favorito da puntos con signo menos) · Total: 217.5 (Draft Kings) · Otras líneas de la casa → total de Charlotte Hornets: 107.5 · total de Cleveland Cavaliers: 110.5",
+   "cuotas": "Hándicap: CLE -3.5 (el favorito da puntos con signo menos) · Total: 217.5 (DraftKings) · Otras líneas de la casa → total de Charlotte Hornets: 107.5 · total de Cleveland Cavaliers: 110.5",
    "casa": {
     "fav": "a",
     "linea": 3.5,
@@ -2559,7 +3205,7 @@
     "h": 55.1,
     "a": 44.9
    },
-   "cuotas": "Cuota del favorito (americana, NO es hándicap): FLA -135 · Total: 6.5 (Draft Kings) · Otras líneas de la casa → total de Florida Panthers: de 0.5 a 5.5 · total de Montreal Canadiens: de 0.5 a 5.5",
+   "cuotas": "Cuota del favorito (americana, NO es hándicap): FLA -135 · Total: 6.5 (DraftKings) · Otras líneas de la casa → total de Florida Panthers: de 0.5 a 5.5 · total de Montreal Canadiens: de 0.5 a 5.5",
    "casa": {
     "total": 6.5
    },
@@ -2595,6 +3241,7 @@
     "Montreal Canadiens": "PGGPG"
    },
    "injuries": [
+    "Florida Panthers: Jonah Gadjovich: Injured Reserve - Neck",
     "Montreal Canadiens: Ivan Demidov: Injured Reserve - Ankle",
     "Montreal Canadiens: Dylan Larkin: Injured Reserve - Lower Body",
     "Montreal Canadiens: Juraj Slafkovsky: Out - Lower Body",
@@ -2781,7 +3428,29 @@
     "h": null,
     "a": "Massimiliano  Allegri"
    },
-   "libre": false
+   "modelo": {
+    "prob": {
+     "h": 21.1,
+     "d": 24.9,
+     "a": 53.9
+    },
+    "esperado": {
+     "h": 1.05,
+     "a": 1.98
+    },
+    "marcador": "1-1",
+    "mas_2_5": 58.3,
+    "ambos_marcan": null,
+    "fuente": "mercado 65% + modelo 35%",
+    "prob_modelo_puro": {
+     "h": 18.6,
+     "d": 23.5,
+     "a": 57.9
+    }
+   },
+   "libre": false,
+   "tiene_ia": true,
+   "vip": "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"
   },
   {
    "eid": "401882754",
@@ -2806,9 +3475,9 @@
    },
    "estado": "Scheduled",
    "p": {
-    "h": 6.4,
-    "d": 10.7,
-    "a": 82.9
+    "h": 6.8,
+    "d": 10.5,
+    "a": 82.8
    },
    "cuotas": "Cuota del favorito (americana, NO es hándicap): BAR -525 · Total: 3.5 (DraftKings) · Otras líneas de la casa → total de Espanyol: 0.5, 1.5, 2.5 · total de Barcelona: de 1.5 a 5.5 · córners: 8.5, 9.5, 10.5, 11.5, 12.5",
    "casa": {
@@ -2853,7 +3522,29 @@
     "h": null,
     "a": "Josep Guardiola"
    },
-   "libre": false
+   "modelo": {
+    "prob": {
+     "h": 8.7,
+     "d": 14.5,
+     "a": 76.8
+    },
+    "esperado": {
+     "h": 0.77,
+     "a": 2.04
+    },
+    "marcador": "0-2",
+    "mas_2_5": 53.3,
+    "ambos_marcan": null,
+    "fuente": "mercado 65% + modelo 35%",
+    "prob_modelo_puro": {
+     "h": 12.2,
+     "d": 21.8,
+     "a": 65.9
+    }
+   },
+   "libre": false,
+   "tiene_ia": true,
+   "vip": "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"
   },
   {
    "eid": "401876363",
@@ -2920,7 +3611,29 @@
     "Nice": "PGPPG"
    },
    "injuries": [],
-   "libre": false
+   "modelo": {
+    "prob": {
+     "h": 44.6,
+     "d": 26.0,
+     "a": 29.4
+    },
+    "esperado": {
+     "h": 1.65,
+     "a": 1.55
+    },
+    "marcador": "1-1",
+    "mas_2_5": 61.9,
+    "ambos_marcan": null,
+    "fuente": "mercado 65% + modelo 35%",
+    "prob_modelo_puro": {
+     "h": 39.5,
+     "d": 25.5,
+     "a": 35.0
+    }
+   },
+   "libre": false,
+   "tiene_ia": true,
+   "vip": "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"
   },
   {
    "eid": "401876364",
@@ -2945,11 +3658,11 @@
    },
    "estado": "Scheduled",
    "p": {
-    "h": 58.6,
-    "d": 24.7,
-    "a": 16.8
+    "h": 59.2,
+    "d": 24.2,
+    "a": 16.6
    },
-   "cuotas": "Cuota del favorito (americana, NO es hándicap): LOR -150 · Total: 2.5 (DraftKings) · Otras líneas de la casa → total de Lorient: 0.5, 1.5, 2.5, 3.5 · total de AJ Auxerre: 0.5, 1.5, 2.5 · córners: 7.5, 8.5, 9.5, 10.5, 11.5",
+   "cuotas": "Cuota del favorito (americana, NO es hándicap): LOR -155 · Total: 2.5 (DraftKings) · Otras líneas de la casa → total de Lorient: 0.5, 1.5, 2.5, 3.5 · total de AJ Auxerre: 0.5, 1.5, 2.5 · córners: 7.5, 8.5, 9.5, 10.5, 11.5",
    "casa": {
     "total": 2.5
    },
@@ -2991,7 +3704,29 @@
     "h": null,
     "a": "Jacques Santini"
    },
-   "libre": false
+   "modelo": {
+    "prob": {
+     "h": 60.8,
+     "d": 24.8,
+     "a": 14.4
+    },
+    "esperado": {
+     "h": 1.61,
+     "a": 0.5
+    },
+    "marcador": "1-0",
+    "mas_2_5": 35.4,
+    "ambos_marcan": null,
+    "fuente": "mercado 65% + modelo 35%",
+    "prob_modelo_puro": {
+     "h": 63.6,
+     "d": 26.1,
+     "a": 10.3
+    }
+   },
+   "libre": false,
+   "tiene_ia": true,
+   "vip": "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"
   },
   {
    "eid": "401876361",
@@ -3059,7 +3794,29 @@
     "Angers": "PPPGP"
    },
    "injuries": [],
-   "libre": false
+   "modelo": {
+    "prob": {
+     "h": 67.8,
+     "d": 19.2,
+     "a": 13.0
+    },
+    "esperado": {
+     "h": 2.4,
+     "a": 0.77
+    },
+    "marcador": "2-0",
+    "mas_2_5": 61.5,
+    "ambos_marcan": null,
+    "fuente": "mercado 65% + modelo 35%",
+    "prob_modelo_puro": {
+     "h": 72.8,
+     "d": 17.9,
+     "a": 9.3
+    }
+   },
+   "libre": false,
+   "tiene_ia": true,
+   "vip": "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"
   },
   {
    "eid": "401876360",
@@ -3128,7 +3885,29 @@
     "Stade Rennais": "PGGGG"
    },
    "injuries": [],
-   "libre": false
+   "modelo": {
+    "prob": {
+     "h": 27.9,
+     "d": 22.9,
+     "a": 49.2
+    },
+    "esperado": {
+     "h": 1.8,
+     "a": 2.29
+    },
+    "marcador": "1-2",
+    "mas_2_5": 77.4,
+    "ambos_marcan": null,
+    "fuente": "mercado 65% + modelo 35%",
+    "prob_modelo_puro": {
+     "h": 30.0,
+     "d": 21.3,
+     "a": 48.7
+    }
+   },
+   "libre": false,
+   "tiene_ia": true,
+   "vip": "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"
   },
   {
    "eid": "401883074",
@@ -3153,11 +3932,11 @@
    },
    "estado": "Scheduled",
    "p": {
-    "h": 33.8,
+    "h": 34.5,
     "d": 30.4,
-    "a": 35.8
+    "a": 35.1
    },
-   "cuotas": "Cuota del favorito (americana, NO es hándicap): ALM +165 · Total: 2.5 (DraftKings) · Otras líneas de la casa → total de Granada: 0.5, 1.5, 2.5 · total de Almería: 0.5, 1.5, 2.5 · córners: 7.5, 8.5, 9.5, 10.5, 11.5",
+   "cuotas": "Cuota del favorito (americana, NO es hándicap): ALM +170 · Total: 2.5 (DraftKings) · Otras líneas de la casa → total de Granada: 0.5, 1.5, 2.5 · total de Almería: 0.5, 1.5, 2.5 · córners: 7.5, 8.5, 9.5, 10.5, 11.5",
    "casa": {
     "total": 2.5
    },
@@ -3194,7 +3973,29 @@
     "Almería": "GPPEP"
    },
    "injuries": [],
-   "libre": false
+   "modelo": {
+    "prob": {
+     "h": 35.6,
+     "d": 30.4,
+     "a": 34.0
+    },
+    "esperado": {
+     "h": 1.25,
+     "a": 1.13
+    },
+    "marcador": "1-1",
+    "mas_2_5": 42.7,
+    "ambos_marcan": null,
+    "fuente": "mercado 65% + modelo 35%",
+    "prob_modelo_puro": {
+     "h": 37.7,
+     "d": 30.3,
+     "a": 32.0
+    }
+   },
+   "libre": false,
+   "tiene_ia": true,
+   "vip": "HSxlj5zgjesek/ErxSRFNkN2HfrD3g1Bd6gOVuPF4HqBaM0xY3SNzkYlpYwFuZteZ/rRtT+imos9ljY4pBqvloJzo+zWSReqY7/W+xG+rfWZQd3U/7gKM7ClsUQBUEJYz7kIwnfgHuyBy26lm5ljHvce160rowvVcfWf2zJ5jun0M4IJb9UMYR2KETZ8nxophPnZgptFsGt6qPkWW2kCy9JZJGk2x4YYpwn2Z/y5pKcNJhFPoKLSr1QjuZbqIJIWkWn+ovmN8l93Qi7TRXKEYafs6rNUNrOlbeNGfUcO3R3FWgvAFSzE5+Kef2qpFmp4BwIFRlDP1KZjN7JBv+gzOXSFXzw1Zy3A8PHax3leM9X2gQTTGqw7+N2t6LO01a0G1Dy/CK4lSJ5pa0D9l/vixfFailQr0+Dyx0c0qgMTxP0ExsfzYFE1EO9bcBKqX58EAL/vV52RqZx+f4vdO0DHX9k7I2nRVnfcD2w5yrvhhsLrnYU4+m0eSE0FT98nJFdd+ZDu2/o28I+vUjeXNBZjnpssqBAmt0eQ8wIRhZ77HrOsXCAiB/dLvVjgyiMZ4gwHtRM45ZStdLOCP6eB9FIXwnZaTfvTE9mIf/9RjPUjC2WWTyrjKxF9LPCoCUuiPMVePzzPe6DIfXgsz1AEx5dwi6jowvQT/w3bt/RIYCzkGIe4YeykJluxPM4GS9SIVz8GMx7mKRFva36yeM7VzDA7JysZCZbVQUxRQaeO9VijPJSPEuxo5DNQIdFmbU3b6gmIDmDvL3I6/eeg1qKWCKlq2bWsoXAdhQW/JGBtrVT56lXd5yDZsXT6qPc9Humphi5X3lcwCRUjyaP6dlOjk/kNvdm9bFicK+QUneu8M1fZYWxympUYn3IkR2RXxmjZGLOevJTjWYfYypfxcVj5h1h6MlKte3d2dQ01WlIodsvzbyGTPp+3CSEz0t2ZIJvxHiSx3UTKHqzwWE2TN9rwHmM46sw0kzOYEvWSFT9abt/gueGBxuvqKAhp52B+VvyRs9LliRYxvwr/PPKpmyv3O2bFHPK2V37aBYqBF3CbAF77o6TjIOKmzB9cdsI6+jmMp+duXakvBc08BkVE8t8QvttZjxTAu/YZNVMPtInvE+mmM15wshZfJ2bBUXeruZ67JfO5Qz5IiWLTRTOWqBjRMpAQ2ErVZnMpVPgJ2YV5Poo9EKKVmOtHon43CLM9QKlYhYD1AYAx8F6f4q1lkK7/ZjYiKUl1o7uxPKKrq34RneV12O6WQdzotsli0YoYHYVqwTuTAznU6PhzBsQSJICNAScCKhNJ5QU+kb0I0vliJVW7QPucRi6RQYh4sQJ50q44cjkMA0ru3AX/keFPgIYvca2UV2vrWOYYpMmFTOyokPpH/rNlILpTThS2pI73y4yn+Ff1jjj/UE8+OyR7Kvz91+PQ0wsfok9NjRiEaTGVaI2rd9NcYSMASG1a9X14R0hDmSzDDDLGIhx4QGZEYwASYzt66qf7UbR9F2dOCMFzBYWgIxuvPuKunuzoA27pHmcvFJL1tpjQnpVZhQ2iQ1WimvTVxNFUwzUM5qDO2yZCjNNaGhsBRMmCJSiBuHxY6c1Yi4adbJuTqEhTOgMI9gCuNi6br83YopigjHpKS0lqRpZBacuEbaY4qBHsRPNjPzWrUENpGsrvQ/a9UnhYm0x2FUsQCV9sO2pzZq+FUPl4a7do5vb+tK5NV7kk12QbF/p3VRCptYKjK8rIsz82n2V/ZFYvsiItwufpxSk8PNq9IrPEFJkIG6h5ElhD5dELKMurFFKhZo97HWSu2XyZD/V7ANjP3ynSBykSSk2/1DX8Ba/zfBLU+HE4XDwmBIqPm0bYC/TB6ZbV7d1qAIK3D1RouQZ5cB5aUSSlt/zLrPGqM0b9hWJ6q8bNXZ9j9OzaRSSeqkh6sXQ1KS2J6cHr80LoylJZANDTqa0QljL7/9UEBs53xnjHqKv5zYoSa4MQRY2r4Bg4yHpneNb7cznZxU0UnMDNVGfnWFZb6Hvd3c17fGF5R6nNjUQb9bnMIfG2KoyTyZd/EyldyA3HxEp3qdR3bhvZMDtqL1+K3PdDCNovPLMecGpVm3SO/qwjeKR3KQRr0MCjQS9AOmAWLIK9VVdfnkEt8N8/SnlCWLm2dJck8NmBJ/wcitlKPNgsehgudqVBR57dFWqh/BN+8W55DiQrgJoSr5Vf9rZRhV6baOUixPHeDuhJz80m/wrJeoKKwf9d6+sqzfbtY3iYZ1ztDWlzWDqoYVcGPPGEmnESTU4hu0zli7MtbWH39ooqWPbZopxTzPRq5WI2pzD7HPls8+DewcxkTNxSJtb+CJqFyFLPthZmUmyeIGMO7JL8E3DGjTPff3OP/NH1SbGdoKcwHgraDMzPhujbXKYlK66CFZLnEmcQhwN+6svCtKdgoegd0p7Ld3lvkG+x04bb/PhbBa3F/SPTJEEtyPq4y0d3KKD8G2NiKt5O3fqpvDf/MaAoXNCaDwxSz83ZC/HrEtwIK0Q7PwZpCES4fChbTMgPDp7jzLPCfJGHzWpyHkNn1b38B11CpLEpu/IrUIdT3/XNRNkSKk9LdC0gyzMvXytU2JDsRFnw2/527Ucmbjbn1lIdpk2jOs7UV5gApdRTv7NG73EDIF10gBYidbbvUxXzPvG8kGS0zpJhtKCWQyrzfEapyKsaPr8HI8Wvu25iGhl+uOxIGTa8zT+5Gu+jdvPyjD+Q8OJvRhcQYNE+MAafr6ov2M1fGA8RewRVkWovbl94rR8SE0SFHvXU7ySkiGA13Cc8Jmi6RqK1UqjSzydWnNmGzjmKLRS9Y5dP+hctwHba6uAZW/dpyg2TFAhbFc/5g9wIqVrmDqmDqKIPx8FaaGajAc2CXY/FXTgN5Dkb26JK+atp9kcq4YTggFvZDSG5Bnk6kFzE+Txa0KrPDVymu/pcrMG2DjhetfJYFKvXD7Mx24EEDr9QBJpmyf1NlIQUZ2Lyz/Rk8XdwzI+rQz5rK8GFzSo9JSi8IFQjpoH9vZipYqYXgF3aHIDhv66K8F4WDPAzoszz6QC4fTDwg9KjVU4o/cdK3rEvOVGVf3Q1n6XsL/oKwiA+WVUsLNeH5J9xL/wdV+969WvDHSccnPKykBUvPnosZ1ukPtzTtkYRsJqZOAuCkfEnk/npILyT0MKa/jTg/Cz4xh8bEnyouKQ4G/MAylgjsFUAlQWuEIocgI0fgRmJoBaGjFQWeKEDH2ECShbrHkOcEe1FAWZ+HrPXF8+tcG34oQeOjiYQmXfHmRD9YhcCqpsz+m0AI2QuotUCBYgAYAwPiUEKlcz1FTeTK69S1IpihN+0H1mK36Dng8rMKzQ2EcFEDDsVRj8c2bdBvwAJQGLSnjjOZoFjMaP6efbHZYghgAgVtqR+UxGdqOLrZHAwLWC/8NGw3rB64g0qCmSXwoyjz9TJMBmkOtvzt4ztGHn+fD2DzA6rX6bMg3DGpRdIOZO/POIlKkD+UzE8alzYebPbNrHc+TM94LQmgkopSrlYVaFzmBxXDaHVU+PoNuKRieEHeZTpjjORw78qrWmo7aY2bTzN0YhRQgrI6qGcBQKCaEOPjJt2TsIzDmLn4EgU/ZsEEGCugnKGD5vkKoS/EUt047jq3dBpvgRvZnnH2XFiNzxXeq8ji5mIlgmZHP3Lr+3MEIxE8l3qKGWP7Dc9wN00sC1Rfx6khREnuJinDbB8bxuzn4LW4LayNiODvr1xl6tfHt7aQlbIdnAf40nyy79abzTko516Z90j8ZMLCHuByMCwbdcMqHSjGNoAZj9h8DqojKUFpRHgsvwGjXj6CQWOF6VgQXwGEI+sD/LBNmV9LiMR3JKRQYQ+LHqdz9M2P+mJwFj3dCWwz10VvqXt0U00i7bdVZtaIvTZgiXYzWlMVw2GApfh"
   },
   {
    "eid": "tsdb-2571858",
@@ -3284,7 +4085,29 @@
     "Santa Clara": "GEPEG"
    },
    "injuries": [],
-   "libre": false
+   "modelo": {
+    "prob": {
+     "h": 61.3,
+     "d": 21.0,
+     "a": 17.8
+    },
+    "esperado": {
+     "h": 1.54,
+     "a": 1.25
+    },
+    "marcador": "1-1",
+    "mas_2_5": 52.9,
+    "ambos_marcan": null,
+    "fuente": "mercado 65% + modelo 35%",
+    "prob_modelo_puro": {
+     "h": 42.9,
+     "d": 27.4,
+     "a": 29.7
+    }
+   },
+   "libre": false,
+   "tiene_ia": true,
+   "vip": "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"
   },
   {
    "eid": "401893047",
@@ -3312,7 +4135,7 @@
     "h": 43.7,
     "a": 56.3
    },
-   "cuotas": "Cuota del favorito (americana, NO es hándicap): EDM -142 · Total: 5.5 (Draft Kings) · Otras líneas de la casa → total de Detroit Red Wings: de 0.5 a 5.5 · total de Edmonton Oilers: de 0.5 a 5.5",
+   "cuotas": "Cuota del favorito (americana, NO es hándicap): EDM -142 · Total: 5.5 (DraftKings) · Otras líneas de la casa → total de Detroit Red Wings: de 0.5 a 5.5 · total de Edmonton Oilers: de 0.5 a 5.5",
    "casa": {
     "total": 5.5
    },
@@ -3388,7 +4211,7 @@
     "h": 20.0,
     "a": 80.0
    },
-   "cuotas": "Hándicap: MEM -13.5 (el favorito da puntos con signo menos) · Total: 54.5 (Draft Kings)",
+   "cuotas": "Hándicap: MEM -13.5 (el favorito da puntos con signo menos) · Total: 54.5 (DraftKings)",
    "casa": {
     "fav": "a",
     "linea": 13.5,
@@ -3434,10 +4257,10 @@
    },
    "estado": "Scheduled",
    "p": {
-    "h": 72.8,
-    "a": 27.2
+    "h": 72.6,
+    "a": 27.4
    },
-   "cuotas": "Hándicap: JAX -6.5 (el favorito da puntos con signo menos) · Total: 43.5 (Draft Kings) · Otras líneas de la casa → total de Jacksonville Jaguars: de 15.5 a 35.5 · total de Washington Commanders: de 7.5 a 27.5",
+   "cuotas": "Hándicap: JAX -6.5 (el favorito da puntos con signo menos) · Total: 43.5 (DraftKings) · Otras líneas de la casa → total de Jacksonville Jaguars: de 15.5 a 35.5 · total de Washington Commanders: de 7.5 a 27.5",
    "casa": {
     "fav": "h",
     "linea": 6.5,
@@ -3548,7 +4371,7 @@
     "h": 77.2,
     "a": 22.8
    },
-   "cuotas": "Hándicap: NDSU -10 (el favorito da puntos con signo menos) · Total: 43.5 (Draft Kings)",
+   "cuotas": "Hándicap: NDSU -10 (el favorito da puntos con signo menos) · Total: 43.5 (DraftKings)",
    "casa": {
     "fav": "h",
     "linea": 10.0,
@@ -3597,7 +4420,7 @@
     "h": 63.1,
     "a": 36.9
    },
-   "cuotas": "Hándicap: DEN -4.5 (el favorito da puntos con signo menos) · Total: 225.5 (Draft Kings) · Otras líneas de la casa → total de Denver Nuggets: 115.5 · total de New York Knicks: 110.5",
+   "cuotas": "Hándicap: DEN -4.5 (el favorito da puntos con signo menos) · Total: 225.5 (DraftKings) · Otras líneas de la casa → total de Denver Nuggets: 115.5 · total de New York Knicks: 110.5",
    "casa": {
     "fav": "h",
     "linea": 4.5,
@@ -3889,7 +4712,7 @@
     "h": 42.9,
     "a": 57.1
    },
-   "cuotas": "Hándicap: MIN -3.5 (el favorito da puntos con signo menos) · Total: 226.5 (Draft Kings) · Otras líneas de la casa → total de Indiana Pacers: 112.5 · total de Minnesota Timberwolves: 114.5",
+   "cuotas": "Hándicap: MIN -3.5 (el favorito da puntos con signo menos) · Total: 226.5 (DraftKings) · Otras líneas de la casa → total de Indiana Pacers: 112.5 · total de Minnesota Timberwolves: 114.5",
    "casa": {
     "fav": "a",
     "linea": 3.5,
@@ -3958,7 +4781,7 @@
     "h": 31.5,
     "a": 68.5
    },
-   "cuotas": "Hándicap: MIA -6.5 (el favorito da puntos con signo menos) · Total: 230.5 (Draft Kings) · Otras líneas de la casa → total de New Orleans Pelicans: 112.5 · total de Miami Heat: 119.5",
+   "cuotas": "Hándicap: MIA -6.5 (el favorito da puntos con signo menos) · Total: 230.5 (DraftKings) · Otras líneas de la casa → total de New Orleans Pelicans: 112.5 · total de Miami Heat: 119.5",
    "casa": {
     "fav": "a",
     "linea": 6.5,
@@ -4109,7 +4932,7 @@
     "h": 52.2,
     "a": 47.8
    },
-   "cuotas": "Cuota del favorito (americana, NO es hándicap): TB -120 · Total: 6.5 (Draft Kings) · Otras líneas de la casa → total de Tampa Bay Lightning: de 0.5 a 5.5 · total de Buffalo Sabres: de 0.5 a 5.5",
+   "cuotas": "Cuota del favorito (americana, NO es hándicap): TB -120 · Total: 6.5 (DraftKings) · Otras líneas de la casa → total de Tampa Bay Lightning: de 0.5 a 5.5 · total de Buffalo Sabres: de 0.5 a 5.5",
    "casa": {
     "total": 6.5
    },
@@ -4153,7 +4976,8 @@
     "Buffalo Sabres: Jack Quinn: Day-To-Day - Undisclosed",
     "Buffalo Sabres: Josh Norris: Injured Reserve - Lower Body",
     "Buffalo Sabres: Mattias Samuelsson: Injured Reserve - Lower Body",
-    "Buffalo Sabres: Noah Ostlund: Injured Reserve - Lower Body"
+    "Buffalo Sabres: Noah Ostlund: Injured Reserve - Lower Body",
+    "Buffalo Sabres: Matt Grzelcyk: Injured Reserve - Lower Body"
    ],
    "dt": {
     "h": "Jon Cooper",
@@ -4187,7 +5011,7 @@
     "h": 55.1,
     "a": 44.9
    },
-   "cuotas": "Cuota del favorito (americana, NO es hándicap): WSH -135 · Total: 5.5 (Draft Kings) · Otras líneas de la casa → total de Washington Capitals: de 0.5 a 5.5 · total de Ottawa Senators: de 0.5 a 5.5",
+   "cuotas": "Cuota del favorito (americana, NO es hándicap): WSH -135 · Total: 5.5 (DraftKings) · Otras líneas de la casa → total de Washington Capitals: de 0.5 a 5.5 · total de Ottawa Senators: de 0.5 a 5.5",
    "casa": {
     "total": 5.5
    },
@@ -4259,7 +5083,7 @@
     "h": 75.1,
     "a": 24.9
    },
-   "cuotas": "Cuota del favorito (americana, NO es hándicap): CAR -360 · Total: 6.5 (Draft Kings) · Otras líneas de la casa → total de Carolina Hurricanes: de 0.5 a 5.5 · total de Nashville Predators: de 0.5 a 5.5",
+   "cuotas": "Cuota del favorito (americana, NO es hándicap): CAR -360 · Total: 6.5 (DraftKings) · Otras líneas de la casa → total de Carolina Hurricanes: de 0.5 a 5.5 · total de Nashville Predators: de 0.5 a 5.5",
    "casa": {
     "total": 6.5
    },
@@ -4327,7 +5151,7 @@
     "h": 56.3,
     "a": 43.7
    },
-   "cuotas": "Cuota del favorito (americana, NO es hándicap): CBJ -142 · Total: 6.5 (Draft Kings) · Otras líneas de la casa → total de Columbus Blue Jackets: de 0.5 a 5.5 · total de Boston Bruins: de 0.5 a 5.5",
+   "cuotas": "Cuota del favorito (americana, NO es hándicap): CBJ -142 · Total: 6.5 (DraftKings) · Otras líneas de la casa → total de Columbus Blue Jackets: de 0.5 a 5.5 · total de Boston Bruins: de 0.5 a 5.5",
    "casa": {
     "total": 6.5
    },
@@ -4401,7 +5225,7 @@
     "h": 58.3,
     "a": 41.7
    },
-   "cuotas": "Cuota del favorito (americana, NO es hándicap): MIN -155 · Total: 6.5 (Draft Kings) · Otras líneas de la casa → total de Minnesota Wild: de 0.5 a 5.5 · total de St. Louis Blues: de 0.5 a 5.5",
+   "cuotas": "Cuota del favorito (americana, NO es hándicap): MIN -155 · Total: 6.5 (DraftKings) · Otras líneas de la casa → total de Minnesota Wild: de 0.5 a 5.5 · total de St. Louis Blues: de 0.5 a 5.5",
    "casa": {
     "total": 6.5
    },
@@ -4439,7 +5263,8 @@
    "injuries": [
     "Minnesota Wild: Zach Bogosian: Injured Reserve - Lower Body",
     "Minnesota Wild: Yakov Trenin: Injured Reserve - Lower Body",
-    "St. Louis Blues: Dillon Dube: Injured Reserve - Neck"
+    "St. Louis Blues: Dillon Dube: Injured Reserve - Neck",
+    "St. Louis Blues: Torey Krug: Injured Reserve - Ankle"
    ],
    "dt": {
     "h": "John Hynes",
@@ -4473,7 +5298,7 @@
     "h": 60.9,
     "a": 39.1
    },
-   "cuotas": "Cuota del favorito (americana, NO es hándicap): WPG -175 · Total: 6.5 (Draft Kings) · Otras líneas de la casa → total de Winnipeg Jets: de 0.5 a 5.5 · total de Calgary Flames: de 0.5 a 5.5",
+   "cuotas": "Cuota del favorito (americana, NO es hándicap): WPG -175 · Total: 6.5 (DraftKings) · Otras líneas de la casa → total de Winnipeg Jets: de 0.5 a 5.5 · total de Calgary Flames: de 0.5 a 5.5",
    "casa": {
     "total": 6.5
    },
@@ -4510,6 +5335,7 @@
    },
    "injuries": [
     "Winnipeg Jets: Gabriel Vilardi: Injured Reserve - Undisclosed",
+    "Winnipeg Jets: Nick Bjugstad: Injured Reserve - Pectoral",
     "Calgary Flames: Adam Klapka: Injured Reserve - Upper Body",
     "Calgary Flames: Devin Cooley: Day-To-Day - Undisclosed",
     "Calgary Flames: Kevin Bahl: Injured Reserve - Achilles"
@@ -4546,7 +5372,7 @@
     "h": 42.8,
     "a": 57.2
    },
-   "cuotas": "Cuota del favorito (americana, NO es hándicap): TOR -148 · Total: 6.5 (Draft Kings) · Otras líneas de la casa → total de San Jose Sharks: de 0.5 a 5.5 · total de Toronto Maple Leafs: de 0.5 a 5.5",
+   "cuotas": "Cuota del favorito (americana, NO es hándicap): TOR -148 · Total: 6.5 (DraftKings) · Otras líneas de la casa → total de San Jose Sharks: de 0.5 a 5.5 · total de Toronto Maple Leafs: de 0.5 a 5.5",
    "casa": {
     "total": 6.5
    },
@@ -4586,8 +5412,8 @@
     "Toronto Maple Leafs: Jake McCabe: Day-To-Day - Undisclosed",
     "Toronto Maple Leafs: Zack MacEwen: Out - Personal",
     "Toronto Maple Leafs: Nick Paul: Injured Reserve - Lower Body",
-    "Toronto Maple Leafs: Marshall Rifai: Injured Reserve - Lower Body",
-    "Toronto Maple Leafs: Elvis Merzlikins: Injured Reserve - Shoulder"
+    "Toronto Maple Leafs: Miles Wood: Injured Reserve - Undisclosed",
+    "Toronto Maple Leafs: Marshall Rifai: Injured Reserve - Lower Body"
    ],
    "dt": {
     "h": "Ryan Warsofsky",
@@ -4621,7 +5447,7 @@
     "h": 67.5,
     "a": 32.5
    },
-   "cuotas": "Hándicap: ATL -6.5 (el favorito da puntos con signo menos) · Total: 224.5 (Draft Kings) · Otras líneas de la casa → total de Atlanta Hawks: 115.5 · total de Dallas Mavericks: 108.5",
+   "cuotas": "Hándicap: ATL -6.5 (el favorito da puntos con signo menos) · Total: 224.5 (DraftKings) · Otras líneas de la casa → total de Atlanta Hawks: 115.5 · total de Dallas Mavericks: 108.5",
    "casa": {
     "fav": "h",
     "linea": 6.5,
@@ -4692,7 +5518,7 @@
     "h": 69.1,
     "a": 30.9
    },
-   "cuotas": "Hándicap: LSU -6.5 (el favorito da puntos con signo menos) · Total: 53.5 (Draft Kings)",
+   "cuotas": "Hándicap: LSU -6.5 (el favorito da puntos con signo menos) · Total: 53.5 (DraftKings)",
    "casa": {
     "fav": "h",
     "linea": 6.5,
@@ -4741,7 +5567,7 @@
     "h": 29.0,
     "a": 71.0
    },
-   "cuotas": "Hándicap: LAL -7.5 (el favorito da puntos con signo menos) · Total: 233.5 (Draft Kings) · Otras líneas de la casa → total de Chicago Bulls: 112.5 · total de Los Angeles Lakers: 120.5",
+   "cuotas": "Hándicap: LAL -7.5 (el favorito da puntos con signo menos) · Total: 233.5 (DraftKings) · Otras líneas de la casa → total de Chicago Bulls: 112.5 · total de Los Angeles Lakers: 120.5",
    "casa": {
     "fav": "a",
     "linea": 7.5,
@@ -4807,7 +5633,7 @@
     "h": 82.6,
     "a": 17.4
    },
-   "cuotas": "Hándicap: OKC -11.5 (el favorito da puntos con signo menos) · Total: 230.5 (Draft Kings) · Otras líneas de la casa → total de Oklahoma City Thunder: 121.5 · total de Utah Jazz: 108.5",
+   "cuotas": "Hándicap: OKC -11.5 (el favorito da puntos con signo menos) · Total: 230.5 (DraftKings) · Otras líneas de la casa → total de Oklahoma City Thunder: 121.5 · total de Utah Jazz: 108.5",
    "casa": {
     "fav": "h",
     "linea": 11.5,
@@ -5004,7 +5830,7 @@
     "h": 24.1,
     "a": 75.9
    },
-   "cuotas": "Hándicap: KC -7 (el favorito da puntos con signo menos) · Total: 43.5 (Draft Kings) · Otras líneas de la casa → total de Los Angeles Chargers: de 7.5 a 27.5 · total de Kansas City Chiefs: de 16.5 a 36.5",
+   "cuotas": "Hándicap: KC -7 (el favorito da puntos con signo menos) · Total: 43.5 (DraftKings) · Otras líneas de la casa → total de Los Angeles Chargers: de 7.5 a 27.5 · total de Kansas City Chiefs: de 16.5 a 36.5",
    "casa": {
     "fav": "a",
     "linea": 7.0,
@@ -5115,7 +5941,7 @@
     "h": 71.8,
     "a": 28.2
    },
-   "cuotas": "Cuota del favorito (americana, NO es hándicap): DAL -298 · Total: 5.5 (Draft Kings) · Otras líneas de la casa → total de Dallas Stars: de 0.5 a 5.5 · total de Chicago Blackhawks: de 0.5 a 5.5",
+   "cuotas": "Cuota del favorito (americana, NO es hándicap): DAL -298 · Total: 5.5 (DraftKings) · Otras líneas de la casa → total de Dallas Stars: de 0.5 a 5.5 · total de Chicago Blackhawks: de 0.5 a 5.5",
    "casa": {
     "total": 5.5
    },
@@ -5377,7 +6203,7 @@
     "h": 73.9,
     "a": 26.1
    },
-   "cuotas": "Hándicap: GS -8.5 (el favorito da puntos con signo menos) · Total: 225.5 (Draft Kings) · Otras líneas de la casa → total de Golden State Warriors: 117.5 · total de Brooklyn Nets: 108.5",
+   "cuotas": "Hándicap: GS -8.5 (el favorito da puntos con signo menos) · Total: 225.5 (DraftKings) · Otras líneas de la casa → total de Golden State Warriors: 117.5 · total de Brooklyn Nets: 108.5",
    "casa": {
     "fav": "h",
     "linea": 8.5,
@@ -5486,7 +6312,7 @@
     "h": 83.5,
     "a": 16.5
    },
-   "cuotas": "Hándicap: PHX -13.5 (el favorito da puntos con signo menos) · Total: 225.5 (Draft Kings) · Otras líneas de la casa → total de Phoenix Suns: 119.5 · total de Sacramento Kings: 105.5",
+   "cuotas": "Hándicap: PHX -13.5 (el favorito da puntos con signo menos) · Total: 225.5 (DraftKings) · Otras líneas de la casa → total de Phoenix Suns: 119.5 · total de Sacramento Kings: 105.5",
    "casa": {
     "fav": "h",
     "linea": 13.5,
@@ -5554,7 +6380,7 @@
     "h": 50.0,
     "a": 50.0
    },
-   "cuotas": "Cuota del favorito (americana, NO es hándicap): LA -110 · Total: 6.5 (Draft Kings) · Otras líneas de la casa → total de Los Angeles Kings: de 0.5 a 5.5 · total de New Jersey Devils: de 0.5 a 5.5",
+   "cuotas": "Cuota del favorito (americana, NO es hándicap): LA -110 · Total: 6.5 (DraftKings) · Otras líneas de la casa → total de Los Angeles Kings: de 0.5 a 5.5 · total de New Jersey Devils: de 0.5 a 5.5",
    "casa": {
     "total": 6.5
    },
@@ -5628,7 +6454,7 @@
     "h": 47.0,
     "a": 53.0
    },
-   "cuotas": "Hándicap: BOS -1.5 (el favorito da puntos con signo menos) · Total: 221.5 (Draft Kings) · Otras líneas de la casa → total de Portland Trail Blazers: 110.5 · total de Boston Celtics: 111.5",
+   "cuotas": "Hándicap: BOS -1.5 (el favorito da puntos con signo menos) · Total: 221.5 (DraftKings) · Otras líneas de la casa → total de Portland Trail Blazers: 110.5 · total de Boston Celtics: 111.5",
    "casa": {
     "fav": "a",
     "linea": 1.5,
@@ -5697,7 +6523,7 @@
     "h": 74.1,
     "a": 25.9
    },
-   "cuotas": "Cuota del favorito (americana, NO es hándicap): UTAH -340 · Total: 6.5 (Draft Kings) · Otras líneas de la casa → total de Utah Mammoth: de 0.5 a 5.5 · total de Vancouver Canucks: de 0.5 a 5.5",
+   "cuotas": "Cuota del favorito (americana, NO es hándicap): UTAH -340 · Total: 6.5 (DraftKings) · Otras líneas de la casa → total de Utah Mammoth: de 0.5 a 5.5 · total de Vancouver Canucks: de 0.5 a 5.5",
    "casa": {
     "total": 6.5
    },
@@ -5773,7 +6599,7 @@
     "h": 44.9,
     "a": 55.1
    },
-   "cuotas": "Cuota del favorito (americana, NO es hándicap): COL -135 · Total: 6.5 (Draft Kings) · Otras líneas de la casa → total de Vegas Golden Knights: de 0.5 a 5.5 · total de Colorado Avalanche: de 0.5 a 5.5",
+   "cuotas": "Cuota del favorito (americana, NO es hándicap): COL -135 · Total: 6.5 (DraftKings) · Otras líneas de la casa → total de Vegas Golden Knights: de 0.5 a 5.5 · total de Colorado Avalanche: de 0.5 a 5.5",
    "casa": {
     "total": 6.5
    },
@@ -5847,7 +6673,7 @@
     "h": 45.7,
     "a": 54.3
    },
-   "cuotas": "Cuota del favorito (americana, NO es hándicap): NYI -130 · Total: 6.5 (Draft Kings) · Otras líneas de la casa → total de Seattle Kraken: de 0.5 a 5.5 · total de New York Islanders: de 0.5 a 5.5",
+   "cuotas": "Cuota del favorito (americana, NO es hándicap): NYI -130 · Total: 6.5 (DraftKings) · Otras líneas de la casa → total de Seattle Kraken: de 0.5 a 5.5 · total de New York Islanders: de 0.5 a 5.5",
    "casa": {
     "total": 6.5
    },
@@ -5966,7 +6792,7 @@
    "injuries": [],
    "dt": {
     "h": "Gordon Herbert",
-    "a": null
+    "a": "Keegan Crawford"
    },
    "libre": false
   },
@@ -6073,6 +6899,5 @@
    },
    "libre": false
   }
- ],
- "live_updated": "06:14"
+ ]
 }
